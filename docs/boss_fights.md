@@ -8,7 +8,27 @@
 >   - Mergulho permitido fora d'água.
 >   - Explosão do mergulho com dano próprio (área + empurrão + barco), sem `ServerExplode`.
 >   - Círculos de aviso sem emissão: com brilho, estouravam o bloom perto da câmera.
-> - Falta: Cauda-Chicote, poses (clipes `boss_204`), Coruja, Megalodon, minichefes.
+> - Falta: minichefes.
+>
+> **Coruja e Megalodon (12/12/2026, entram na 1.0.8)**
+> - Coruja (214): `Content/CorujaBrain.cs`. Rasante, Chuva de Estalactites, Grito Gélido, Garras (fase 2) e troca de
+>   fase. Teste `qa_luta coruja`: 18/18. Megalodon (225): `Content/MegalodonBrain.cs`. Cerco com barbatana, Bote,
+>   Mordida que arrasta, Rugido e Fúria. Teste `qa_luta megalodon`: 27/27. Jamanta depois das mudanças: 20/20.
+> - Lado cliente em `Content/BossFx.More.cs`; forças no jogador em `Content/BossForces.cs`; efeitos por código
+>   (raio ramificado, clarão, anel, estilhaços, rastro) em `Content/Vfx.cs`.
+> - Diferenças em relação a este texto:
+>   - **Empurrão e arrasto são locais.** `RPCKnockback` e a força do `HitPlayer` não movem jogador vivo (o `Move` do
+>     jogo corta a velocidade horizontal todo quadro). O servidor manda o evento 1900 (empurrão) ou 3021 (mordida) e o
+>     cliente do jogador atingido aplica em si mesmo depois do `Move`.
+>   - Estalactites com dano em área na queda (sem projétil do jogo, que desenharia cocô e decalque); a estalactite
+>     cravada é só visual, sem colisão.
+>   - Coruja usa os estados de animação do albatroz (`_animState`), não os clipes de osso de `boss_214`. O cocô do
+>     albatroz fica desligado nela, e o corpo dela não empurra o jogador (carregava 30 m no rasante).
+>   - Megalodon só ataca de perto (40 m); a Mordida só sai com água funda no caminho (as ilhas têm plataforma rasa
+>     em volta), então perto da ilha ele usa o Bote, que cai na praia e o deixa encalhado se debatendo.
+>   - Rugido invoca a Piranha do jogo (vale $4), não a Piranha-Esqueleto ($650), para não virar fonte de dinheiro.
+>   - Recargas no ritmo afinado da Jamanta (~6,5 s entre ataques; 4,5 s na fase 2).
+> - Não testado: online com dois jogadores (eventos e forças no cliente convidado) e equilíbrio de dano em partida real.
 
 Especificação para implementar as lutas da **Jamanta-Trovão (204)**, **Coruja-das-Neves (214)** e **Megalodon (225)**,
 mais ataques simples dos quatro minichefes. Feita lendo o código do jogo (`decomp/acs/*.cs`) e os valores dos prefabs

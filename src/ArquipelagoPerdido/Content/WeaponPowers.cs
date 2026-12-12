@@ -654,6 +654,10 @@ namespace ArquipelagoPerdido.Content
                 string key = creature.ID == 204 ? "jamanta" : creature.ID == 214 ? "coruja" : creature.ID == 225 ? "megalodon" : null;
                 if (key != null) ModSounds.BossCue(key, creature.transform.position);
                 JamantaBrain.Attach(creature);
+                CorujaBrain.Attach(creature);
+                MegalodonBrain.Attach(creature);
+                MegFin.Attach(creature); // barbatana: em todo cliente
+                OwlNoShove.Attach(creature); // o corpo da coruja nao carrega o jogador: em todo cliente
             }
             catch (Exception e) { Plugin.L.LogWarning("[poderes] som chefe: " + e.Message); }
         }

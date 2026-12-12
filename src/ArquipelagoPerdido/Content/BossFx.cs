@@ -18,7 +18,7 @@ namespace ArquipelagoPerdido.Content
     /// (host incluso). Um prefixo desvia dano negativo para ca: cada cliente desenha aviso, efeito, tremor e toca os sons
     /// da folha assets/anims/boss_sfx.json. Nada daqui fere ninguem: o dano e sempre do servidor (cerebros dos chefes).
     /// </summary>
-    internal sealed class BossFx : MonoBehaviour
+    internal sealed partial class BossFx : MonoBehaviour
     {
         // codigos (1000 + ataque*10 + etapa)
         public const int JamMergulhoAviso = 1010, JamMergulhoImpacto = 1011, JamRaio = 1020, JamDescarga = 1030, JamChicote = 1040, JamFase2 = 1050;
@@ -66,6 +66,8 @@ namespace ArquipelagoPerdido.Content
                     fx.Shockwave(p, 14f);
                     fx.Pulse("fx_respingo", p, 6f, 0.8f);
                     try { VFXManager.Play("WaterExplosion", p, Vector3.zero); } catch { }
+                    Vfx.Splash(p, 2.4f);
+                    Vfx.Discharge(p, 9f, Vfx.Yellow, 0.3f, 8); // mergulho-TROVAO: a queda descarrega em volta
                     Shake(p, 2000f);
                     break;
                 }
@@ -79,6 +81,7 @@ namespace ArquipelagoPerdido.Content
                     {
                         var c = Center(boss);
                         fx.Pulse("fx_descarga", c, 11.5f, 0.3f);
+                        Vfx.Discharge(Ground(c), 11.5f, Vfx.Yellow, 0.34f, 10);
                         Shake(c, 1200f);
                     }));
                     break;
@@ -87,11 +90,22 @@ namespace ArquipelagoPerdido.Content
                     // aviso atras dela (onde a cauda varre), 0,6 s
                     var fw = boss && boss.Rig ? boss.Rig.transform.forward : Vector3.forward; fw.y = 0f;
                     if (fw.sqrMagnitude < 1e-4f) fw = Vector3.forward;
-                    fx.Warn("fx_aviso_impacto", Ground(Center(boss) - fw.normalized * 9f), 6f, b.y > 0f ? b.y : 0.6f, null);
+                    var tail = Ground(Center(boss) - fw.normalized * 9f);
+                    fx.Warn("fx_aviso_impacto", tail, 6f, b.y > 0f ? b.y : 0.6f, null);
+                    fx.StartCoroutine(fx.After(b.y > 0f ? b.y : 0.6f, () => Vfx.Splash(tail, 1.4f)));
                     break;
                 }
                 case JamFase2:
-                    Shake(Center(boss), 800f);
+                {
+                    var c = Ground(Center(boss));
+                    Shake(c, 800f);
+                    Vfx.Flash(c + Vector3.up * 3f, Vfx.Yellow, 60f, 0.6f, 16f);
+                    Vfx.Ring(c, 2f, 22f, 0.9f, 1.4f, 1.2f, Vfx.Yellow);
+                    Vfx.Discharge(c, 12f, Vfx.Yellow, 0.4f, 12);
+                    break;
+                }
+                default:
+                    fx.OnEventMore(boss, code, a, b, warn); // Coruja, Megalodon e forcas no jogador (BossFx.More.cs)
                     break;
             }
         }
@@ -242,16 +256,13 @@ namespace ArquipelagoPerdido.Content
             Bolt(ground);
         }
 
-        /// <summary>Raio caindo: modelo de 24 m com o centro 12 m acima do ponto, por 0,25 s.</summary>
+        /// <summary>
+        /// Raio caindo: tronco ramificado do ceu ate o ponto, que treme e da um segundo golpe, com clarao, anel de onda,
+        /// faiscas e arcos pelo chao (Vfx.Strike). Antes era a malha parada fx_raio por 0,25 s.
+        /// </summary>
         public void Bolt(Vector3 ground)
         {
-            var go = Make("fx_raio");
-            if (go)
-            {
-                go.transform.position = ground + Vector3.up * 12f;
-                go.transform.rotation = Quaternion.Euler(0f, UnityEngine.Random.Range(0f, 360f), 0f);
-                Destroy(go, 0.25f);
-            }
+            Vfx.Strike(ground, 3f, Vfx.Yellow);
             Shake(ground, 600f);
         }
 

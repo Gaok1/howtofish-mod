@@ -27,17 +27,20 @@ namespace ArquipelagoPerdido.Content
             public List<(float t, float pitch, float roll, float yaw)> Root = new List<(float, float, float, float)>();
         }
 
-        private static Dictionary<string, Clip> _clips;
+        // um conjunto de clipes por chefe: boss_204.anim.json (Jamanta), boss_225.anim.json (Megalodon)
+        private static readonly Dictionary<int, Dictionary<string, Clip>> All = new Dictionary<int, Dictionary<string, Clip>>();
 
-        private static Dictionary<string, Clip> Clips
+        private Dictionary<string, Clip> Clips => ClipsFor(_id);
+
+        private static Dictionary<string, Clip> ClipsFor(int id)
         {
-            get
             {
-                if (_clips != null) return _clips;
+                if (All.TryGetValue(id, out var _clips)) return _clips;
                 _clips = new Dictionary<string, Clip>();
+                All[id] = _clips;
                 try
                 {
-                    var f = Path.Combine(Plugin.Dir, "anims", "boss_204.anim.json");
+                    var f = Path.Combine(Plugin.Dir, "anims", $"boss_{id}.anim.json");
                     var j = JObject.Parse(File.ReadAllText(f));
                     foreach (var kv in (JObject)j["clips"])
                     {
@@ -50,15 +53,16 @@ namespace ArquipelagoPerdido.Content
                             foreach (var k in r) c.Root.Add(((float)k[0], (float)k[1], (float)k[2], (float)k[3]));
                         _clips[c.Name] = c;
                     }
-                    Plugin.L.LogInfo($"[jamanta] {_clips.Count} poses: {string.Join(", ", _clips.Keys)}");
+                    Plugin.L.LogInfo($"[pose {id}] {_clips.Count} poses: {string.Join(", ", _clips.Keys)}");
                 }
-                catch (Exception e) { Plugin.L.LogWarning("[jamanta] boss_204.anim.json: " + e.Message); }
+                catch (Exception e) { Plugin.L.LogWarning($"[pose] boss_{id}.anim.json: " + e.Message); }
                 return _clips;
             }
         }
 
         private Creature _boss;
         private Rigidbody _rig;
+        private int _id = 204;
         private readonly List<(HingeJoint j, string bone, float sign, bool limits)> _joints = new List<(HingeJoint, string, float, bool)>();
         private Clip _cur;
         private float _t;
@@ -67,6 +71,12 @@ namespace ArquipelagoPerdido.Content
         public string Current => _cur?.Name;
         public int JointCount => _joints.Count;
         public static int Played;
+
+        private void Awake()
+        {
+            var c = GetComponent<Creature>();
+            if (c) _id = c.ID;
+        }
 
         private void Start()
         {
@@ -82,6 +92,7 @@ namespace ArquipelagoPerdido.Content
                 string n = j.gameObject.name.ToLowerInvariant();
                 string bone = n.Contains("wing_r") || n.EndsWith("_r") || n.Contains("right") ? "wing_r"
                             : n.Contains("wing_l") || n.EndsWith("_l") || n.Contains("left") ? "wing_l" : null;
+                if (_id != 204) bone = j.gameObject.name; // Megalodon: a junta da cauda leva o nome do osso (Bone.001)
                 if (bone == null)
                 {
                     // sem nome claro: o lado sai da posicao em relacao ao corpo
@@ -96,7 +107,7 @@ namespace ArquipelagoPerdido.Content
                 float s = Mathf.Sign(Vector3.Dot(Vector3.Cross(axisW, arm), up));
                 if (s == 0f) s = 1f;
                 _joints.Add((j, bone, s, j.useLimits));
-                Plugin.L.LogInfo($"[jamanta] junta {j.gameObject.name} -> {bone}, sinal {s:+0;-0}, limites {(j.useLimits ? $"{j.limits.min:0}..{j.limits.max:0}" : "nao")}");
+                Plugin.L.LogInfo($"[pose {_id}] junta {j.gameObject.name} -> {bone}, sinal {s:+0;-0}, limites {(j.useLimits ? $"{j.limits.min:0}..{j.limits.max:0}" : "nao")}");
             }
         }
 
@@ -182,6 +193,9 @@ namespace ArquipelagoPerdido.Content
                 j.spring = sp;
             }
         }
+
+        /// <summary>Atitude do clipe agora (pitch, roll, yawRate); zeros sem clipe. O cerebro do Megalodon orienta o corpo com isto.</summary>
+        public (float pitch, float roll, float yaw) RootNow => _cur != null && _cur.Root.Count > 0 ? SampleRoot(_t) : (0f, 0f, 0f);
 
         /// <summary>Depois do movimento do Manta (que escreve a velocidade angular): impoe a atitude do clipe.</summary>
         internal void AfterMovement()

@@ -23,6 +23,7 @@ namespace ArquipelagoPerdido.Content
         public float ExtraScale = 1f; // escala extra (chefoes gigantes)
         public float Fat = 1f;        // modelo mais gordo que o peixe base: engorda as caixas de colisao (altura/largura)
         public float HpMul = 1f;
+        public float BossTime;        // segundos de luta antes do chefe ir embora (0 = o do peixe base)
         public bool Drip = true;      // tem versao "estilosa"
         public string ModelFile;      // padrao: fish_<key>
         public Creature Prefab;       // preenchido no registro
@@ -47,20 +48,20 @@ namespace ArquipelagoPerdido.Content
             new CreatureDef { Key = "cirurgiao", BaseName = "Angelfish", Id = 201, Pt = "Cirurgião-patela", En = "Blue Tang", Worth = 180 },
             new CreatureDef { Key = "moreia", BaseName = "Eel", Id = 202, Pt = "Moreia-pintada", En = "Spotted Moray", Worth = 520 },
             new CreatureDef { Key = "barracuda", BaseName = "Tuna", Id = 203, Pt = "Barracuda-Rei", En = "King Barracuda", Worth = 3500, Boss = BossType.Mini, Drip = false },
-            new CreatureDef { Key = "jamanta", BaseName = "Manta", Id = 204, Pt = "Jamanta-Trovão", En = "Thunder Manta", Worth = 14000, Boss = BossType.Boss, ExtraScale = 3.5f, HpMul = 6.2f, Drip = false, ModelFile = "boss_jamanta" },
+            new CreatureDef { Key = "jamanta", BaseName = "Manta", Id = 204, Pt = "Jamanta-Trovão", En = "Thunder Manta", Worth = 14000, Boss = BossType.Boss, ExtraScale = 3.5f, HpMul = 6.2f, BossTime = 300f, Drip = false, ModelFile = "boss_jamanta" },
             // ---- Geleira do Norte
             new CreatureDef { Key = "gelo", BaseName = "Char", Id = 210, Pt = "Peixe-gelo", En = "Icefish", Worth = 300 },
             new CreatureDef { Key = "pinguim", BaseName = "Bass", Id = 211, Pt = "Peixe-pinguim", En = "Penguin Fish", Worth = 450 },
             new CreatureDef { Key = "groenlandia", BaseName = "Dogfish", Id = 212, Pt = "Tubarão-da-Groenlândia", En = "Greenland Shark", Worth = 700 },
             new CreatureDef { Key = "narval", BaseName = "Goblin Shark", Id = 213, Pt = "Narval Bravo", En = "Angry Narwhal", Worth = 7000, Boss = BossType.Mini, Drip = false, Fat = 1.3f },
-            new CreatureDef { Key = "coruja", BaseName = "Albatross", Id = 214, Pt = "Coruja-das-Neves", En = "Snow Owl", Worth = 16000, Boss = BossType.Boss, ExtraScale = 1.15f, HpMul = 7.5f, Drip = false, ModelFile = "boss_coruja" },
+            new CreatureDef { Key = "coruja", BaseName = "Albatross", Id = 214, Pt = "Coruja-das-Neves", En = "Snow Owl", Worth = 16000, Boss = BossType.Boss, ExtraScale = 1.15f, HpMul = 7.5f, BossTime = 300f, Drip = false, ModelFile = "boss_coruja" },
             // ---- Cemiterio de Navios
             new CreatureDef { Key = "esqueleto", BaseName = "Piranha", Id = 220, Pt = "Piranha-Esqueleto", En = "Skeleton Piranha", Worth = 650 },
             new CreatureDef { Key = "pirata", BaseName = "Cod", Id = 221, Pt = "Bacalhau-Pirata", En = "Pirate Cod", Worth = 380 },
             new CreatureDef { Key = "dobrao", BaseName = "Bluegill", Id = 222, Pt = "Peixe-Dobrão", En = "Doubloon Fish", Worth = 1200 },
             new CreatureDef { Key = "orca", BaseName = "Blue Shark", Id = 223, Pt = "Orca-Mirim", En = "Little Orca", Worth = 4000, Boss = BossType.Mini, Drip = false, Fat = 1.3f },
             new CreatureDef { Key = "fantasma", BaseName = "Goblin Shark", Id = 224, Pt = "Tubarão-Fantasma", En = "Ghost Shark", Worth = 9000, Boss = BossType.Mini, Drip = false },
-            new CreatureDef { Key = "megalodon", BaseName = "Blue Shark", Id = 225, Pt = "Megalodon", En = "Megalodon", Worth = 25000, Boss = BossType.Boss, ExtraScale = 7f, Fat = 1.6f, HpMul = 31.5f, Drip = false },
+            new CreatureDef { Key = "megalodon", BaseName = "Blue Shark", Id = 225, Pt = "Megalodon", En = "Megalodon", Worth = 25000, Boss = BossType.Boss, ExtraScale = 7f, Fat = 1.6f, HpMul = 31.5f, BossTime = 360f, Drip = false },
         };
 
         public static readonly List<BaitDef> Baits = new List<BaitDef>
@@ -270,6 +271,9 @@ namespace ArquipelagoPerdido.Content
             R.Set(typeof(Creature), c, "_excludeFromJournal", false);
             if (Math.Abs(d.HpMul - 1f) > 0.001f)
                 R.Set(typeof(Creature), c, "_maxHp", (int)(R.Get<int>(typeof(Creature), c, "_maxHp") * d.HpMul));
+            // a Arraia e o Tubarao-azul do jogo dao 180 s; com 52 mil e 72 mil de vida isso pedia 289 e 402 de dano por
+            // segundo (a Baleia do jogo pede 111). Se o tempo acaba o chefe some e a isca se perde.
+            if (d.BossTime > 0f) R.Set(typeof(Creature), c, "_bossTimeInSeconds", d.BossTime);
 
             var file = d.ModelFile ?? "fish_" + d.Key;
             if (Htfm.Exists(file)) ApplyModel(c, d, file);

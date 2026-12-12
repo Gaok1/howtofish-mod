@@ -40,6 +40,9 @@ namespace ArquipelagoPerdido.Dev
                 case "qa_bait": return QaBait(a[1], a.Length > 2 ? int.Parse(a[2]) : 300);
                 case "qa_boss": return QaBoss(a[1]);
                 case "qa_luta": return QaLuta(a.Length > 1 ? a[1] : "jamanta");
+                case "qa_trailer": return QaTrailer(a.Length > 1 ? a[1] : "jamanta");
+                case "vfx": return QaVfx(a.Length > 1 ? a[1] : "raio");
+                case "qa_push": return QaPush(new Vector3(F(a[1]), F(a[2]), F(a[3])));
                 case "qa_arpao": return QaArpao();
                 case "qa_mira": return QaMira();
                 case "qa_tridente": return QaTridente();
@@ -417,6 +420,8 @@ namespace ArquipelagoPerdido.Dev
         private IEnumerator QaLuta(string key)
         {
             Log($"[qa] luta {key}");
+            if (key == "coruja") { yield return QaLutaCoruja(); yield break; }
+            if (key == "megalodon") { yield return QaLutaMegalodon(); yield break; }
             var p = Player.LocalPlayer;
             bool godWas = PlayerManager.InGodMode;
             if (!godWas) DazedCommands.IsServerCommand("/godmode");
