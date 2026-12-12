@@ -1,8 +1,8 @@
 # Cópias inteiras do jogo para teste de co-op (~690 MB cada)
 tmp/
 
-# BepInEx de terceiros, redistribuído no zip
-vendor/
+# vendor/ NÃO entra aqui: o .csproj referencia BepInEx.dll e 0Harmony.dll de vendor\BepInExPack,
+# e sem ele um clone limpo não compila (203 erros de CS0246). São só 1,7 MB.
 
 # Saída de build: stage, logs, fotos, zips
 build/
