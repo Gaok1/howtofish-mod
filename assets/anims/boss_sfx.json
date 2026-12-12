@@ -1,0 +1,727 @@
+{
+ "notes": "cues[codigo] = sons que cada cliente toca ao receber o evento do chefe. t em segundos desde o evento; t simbolico: 'aviso' = fim do aviso do proprio evento, 'impacto' = quando o projetil cai, 'pega'/'cancelado' = desfecho das Garras. repeat='aviso' = repetir durante o aviso, intervalo 0.45 s caindo para 0.15 s no ultimo terco. at: boss | point | local. when='atingido' = so se o jogador local foi pego. Nomes do mod tocam com ModSounds.PlayAt (prefixo Arq_ automatico); nomes do jogo com AudioManager.PlayClipAt / PlayRandomClipAt(base, 1, n) quando terminam em #n.",
+ "cues": {
+  "1010": [
+   {
+    "t": 0.0,
+    "name": "MantaRayAttack_0#4",
+    "vol": 1.0,
+    "at": "boss",
+    "dist": "Long"
+   },
+   {
+    "t": 0.0,
+    "name": "BaitLeaveWater_V#3",
+    "vol": 1.2,
+    "at": "boss",
+    "dist": "Long"
+   },
+   {
+    "t": 0.3,
+    "name": "jamanta_mergulho",
+    "vol": 1.0,
+    "at": "boss",
+    "dist": "Long"
+   },
+   {
+    "t": 0.0,
+    "name": "chefe_aviso",
+    "vol": 0.7,
+    "at": "point",
+    "dist": "Medium",
+    "repeat": "aviso"
+   }
+  ],
+  "1011": [
+   {
+    "t": 0.0,
+    "name": "jamanta_impacto",
+    "vol": 1.3,
+    "at": "boss",
+    "dist": "Long"
+   },
+   {
+    "t": 0.0,
+    "name": "ExplosionUnderwater_V#3",
+    "vol": 0.8,
+    "at": "point",
+    "dist": "Long"
+   },
+   {
+    "t": 0.25,
+    "name": "ItemHitWaterHeavy_V#3",
+    "vol": 1.0,
+    "at": "point",
+    "dist": "Medium"
+   }
+  ],
+  "1020": [
+   {
+    "t": 0.0,
+    "name": "jamanta_carga",
+    "vol": 0.9,
+    "at": "boss",
+    "dist": "Long"
+   },
+   {
+    "t": 0.0,
+    "name": "chefe_aviso",
+    "vol": 0.6,
+    "at": "point",
+    "dist": "Medium",
+    "repeat": "aviso"
+   },
+   {
+    "t": "aviso",
+    "name": "jamanta_raio",
+    "vol": 1.2,
+    "at": "point",
+    "dist": "Long"
+   },
+   {
+    "t": "aviso+0.08",
+    "name": "gelo_quebra",
+    "vol": 0.5,
+    "at": "point",
+    "dist": "Medium"
+   }
+  ],
+  "1030": [
+   {
+    "t": 0.0,
+    "name": "jamanta_carga",
+    "vol": 1.1,
+    "at": "boss",
+    "dist": "Long"
+   },
+   {
+    "t": 0.0,
+    "name": "MantaRayIdle_0#4",
+    "vol": 0.8,
+    "at": "boss",
+    "dist": "Long"
+   },
+   {
+    "t": 1.0,
+    "name": "jamanta_raio",
+    "vol": 1.4,
+    "at": "boss",
+    "dist": "Long"
+   },
+   {
+    "t": 1.0,
+    "name": "tridente_raio",
+    "vol": 0.8,
+    "at": "boss",
+    "dist": "Long"
+   }
+  ],
+  "1040": [
+   {
+    "t": 0.0,
+    "name": "MantaRayIdle_0#4",
+    "vol": 1.0,
+    "at": "boss",
+    "dist": "Long"
+   },
+   {
+    "t": 0.6,
+    "name": "jamanta_chicote",
+    "vol": 1.2,
+    "at": "boss",
+    "dist": "Long"
+   },
+   {
+    "t": 0.7,
+    "name": "ItemHitWaterHeavy_V#3",
+    "vol": 0.9,
+    "at": "boss",
+    "dist": "Medium"
+   }
+  ],
+  "1050": [
+   {
+    "t": 0.0,
+    "name": "MantaRayHurt_0#2",
+    "vol": 1.5,
+    "at": "boss",
+    "dist": "Long"
+   },
+   {
+    "t": 0.0,
+    "name": "jamanta_carga",
+    "vol": 1.3,
+    "at": "boss",
+    "dist": "Long"
+   },
+   {
+    "t": 2.5,
+    "name": "jamanta_raio",
+    "vol": 1.5,
+    "at": "boss",
+    "dist": "Long"
+   },
+   {
+    "t": 2.5,
+    "name": "MantaRayAttack_0#4",
+    "vol": 1.2,
+    "at": "boss",
+    "dist": "Long"
+   }
+  ],
+  "2010": [
+   {
+    "t": 0.45,
+    "name": "coruja_grito",
+    "vol": 1.0,
+    "at": "boss",
+    "dist": "Long"
+   },
+   {
+    "t": 0.0,
+    "name": "coruja_asas",
+    "vol": 0.8,
+    "at": "boss",
+    "dist": "Long"
+   },
+   {
+    "t": 0.0,
+    "name": "chefe_aviso",
+    "vol": 0.6,
+    "at": "point",
+    "dist": "Medium",
+    "repeat": "aviso"
+   },
+   {
+    "t": 1.2,
+    "name": "coruja_rasante_vento",
+    "vol": 1.0,
+    "at": "boss",
+    "dist": "Long"
+   },
+   {
+    "t": 1.2,
+    "name": "AlbatrossScreamDive_0#2",
+    "vol": 0.9,
+    "at": "boss",
+    "dist": "Long"
+   },
+   {
+    "t": 2.4,
+    "name": "coruja_asas",
+    "vol": 0.9,
+    "at": "boss",
+    "dist": "Long"
+   }
+  ],
+  "2020": [
+   {
+    "t": 0.0,
+    "name": "coruja_asas",
+    "vol": 0.8,
+    "at": "boss",
+    "dist": "Long"
+   },
+   {
+    "t": 0.0,
+    "name": "gelo_congela",
+    "vol": 0.9,
+    "at": "point",
+    "dist": "Medium"
+   },
+   {
+    "t": 0.0,
+    "name": "chefe_aviso",
+    "vol": 0.6,
+    "at": "point",
+    "dist": "Medium",
+    "repeat": "aviso"
+   },
+   {
+    "t": "impacto",
+    "name": "gelo_quebra",
+    "vol": 1.0,
+    "at": "point",
+    "dist": "Medium"
+   }
+  ],
+  "2030": [
+   {
+    "t": 0.0,
+    "name": "coruja_inspira",
+    "vol": 1.0,
+    "at": "boss",
+    "dist": "Long"
+   },
+   {
+    "t": 0.85,
+    "name": "coruja_grito",
+    "vol": 1.4,
+    "at": "boss",
+    "dist": "Long"
+   },
+   {
+    "t": 0.9,
+    "name": "gelo_congela",
+    "vol": 0.9,
+    "at": "local",
+    "dist": null,
+    "when": "atingido"
+   }
+  ],
+  "2040": [
+   {
+    "t": 0.0,
+    "name": "AlbatrossScreamDive_0#2",
+    "vol": 1.1,
+    "at": "boss",
+    "dist": "Long"
+   },
+   {
+    "t": "pega",
+    "name": "coruja_garras",
+    "vol": 1.0,
+    "at": "boss",
+    "dist": "Long"
+   },
+   {
+    "t": "pega",
+    "name": "FishBite_V#3",
+    "vol": 0.6,
+    "at": "boss",
+    "dist": "Medium"
+   },
+   {
+    "t": "cancelado",
+    "name": "AlbatrossScreamTakeDamage",
+    "vol": 1.2,
+    "at": "boss",
+    "dist": "Long"
+   }
+  ],
+  "2050": [
+   {
+    "t": 0.0,
+    "name": "coruja_asas",
+    "vol": 1.0,
+    "at": "boss",
+    "dist": "Long"
+   },
+   {
+    "t": 2.35,
+    "name": "coruja_grito",
+    "vol": 1.5,
+    "at": "boss",
+    "dist": "Long"
+   },
+   {
+    "t": 2.4,
+    "name": "gelo_quebra",
+    "vol": 1.0,
+    "at": "boss",
+    "dist": "Long"
+   }
+  ],
+  "3010": [
+   {
+    "t": 0.0,
+    "name": "megalodon_bolhas",
+    "vol": 1.0,
+    "at": "point",
+    "dist": "Long"
+   },
+   {
+    "t": 0.0,
+    "name": "chefe_aviso",
+    "vol": 0.7,
+    "at": "point",
+    "dist": "Medium",
+    "repeat": "aviso"
+   },
+   {
+    "t": 1.3,
+    "name": "megalodon_rugido",
+    "vol": 1.2,
+    "at": "boss",
+    "dist": "Long"
+   },
+   {
+    "t": 1.3,
+    "name": "megalodon_salto_agua",
+    "vol": 1.1,
+    "at": "point",
+    "dist": "Long"
+   }
+  ],
+  "3011": [
+   {
+    "t": 0.0,
+    "name": "megalodon_impacto",
+    "vol": 1.3,
+    "at": "boss",
+    "dist": "Long"
+   },
+   {
+    "t": 0.0,
+    "name": "ExplosionUnderwater_V#3",
+    "vol": 0.8,
+    "at": "point",
+    "dist": "Long"
+   },
+   {
+    "t": 0.3,
+    "name": "ItemHitWaterHeavy_V#3",
+    "vol": 1.0,
+    "at": "point",
+    "dist": "Medium"
+   }
+  ],
+  "3020": [
+   {
+    "t": 0.0,
+    "name": "megalodon_rosnado",
+    "vol": 1.1,
+    "at": "boss",
+    "dist": "Long"
+   },
+   {
+    "t": 0.9,
+    "name": "megalodon_investida",
+    "vol": 1.0,
+    "at": "boss",
+    "dist": "Long"
+   },
+   {
+    "t": 0.9,
+    "name": "BaitLeaveWater_V#3",
+    "vol": 1.0,
+    "at": "boss",
+    "dist": "Long"
+   }
+  ],
+  "3021": [
+   {
+    "t": 0.0,
+    "name": "FishBite_V#3",
+    "vol": 1.3,
+    "at": "boss",
+    "dist": "Long"
+   },
+   {
+    "t": 0.4,
+    "name": "FishBite_V#3",
+    "vol": 1.0,
+    "at": "boss",
+    "dist": "Long"
+   },
+   {
+    "t": 0.8,
+    "name": "FishBite_V#3",
+    "vol": 1.0,
+    "at": "boss",
+    "dist": "Long"
+   },
+   {
+    "t": 1.05,
+    "name": "ItemHitWaterMedium_V#3",
+    "vol": 0.9,
+    "at": "boss",
+    "dist": "Medium"
+   }
+  ],
+  "3030": [
+   {
+    "t": 0.0,
+    "name": "BaitHitWater_V#3",
+    "vol": 0.8,
+    "at": "boss",
+    "dist": "Medium"
+   }
+  ],
+  "3040": [
+   {
+    "t": 0.0,
+    "name": "BaitLeaveWater_V#3",
+    "vol": 1.0,
+    "at": "boss",
+    "dist": "Long"
+   },
+   {
+    "t": 0.55,
+    "name": "megalodon_rugido",
+    "vol": 1.5,
+    "at": "boss",
+    "dist": "Long"
+   },
+   {
+    "t": 0.9,
+    "name": "PiranhaVomit_V#3",
+    "vol": 1.0,
+    "at": "boss",
+    "dist": "Medium"
+   }
+  ],
+  "3050": [
+   {
+    "t": 0.0,
+    "name": "megalodon_rosnado",
+    "vol": 1.3,
+    "at": "boss",
+    "dist": "Long"
+   },
+   {
+    "t": 0.3,
+    "name": "ItemHitWaterHeavy_V#3",
+    "vol": 1.2,
+    "at": "boss",
+    "dist": "Long"
+   },
+   {
+    "t": 1.2,
+    "name": "ItemHitWaterHeavy_V#3",
+    "vol": 1.2,
+    "at": "boss",
+    "dist": "Long"
+   },
+   {
+    "t": 2.5,
+    "name": "megalodon_rugido",
+    "vol": 1.6,
+    "at": "boss",
+    "dist": "Long"
+   }
+  ],
+  "4010": [
+   {
+    "t": 0.0,
+    "name": "espada_investida",
+    "vol": 0.8,
+    "at": "boss",
+    "dist": "Medium"
+   },
+   {
+    "t": 0.5,
+    "name": "BaitLeaveWater_V#3",
+    "vol": 1.0,
+    "at": "boss",
+    "dist": "Medium"
+   }
+  ],
+  "4020": [
+   {
+    "t": 0.0,
+    "name": "gelo_congela",
+    "vol": 0.8,
+    "at": "boss",
+    "dist": "Medium"
+   },
+   {
+    "t": 0.7,
+    "name": "BaitLeaveWater_V#3",
+    "vol": 1.0,
+    "at": "boss",
+    "dist": "Medium"
+   },
+   {
+    "t": 0.8,
+    "name": "escopeta_gelo_tiro",
+    "vol": 0.7,
+    "at": "boss",
+    "dist": "Medium"
+   }
+  ],
+  "4030": [
+   {
+    "t": 0.0,
+    "name": "WhaleNoise_0#6",
+    "vol": 0.8,
+    "at": "boss",
+    "dist": "Medium"
+   },
+   {
+    "t": 0.7,
+    "name": "ItemHitWaterHeavy_V#3",
+    "vol": 1.2,
+    "at": "boss",
+    "dist": "Medium"
+   },
+   {
+    "t": 0.7,
+    "name": "canhao_agua",
+    "vol": 0.9,
+    "at": "boss",
+    "dist": "Medium"
+   }
+  ],
+  "4040": [
+   {
+    "t": 0.0,
+    "name": "LavaWhaleNoise_0#4",
+    "vol": 0.7,
+    "at": "boss",
+    "dist": "Medium",
+    "pitch": 1.4
+   },
+   {
+    "t": 0.6,
+    "name": "gelo_congela",
+    "vol": 0.6,
+    "at": "local",
+    "dist": null,
+    "when": "atingido"
+   }
+  ],
+  "4041": [
+   {
+    "t": 0.5,
+    "name": "FishBite_V#3",
+    "vol": 1.2,
+    "at": "boss",
+    "dist": "Medium"
+   },
+   {
+    "t": 0.5,
+    "name": "BaitLeaveWater_V#3",
+    "vol": 0.9,
+    "at": "boss",
+    "dist": "Medium"
+   }
+  ]
+ },
+ "loops": {
+  "jamanta_tempestade": {
+   "name": "jamanta_carga",
+   "vol": 0.5,
+   "while": "aviso da Tempestade ativo"
+  },
+  "coruja_rasante": {
+   "name": "coruja_rasante_vento",
+   "vol": 0.9,
+   "while": "passada do Rasante"
+  },
+  "megalodon_cerco": {
+   "name": "MantaRayWaterLoop",
+   "vol": 0.6,
+   "while": "barbatana na superficie (Cerco)"
+  },
+  "megalodon_mordida": {
+   "name": "megalodon_investida",
+   "vol": 1.0,
+   "while": "investida da Mordida"
+  }
+ },
+ "novos": [
+  {
+   "name": "jamanta_carga",
+   "dur": 1.4,
+   "substituto": "tridente_raio",
+   "busca": "electric charge up rising hum crackle",
+   "desc": "zumbido eletrico subindo, estalos; termina seco (o raio vem em seguida)",
+   "existe": true
+  },
+  {
+   "name": "jamanta_mergulho",
+   "dur": 0.9,
+   "substituto": "PunchSwoosh",
+   "busca": "large falling whoosh heavy object descending",
+   "desc": "assobio grave de queda, cresce ate o impacto",
+   "existe": true
+  },
+  {
+   "name": "jamanta_impacto",
+   "dur": 1.6,
+   "substituto": "WhaleLanding_0#3",
+   "busca": "huge water impact splash boom thunder",
+   "desc": "pancada na agua + trovao curto",
+   "existe": true
+  },
+  {
+   "name": "jamanta_chicote",
+   "dur": 0.6,
+   "substituto": "espada_swing",
+   "busca": "big whip crack whoosh",
+   "desc": "chicotada grande, com estalo no fim",
+   "existe": true
+  },
+  {
+   "name": "coruja_rasante_vento",
+   "dur": 0.5,
+   "substituto": "AlbatrossScreamDive_0#2",
+   "busca": "fast bird dive wind whoosh pass by",
+   "desc": "vento de passada rapida (laco curto)",
+   "existe": true
+  },
+  {
+   "name": "coruja_asas",
+   "dur": 0.8,
+   "substituto": "PunchSwoosh",
+   "busca": "large bird wings flapping heavy",
+   "desc": "duas ou tres batidas de asa pesadas",
+   "existe": true
+  },
+  {
+   "name": "coruja_inspira",
+   "dur": 0.8,
+   "substituto": "AlbatrossScreamIdle_0#2",
+   "busca": "creature deep inhale breath before scream",
+   "desc": "inspiracao funda, tom frio",
+   "existe": true
+  },
+  {
+   "name": "coruja_garras",
+   "dur": 0.5,
+   "substituto": "AlbatrossScreamTakeDamage",
+   "busca": "bird talons grab snatch",
+   "desc": "garras fechando + grasnado curto",
+   "existe": true
+  },
+  {
+   "name": "megalodon_bolhas",
+   "dur": 1.3,
+   "substituto": "BaitInWater",
+   "busca": "underwater bubbles rising rumble",
+   "desc": "bolhas subindo com ronco grave",
+   "existe": true
+  },
+  {
+   "name": "megalodon_rosnado",
+   "dur": 0.9,
+   "substituto": "WhaleNoise_0#6",
+   "busca": "monster low growl underwater",
+   "desc": "rosnado grave de aviso",
+   "existe": true
+  },
+  {
+   "name": "megalodon_investida",
+   "dur": 0.5,
+   "substituto": "BaitLeaveWater_V#3",
+   "busca": "fast water rush surge wake",
+   "desc": "agua cortada em velocidade (laco curto)",
+   "existe": true
+  },
+  {
+   "name": "megalodon_salto_agua",
+   "dur": 1.0,
+   "substituto": "ExplosionUnderwater_V#3",
+   "busca": "huge breach water burst out",
+   "desc": "estouro de agua na saida do bote",
+   "existe": true
+  },
+  {
+   "name": "megalodon_impacto",
+   "dur": 1.6,
+   "substituto": "WhaleLanding_0#3",
+   "busca": "giant belly flop water slam",
+   "desc": "barrigada na agua, grave e longa",
+   "existe": true
+  },
+  {
+   "name": "chefe_aviso",
+   "dur": 0.25,
+   "substituto": "RadarPing",
+   "busca": "warning beep tick short",
+   "desc": "tique do circulo de aviso (repete acelerando)",
+   "existe": true
+  }
+ ]
+}

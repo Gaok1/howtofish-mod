@@ -1,0 +1,123 @@
+ProbeVolumePerSceneData [ProbeVolumePerSceneData] pos=(0.0,0.0,0.0) sc=(1.00,1.00,1.00)
+IslandHolder [] pos=(125.0,0.0,-950.0) sc=(1.00,1.00,1.00)
+  ExtraColliders [] pos=(0.0,0.0,0.0) sc=(1.00,1.00,1.00)
+    BoxCollider (7) [BoxCollider] pos=(-7.1,0.4,4.1) sc=(1.00,1.00,1.00)
+    BoxCollider (8) [BoxCollider] pos=(11.0,0.4,-3.7) sc=(1.00,1.00,1.00)
+    BoxCollider (3) [BoxCollider] pos=(-7.1,0.4,4.1) sc=(1.00,1.00,1.00)
+    BoxCollider [BoxCollider] pos=(-7.1,0.4,4.1) sc=(1.00,1.00,1.00)
+    BoxCollider (5) [BoxCollider] pos=(-7.1,0.4,4.1) sc=(1.00,1.00,1.00)
+    BoxCollider (4) [BoxCollider] pos=(-7.1,0.4,4.1) sc=(1.00,1.00,1.00)
+    BoxCollider (6) [BoxCollider] pos=(-7.1,0.4,4.1) sc=(1.00,1.00,1.00)
+    BoxCollider (2) [BoxCollider] pos=(-7.3,1.6,3.6) sc=(1.00,1.00,1.00)
+    BoxCollider (1) [BoxCollider] pos=(-6.8,1.6,4.5) sc=(1.00,1.00,1.00)
+  BakingStuff (off) [] pos=(0.0,0.0,0.0) sc=(1.00,1.00,1.00)
+    Directional Light [Light, UniversalAdditionalLightData] pos=(0.0,3.0,0.0) sc=(1.00,1.00,1.00)
+    DecorationBlockers [] pos=(0.0,0.0,0.0) sc=(1.00,1.00,1.00)
+      ... 1 filhos
+    BakedLights [] pos=(0.0,0.0,0.0) sc=(1.00,1.00,1.00)
+      ... 1 filhos
+    Water (off) [MeshFilter, MeshRenderer] pos=(0.0,-1.5,0.0) sc=(100.00,100.00,1.00)
+  SpawnManager [SpawnManager] pos=(0.0,0.0,0.0) sc=(1.00,1.00,1.00)
+    BoatSpawnPoint [] pos=(3.2,0.8,-19.1) sc=(1.00,1.00,1.00)
+    PlayerSpawnPoint [] pos=(13.6,1.0,-3.9) sc=(1.00,1.00,1.00)
+  NPCs [] pos=(0.0,0.0,0.0) sc=(1.00,1.00,1.00)
+    Pufferfish NPC [NPC, CapsuleCollider] pos=(-5.5,-0.9,-9.1) sc=(1.00,1.00,1.00)
+      ... 7 filhos
+    Kiosk NPC [NPC, BoxCollider] pos=(-6.9,-0.2,4.0) sc=(1.00,1.00,1.00)
+      ... 7 filhos
+    Grillmaster NPC [NPC, CapsuleCollider] pos=(11.7,-0.6,-1.7) sc=(1.00,1.00,1.00)
+      ... 7 filhos
+  CreatureSpawners [] pos=(0.0,0.0,0.0) sc=(1.00,1.00,1.00)
+    RadioSpawner [ItemSpawner, BoxCollider] pos=(11.0,0.1,-2.3) sc=(1.00,1.00,1.00)
+    SeagullSpawner [ItemSpawner, BoxCollider] pos=(0.0,20.0,0.0) sc=(1.00,1.00,1.00)
+    ClamSpawner [ItemSpawner, BoxCollider] pos=(1.8,2.6,-11.2) sc=(1.00,1.00,1.00)
+    ClamSpawner (3) [ItemSpawner, BoxCollider] pos=(-9.9,2.6,7.6) sc=(1.00,1.00,1.00)
+    ClamSpawner (2) [ItemSpawner, BoxCollider] pos=(13.9,2.6,4.1) sc=(1.00,1.00,1.00)
+    ClamSpawner (1) [ItemSpawner, BoxCollider] pos=(-11.0,2.6,-5.7) sc=(1.00,1.00,1.00)
+  GrillHolder [AudioSource, AudioSource] pos=(11.0,-0.2,-3.7) sc=(1.00,1.00,1.00)
+    Smoke [ParticleSystem, ParticleSystemRenderer] pos=(0.0,0.6,0.0) sc=(1.00,1.00,1.00)
+    GrillBox [GrillBox, BoxCollider] pos=(0.0,0.0,0.0) sc=(1.00,1.00,1.00)
+    GrillFire [ParticleSystem, ParticleSystemRenderer] pos=(-0.0,0.3,-0.0) sc=(1.00,1.00,1.00)
+  ShopItems [] pos=(0.0,0.0,0.0) sc=(1.00,1.00,1.00)
+    Beer (Purchasable) [ItemPurchasable, SphereCollider] pos=(-6.4,0.7,3.2) sc=(1.00,1.00,1.00)
+      ... 3 filhos
+    Shotgun (Purchasable)  [BoxCollider, ItemPurchasable] pos=(-6.6,1.4,2.6) sc=(1.00,1.00,1.00)
+      ... 3 filhos
+    BrassKnuckles (Purchasable) [BoxCollider, ItemPurchasable] pos=(-5.2,1.5,4.7) sc=(1.00,1.00,1.00)
+      ... 3 filhos
+    Pistol (Purchasable) (1) [BoxCollider, ItemPurchasable] pos=(-6.7,1.5,2.4) sc=(1.00,1.00,1.00)
+      ... 3 filhos
+    RedDotSight (Purchasable) [SphereCollider, AttachmentPurchasable] pos=(-7.8,0.3,2.2) sc=(1.00,1.00,1.00)
+      ... 9 filhos
+    Badball (Purchasable) [SphereCollider, ItemPurchasable] pos=(-6.4,0.1,2.5) sc=(1.00,1.00,1.00)
+      ... 2 filhos
+    Radio (Purchasable) [SphereCollider, ItemPurchasable] pos=(-5.3,-0.1,5.3) sc=(1.00,1.00,1.00)
+      ... 2 filhos
+    Soap(Purchasable) [SphereCollider, BaitPurchasable] pos=(-5.3,0.5,4.3) sc=(1.00,1.00,1.00)
+      ... 3 filhos
+    Crab Fishing Rod (Purchasable) [ItemPurchasable, BoxCollider] pos=(-7.1,-0.2,1.6) sc=(1.00,1.00,1.00)
+      ... 2 filhos
+    Slot2 (Purchasable) [SphereCollider, SlotPurchasable] pos=(-5.6,1.1,4.4) sc=(1.00,1.00,1.00)
+      ... 3 filhos
+    Dynamite (Purchasable) [SphereCollider, ItemPurchasable] pos=(-5.4,1.3,4.6) sc=(1.00,1.00,1.00)
+      ... 3 filhos
+    Homemade Lure(Purchasable) [SphereCollider, BaitPurchasable] pos=(-5.2,0.1,4.2) sc=(1.00,1.00,1.00)
+      ... 3 filhos
+    Map (Purchasable) [SphereCollider, ItemPurchasable] pos=(-6.3,-0.1,3.3) sc=(1.00,1.00,1.00)
+      ... 2 filhos
+    Compensator(Purchasable) [SphereCollider, AttachmentPurchasable] pos=(-7.4,0.3,2.0) sc=(1.00,1.00,1.00)
+      ... 9 filhos
+    Disc (Purchasable) [SphereCollider, ItemPurchasable] pos=(-6.6,0.6,2.8) sc=(1.00,1.00,1.00)
+      ... 3 filhos
+    Laser Sight(Purchasable) [SphereCollider, AttachmentPurchasable] pos=(-8.1,0.2,2.4) sc=(1.00,1.00,1.00)
+      ... 9 filhos
+    Hot Dog (Purchasable) [BaitPurchasable, SphereCollider] pos=(-5.3,0.0,4.1) sc=(1.00,1.00,1.00)
+      ... 3 filhos
+    Sharpness (Purchasable) [SharpnessPurchasable, SphereCollider] pos=(-9.2,-0.6,2.4) sc=(1.00,1.00,1.00)
+      ... 2 filhos
+    Coconut (Purchasable) [SphereCollider, BaitPurchasable] pos=(2.4,5.6,1.7) sc=(1.00,1.00,1.00)
+      ... 2 filhos
+    Smg (Purchasable) [BoxCollider, ItemPurchasable] pos=(-6.7,1.1,2.3) sc=(1.00,1.00,1.00)
+      ... 3 filhos
+    DefaultSight (Purchasable) [SphereCollider, AttachmentPurchasable] pos=(-8.1,-0.4,1.8) sc=(1.00,1.00,1.00)
+      ... 7 filhos
+    Extended Mag(Purchasable) [SphereCollider, AttachmentPurchasable] pos=(-8.5,0.1,2.6) sc=(1.00,1.00,1.00)
+      ... 4 filhos
+    Boat Radar (Purchasable) [BoatRadarPurchasable, BoxCollider] pos=(-7.2,0.1,-0.4) sc=(1.00,1.00,1.00)
+      ... 2 filhos
+    Knife (Purchasable) [BoxCollider, ItemPurchasable] pos=(-5.2,1.1,4.7) sc=(1.00,1.00,1.00)
+      ... 3 filhos
+    Better Ammo(Purchasable) [SphereCollider, BulletPurchasable] pos=(-8.9,0.0,2.8) sc=(1.00,1.00,1.00)
+      ... 31 filhos
+    Cast Fishing Rod (Purchasable) [ItemPurchasable] pos=(-6.5,0.2,1.7) sc=(1.00,1.00,1.00)
+      ... 2 filhos
+    Amateur Lure(Purchasable) [SphereCollider, BaitPurchasable] pos=(-5.1,0.2,4.4) sc=(1.00,1.00,1.00)
+      ... 3 filhos
+    Standard Lure(Purchasable) [SphereCollider, BaitPurchasable] pos=(-5.2,0.5,4.5) sc=(1.00,1.00,1.00)
+      ... 3 filhos
+    Big Motor (Purchasable) [MotorPurchasable, BoxCollider] pos=(-7.6,0.1,-1.2) sc=(1.00,1.00,1.00)
+      ... 3 filhos
+  IslandManager [DecorationManager, LookAtPlayerManager, Island, SurfaceManager] pos=(0.0,0.0,0.0) sc=(1.00,1.00,1.00)
+  Meshes [] pos=(0.0,0.0,0.0) sc=(1.00,1.00,1.00)
+    Bench [MeshFilter, MeshRenderer, MeshCollider] pos=(-8.0,-0.4,2.4) sc=(1.00,1.00,1.00)
+    Palms [] pos=(0.0,0.0,0.0) sc=(1.00,1.00,1.00)
+      ... 16 filhos
+    Rocks [] pos=(0.0,0.0,0.0) sc=(1.00,1.00,1.00)
+      ... 70 filhos
+    Island3 [] pos=(0.0,0.0,0.0) sc=(1.00,1.00,1.00)
+      ... 27 filhos
+    UnderWaterTerrain [MeshFilter, MeshRenderer, MeshCollider] pos=(8.2,-2.8,2.0) sc=(1.00,1.00,1.00)
+    Table (off) [MeshFilter, MeshRenderer, MeshCollider] pos=(8.2,0.1,2.0) sc=(1.00,1.00,1.00)
+  ReflectionHolder [] pos=(0.0,0.0,0.0) sc=(1.00,1.00,1.00)
+    ReflectionProbe (1) [ReflectionProbe] pos=(10.8,1.1,6.4) sc=(1.00,1.00,1.00)
+    ReflectionProbe (2) [ReflectionProbe] pos=(0.6,3.0,-7.4) sc=(1.00,1.00,1.00)
+    ReflectionProbe [ReflectionProbe] pos=(-1.2,1.4,0.7) sc=(1.00,1.00,1.00)
+  Adaptive Probe Volume [ProbeVolume] pos=(0.0,3.5,0.0) sc=(1.00,1.00,1.00)
+  SlotMachine [SlotMachine, BoxCollider] pos=(-6.3,-0.6,6.5) sc=(1.00,1.00,1.00)
+    Mesh [] pos=(0.0,0.0,0.0) sc=(1.00,1.00,1.00)
+      ... 8 filhos
+    SlotMachineCanvas [RectTransform, Canvas, CanvasScaler, GraphicRaycaster] pos=(0.0,0.0,-0.2) sc=(1.00,1.00,1.00)
+      ... 1 filhos
+    DestroyItemTarget [] pos=(-0.0,1.7,0.2) sc=(1.00,1.00,1.00)
+    SlotCamera [Camera, UniversalAdditionalCameraData] pos=(0.0,200.0,0.0) sc=(1.00,1.00,1.00)
+      ... 10 filhos

@@ -1,0 +1,553 @@
+{
+  "lote": "armas_v2",
+  "data": "2026-12-11",
+  "obs": "criador: a API publica do Explorar nao informa o autor; titulo = texto/prompt publicado do efeito. Nenhum credito gasto (saldo 18902/31050 antes e depois).",
+  "itens": [
+    {
+      "nome": "tridente_swing",
+      "arma": "tridente",
+      "fonte": "ElevenLabs Explorar (biblioteca compartilhada, download gratuito via explorar.py)",
+      "id": "xRjCM8eTImRVRhqwHKhA",
+      "titulo": "A heavy golden trident swings fast through the air, creating a sharp, powerful whoosh with water spraying off the blade.",
+      "criador": null,
+      "busca": "trident swing whoosh",
+      "link": "https://elevenlabs.io/app/sound-effects?q=trident+swing+whoosh#xRjCM8eTImRVRhqwHKhA",
+      "arquivo_bruto": "assets/sounds_src/tridente_swing.wav (48 kHz s16 estereo)",
+      "arquivo_jogo": "assets/sounds/tridente_swing.wav (44.1 kHz s16 mono)",
+      "dur_bruto": 0.607,
+      "dur_final": 0.584,
+      "tratamento": [
+        "mono",
+        "44.1k s16",
+        "silencio do inicio/fim removido",
+        "fade in 3 ms / out 30 ms",
+        "pico normalizado a -1 dBFS (-1.0 dB)"
+      ]
+    },
+    {
+      "nome": "tridente_hit",
+      "arma": "tridente",
+      "fonte": "ElevenLabs Explorar (biblioteca compartilhada, download gratuito via explorar.py)",
+      "id": "MRqxWW3zoR9tH9LtiXzU",
+      "titulo": "Heavy armored crustacean claw snapping shut and smashing through water spray, wet bone-coral crunch with a crisp pressurized splash tail, aquatic warrior melee hit one-shot, no music.",
+      "criador": null,
+      "busca": "coral crunch hit",
+      "link": "https://elevenlabs.io/app/sound-effects?q=coral+crunch+hit#MRqxWW3zoR9tH9LtiXzU",
+      "arquivo_bruto": "assets/sounds_src/tridente_hit.wav (48 kHz s16 estereo)",
+      "arquivo_jogo": "assets/sounds/tridente_hit.wav (44.1 kHz s16 mono)",
+      "dur_bruto": 0.886,
+      "dur_final": 0.887,
+      "tratamento": [
+        "mono",
+        "44.1k s16",
+        "silencio do inicio/fim removido",
+        "fade in 3 ms / out 30 ms",
+        "pico normalizado a -1 dBFS (-1.0 dB)"
+      ]
+    },
+    {
+      "nome": "tridente_equip",
+      "arma": "tridente",
+      "fonte": "ElevenLabs Explorar (biblioteca compartilhada, download gratuito via explorar.py)",
+      "id": "1LsaMLOUen6pfI2fy44a",
+      "titulo": "A heavy trident raised overhead as seawater rushes up and gathers around it: a rising, swirling water whoosh with a deep magical hum underneath. Realistic, cinematic, close up, no voice, no music.",
+      "criador": null,
+      "busca": "trident equip water magic",
+      "link": "https://elevenlabs.io/app/sound-effects?q=trident+equip+water+magic#1LsaMLOUen6pfI2fy44a",
+      "arquivo_bruto": "assets/sounds_src/tridente_equip.wav (48 kHz s16 estereo)",
+      "arquivo_jogo": "assets/sounds/tridente_equip.wav (44.1 kHz s16 mono)",
+      "dur_bruto": 0.686,
+      "dur_final": 0.687,
+      "tratamento": [
+        "mono",
+        "44.1k s16",
+        "silencio do inicio/fim removido",
+        "fade in 3 ms / out 80 ms",
+        "pico normalizado a -1 dBFS (-1.0 dB)"
+      ]
+    },
+    {
+      "nome": "tridente_raio",
+      "arma": "tridente",
+      "fonte": "ElevenLabs Explorar (biblioteca compartilhada, download gratuito via explorar.py)",
+      "id": "c6DzCwElArf4CdFxm3y3",
+      "titulo": "A quick chain lightning zap: sharp electric crack with a short buzzing arc jumping between targets, bright and snappy. Cartoon fantasy mobile game sound effect, clean and punchy, close-miked, dry with no reverb tail, starts instantly with no silence, no music, no voice, no background ambience.",
+      "criador": null,
+      "busca": "chain lightning zap",
+      "link": "https://elevenlabs.io/app/sound-effects?q=chain+lightning+zap#c6DzCwElArf4CdFxm3y3",
+      "arquivo_bruto": "assets/sounds_src/tridente_raio.wav (48 kHz s16 estereo)",
+      "arquivo_jogo": "assets/sounds/tridente_raio.wav (44.1 kHz s16 mono)",
+      "dur_bruto": 0.607,
+      "dur_final": 0.527,
+      "tratamento": [
+        "mono",
+        "44.1k s16",
+        "silencio do inicio/fim removido",
+        "fade in 3 ms / out 30 ms",
+        "pico normalizado a -1 dBFS (+0.3 dB)"
+      ]
+    },
+    {
+      "nome": "espada_swing",
+      "arma": "espada_peixe",
+      "fonte": "ElevenLabs Explorar (biblioteca compartilhada, download gratuito via explorar.py)",
+      "id": "95VbkPKyuIb3Q8F60Ffl",
+      "titulo": "Fast fantasy sword swing whoosh, short sharp air swish, dry",
+      "criador": null,
+      "busca": "sword swing whoosh",
+      "link": "https://elevenlabs.io/app/sound-effects?q=sword+swing+whoosh#95VbkPKyuIb3Q8F60Ffl",
+      "arquivo_bruto": "assets/sounds_src/espada_swing.wav (48 kHz s16 estereo)",
+      "arquivo_jogo": "assets/sounds/espada_swing.wav (44.1 kHz s16 mono)",
+      "dur_bruto": 2.0,
+      "dur_final": 0.698,
+      "tratamento": [
+        "mono",
+        "44.1k s16",
+        "silencio do inicio/fim removido",
+        "fade in 3 ms / out 150 ms",
+        "pico normalizado a -1 dBFS (-1.0 dB)"
+      ]
+    },
+    {
+      "nome": "espada_hit",
+      "arma": "espada_peixe",
+      "fonte": "ElevenLabs Explorar (biblioteca compartilhada, download gratuito via explorar.py)",
+      "id": "NpG9Y7lxJ8c4NqDh5C2W",
+      "titulo": "Powerful impact of an ice spear striking stone: a loud sharp ice crack, scattering ice shards and a deep sub hit",
+      "criador": null,
+      "busca": "ice hit crack impact",
+      "link": "https://elevenlabs.io/app/sound-effects?q=ice+hit+crack+impact#NpG9Y7lxJ8c4NqDh5C2W",
+      "arquivo_bruto": "assets/sounds_src/espada_hit.wav (48 kHz s16 estereo)",
+      "arquivo_jogo": "assets/sounds/espada_hit.wav (44.1 kHz s16 mono)",
+      "dur_bruto": 0.806,
+      "dur_final": 0.745,
+      "tratamento": [
+        "mono",
+        "44.1k s16",
+        "silencio do inicio/fim removido",
+        "fade in 3 ms / out 30 ms",
+        "pico normalizado a -1 dBFS (+2.3 dB)"
+      ]
+    },
+    {
+      "nome": "espada_investida",
+      "arma": "espada_peixe",
+      "fonte": "ElevenLabs Explorar (biblioteca compartilhada, download gratuito via explorar.py)",
+      "id": "82BGaTQeI1qnpbSHvWm4",
+      "titulo": "Extremely fast sword dash whoosh, character rapidly lunging forward, sharp air displacement, aggressive anime action game SFX, very short and punchy",
+      "criador": null,
+      "busca": "dash whoosh lunge",
+      "link": "https://elevenlabs.io/app/sound-effects?q=dash+whoosh+lunge#82BGaTQeI1qnpbSHvWm4",
+      "arquivo_bruto": "assets/sounds_src/espada_investida.wav (48 kHz s16 estereo)",
+      "arquivo_jogo": "assets/sounds/espada_investida.wav (44.1 kHz s16 mono)",
+      "dur_bruto": 1.0,
+      "dur_final": 0.743,
+      "tratamento": [
+        "mono",
+        "44.1k s16",
+        "silencio do inicio/fim removido",
+        "fade in 3 ms / out 100 ms",
+        "pico normalizado a -1 dBFS (-1.0 dB)"
+      ]
+    },
+    {
+      "nome": "espada_equip",
+      "arma": "espada_peixe",
+      "fonte": "ElevenLabs Explorar (biblioteca compartilhada, download gratuito via explorar.py)",
+      "id": "5RmFeSbuMpICwVvVqkK8",
+      "titulo": "Sleek crystalline metallic sword draw with light frosty ice chime, video game equip SFX, no music",
+      "criador": null,
+      "busca": "ice sword equip",
+      "link": "https://elevenlabs.io/app/sound-effects?q=ice+sword+equip#5RmFeSbuMpICwVvVqkK8",
+      "arquivo_bruto": "assets/sounds_src/espada_equip.wav (48 kHz s16 estereo)",
+      "arquivo_jogo": "assets/sounds/espada_equip.wav (44.1 kHz s16 mono)",
+      "dur_bruto": 0.486,
+      "dur_final": 0.422,
+      "tratamento": [
+        "mono",
+        "44.1k s16",
+        "silencio do inicio/fim removido",
+        "fade in 3 ms / out 30 ms",
+        "pico normalizado a -1 dBFS (+7.3 dB)"
+      ]
+    },
+    {
+      "nome": "arpao_tiro2",
+      "arma": "arpao",
+      "fonte": "ElevenLabs Explorar (biblioteca compartilhada, download gratuito via explorar.py)",
+      "id": "w0KIkWb9BcX05MHBv1Jv",
+      "titulo": "A punchy, Fortnite-style harpoon gun shot sound effect. A sharp mechanical KA-CHUNK followed by a powerful compressed air blast and a metallic harpoon launching at high speed with a short, sharp FWIP! and a subtle metallic whistle. Add a satisfying spring-loaded mechanism, chunky arcade-style impact, and a quick mechanical retraction tail. Stylized, cartoony, exaggerated, and satisfying, with a crisp transient and a short decay. Single shot, clos",
+      "criador": null,
+      "busca": "harpoon gun shot",
+      "link": "https://elevenlabs.io/app/sound-effects?q=harpoon+gun+shot#w0KIkWb9BcX05MHBv1Jv",
+      "arquivo_bruto": "assets/sounds_src/arpao_tiro2.wav (48 kHz s16 estereo)",
+      "arquivo_jogo": "assets/sounds/arpao_tiro2.wav (44.1 kHz s16 mono)",
+      "dur_bruto": 0.886,
+      "dur_final": 0.728,
+      "tratamento": [
+        "mono",
+        "44.1k s16",
+        "silencio do inicio/fim removido",
+        "fade in 3 ms / out 30 ms",
+        "pico normalizado a -1 dBFS (-1.0 dB)"
+      ]
+    },
+    {
+      "nome": "arpao_carretel",
+      "arma": "arpao",
+      "fonte": "ElevenLabs Explorar (biblioteca compartilhada, download gratuito via explorar.py)",
+      "id": "u7uDvbku7cDlBFOnUuX8",
+      "titulo": "Fast continuous mechanical cranking of a heavy iron and wood harpoon winch reeling in taut thick rope, rhythmic metallic gear clicks and rope tension whirr, dry stylized game foley, seamless loop",
+      "criador": null,
+      "busca": "fishing reel winch rope",
+      "link": "https://elevenlabs.io/app/sound-effects?q=fishing+reel+winch+rope#u7uDvbku7cDlBFOnUuX8",
+      "arquivo_bruto": "assets/sounds_src/arpao_carretel.wav (48 kHz s16 estereo)",
+      "arquivo_jogo": "assets/sounds/arpao_carretel.wav (44.1 kHz s16 mono)",
+      "dur_bruto": 1.36,
+      "dur_final": 1.36,
+      "tratamento": [
+        "mono",
+        "44.1k s16",
+        "loop: sem trim e sem fade (seamless)",
+        "pico normalizado a -1 dBFS (+1.8 dB)"
+      ]
+    },
+    {
+      "nome": "arpao_recarga_a",
+      "arma": "arpao",
+      "fonte": "ElevenLabs Explorar (biblioteca compartilhada, download gratuito via explorar.py)",
+      "id": "tF0RDkYrdbOfAnd2nE7c",
+      "titulo": "Loading a crossbow bolt: a wooden arrow laid into a wooden groove and slid back onto the string, short wood-on-wood slide followed by a soft tap, close up, realistic weapon foley, under 0.5 seconds",
+      "criador": null,
+      "busca": "crossbow bolt loading slide",
+      "link": "https://elevenlabs.io/app/sound-effects?q=crossbow+bolt+loading+slide#tF0RDkYrdbOfAnd2nE7c",
+      "arquivo_bruto": "assets/sounds_src/arpao_recarga_a.wav (48 kHz s16 estereo)",
+      "arquivo_jogo": "assets/sounds/arpao_recarga_a.wav (44.1 kHz s16 mono)",
+      "dur_bruto": 0.486,
+      "dur_final": 0.4,
+      "tratamento": [
+        "mono",
+        "44.1k s16",
+        "silencio do inicio/fim removido",
+        "fade in 3 ms / out 30 ms",
+        "pico normalizado a -1 dBFS (+9.3 dB)"
+      ]
+    },
+    {
+      "nome": "arpao_recarga_b",
+      "arma": "arpao",
+      "fonte": "ElevenLabs Explorar (biblioteca compartilhada, download gratuito via explorar.py)",
+      "id": "3ivIQ6RJ9OQNkst4Odp3",
+      "titulo": "Single metal door latch clicking, crisp mechanical lock bolt snapping into place, close-up foley recording, clean and dry, no music, no voice",
+      "criador": null,
+      "busca": "latch click lock mechanism",
+      "link": "https://elevenlabs.io/app/sound-effects?q=latch+click+lock+mechanism#3ivIQ6RJ9OQNkst4Odp3",
+      "arquivo_bruto": "assets/sounds_src/arpao_recarga_b.wav (48 kHz s16 estereo)",
+      "arquivo_jogo": "assets/sounds/arpao_recarga_b.wav (44.1 kHz s16 mono)",
+      "dur_bruto": 1.0,
+      "dur_final": 0.4,
+      "tratamento": [
+        "mono",
+        "44.1k s16",
+        "silencio do inicio/fim removido",
+        "fade in 3 ms / out 30 ms",
+        "pico normalizado a -1 dBFS (+1.3 dB)"
+      ]
+    },
+    {
+      "nome": "arpao_fisgou",
+      "arma": "arpao",
+      "fonte": "ElevenLabs Explorar (biblioteca compartilhada, download gratuito via explorar.py)",
+      "id": "1PiA8ypcu46dITmQuyTG",
+      "titulo": "big Fish pulled out of the water, a lively splash and dripping splashes, big size. Dry, no reverb, no background noise.",
+      "criador": null,
+      "busca": "big splash fish hooked out of water",
+      "link": "https://elevenlabs.io/app/sound-effects?q=big+splash+fish+hooked+out+of+water#1PiA8ypcu46dITmQuyTG",
+      "arquivo_bruto": "assets/sounds_src/arpao_fisgou.wav (48 kHz s16 estereo)",
+      "arquivo_jogo": "assets/sounds/arpao_fisgou.wav (44.1 kHz s16 mono)",
+      "dur_bruto": 1.0,
+      "dur_final": 1.0,
+      "tratamento": [
+        "mono",
+        "44.1k s16",
+        "silencio do inicio/fim removido",
+        "fade in 3 ms / out 30 ms",
+        "pico normalizado a -1 dBFS (+2.6 dB)"
+      ]
+    },
+    {
+      "nome": "escopeta_tiro2",
+      "arma": "escopeta_glacial",
+      "fonte": "ElevenLabs Explorar (biblioteca compartilhada, download gratuito via explorar.py)",
+      "id": "DAvoQ2scegP52x1bn7WN",
+      "titulo": "Arcade game SFX: ice shotgun blast. Heavy punchy shotgun with real mass and recoil, wide low-end, crisp transient. Layered with ice — sharp freezing crackle, shattering frost, cold hissing tail. Physical and cold, arcade feel, stylized, isolated, no music.",
+      "criador": null,
+      "busca": "ice shotgun frost blast",
+      "link": "https://elevenlabs.io/app/sound-effects?q=ice+shotgun+frost+blast#DAvoQ2scegP52x1bn7WN",
+      "arquivo_bruto": "assets/sounds_src/escopeta_tiro2.wav (48 kHz s16 estereo)",
+      "arquivo_jogo": "assets/sounds/escopeta_tiro2.wav (44.1 kHz s16 mono)",
+      "dur_bruto": 1.86,
+      "dur_final": 1.252,
+      "tratamento": [
+        "mono",
+        "44.1k s16",
+        "silencio do inicio/fim removido",
+        "fade in 3 ms / out 200 ms",
+        "pico normalizado a -1 dBFS (-1.0 dB)"
+      ]
+    },
+    {
+      "nome": "escopeta_abre",
+      "arma": "escopeta_glacial",
+      "fonte": "ElevenLabs Explorar (biblioteca compartilhada, download gratuito via explorar.py)",
+      "id": "IybeMfAGiKoRPDBgVZEY",
+      "titulo": "Break-action shotgun opening, lever click then heavy barrel drop clunk, close, dry, no reverb, lo-fi PS1 horror style, under 0.5 seconds.",
+      "criador": null,
+      "busca": "break action shotgun open",
+      "link": "https://elevenlabs.io/app/sound-effects?q=break+action+shotgun+open#IybeMfAGiKoRPDBgVZEY",
+      "arquivo_bruto": "assets/sounds_src/escopeta_abre.wav (48 kHz s16 estereo)",
+      "arquivo_jogo": "assets/sounds/escopeta_abre.wav (44.1 kHz s16 mono)",
+      "dur_bruto": 0.486,
+      "dur_final": 0.487,
+      "tratamento": [
+        "mono",
+        "44.1k s16",
+        "silencio do inicio/fim removido",
+        "fade in 3 ms / out 30 ms",
+        "pico normalizado a -1 dBFS (-1.0 dB)"
+      ]
+    },
+    {
+      "nome": "escopeta_cartucho",
+      "arma": "escopeta_glacial",
+      "fonte": "ElevenLabs Explorar (biblioteca compartilhada, download gratuito via explorar.py)",
+      "id": "yh18kbaAXQmk9aTl5fCl",
+      "titulo": "Two large brass shotgun shells being inserted simultaneously into a double-barrel shotgun. A quick paired hollow metallic CHUNK-CLICK sound, with two closely overlapping cartridge contacts and subtle brass resonance. Heavy, crisp and satisfying. Duration 0.4 seconds. Both shells inserted together, not one after another. No gunshots or ambience.",
+      "criador": null,
+      "busca": "shotgun shells insert double barrel",
+      "link": "https://elevenlabs.io/app/sound-effects?q=shotgun+shells+insert+double+barrel#yh18kbaAXQmk9aTl5fCl",
+      "arquivo_bruto": "assets/sounds_src/escopeta_cartucho.wav (48 kHz s16 estereo)",
+      "arquivo_jogo": "assets/sounds/escopeta_cartucho.wav (44.1 kHz s16 mono)",
+      "dur_bruto": 0.486,
+      "dur_final": 0.451,
+      "tratamento": [
+        "mono",
+        "44.1k s16",
+        "silencio do inicio/fim removido",
+        "fade in 3 ms / out 30 ms",
+        "pico normalizado a -1 dBFS (+0.0 dB)"
+      ]
+    },
+    {
+      "nome": "escopeta_fecha",
+      "arma": "escopeta_glacial",
+      "fonte": "ElevenLabs Explorar (biblioteca compartilhada, download gratuito via explorar.py)",
+      "id": "velPdz8zMa18BNStJlTi",
+      "titulo": "One close-up sound of a break-action double-barrel shotgun snapping shut. A single solid steel clack with a sharp locking click fused into the impact. Short, weighty, and completely dry. Immediate silence. No opening, shell sounds, pump action, or echo.",
+      "criador": null,
+      "busca": "break action shotgun close snap",
+      "link": "https://elevenlabs.io/app/sound-effects?q=break+action+shotgun+close+snap#velPdz8zMa18BNStJlTi",
+      "arquivo_bruto": "assets/sounds_src/escopeta_fecha.wav (48 kHz s16 estereo)",
+      "arquivo_jogo": "assets/sounds/escopeta_fecha.wav (44.1 kHz s16 mono)",
+      "dur_bruto": 0.607,
+      "dur_final": 0.165,
+      "tratamento": [
+        "mono",
+        "44.1k s16",
+        "silencio do inicio/fim removido",
+        "fade in 3 ms / out 30 ms",
+        "pico normalizado a -1 dBFS (-1.0 dB)"
+      ]
+    },
+    {
+      "nome": "garrucha_tiro2",
+      "arma": "garrucha",
+      "fonte": "ElevenLabs Explorar (biblioteca compartilhada, download gratuito via explorar.py)",
+      "id": "etNZ36z5RIHAl9FtJCds",
+      "titulo": "A single muzzle-loading flintlock pistol firing at close range: a sharp metallic click of the flint striking the steel frizzen, immediately followed by a brief hiss from the flash pan igniting, then the main black powder discharge — a sharp explosive gunshot crack, tighter and less echo than an open shot, quick decay, no other sounds.",
+      "criador": null,
+      "busca": "flintlock flint strike pan flash gunshot",
+      "link": "https://elevenlabs.io/app/sound-effects?q=flintlock+flint+strike+pan+flash+gunshot#etNZ36z5RIHAl9FtJCds",
+      "arquivo_bruto": "assets/sounds_src/garrucha_tiro2.wav (48 kHz s16 estereo)",
+      "arquivo_jogo": "assets/sounds/garrucha_tiro2.wav (44.1 kHz s16 mono)",
+      "dur_bruto": 2.0,
+      "dur_final": 1.6,
+      "tratamento": [
+        "mono",
+        "44.1k s16",
+        "cortes: 0.0-0.32s + 0.61-2.0s (encurta o silencio entre a pederneira e o disparo)",
+        "silencio do inicio/fim removido",
+        "fade in 3 ms / out 150 ms",
+        "pico normalizado a -1 dBFS (-1.0 dB)"
+      ]
+    },
+    {
+      "nome": "garrucha_cao",
+      "arma": "garrucha",
+      "fonte": "ElevenLabs Explorar (biblioteca compartilhada, download gratuito via explorar.py)",
+      "id": "B8V78RO2r8oLZQqNsqhc",
+      "titulo": "Click: one flintlock pistol hammer cock, crisp mechanical metallic double click, 0.5 seconds, dry close foley, no gunshot, no music or voice.",
+      "criador": null,
+      "busca": "flintlock hammer cock",
+      "link": "https://elevenlabs.io/app/sound-effects?q=flintlock+hammer+cock#B8V78RO2r8oLZQqNsqhc",
+      "arquivo_bruto": "assets/sounds_src/garrucha_cao.wav (48 kHz s16 estereo)",
+      "arquivo_jogo": "assets/sounds/garrucha_cao.wav (44.1 kHz s16 mono)",
+      "dur_bruto": 0.486,
+      "dur_final": 0.174,
+      "tratamento": [
+        "mono",
+        "44.1k s16",
+        "silencio do inicio/fim removido",
+        "fade in 3 ms / out 30 ms",
+        "pico normalizado a -1 dBFS (-1.0 dB)"
+      ]
+    },
+    {
+      "nome": "garrucha_vareta",
+      "arma": "garrucha",
+      "fonte": "ElevenLabs Explorar (biblioteca compartilhada, download gratuito via explorar.py)",
+      "id": "4ZoqqP6WBfKhaTBnqnG9",
+      "titulo": "Black powder musket reload, metal ramrod sliding into the barrel, close-mic, dry, no reverb, 1.5 seconds.",
+      "criador": null,
+      "busca": "musket ramrod reload",
+      "link": "https://elevenlabs.io/app/sound-effects?q=musket+ramrod+reload#4ZoqqP6WBfKhaTBnqnG9",
+      "arquivo_bruto": "assets/sounds_src/garrucha_vareta.wav (48 kHz s16 estereo)",
+      "arquivo_jogo": "assets/sounds/garrucha_vareta.wav (44.1 kHz s16 mono)",
+      "dur_bruto": 1.28,
+      "dur_final": 1.15,
+      "tratamento": [
+        "mono",
+        "44.1k s16",
+        "silencio do inicio/fim removido",
+        "fade in 3 ms / out 100 ms",
+        "pico normalizado a -1 dBFS (-1.0 dB)"
+      ]
+    },
+    {
+      "nome": "gelo_congela",
+      "arma": "escopeta_glacial",
+      "fonte": "ElevenLabs Explorar (biblioteca compartilhada, download gratuito via explorar.py)",
+      "id": "IdyWojQYtN8RmiyOrWAb",
+      "titulo": "quick freezing frost crackle, ice crystals forming fast, cartoon, 1 second",
+      "criador": null,
+      "busca": "freezing ice crackle forming",
+      "link": "https://elevenlabs.io/app/sound-effects?q=freezing+ice+crackle+forming#IdyWojQYtN8RmiyOrWAb",
+      "arquivo_bruto": "assets/sounds_src/gelo_congela.wav (48 kHz s16 estereo)",
+      "arquivo_jogo": "assets/sounds/gelo_congela.wav (44.1 kHz s16 mono)",
+      "dur_bruto": 1.0,
+      "dur_final": 0.969,
+      "tratamento": [
+        "mono",
+        "44.1k s16",
+        "silencio do inicio/fim removido",
+        "fade in 3 ms / out 30 ms",
+        "pico normalizado a -1 dBFS (+2.7 dB)"
+      ]
+    },
+    {
+      "nome": "gelo_quebra",
+      "arma": "escopeta_glacial",
+      "fonte": "ElevenLabs Explorar (biblioteca compartilhada, download gratuito via explorar.py)",
+      "id": "u4qggmMa9OMq8fG6NNWk",
+      "titulo": "Sharp ice crack and shatter, heavy icicle smashing and breaking on impact, crystalline ice shatter, frozen glass breaking, short and punchy",
+      "criador": null,
+      "busca": "ice shatter break",
+      "link": "https://elevenlabs.io/app/sound-effects?q=ice+shatter+break#u4qggmMa9OMq8fG6NNWk",
+      "arquivo_bruto": "assets/sounds_src/gelo_quebra.wav (48 kHz s16 estereo)",
+      "arquivo_jogo": "assets/sounds/gelo_quebra.wav (44.1 kHz s16 mono)",
+      "dur_bruto": 1.0,
+      "dur_final": 0.71,
+      "tratamento": [
+        "mono",
+        "44.1k s16",
+        "silencio do inicio/fim removido",
+        "fade in 3 ms / out 30 ms",
+        "pico normalizado a -1 dBFS (+3.3 dB)"
+      ]
+    },
+    {
+      "nome": "canhao_tiro2",
+      "arma": "canhao_mao",
+      "fonte": "ElevenLabs Explorar (biblioteca compartilhada, download gratuito via explorar.py)",
+      "id": "WuvCRa9APzTHNwtzbka2",
+      "titulo": "Cartoon cannon boom launch, a punchy comedic blast with a whoosh, no voice",
+      "criador": null,
+      "busca": "cartoon cannon boom",
+      "link": "https://elevenlabs.io/app/sound-effects?q=cartoon+cannon+boom#WuvCRa9APzTHNwtzbka2",
+      "arquivo_bruto": "assets/sounds_src/canhao_tiro2.wav (48 kHz s16 estereo)",
+      "arquivo_jogo": "assets/sounds/canhao_tiro2.wav (44.1 kHz s16 mono)",
+      "dur_bruto": 1.2,
+      "dur_final": 1.056,
+      "tratamento": [
+        "mono",
+        "44.1k s16",
+        "silencio do inicio/fim removido",
+        "fade in 3 ms / out 30 ms",
+        "pico normalizado a -1 dBFS (-1.0 dB)"
+      ]
+    },
+    {
+      "nome": "canhao_recarga",
+      "arma": "canhao_mao",
+      "fonte": "ElevenLabs Explorar (biblioteca compartilhada, download gratuito via explorar.py)",
+      "id": "AqW2EvA0Rgpo7bVyoqgv",
+      "titulo": "An iron cannonball rolled into a cannon's muzzle and rumbling down the iron barrel",
+      "criador": null,
+      "busca": "cannonball rolling into cannon",
+      "link": "https://elevenlabs.io/app/sound-effects?q=cannonball+rolling+into+cannon#AqW2EvA0Rgpo7bVyoqgv",
+      "arquivo_bruto": "assets/sounds_src/canhao_recarga.wav (48 kHz s16 estereo)",
+      "arquivo_jogo": "assets/sounds/canhao_recarga.wav (44.1 kHz s16 mono)",
+      "dur_bruto": 1.08,
+      "dur_final": 1.08,
+      "tratamento": [
+        "mono",
+        "44.1k s16",
+        "silencio do inicio/fim removido",
+        "fade in 3 ms / out 30 ms",
+        "pico normalizado a -1 dBFS (-0.5 dB)"
+      ]
+    },
+    {
+      "nome": "canhao_agua",
+      "arma": "canhao_mao",
+      "fonte": "ElevenLabs Explorar (biblioteca compartilhada, download gratuito via explorar.py)",
+      "id": "Uk44KOQZOAfb8CEHvmv5",
+      "titulo": "muffled underwater cartoon explosion with bubbles",
+      "criador": null,
+      "busca": "underwater explosion bubbles",
+      "link": "https://elevenlabs.io/app/sound-effects?q=underwater+explosion+bubbles#Uk44KOQZOAfb8CEHvmv5",
+      "arquivo_bruto": "assets/sounds_src/canhao_agua.wav (48 kHz s16 estereo)",
+      "arquivo_jogo": "assets/sounds/canhao_agua.wav (44.1 kHz s16 mono)",
+      "dur_bruto": 0.806,
+      "dur_final": 0.713,
+      "tratamento": [
+        "mono",
+        "44.1k s16",
+        "silencio do inicio/fim removido",
+        "fade in 3 ms / out 30 ms",
+        "pico normalizado a -1 dBFS (-0.3 dB)"
+      ]
+    },
+    {
+      "nome": "canhao_pavio",
+      "arma": "canhao_mao",
+      "fonte": "ElevenLabs Explorar (biblioteca compartilhada, download gratuito via explorar.py)",
+      "id": "TgEjuun5TIyWijn8xKwc",
+      "titulo": "A short fuse burning and hissing faster and faster",
+      "criador": null,
+      "busca": "fuse burning hiss",
+      "link": "https://elevenlabs.io/app/sound-effects?q=fuse+burning+hiss#TgEjuun5TIyWijn8xKwc",
+      "arquivo_bruto": "assets/sounds_src/canhao_pavio.wav (48 kHz s16 estereo)",
+      "arquivo_jogo": "assets/sounds/canhao_pavio.wav (44.1 kHz s16 mono)",
+      "dur_bruto": 2.0,
+      "dur_final": 1.755,
+      "tratamento": [
+        "mono",
+        "44.1k s16",
+        "silencio do inicio/fim removido",
+        "fade in 3 ms / out 150 ms",
+        "pico normalizado a -1 dBFS (+1.8 dB)"
+      ]
+    }
+  ]
+}

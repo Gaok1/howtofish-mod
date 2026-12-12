@@ -1,0 +1,45 @@
+ProbeVolumePerSceneData [ProbeVolumePerSceneData] pos=(0.0,0.0,0.0) sc=(1.00,1.00,1.00)
+MiniIslandHolder [] pos=(0.0,0.0,0.0) sc=(1.00,1.00,1.00)
+  ExtraColliders (off) [] pos=(0.0,0.0,0.0) sc=(1.00,1.00,1.00)
+    BoxCollider [BoxCollider] pos=(8.0,-2.4,2.1) sc=(1.00,1.00,1.00)
+  BakingStuff (off) [] pos=(0.0,0.0,0.0) sc=(1.00,1.00,1.00)
+    Directional Light [Light, UniversalAdditionalLightData] pos=(0.0,3.0,0.0) sc=(1.00,1.00,1.00)
+    DecorationBlockers [] pos=(0.0,0.0,0.0) sc=(1.00,1.00,1.00)
+      ... 1 filhos
+    BakedLights (off) [] pos=(0.0,0.0,0.0) sc=(1.00,1.00,1.00)
+      ... 1 filhos
+    Water [MeshFilter, MeshRenderer] pos=(0.0,-1.5,0.0) sc=(100.00,100.00,100.00)
+  SpawnManager [SpawnManager] pos=(0.0,0.0,0.0) sc=(1.00,1.00,1.00)
+    BoatSpawnPoint [] pos=(9.2,-1.0,-7.5) sc=(1.00,1.00,1.00)
+    PlayerSpawnPoint [] pos=(3.0,7.5,6.8) sc=(1.00,1.00,1.00)
+  NPCs [] pos=(0.0,0.0,0.0) sc=(1.00,1.00,1.00)
+    Wandering NPC [NPC, CapsuleCollider] pos=(0.7,6.2,7.0) sc=(1.00,1.00,1.00)
+      ... 7 filhos
+  MiniWarning [SphereCollider, IslandWarning] pos=(0.0,0.0,0.0) sc=(1.00,1.00,1.00)
+  CreatureSpawners [] pos=(0.0,0.0,0.0) sc=(1.00,1.00,1.00)
+    SeagullSpawner [ItemSpawner, BoxCollider] pos=(0.0,20.0,0.0) sc=(1.00,1.00,1.00)
+    ClamSpawner [ItemSpawner, BoxCollider] pos=(3.7,6.3,-1.5) sc=(1.00,1.00,1.00)
+  ShopItems [] pos=(0.0,0.0,0.0) sc=(1.00,1.00,1.00)
+    Bow (Purchasable) [BoxCollider, ItemPurchasable] pos=(1.2,6.6,6.0) sc=(1.00,1.00,1.00)
+      ... 2 filhos
+    Upgrade Arrows (Purchasable) [BulletPurchasable, SphereCollider] pos=(1.6,5.8,7.8) sc=(1.00,1.00,1.00)
+      ... 2 filhos
+    Upgrade Quiver (Purchasable) [QuiverPurchasable, SphereCollider] pos=(2.5,6.7,8.9) sc=(1.00,1.00,1.00)
+      ... 2 filhos
+  MiniIslandManager [DecorationManager, LookAtPlayerManager, Island, SurfaceManager] pos=(0.0,0.0,0.0) sc=(1.00,1.00,1.00)
+  Meshes [] pos=(0.0,0.0,0.0) sc=(1.00,1.00,1.00)
+    UnderWaterTerrain [MeshFilter, MeshRenderer, MeshCollider] pos=(8.2,-2.8,2.0) sc=(1.00,1.00,1.00)
+    IslandMini1 [] pos=(0.0,0.0,0.0) sc=(1.00,1.00,1.00)
+      ... 12 filhos
+  ReflectionHolder [] pos=(0.0,0.0,0.0) sc=(1.00,1.00,1.00)
+    ReflectionProbe (1) [ReflectionProbe] pos=(3.0,7.4,6.8) sc=(1.00,1.00,1.00)
+    ReflectionProbe [ReflectionProbe] pos=(-1.6,4.0,0.9) sc=(1.00,1.00,1.00)
+  Adaptive Probe Volume [ProbeVolume] pos=(11.2,4.7,7.0) sc=(1.00,1.00,1.00)
+  SlotMachine [SlotMachine, BoxCollider] pos=(3.2,5.8,8.4) sc=(1.00,1.00,1.00)
+    Mesh [] pos=(0.0,0.0,0.0) sc=(1.00,1.00,1.00)
+      ... 8 filhos
+    SlotMachineCanvas [RectTransform, Canvas, CanvasScaler, GraphicRaycaster] pos=(0.0,0.0,-0.2) sc=(1.00,1.00,1.00)
+      ... 1 filhos
+    DestroyItemTarget [] pos=(-0.0,1.7,0.2) sc=(1.00,1.00,1.00)
+    SlotCamera [Camera, UniversalAdditionalCameraData] pos=(0.0,200.0,0.0) sc=(1.00,1.00,1.00)
+      ... 10 filhos

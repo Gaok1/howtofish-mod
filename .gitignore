@@ -1,0 +1,18 @@
+# Cópias inteiras do jogo para teste de co-op (~690 MB cada)
+tmp/
+
+# BepInEx de terceiros, redistribuído no zip
+vendor/
+
+# Saída de build: stage, logs, fotos, zips
+build/
+dist/
+src/**/bin/
+src/**/obj/
+tmp/**/bin/
+tmp/**/obj/
+*.zip
+
+# Blender e Python
+__pycache__/
+*.blend1

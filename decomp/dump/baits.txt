@@ -1,0 +1,145 @@
+=== [0] Empty Bait custo=0 perda=0 tempo=(1.00, 3.00) reel=True mesh=-
+        1  Cod -> Cod #20
+=== [0] Empty Bait custo=0 perda=0 tempo=(1.00, 3.00) reel=True mesh=-
+        1  Cod -> Cod #20
+=== [2] FishBucket custo=0 perda=100 tempo=(2.00, 3.00) reel=True mesh=Bucket
+       10  BowheadWhale -> Bowhead Whale #7
+=== [3] Testing custo=0 perda=0 tempo=(0.00, 0.00) reel=True mesh=Green
+        1  Dripper -> Dripper #22
+=== [4] HotDog custo=1 perda=40 tempo=(1.00, 3.00) reel=False mesh=HotDot
+       10  RockCrab -> RockCrab #79
+        3  Lobster -> Lobster #32
+=== [5] Leech Bait custo=1 perda=100 tempo=(1.00, 3.00) reel=True mesh=LeechBait
+       10  GiantPiranha -> Giant Piranha #9
+=== [6] Beginner Lure custo=3 perda=35 tempo=(1.00, 3.00) reel=True mesh=Homemade Lure
+       10  Cod -> Cod #20
+       10  Pike -> Pike #38
+       10  Piranha -> Piranha #39
+        8  Carp -> Carp #102
+        5  Triggerfish -> Triggerfish #50
+        5  Goby -> Goby #27
+        7  Salmon -> Salmon #41
+        4  Goldfish -> Goldfish #28
+        5  Perch -> Perch #37
+        1  Sunfish -> Sunfish #14
+=== [7] EmptyBeerCan custo=8 perda=100 tempo=(2.00, 4.00) reel=False mesh=EmptyBeerCan
+       10  Spidercrab -> Spidercrab #13
+=== [8] Standard Lure custo=15 perda=30 tempo=(1.00, 2.50) reel=True mesh=Soap
+       12  Catfish -> Catfish #17
+       10  Bluegill -> Bluegill #4
+        8  YellowBoxFish -> Yellow Boxfish #52
+        8  AngelFish -> Angelfish #0
+        8  Needlefish -> Needlefish #34
+        7  Koifish -> KoiFish #101
+       10  SeaUrchin -> Sea Urchin #42
+        6  Clownfish -> Clownfish #19
+        3  Seahorse -> Seahorse #44
+        3  Bowlfish -> Bowlfish #16
+        1  BlueShark -> Blue Shark #6
+=== [9] Beginner Boss Lure custo=40 perda=100 tempo=(1.00, 3.00) reel=True mesh=Amateur Lure
+       10  Sunfish -> Sunfish #14
+       10  Gammelgäddan -> The Old Pike #8
+=== [10] Professional Lure custo=50 perda=25 tempo=(1.00, 2.00) reel=True mesh=Quality Lure
+       10  Belodontichthys Truncatus -> Sengarat #45
+       10  RedSnapper -> Red Snapper #40
+       10  Tigerfish -> Tigerfish #49
+       10  Parrotfish -> Parrotfish #36
+       10  Bass -> Bass #2
+       10  Halibut -> Halibut #29
+        6  Dogfish -> Dogfish #99
+        5  FlyingFish -> Flying Fish #24
+        5  Eel -> Eel #23
+        3  Voxelfish -> Voxel Fish #51
+        3  Dripper -> Dripper #22
+        1  Tuna -> Tuna #15
+        1  Seahorse -> Seahorse #44
+=== [11] Carrot custo=100 perda=100 tempo=(1.00, 2.50) reel=True mesh=Carrot
+       10  Pufferfish -> Pufferfish #12
+=== [12] Standard Boss Lure custo=280 perda=100 tempo=(1.00, 2.50) reel=True mesh=Standard Lure
+       10  BlueShark -> Blue Shark #6
+=== [13] Coconut custo=350 perda=100 tempo=(1.00, 2.50) reel=True mesh=Coconut
+        1  BingBong -> BingBong #80
+=== [14] Scientific Lure custo=500 perda=20 tempo=(0.75, 1.50) reel=True mesh=RottenShrimp
+       10  Stonefish -> Stonefish #47
+       10  Blobfish -> Blobfish #3
+       10  Anglerfish -> Anglerfish #1
+        6  Tripod Fish -> Tripod Fish #100
+        6  Oarfish -> Oarfish #35
+        4  SuperdwarfFish -> Superdwarf Fish #48
+=== [15] Professional Boss Lure custo=1200 perda=100 tempo=(1.00, 2.00) reel=True mesh=Professional Lure
+       10  Tuna -> Tuna #15
+=== [16] Scientific Boss Lure custo=5800 perda=100 tempo=(0.75, 1.50) reel=True mesh=Scientific Lure
+       10  GoblinShark -> Goblin Shark #10
+=== [17] Crab Carcass custo=10000 perda=20 tempo=(0.75, 1.50) reel=True mesh=CrabCarcass
+       10  AlaskaPollock -> Alaska Pollock #95
+       10  Tench -> Tench #94
+       10  Char -> Char #98
+       10  Amberjack -> Amberjack #97
+        8  Squid -> Squid #88
+        8  MahiMahi -> Mahi-Mahi #96
+        6  Starfish -> Starfish #89
+        6  Sponge -> Sponge #90
+
+Criaturas do diario:
+  0: #21 BrownCrab boss=None valor=3Dollar
+  1: #39 Piranha boss=None valor=4Dollar
+  2: #26 Gar boss=None valor=5Dollar
+  3: #46 Shrimp boss=None valor=5Dollar
+  4: #33 Mackerel boss=None valor=6Dollar
+  5: #79 RockCrab boss=None valor=7Dollar
+  6: #32 Lobster boss=None valor=9Dollar
+  7: #20 Cod boss=None valor=10Dollar
+  8: #102 Carp boss=None valor=12Dollar
+  9: #27 Goby boss=None valor=12Dollar
+  10: #38 Pike boss=None valor=12Dollar
+  11: #41 Salmon boss=None valor=14Dollar
+  12: #37 Perch boss=None valor=18Dollar
+  13: #50 Triggerfish boss=None valor=18Dollar
+  14: #28 Goldfish boss=None valor=24Dollar
+  15: #17 Catfish boss=None valor=46Dollar
+  16: #19 Clownfish boss=None valor=46Dollar
+  17: #101 KoiFish boss=None valor=48Dollar
+  18: #42 Sea Urchin boss=None valor=52Dollar
+  19: #52 Yellow Boxfish boss=None valor=53Dollar
+  20: #34 Needlefish boss=None valor=60Dollar
+  21: #0 Angelfish boss=None valor=62Dollar
+  22: #4 Bluegill boss=None valor=62Dollar
+  23: #44 Seahorse boss=None valor=100Dollar
+  24: #16 Bowlfish boss=None valor=150Dollar
+  25: #2 Bass boss=None valor=250Dollar
+  26: #23 Eel boss=None valor=280Dollar
+  27: #40 Red Snapper boss=None valor=280Dollar
+  28: #45 Sengarat boss=None valor=280Dollar
+  29: #29 Halibut boss=None valor=290Dollar
+  30: #99 Dogfish boss=None valor=310Dollar
+  31: #49 Tigerfish boss=None valor=310Dollar
+  32: #24 Flying Fish boss=None valor=320Dollar
+  33: #51 Voxel Fish boss=None valor=340Dollar
+  34: #36 Parrotfish boss=None valor=350Dollar
+  35: #22 Dripper boss=None valor=380Dollar
+  36: #3 Blobfish boss=None valor=1360Dollar
+  37: #100 Tripod Fish boss=None valor=1400Dollar
+  38: #35 Oarfish boss=None valor=1450Dollar
+  39: #1 Anglerfish boss=None valor=1500Dollar
+  40: #47 Stonefish boss=None valor=1500Dollar
+  41: #48 Superdwarf Fish boss=None valor=2200Dollar
+  42: #14 Sunfish boss=Mini valor=50Dollar
+  43: #8 The Old Pike boss=Mini valor=80Dollar
+  44: #6 Blue Shark boss=Mini valor=300Dollar
+  45: #15 Tuna boss=Mini valor=2000Dollar
+  46: #10 Goblin Shark boss=Mini valor=6200Dollar
+  47: #7 Bowhead Whale boss=Mini valor=8000Dollar
+  48: #13 Spidercrab boss=Boss valor=10000Dollar
+  49: #9 Giant Piranha boss=Boss valor=11000Dollar
+  50: #12 Pufferfish boss=Boss valor=12000Dollar
+  51: #5 Albatross boss=Boss valor=13000Dollar
+  52: #11 Mutated Bowhead Whale boss=Boss valor=15000Dollar
+  53: #95 Alaska Pollock boss=None valor=4Euro
+  54: #90 Sponge boss=None valor=4Euro
+  55: #89 Starfish boss=None valor=4Euro
+  56: #97 Amberjack boss=None valor=5Euro
+  57: #98 Char boss=None valor=5Euro
+  58: #94 Tench boss=None valor=5Euro
+  59: #96 Mahi-Mahi boss=None valor=6Euro
+  60: #88 Squid boss=None valor=6Euro
+  61: #91 Manta boss=Mini valor=60Euro

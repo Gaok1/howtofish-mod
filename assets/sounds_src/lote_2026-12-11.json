@@ -1,0 +1,79 @@
+[
+  {
+    "nome": "jamanta_raio",
+    "id": "6ZvyFv0liN201c7XdS4K",
+    "dur": 2.4,
+    "desc": "Huge lightning strike: sharp electric zap, massive thunder crack, crackling electricity, very loud and close",
+    "link": "https://elevenlabs.io/app/sound-effects?q=electric+zap+thunder+crackle#6ZvyFv0liN201c7XdS4K"
+  },
+  {
+    "nome": "coruja_grito",
+    "id": "JJIadvlk9n2CnArJIB8W",
+    "dur": 2.0,
+    "desc": "A barn owl's single raspy screech, one bird, close-miked, dry, isolated, silence before and after. No background, no reverb.",
+    "link": "https://elevenlabs.io/app/sound-effects?q=owl+screech#JJIadvlk9n2CnArJIB8W"
+  },
+  {
+    "nome": "megalodon_rugido",
+    "id": "8SWEXE12O5PQJRxVU1z2",
+    "dur": 6.0,
+    "desc": "huge undead zombie monster roar, deep growl, metallic distortion, epic boss",
+    "link": "https://elevenlabs.io/app/sound-effects?q=monster+deep+roar#8SWEXE12O5PQJRxVU1z2"
+  },
+  {
+    "nome": "arpao_tiro",
+    "id": "4hji5XZP67Ti6oIaQwcw",
+    "dur": 1.0,
+    "desc": "Harpoon gun shot underwater: a quick compressed-air thump followed by a fast whoosh and a small splash, short and punchy, 1 second, cartoon game sound effect",
+    "link": "https://elevenlabs.io/app/sound-effects?q=harpoon+gun+shot#4hji5XZP67Ti6oIaQwcw"
+  },
+  {
+    "nome": "canhao_tiro",
+    "id": "ozyxK0tj8vp7zMXGjMvl",
+    "dur": 5.0,
+    "desc": "Pirate ship cannon blast",
+    "link": "https://elevenlabs.io/app/sound-effects?q=cannon+blast#ozyxK0tj8vp7zMXGjMvl"
+  },
+  {
+    "nome": "garrucha_tiro",
+    "id": "CfUCeT8jnOWPWLaypGS5",
+    "dur": 3.0,
+    "desc": "Single flintlock pistol shot, sharp black powder crack with a punchy low end and a very short smoky tail. Dark fantasy RPG game sound effect, dry, close-mic, starts immediately, no music, no background noise, no voice.",
+    "link": "https://elevenlabs.io/app/sound-effects?q=flintlock+pistol+shot#CfUCeT8jnOWPWLaypGS5"
+  },
+  {
+    "nome": "escopeta_gelo_tiro",
+    "id": "DAvoQ2scegP52x1bn7WN",
+    "dur": 1.9,
+    "desc": "Arcade game SFX: ice shotgun blast. Heavy punchy shotgun with real mass and recoil, wide low-end, crisp transient. Layered with ice — sharp freezing crackle, shattering frost, cold hissing tail. Physical and cold, arcade feel, stylized, isolated, no music.",
+    "link": "https://elevenlabs.io/app/sound-effects?q=ice+shatter+shotgun#DAvoQ2scegP52x1bn7WN"
+  },
+  {
+    "nome": "tridente_golpe",
+    "id": "QecPaexMHqPzlFQz6HYP",
+    "dur": 1.0,
+    "desc": "Fast heavy spear swing whoosh, cinematic",
+    "link": "https://elevenlabs.io/app/sound-effects?q=spear+whoosh+swing#QecPaexMHqPzlFQz6HYP"
+  },
+  {
+    "nome": "amb_recife",
+    "id": "y1HuB7XUtRbuv1R6lJHj",
+    "dur": 9.8,
+    "desc": "calm tropical beach ambience, gentle waves on sand, distant seagulls, light wind, seamless loop",
+    "link": "https://elevenlabs.io/app/sound-effects?q=tropical+beach+ambience#y1HuB7XUtRbuv1R6lJHj"
+  },
+  {
+    "nome": "amb_geleira",
+    "id": "dCubJ2evLs6mTFFvnpph",
+    "dur": 4.1,
+    "desc": "Gentle cold Arctic wind ambience, soft and airy, no music",
+    "link": "https://elevenlabs.io/app/sound-effects?q=arctic+wind+ambience#dCubJ2evLs6mTFFvnpph"
+  },
+  {
+    "nome": "amb_cemiterio",
+    "id": "HusobkbJ8CDrptTZWL1S",
+    "dur": 8.0,
+    "desc": "An abandoned ghost ship sailing slowly through a cold, misty sea. An eerie, steady wind blowing across the deck and through the rigging, with very subtle wooden hull creaks and gentle water movement. Quiet, bleak, and unsettling, entirely natural environmental sounds. No ghost sounds, no whispers, no voices, no screams, no music, no thunder. Constant atmosphere, no sudden events. Seamless ambient loop.",
+    "link": "https://elevenlabs.io/app/sound-effects?q=ghost+ship+creaking+ambience#HusobkbJ8CDrptTZWL1S"
+  }
+]

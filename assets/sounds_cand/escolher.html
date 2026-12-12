@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Arquipélago Perdido · escolher sons</title>
+<style>
+:root{--bg:#111418;--card:#1a1f26;--line:#2a313b;--txt:#e6e9ee;--mut:#8b95a3;--acc:#4fc3f7}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.4 system-ui,Segoe UI,sans-serif;padding:24px 28px 260px}
+h1{margin:0 0 4px;font-size:22px} p.sub{color:var(--mut);margin:0 0 18px}
+h2{margin:28px 0 10px;font-size:17px;color:var(--acc);border-bottom:1px solid var(--line);padding-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.card.ok{border-color:#2e7d5b} h3{margin:0 0 8px;font-size:15px} h3 small{color:var(--mut);font-weight:400}
+.cand{display:flex;gap:10px;align-items:flex-start;padding:7px 6px;border-radius:7px;cursor:pointer}
+.cand:hover{background:#212833} .cand.atual{opacity:.85} .cand.atual b{color:#ffb74d}
+.cand input{margin-top:4px;accent-color:var(--acc)} .cand:has(input:checked){background:#1d3340}
+.info{flex:1;min-width:0} .top{display:flex;justify-content:space-between} .dur{color:var(--mut);font-variant-numeric:tabular-nums}
+audio{width:100%;height:32px;margin:4px 0 2px}
+.desc{color:var(--mut);font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#saida{position:fixed;left:0;right:0;bottom:0;background:#0c0f12;border-top:1px solid var(--line);padding:10px 28px;display:flex;gap:12px;align-items:stretch}
+textarea{flex:1;height:190px;background:#151a20;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px;font:12px/1.4 Consolas,monospace}
+.lado{display:flex;flex-direction:column;gap:8px;width:170px} button{background:var(--acc);color:#05202c;border:0;border-radius:8px;padding:10px;font-weight:600;cursor:pointer}
+button.sec{background:#2a313b;color:var(--txt)} #cont{color:var(--mut);font-size:12px}
+</style></head><body>
+<h1>Arquipélago Perdido · escolher sons</h1>
+<p class="sub">Para cada som, ouça e marque um. "atual (jogo)" é o arquivo que o jogo usa hoje. As escolhas aparecem na caixa lá embaixo e ficam salvas neste navegador; clique em <b>copiar</b> e cole no chat.</p>
+<h2>Tridente</h2><div class="grid"><section class="card" id="tridente_swing"><h3>tridente_swing <small>golpe no ar · 4 novos</small></h3><label class="cand atual">
+ <input type="radio" name="tridente_swing" value="0_atual.wav">
+ <div class="info"><div class="top"><b>atual (jogo)</b><span class="dur">0.58 s</span></div>
+ <audio controls preload="none" src="tridente_swing/0_atual.wav"></audio>
+ <div class="desc" title="A heavy golden trident swings fast through the air, creating a sharp, powerful whoosh with water spraying off the blade.">A heavy golden trident swings fast through the air, creating a sharp, powerful whoosh with water spraying off the blade.</div></div></label><label class="cand">
+ <input type="radio" name="tridente_swing" value="1_lanca_pesada.wav">
+ <div class="info"><div class="top"><b>1_lanca_pesada</b><span class="dur">0.35 s</span></div>
+ <audio controls preload="none" src="tridente_swing/1_lanca_pesada.wav"></audio>
+ <div class="desc" title="Heavy powerful wooden spear swing whoosh, deep air cut, dry melee foley, no reverb">Heavy powerful wooden spear swing whoosh, deep air cut, dry melee foley, no reverb</div></div></label><label class="cand">
+ <input type="radio" name="tridente_swing" value="2_cajado_ferro.wav">
+ <div class="info"><div class="top"><b>2_cajado_ferro</b><span class="dur">0.54 s</span></div>
+ <audio controls preload="none" src="tridente_swing/2_cajado_ferro.wav"></audio>
+ <div class="desc" title="WUKONG - HEAVY STAFF SWING. One short powerful iron staff sweep: a dense low WUMPH with a tiny taut metallic hum trailing the motion, compact and weighty. 0.7 seconds. Close, dry fantasy combat Foley; rounded low-mid body, clear fast attack. Metal resonance is subtle. No long windy hiss, airy storm, sword shing, impact hit, orchestra, melody, instruments, explosion, ambience or voice.">WUKONG - HEAVY STAFF SWING. One short powerful iron staff sweep: a dense low WUMPH with a tiny taut metallic hum trailing the motion, compact and weighty. 0.7 seconds. Close, dry fantasy combat Foley; rounded low-mid body, clear fast attack. Metal resonance is subtle. No long windy hiss, airy storm, sword shing, impact hit, orchestra, melody, instruments, explosion, ambience or voice.</div></div></label><label class="cand">
+ <input type="radio" name="tridente_swing" value="3_fwip_cartoon.wav">
+ <div class="info"><div class="top"><b>3_fwip_cartoon</b><span class="dur">0.28 s</span></div>
+ <audio controls preload="none" src="tridente_swing/3_fwip_cartoon.wav"></audio>
+ <div class="desc" title="Very short quick cartoon arm swing whoosh, light airy swish like a fast &quot;fwip&quot;, sharp fast attack, thin breathy air sweeping up and then quickly down, dry, tiny, no reverb, no impact, no thud, no voice, no music, retro 2D pixel game style">Very short quick cartoon arm swing whoosh, light airy swish like a fast &quot;fwip&quot;, sharp fast attack, thin breathy air sweeping up and then quickly down, dry, tiny, no reverb, no impact, no thud, no voice, no music, retro 2D pixel game style</div></div></label><label class="cand">
+ <input type="radio" name="tridente_swing" value="4_lanca_leve.wav">
+ <div class="info"><div class="top"><b>4_lanca_leve</b><span class="dur">0.43 s</span></div>
+ <audio controls preload="none" src="tridente_swing/4_lanca_leve.wav"></audio>
+ <div class="desc" title="Spear light swing whoosh: one quick swing, only the air, dry long hiss of a shaft piercing the air, no impact, close">Spear light swing whoosh: one quick swing, only the air, dry long hiss of a shaft piercing the air, no impact, close</div></div></label></section><section class="card" id="tridente_hit"><h3>tridente_hit <small>acerto do golpe · 4 novos</small></h3><label class="cand atual">
+ <input type="radio" name="tridente_hit" value="0_atual.wav">
+ <div class="info"><div class="top"><b>atual (jogo)</b><span class="dur">0.89 s</span></div>
+ <audio controls preload="none" src="tridente_hit/0_atual.wav"></audio>
+ <div class="desc" title="Heavy armored crustacean claw snapping shut and smashing through water spray, wet bone-coral crunch with a crisp pressurized splash tail, aquatic warrior melee hit one-shot, no music.">Heavy armored crustacean claw snapping shut and smashing through water spray, wet bone-coral crunch with a crisp pressurized splash tail, aquatic warrior melee hit one-shot, no music.</div></div></label><label class="cand">
+ <input type="radio" name="tridente_hit" value="1_estocada_splash.wav">
+ <div class="info"><div class="top"><b>1_estocada_splash</b><span class="dur">0.63 s</span></div>
+ <audio controls preload="none" src="tridente_hit/1_estocada_splash.wav"></audio>
+ <div class="desc" title="Trident stab hitting a small monster with a small water splash, short sharp impact, cute mobile game hit sound effect">Trident stab hitting a small monster with a small water splash, short sharp impact, cute mobile game hit sound effect</div></div></label><label class="cand">
+ <input type="radio" name="tridente_hit" value="2_lamina_agua.wav">
+ <div class="info"><div class="top"><b>2_lamina_agua</b><span class="dur">1.07 s</span></div>
+ <audio controls preload="none" src="tridente_hit/2_lamina_agua.wav"></audio>
+ <div class="desc" title="Fast water blade slash hitting a target, sharp swish into a punchy watery splash impact, cartoon game hit, no music, no voice, very short">Fast water blade slash hitting a target, sharp swish into a punchy watery splash impact, cartoon game hit, no music, no voice, very short</div></div></label><label class="cand">
+ <input type="radio" name="tridente_hit" value="3_estocada_metal.wav">
+ <div class="info"><div class="top"><b>3_estocada_metal</b><span class="dur">0.70 s</span></div>
+ <audio controls preload="none" src="tridente_hit/3_estocada_metal.wav"></audio>
+ <div class="desc" title="Spear thrust hitting armor, fast swoosh then a hard metallic stab impact, close up, cinematic battle">Spear thrust hitting armor, fast swoosh then a hard metallic stab impact, close up, cinematic battle</div></div></label><label class="cand">
+ <input type="radio" name="tridente_hit" value="4_golpe_tridente.wav">
+ <div class="info"><div class="top"><b>4_golpe_tridente</b><span class="dur">0.79 s</span></div>
+ <audio controls preload="none" src="tridente_hit/4_golpe_tridente.wav"></audio>
+ <div class="desc" title="A single powerful strike of a massive steel trident wielded by an aquatic warlord. A sharp, heavy metallic impact layered with a deep, punchy body thud, a dense burst of displaced water and a brief vibrating steel resonance. Brutal, weighty and aggressive AAA dark fantasy boss combat sound. Immediate contact and rapid decay. Isolated one-shot. No preceding swing, explosion, screams or music.">A single powerful strike of a massive steel trident wielded by an aquatic warlord. A sharp, heavy metallic impact layered with a deep, punchy body thud, a dense burst of displaced water and a brief vibrating steel resonance. Brutal, weighty and aggressive AAA dark fantasy boss combat sound. Immediate contact and rapid decay. Isolated one-shot. No preceding swing, explosion, screams or music.</div></div></label></section><section class="card" id="tridente_raio"><h3>tridente_raio <small>raio em cadeia (zap elétrico) · 4 novos</small></h3><label class="cand atual">
+ <input type="radio" name="tridente_raio" value="0_atual.wav">
+ <div class="info"><div class="top"><b>atual (jogo)</b><span class="dur">0.53 s</span></div>
+ <audio controls preload="none" src="tridente_raio/0_atual.wav"></audio>
+ <div class="desc" title="A quick chain lightning zap: sharp electric crack with a short buzzing arc jumping between targets, bright and snappy. Cartoon fantasy mobile game sound effect, clean and punchy, close-miked, dry with no reverb tail, starts instantly with no silence, no music, no voice, no background ambience.">A quick chain lightning zap: sharp electric crack with a short buzzing arc jumping between targets, bright and snappy. Cartoon fantasy mobile game sound effect, clean and punchy, close-miked, dry with no reverb tail, starts instantly with no silence, no music, no voice, no background ambience.</div></div></label><label class="cand">
+ <input type="radio" name="tridente_raio" value="1_raio_magia.wav">
+ <div class="info"><div class="top"><b>1_raio_magia</b><span class="dur">2.00 s</span></div>
+ <audio controls preload="none" src="tridente_raio/1_raio_magia.wav"></audio>
+ <div class="desc" title="Lightning bolt spell, electric crackling thunder zap, sharp shocking impact, 0.6 seconds, fantasy magic game sound effect">Lightning bolt spell, electric crackling thunder zap, sharp shocking impact, 0.6 seconds, fantasy magic game sound effect</div></div></label><label class="cand">
+ <input type="radio" name="tridente_raio" value="2_arco_corrente.wav">
+ <div class="info"><div class="top"><b>2_arco_corrente</b><span class="dur">0.85 s</span></div>
+ <audio controls preload="none" src="tridente_raio/2_arco_corrente.wav"></audio>
+ <div class="desc" title="Electric lightning arc chain, a sharp crackling zap with quick jumping buzzes, bright and snappy">Electric lightning arc chain, a sharp crackling zap with quick jumping buzzes, bright and snappy</div></div></label><label class="cand">
+ <input type="radio" name="tridente_raio" value="3_choque_curto.wav">
+ <div class="info"><div class="top"><b>3_choque_curto</b><span class="dur">0.74 s</span></div>
+ <audio controls preload="none" src="tridente_raio/3_choque_curto.wav"></audio>
+ <div class="desc" title="Electric shock zap, sharp crackling burst of electricity with buzzing sparks, short and punchy, game sound effect, clean ending, no reverb">Electric shock zap, sharp crackling burst of electricity with buzzing sparks, short and punchy, game sound effect, clean ending, no reverb</div></div></label><label class="cand">
+ <input type="radio" name="tridente_raio" value="4_choque_cartoon.wav">
+ <div class="info"><div class="top"><b>4_choque_cartoon</b><span class="dur">0.53 s</span></div>
+ <audio controls preload="none" src="tridente_raio/4_choque_cartoon.wav"></audio>
+ <div class="desc" title="Cartoon electric shock zap, short crackling high-voltage buzz with a comedic twang, punchy, no music, no voice">Cartoon electric shock zap, short crackling high-voltage buzz with a comedic twang, punchy, no music, no voice</div></div></label></section><section class="card" id="tridente_equip"><h3>tridente_equip <small>equipar · 4 novos</small></h3><label class="cand atual">
+ <input type="radio" name="tridente_equip" value="0_atual.wav">
+ <div class="info"><div class="top"><b>atual (jogo)</b><span class="dur">0.69 s</span></div>
+ <audio controls preload="none" src="tridente_equip/0_atual.wav"></audio>
+ <div class="desc" title="A heavy trident raised overhead as seawater rushes up and gathers around it: a rising, swirling water whoosh with a deep magical hum underneath. Realistic, cinematic, close up, no voice, no music.">A heavy trident raised overhead as seawater rushes up and gathers around it: a rising, swirling water whoosh with a deep magical hum underneath. Realistic, cinematic, close up, no voice, no music.</div></div></label><label class="cand">
+ <input type="radio" name="tridente_equip" value="1_invoca_agua.wav">
+ <div class="info"><div class="top"><b>1_invoca_agua</b><span class="dur">0.87 s</span></div>
+ <audio controls preload="none" src="tridente_equip/1_invoca_agua.wav"></audio>
+ <div class="desc" title="A short, polished magical water creature summoning sound effect for a premium fantasy trading card video game. Begins with a rapidly gathering swirl of flowing water, building into a concentrated magical splash with a soft crystalline resonance, followed by delicate dissipating water droplets. Fluid, refreshing, powerful and satisfying. Smooth liquid movement with a clearly defined magical impact. Clean professional video game sound design.">A short, polished magical water creature summoning sound effect for a premium fantasy trading card video game. Begins with a rapidly gathering swirl of flowing water, building into a concentrated magical splash with a soft crystalline resonance, followed by delicate dissipating water droplets. Fluid, refreshing, powerful and satisfying. Smooth liquid movement with a clearly defined magical impact. Clean professional video game sound design.</div></div></label><label class="cand">
+ <input type="radio" name="tridente_equip" value="2_equip_celestial.wav">
+ <div class="info"><div class="top"><b>2_equip_celestial</b><span class="dur">0.97 s</span></div>
+ <audio controls preload="none" src="tridente_equip/2_equip_celestial.wav"></audio>
+ <div class="desc" title="Create an original celestial weapon equip sound, EXACT duration: 1.5 seconds. Start with a soft metallic activation click, followed by beautiful golden crystal resonance and a short icy-blue energy shimmer. Finish with a subtle magical chime. Elegant, mysterious, powerful. No voices, no music.">Create an original celestial weapon equip sound, EXACT duration: 1.5 seconds. Start with a soft metallic activation click, followed by beautiful golden crystal resonance and a short icy-blue energy shimmer. Finish with a subtle magical chime. Elegant, mysterious, powerful. No voices, no music.</div></div></label><label class="cand">
+ <input type="radio" name="tridente_equip" value="3_tink_brilho.wav">
+ <div class="info"><div class="top"><b>3_tink_brilho</b><span class="dur">0.52 s</span></div>
+ <audio controls preload="none" src="tridente_equip/3_tink_brilho.wav"></audio>
+ <div class="desc" title="Short satisfying medieval fantasy item pickup sound. A crisp magical metallic tink followed by a subtle sparkling crystal shimmer and soft suction-like magical energy pulse. Quick, clean and rewarding, suitable for collecting weapons, armor, materials and loot from the ground. Distinct from an equipment click. Very short transient, no music, no voices.">Short satisfying medieval fantasy item pickup sound. A crisp magical metallic tink followed by a subtle sparkling crystal shimmer and soft suction-like magical energy pulse. Quick, clean and rewarding, suitable for collecting weapons, armor, materials and loot from the ground. Distinct from an equipment click. Very short transient, no music, no voices.</div></div></label><label class="cand">
+ <input type="radio" name="tridente_equip" value="4_metal_pesado.wav">
+ <div class="info"><div class="top"><b>4_metal_pesado</b><span class="dur">0.51 s</span></div>
+ <audio controls preload="none" src="tridente_equip/4_metal_pesado.wav"></audio>
+ <div class="desc" title="A large, heavy medieval steel weapon being forcefully moved, producing a deep, dense, muffled metallic whomp that blooms into a brighter, hollow steel vibration. A thick low-frequency body with a higher ringing overtone that shimmers and gradually fades. One powerful, cohesive sound with a rounded attack and resonant tail. Weighty, slightly gritty, close-up dark fantasy RPG equipment sound. No repeated strikes, sharp clanks, music or ambience.">A large, heavy medieval steel weapon being forcefully moved, producing a deep, dense, muffled metallic whomp that blooms into a brighter, hollow steel vibration. A thick low-frequency body with a higher ringing overtone that shimmers and gradually fades. One powerful, cohesive sound with a rounded attack and resonant tail. Weighty, slightly gritty, close-up dark fantasy RPG equipment sound. No repeated strikes, sharp clanks, music or ambience.</div></div></label></section><section class="card" id="tridente_arremesso"><h3>tridente_arremesso <small>arremesso da lança (NOVO) · 4 novos</small></h3><label class="cand">
+ <input type="radio" name="tridente_arremesso" value="1_dardo_punchy.wav">
+ <div class="info"><div class="top"><b>1_dardo_punchy</b><span class="dur">0.54 s</span></div>
+ <audio controls preload="none" src="tridente_arremesso/1_dardo_punchy.wav"></audio>
+ <div class="desc" title="Powerful javelin spear throw, sharp heavy whoosh with a quick snap, satisfying punchy game sound effect, no music">Powerful javelin spear throw, sharp heavy whoosh with a quick snap, satisfying punchy game sound effect, no music</div></div></label><label class="cand">
+ <input type="radio" name="tridente_arremesso" value="2_lanca_grega.wav">
+ <div class="info"><div class="top"><b>2_lanca_grega</b><span class="dur">0.77 s</span></div>
+ <audio controls preload="none" src="tridente_arremesso/2_lanca_grega.wav"></audio>
+ <div class="desc" title="A powerful ancient Greek warrior spear throw sound effect. Start with a quick forceful throwing movement, followed by a sharp spear whoosh as the spear flies rapidly through the air. Add a subtle metallic weapon vibration during flight. Realistic, fast and dangerous projectile sound. No voices, no music, no background sounds. Exactly 1.5 seconds.">A powerful ancient Greek warrior spear throw sound effect. Start with a quick forceful throwing movement, followed by a sharp spear whoosh as the spear flies rapidly through the air. Add a subtle metallic weapon vibration during flight. Realistic, fast and dangerous projectile sound. No voices, no music, no background sounds. Exactly 1.5 seconds.</div></div></label><label class="cand">
+ <input type="radio" name="tridente_arremesso" value="3_lanca_focada.wav">
+ <div class="info"><div class="top"><b>3_lanca_focada</b><span class="dur">0.63 s</span></div>
+ <audio controls preload="none" src="tridente_arremesso/3_lanca_focada.wav"></audio>
+ <div class="desc" title="Spear throw sound effect, fast air ‘whoosh’ with a narrow focused pass, light wooden shaft movement, subtle metallic tip hiss, sharp attack, very short decay, clean and realistic, no reverb. Game-ready spear throw, balanced ‘whoosh’ with light wood and metal texture, no harsh frequencies, tight and short, clear in a busy combat mix. Use “whoosh / whip / swish” Add “narrow / focused” → makes it feel like a projectile Keep it short. medieval sphere">Spear throw sound effect, fast air ‘whoosh’ with a narrow focused pass, light wooden shaft movement, subtle metallic tip hiss, sharp attack, very short decay, clean and realistic, no reverb. Game-ready spear throw, balanced ‘whoosh’ with light wood and metal texture, no harsh frequencies, tight and short, clear in a busy combat mix. Use “whoosh / whip / swish” Add “narrow / focused” → makes it feel like a projectile Keep it short. medieval sphere</div></div></label><label class="cand">
+ <input type="radio" name="tridente_arremesso" value="4_lanca_raio.wav">
+ <div class="info"><div class="top"><b>4_lanca_raio</b><span class="dur">0.78 s</span></div>
+ <audio controls preload="none" src="tridente_arremesso/4_lanca_raio.wav"></audio>
+ <div class="desc" title="Lightning spear throw, electric whoosh, fantasy tower defense game, punchy, polished, clean mix, 0.8 seconds">Lightning spear throw, electric whoosh, fantasy tower defense game, punchy, polished, clean mix, 0.8 seconds</div></div></label></section><section class="card" id="tridente_volta"><h3>tridente_volta <small>volta mágica do tridente (NOVO) · 4 novos</small></h3><label class="cand">
+ <input type="radio" name="tridente_volta" value="1_retorno_magico.wav">
+ <div class="info"><div class="top"><b>1_retorno_magico</b><span class="dur">1.55 s</span></div>
+ <audio controls preload="none" src="tridente_volta/1_retorno_magico.wav"></audio>
+ <div class="desc" title="boomerang return whoosh, spinning blade return, magic weapon recall, whirling blade approach SÜRE: 0.3 seconds">boomerang return whoosh, spinning blade return, magic weapon recall, whirling blade approach SÜRE: 0.3 seconds</div></div></label><label class="cand">
+ <input type="radio" name="tridente_volta" value="2_bumerangue_vento.wav">
+ <div class="info"><div class="top"><b>2_bumerangue_vento</b><span class="dur">1.12 s</span></div>
+ <audio controls preload="none" src="tridente_volta/2_bumerangue_vento.wav"></audio>
+ <div class="desc" title="Spinning wind boomerang flying away and curving back, rhythmic whirring whoosh going far then returning close //punchy fantasy battle game sound effect, crisp sharp transient, strong low-end impact, magical, high quality, clean isolated, no music, no voice, no background noise">Spinning wind boomerang flying away and curving back, rhythmic whirring whoosh going far then returning close //punchy fantasy battle game sound effect, crisp sharp transient, strong low-end impact, magical, high quality, clean isolated, no music, no voice, no background noise</div></div></label><label class="cand">
+ <input type="radio" name="tridente_volta" value="3_vortice_agua.wav">
+ <div class="info"><div class="top"><b>3_vortice_agua</b><span class="dur">1.28 s</span></div>
+ <audio controls preload="none" src="tridente_volta/3_vortice_agua.wav"></audio>
+ <div class="desc" title="A spinning magic umbrella flying away and coming back, airy whirring vortex with swirling rain droplets and soft shimmering glass chimes, the whirr fades as it flies away then rises again as it returns, gentle and sparkly, anime game sound effect, no voice">A spinning magic umbrella flying away and coming back, airy whirring vortex with swirling rain droplets and soft shimmering glass chimes, the whirr fades as it flies away then rises again as it returns, gentle and sparkly, anime game sound effect, no voice</div></div></label><label class="cand">
+ <input type="radio" name="tridente_volta" value="4_energia_mao.wav">
+ <div class="info"><div class="top"><b>4_energia_mao</b><span class="dur">0.49 s</span></div>
+ <audio controls preload="none" src="tridente_volta/4_energia_mao.wav"></audio>
+ <div class="desc" title="Quick dark magical energy swirling into a hand, a soft rising whirl of sparkly purple magic coiling tightly, cute spooky cartoon fantasy game, dry, no reverb, 0.3 seconds">Quick dark magical energy swirling into a hand, a soft rising whirl of sparkly purple magic coiling tightly, cute spooky cartoon fantasy game, dry, no reverb, 0.3 seconds</div></div></label></section></div><h2>Espada de gelo</h2><div class="grid"><section class="card" id="espada_swing"><h3>espada_swing <small>golpe no ar · 4 novos</small></h3><label class="cand atual">
+ <input type="radio" name="espada_swing" value="0_atual.wav">
+ <div class="info"><div class="top"><b>atual (jogo)</b><span class="dur">0.70 s</span></div>
+ <audio controls preload="none" src="espada_swing/0_atual.wav"></audio>
+ <div class="desc" title="Fast fantasy sword swing whoosh, short sharp air swish, dry">Fast fantasy sword swing whoosh, short sharp air swish, dry</div></div></label><label class="cand">
+ <input type="radio" name="espada_swing" value="1_katana.wav">
+ <div class="info"><div class="top"><b>1_katana</b><span class="dur">0.61 s</span></div>
+ <audio controls preload="none" src="espada_swing/1_katana.wav"></audio>
+ <div class="desc" title="Fast single katana sword swing from a close guarded position forward across the body, sharp accelerating blade whoosh with a clean peak, brief pause at full extension, followed by a softer return whoosh, agile samurai attack, stylized mobile fantasy game sound effect, punchy and clean, no impact, no footsteps, no voice, no music, 0.83 seconds">Fast single katana sword swing from a close guarded position forward across the body, sharp accelerating blade whoosh with a clean peak, brief pause at full extension, followed by a softer return whoosh, agile samurai attack, stylized mobile fantasy game sound effect, punchy and clean, no impact, no footsteps, no voice, no music, 0.83 seconds</div></div></label><label class="cand">
+ <input type="radio" name="espada_swing" value="2_swing_leve.wav">
+ <div class="info"><div class="top"><b>2_swing_leve</b><span class="dur">0.31 s</span></div>
+ <audio controls preload="none" src="espada_swing/2_swing_leve.wav"></audio>
+ <div class="desc" title="A sword swings through empty air with a quick, airy whoosh and nothing is hit, a missed attack in a medieval fantasy game. One light, fast swish, a quarter of a second, ending immediately. No impact, no metal, no reverb or cinematic effects.">A sword swings through empty air with a quick, airy whoosh and nothing is hit, a missed attack in a medieval fantasy game. One light, fast swish, a quarter of a second, ending immediately. No impact, no metal, no reverb or cinematic effects.</div></div></label><label class="cand">
+ <input type="radio" name="espada_swing" value="3_swish_shing.wav">
+ <div class="info"><div class="top"><b>3_swish_shing</b><span class="dur">0.32 s</span></div>
+ <audio controls preload="none" src="espada_swing/3_swish_shing.wav"></audio>
+ <div class="desc" title="cartoon sword swish, quick airy whoosh with a light metallic shing at the end, short single slash, game sound effect, no music, no voice">cartoon sword swish, quick airy whoosh with a light metallic shing at the end, short single slash, game sound effect, no music, no voice</div></div></label><label class="cand">
+ <input type="radio" name="espada_swing" value="4_swish_seco.wav">
+ <div class="info"><div class="top"><b>4_swish_seco</b><span class="dur">0.34 s</span></div>
+ <audio controls preload="none" src="espada_swing/4_swish_seco.wav"></audio>
+ <div class="desc" title="Single quick sword swing whoosh, short and clean, light airy swish, no impact, no hit, no metal ring, no reverb, dry, retro pixel art action game sound effect">Single quick sword swing whoosh, short and clean, light airy swish, no impact, no hit, no metal ring, no reverb, dry, retro pixel art action game sound effect</div></div></label></section><section class="card" id="espada_hit"><h3>espada_hit <small>acerto gelado · 4 novos</small></h3><label class="cand atual">
+ <input type="radio" name="espada_hit" value="0_atual.wav">
+ <div class="info"><div class="top"><b>atual (jogo)</b><span class="dur">0.75 s</span></div>
+ <audio controls preload="none" src="espada_hit/0_atual.wav"></audio>
+ <div class="desc" title="Powerful impact of an ice spear striking stone: a loud sharp ice crack, scattering ice shards and a deep sub hit">Powerful impact of an ice spear striking stone: a loud sharp ice crack, scattering ice shards and a deep sub hit</div></div></label><label class="cand">
+ <input type="radio" name="espada_hit" value="1_cristal_chime.wav">
+ <div class="info"><div class="top"><b>1_cristal_chime</b><span class="dur">0.57 s</span></div>
+ <audio controls preload="none" src="espada_hit/1_cristal_chime.wav"></audio>
+ <div class="desc" title="Ice crystal sword hit, glassy crisp impact with a frosty shatter chime and sparkle, short, no music, game sound effect">Ice crystal sword hit, glassy crisp impact with a frosty shatter chime and sparkle, short, no music, game sound effect</div></div></label><label class="cand">
+ <input type="radio" name="espada_hit" value="2_lamina_gelo.wav">
+ <div class="info"><div class="top"><b>2_lamina_gelo</b><span class="dur">0.96 s</span></div>
+ <audio controls preload="none" src="espada_hit/2_lamina_gelo.wav"></audio>
+ <div class="desc" title="Ice sword hitting an enemy: a sharp icy blade impact with a cold crystalline crack and brief frozen shatter. No voice, no music, no magic charge-up, no extra effects.">Ice sword hitting an enemy: a sharp icy blade impact with a cold crystalline crack and brief frozen shatter. No voice, no music, no magic charge-up, no extra effects.</div></div></label><label class="cand">
+ <input type="radio" name="espada_hit" value="3_impacto_magico.wav">
+ <div class="info"><div class="top"><b>3_impacto_magico</b><span class="dur">0.85 s</span></div>
+ <audio controls preload="none" src="espada_hit/3_impacto_magico.wav"></audio>
+ <div class="desc" title="Sudden magical ice freeze impact: a sharp crystalline whoosh with a deep sub-bass thump on hit, instant crackling frost spreading, high glassy ice-shard shimmer, short icy crackle tail decaying into silence. Cinematic, fast attack, fantasy winter transformation, no music, no voice.">Sudden magical ice freeze impact: a sharp crystalline whoosh with a deep sub-bass thump on hit, instant crackling frost spreading, high glassy ice-shard shimmer, short icy crackle tail decaying into silence. Cinematic, fast attack, fantasy winter transformation, no music, no voice.</div></div></label><label class="cand">
+ <input type="radio" name="espada_hit" value="4_gelo_cartoon.wav">
+ <div class="info"><div class="top"><b>4_gelo_cartoon</b><span class="dur">1.00 s</span></div>
+ <audio controls preload="none" src="espada_hit/4_gelo_cartoon.wav"></audio>
+ <div class="desc" title="A short magical ice-freezing impact sound for a colorful cartoon mobile puzzle game. Instant crisp ice crackle, followed by a delicate crystalline shimmer as a magic ice shell forms around a ball. Cool, bright, glossy and satisfying. Soft frozen crystal texture with a quick sparkling finish. Single isolated sound effect, no harsh crashes, no explosions, no music, no voice or background noise.">A short magical ice-freezing impact sound for a colorful cartoon mobile puzzle game. Instant crisp ice crackle, followed by a delicate crystalline shimmer as a magic ice shell forms around a ball. Cool, bright, glossy and satisfying. Soft frozen crystal texture with a quick sparkling finish. Single isolated sound effect, no harsh crashes, no explosions, no music, no voice or background noise.</div></div></label></section><section class="card" id="espada_investida"><h3>espada_investida <small>investida (dash) · 4 novos</small></h3><label class="cand atual">
+ <input type="radio" name="espada_investida" value="0_atual.wav">
+ <div class="info"><div class="top"><b>atual (jogo)</b><span class="dur">0.74 s</span></div>
+ <audio controls preload="none" src="espada_investida/0_atual.wav"></audio>
+ <div class="desc" title="Extremely fast sword dash whoosh, character rapidly lunging forward, sharp air displacement, aggressive anime action game SFX, very short and punchy">Extremely fast sword dash whoosh, character rapidly lunging forward, sharp air displacement, aggressive anime action game SFX, very short and punchy</div></div></label><label class="cand">
+ <input type="radio" name="espada_investida" value="1_dash_seco.wav">
+ <div class="info"><div class="top"><b>1_dash_seco</b><span class="dur">0.74 s</span></div>
+ <audio controls preload="none" src="espada_investida/1_dash_seco.wav"></audio>
+ <div class="desc" title="Very fast short dash whoosh, sudden burst of speed, sharp air cut, tight and dry, no tail, anime character dashing forward.">Very fast short dash whoosh, sudden burst of speed, sharp air cut, tight and dry, no tail, anime character dashing forward.</div></div></label><label class="cand">
+ <input type="radio" name="espada_investida" value="2_dash_espada.wav">
+ <div class="info"><div class="top"><b>2_dash_espada</b><span class="dur">0.63 s</span></div>
+ <audio controls preload="none" src="espada_investida/2_dash_espada.wav"></audio>
+ <div class="desc" title="fast dash with a sharp sword swoosh, fighting game sound effect">fast dash with a sharp sword swoosh, fighting game sound effect</div></div></label><label class="cand">
+ <input type="radio" name="espada_investida" value="3_dash_rajada.wav">
+ <div class="info"><div class="top"><b>3_dash_rajada</b><span class="dur">0.68 s</span></div>
+ <audio controls preload="none" src="espada_investida/3_dash_rajada.wav"></audio>
+ <div class="desc" title="A short, sharp and satisfying dash whoosh sound effect, approximately 0.7 seconds long. A sudden burst of air rushing at high speed, with a smooth low-frequency sweep, crisp airy texture and a subtle sharp transient at the beginning. Fast, lightweight and fluid, conveying rapid movement through the air. Clean attack, smooth decay, polished fantasy RPG game sound design. No magic, no music, no voices, no impacts, no extra sound layers. Only one qu">A short, sharp and satisfying dash whoosh sound effect, approximately 0.7 seconds long. A sudden burst of air rushing at high speed, with a smooth low-frequency sweep, crisp airy texture and a subtle sharp transient at the beginning. Fast, lightweight and fluid, conveying rapid movement through the air. Clean attack, smooth decay, polished fantasy RPG game sound design. No magic, no music, no voices, no impacts, no extra sound layers. Only one qu</div></div></label><label class="cand">
+ <input type="radio" name="espada_investida" value="4_dash_ninja.wav">
+ <div class="info"><div class="top"><b>4_dash_ninja</b><span class="dur">0.58 s</span></div>
+ <audio controls preload="none" src="espada_investida/4_dash_ninja.wav"></audio>
+ <div class="desc" title="Fast sharp ninja anime dash whoosh, swift agile movement cutting through the air, crisp and snappy action swoosh, clean dry recording, isolated sound effect">Fast sharp ninja anime dash whoosh, swift agile movement cutting through the air, crisp and snappy action swoosh, clean dry recording, isolated sound effect</div></div></label></section><section class="card" id="espada_equip"><h3>espada_equip <small>equipar · 4 novos</small></h3><label class="cand atual">
+ <input type="radio" name="espada_equip" value="0_atual.wav">
+ <div class="info"><div class="top"><b>atual (jogo)</b><span class="dur">0.42 s</span></div>
+ <audio controls preload="none" src="espada_equip/0_atual.wav"></audio>
+ <div class="desc" title="Sleek crystalline metallic sword draw with light frosty ice chime, video game equip SFX, no music">Sleek crystalline metallic sword draw with light frosty ice chime, video game equip SFX, no music</div></div></label><label class="cand">
+ <input type="radio" name="espada_equip" value="1_saque_ring.wav">
+ <div class="info"><div class="top"><b>1_saque_ring</b><span class="dur">0.52 s</span></div>
+ <audio controls preload="none" src="espada_equip/1_saque_ring.wav"></audio>
+ <div class="desc" title="Unsheathe sword draw: a sword drawn quickly from its scabbard, crisp metallic slide ending in a bright ring, close-up game sound">Unsheathe sword draw: a sword drawn quickly from its scabbard, crisp metallic slide ending in a bright ring, close-up game sound</div></div></label><label class="cand">
+ <input type="radio" name="espada_equip" value="2_shing_estilo.wav">
+ <div class="info"><div class="top"><b>2_shing_estilo</b><span class="dur">1.00 s</span></div>
+ <audio controls preload="none" src="espada_equip/2_shing_estilo.wav"></audio>
+ <div class="desc" title="A short, sharp, stylish metallic SHING sound effect as a swordsman swiftly raises an already drawn sword into a combat-ready stance. A crisp, high-pitched steel ringing sound with a quick slicing swish, followed by a brief, clear metallic resonance. Powerful, clean, and dramatic, like a sword being readied for battle in a Japanese action anime. One single sharp metallic sound. No sword unsheathing, no sword clash, no impact, no voices, no music.">A short, sharp, stylish metallic SHING sound effect as a swordsman swiftly raises an already drawn sword into a combat-ready stance. A crisp, high-pitched steel ringing sound with a quick slicing swish, followed by a brief, clear metallic resonance. Powerful, clean, and dramatic, like a sword being readied for battle in a Japanese action anime. One single sharp metallic sound. No sword unsheathing, no sword clash, no impact, no voices, no music.</div></div></label><label class="cand">
+ <input type="radio" name="espada_equip" value="3_saque_gelo.wav">
+ <div class="info"><div class="top"><b>3_saque_gelo</b><span class="dur">1.00 s</span></div>
+ <audio controls preload="none" src="espada_equip/3_saque_gelo.wav"></audio>
+ <div class="desc" title="Frostfall charge: a regal ice queen draws a sword overhead in midair. Very fast inward suction of fine frost, delicate crystalline tension rising to a tight bright blade resonance within half a second, then a restrained shimmering sustain. Elegant but powerful, detailed glass facets and cold air pressure, dry close perspective, clean start and short decay. No impact, no voice, no music, no ambience.">Frostfall charge: a regal ice queen draws a sword overhead in midair. Very fast inward suction of fine frost, delicate crystalline tension rising to a tight bright blade resonance within half a second, then a restrained shimmering sustain. Elegant but powerful, detailed glass facets and cold air pressure, dry close perspective, clean start and short decay. No impact, no voice, no music, no ambience.</div></div></label><label class="cand">
+ <input type="radio" name="espada_equip" value="4_shing_aco.wav">
+ <div class="info"><div class="top"><b>4_shing_aco</b><span class="dur">0.54 s</span></div>
+ <audio controls preload="none" src="espada_equip/4_shing_aco.wav"></audio>
+ <div class="desc" title="Sharp and fast medieval steel sword unsheathing sound. A sudden aggressive metallic SHING as a knight quickly pulls a sword out of its leather scabbard in one swift motion. Short, crisp blade scraping followed by a powerful bright metallic ring with a quick decay. Strong, punchy and impactful. No slow movement, no chainmail, no armor rattling, no footsteps, no music, no voices. Sound effect only, 0.5–1 second.">Sharp and fast medieval steel sword unsheathing sound. A sudden aggressive metallic SHING as a knight quickly pulls a sword out of its leather scabbard in one swift motion. Short, crisp blade scraping followed by a powerful bright metallic ring with a quick decay. Strong, punchy and impactful. No slow movement, no chainmail, no armor rattling, no footsteps, no music, no voices. Sound effect only, 0.5–1 second.</div></div></label></section></div><h2>Arpão</h2><div class="grid"><section class="card" id="arpao_tiro2"><h3>arpao_tiro2 <small>disparo (mola/ar comprimido) · 4 novos</small></h3><label class="cand atual">
+ <input type="radio" name="arpao_tiro2" value="0_atual.wav">
+ <div class="info"><div class="top"><b>atual (jogo)</b><span class="dur">0.73 s</span></div>
+ <audio controls preload="none" src="arpao_tiro2/0_atual.wav"></audio>
+ <div class="desc" title="A punchy, Fortnite-style harpoon gun shot sound effect. A sharp mechanical KA-CHUNK followed by a powerful compressed air blast and a metallic harpoon launching at high speed with a short, sharp FWIP! and a subtle metallic whistle. Add a satisfying spring-loaded mechanism, chunky arcade-style impact, and a quick mechanical retraction tail. Stylized, cartoony, exaggerated, and satisfying, with a crisp transient and a short decay. Single shot, clos">A punchy, Fortnite-style harpoon gun shot sound effect. A sharp mechanical KA-CHUNK followed by a powerful compressed air blast and a metallic harpoon launching at high speed with a short, sharp FWIP! and a subtle metallic whistle. Add a satisfying spring-loaded mechanism, chunky arcade-style impact, and a quick mechanical retraction tail. Stylized, cartoony, exaggerated, and satisfying, with a crisp transient and a short decay. Single shot, clos</div></div></label><label class="cand">
+ <input type="radio" name="arpao_tiro2" value="1_thwip_cartoon.wav">
+ <div class="info"><div class="top"><b>1_thwip_cartoon</b><span class="dur">1.30 s</span></div>
+ <audio controls preload="none" src="arpao_tiro2/1_thwip_cartoon.wav"></audio>
+ <div class="desc" title="sp_fire - cartoon harpoon launcher shot, springy thwip">sp_fire - cartoon harpoon launcher shot, springy thwip</div></div></label><label class="cand">
+ <input type="radio" name="arpao_tiro2" value="2_ar_comprimido.wav">
+ <div class="info"><div class="top"><b>2_ar_comprimido</b><span class="dur">1.89 s</span></div>
+ <audio controls preload="none" src="arpao_tiro2/2_ar_comprimido.wav"></audio>
+ <div class="desc" title="Loud punchy close-up harpoon gun shot underwater, powerful compressed-air blast and heavy metallic thunk, strong bass impact, then a fast rush of bubbles behind the spear, open ocean, loud and clear, no room echo">Loud punchy close-up harpoon gun shot underwater, powerful compressed-air blast and heavy metallic thunk, strong bass impact, then a fast rush of bubbles behind the spear, open ocean, loud and clear, no room echo</div></div></label><label class="cand">
+ <input type="radio" name="arpao_tiro2" value="3_ar_assobio.wav">
+ <div class="info"><div class="top"><b>3_ar_assobio</b><span class="dur">0.44 s</span></div>
+ <audio controls preload="none" src="arpao_tiro2/3_ar_assobio.wav"></audio>
+ <div class="desc" title="Single sharp pneumatic air-cannon shot, tight punchy thump with a fast high whistle of a small projectile leaving, dry, close-mic, no reverb, no music">Single sharp pneumatic air-cannon shot, tight punchy thump with a fast high whistle of a small projectile leaving, dry, close-mic, no reverb, no music</div></div></label><label class="cand">
+ <input type="radio" name="arpao_tiro2" value="4_ar_seco.wav">
+ <div class="info"><div class="top"><b>4_ar_seco</b><span class="dur">0.80 s</span></div>
+ <audio controls preload="none" src="arpao_tiro2/4_ar_seco.wav"></audio>
+ <div class="desc" title="Pneumatic air release, one-shot, sharp burst of compressed air firing forward, tight percussive attack, short decay, no tail, punchy">Pneumatic air release, one-shot, sharp burst of compressed air firing forward, tight percussive attack, short decay, no tail, punchy</div></div></label></section><section class="card" id="arpao_carretel"><h3>arpao_carretel <small>carretel puxando a corda · 4 novos</small></h3><label class="cand atual">
+ <input type="radio" name="arpao_carretel" value="0_atual.wav">
+ <div class="info"><div class="top"><b>atual (jogo)</b><span class="dur">1.36 s</span></div>
+ <audio controls preload="none" src="arpao_carretel/0_atual.wav"></audio>
+ <div class="desc" title="Fast continuous mechanical cranking of a heavy iron and wood harpoon winch reeling in taut thick rope, rhythmic metallic gear clicks and rope tension whirr, dry stylized game foley, seamless loop">Fast continuous mechanical cranking of a heavy iron and wood harpoon winch reeling in taut thick rope, rhythmic metallic gear clicks and rope tension whirr, dry stylized game foley, seamless loop</div></div></label><label class="cand">
+ <input type="radio" name="arpao_carretel" value="1_catraca_rapida.wav">
+ <div class="info"><div class="top"><b>1_catraca_rapida</b><span class="dur">0.78 s</span></div>
+ <audio controls preload="none" src="arpao_carretel/1_catraca_rapida.wav"></audio>
+ <div class="desc" title="`a taut rope being reeled in fast with a ratcheting whir, 0.8 seconds`">`a taut rope being reeled in fast with a ratcheting whir, 0.8 seconds`</div></div></label><label class="cand">
+ <input type="radio" name="arpao_carretel" value="2_manivela_zip.wav">
+ <div class="info"><div class="top"><b>2_manivela_zip</b><span class="dur">0.92 s</span></div>
+ <audio controls preload="none" src="arpao_carretel/2_manivela_zip.wav"></audio>
+ <div class="desc" title="Reeling in a rope quickly: mechanical reel crank ratchet clicking and rope zip, ending with a light metal claw clink, close, no voice, no music">Reeling in a rope quickly: mechanical reel crank ratchet clicking and rope zip, ending with a light metal claw clink, close, no voice, no music</div></div></label><label class="cand">
+ <input type="radio" name="arpao_carretel" value="3_puxao_cartoon.wav">
+ <div class="info"><div class="top"><b>3_puxao_cartoon</b><span class="dur">1.00 s</span></div>
+ <audio controls preload="none" src="arpao_carretel/3_puxao_cartoon.wav"></audio>
+ <div class="desc" title="Grapple, przyciąganie (1 s): Rope reeling in fast, tight zip and tension creak, character yanked forward, cartoon">Grapple, przyciąganie (1 s): Rope reeling in fast, tight zip and tension creak, character yanked forward, cartoon</div></div></label><label class="cand">
+ <input type="radio" name="arpao_carretel" value="4_guincho_medieval.wav">
+ <div class="info"><div class="top"><b>4_guincho_medieval</b><span class="dur">1.90 s</span></div>
+ <audio controls preload="none" src="arpao_carretel/4_guincho_medieval.wav"></audio>
+ <div class="desc" title="Medieval winch crank turning, ratchet clicking, rope stretching and creaking under tension">Medieval winch crank turning, ratchet clicking, rope stretching and creaking under tension</div></div></label></section><section class="card" id="arpao_recarga_a"><h3>arpao_recarga_a <small>recarga: arpão deslizando · 4 novos</small></h3><label class="cand atual">
+ <input type="radio" name="arpao_recarga_a" value="0_atual.wav">
+ <div class="info"><div class="top"><b>atual (jogo)</b><span class="dur">0.40 s</span></div>
+ <audio controls preload="none" src="arpao_recarga_a/0_atual.wav"></audio>
+ <div class="desc" title="Loading a crossbow bolt: a wooden arrow laid into a wooden groove and slid back onto the string, short wood-on-wood slide followed by a soft tap, close up, realistic weapon foley, under 0.5 seconds">Loading a crossbow bolt: a wooden arrow laid into a wooden groove and slid back onto the string, short wood-on-wood slide followed by a soft tap, close up, realistic weapon foley, under 0.5 seconds</div></div></label><label class="cand">
+ <input type="radio" name="arpao_recarga_a" value="1_arpao_pesado.wav">
+ <div class="info"><div class="top"><b>1_arpao_pesado</b><span class="dur">1.20 s</span></div>
+ <audio controls preload="none" src="arpao_recarga_a/1_arpao_pesado.wav"></audio>
+ <div class="desc" title="A heavy underwater harpoon rifle being reloaded. Large metal harpoon slides into the chamber, cable mechanism retracts, compressed-gas system charges, followed by a heavy mechanical lock.">A heavy underwater harpoon rifle being reloaded. Large metal harpoon slides into the chamber, cable mechanism retracts, compressed-gas system charges, followed by a heavy mechanical lock.</div></div></label><label class="cand">
+ <input type="radio" name="arpao_recarga_a" value="2_cartoon_mola.wav">
+ <div class="info"><div class="top"><b>2_cartoon_mola</b><span class="dur">0.48 s</span></div>
+ <audio controls preload="none" src="arpao_recarga_a/2_cartoon_mola.wav"></audio>
+ <div class="desc" title="Stylized cartoon underwater harpoon reload sound. Light and playful mechanical action, quick metallic clicks, a soft springy pull, small pneumatic hiss, satisfying snap as the harpoon locks into place. Slightly exaggerated and tactile, clean arcade game feel, not heavy or realistic, no explosions, no gunshot. Short, punchy, 1–1.5 seconds.">Stylized cartoon underwater harpoon reload sound. Light and playful mechanical action, quick metallic clicks, a soft springy pull, small pneumatic hiss, satisfying snap as the harpoon locks into place. Slightly exaggerated and tactile, clean arcade game feel, not heavy or realistic, no explosions, no gunshot. Short, punchy, 1–1.5 seconds.</div></div></label><label class="cand">
+ <input type="radio" name="arpao_recarga_a" value="3_click_clunk.wav">
+ <div class="info"><div class="top"><b>3_click_clunk</b><span class="dur">0.52 s</span></div>
+ <audio controls preload="none" src="arpao_recarga_a/3_click_clunk.wav"></audio>
+ <div class="desc" title="Reload a harpoon gun with a pleasant click and clunk of it being set and primed">Reload a harpoon gun with a pleasant click and clunk of it being set and primed</div></div></label><label class="cand">
+ <input type="radio" name="arpao_recarga_a" value="4_haste_metal.wav">
+ <div class="info"><div class="top"><b>4_haste_metal</b><span class="dur">1.76 s</span></div>
+ <audio controls preload="none" src="arpao_recarga_a/4_haste_metal.wav"></audio>
+ <div class="desc" title="Thin metal rod sliding out of a metal tube, short scrape and light clink">Thin metal rod sliding out of a metal tube, short scrape and light clink</div></div></label></section><section class="card" id="arpao_recarga_b"><h3>arpao_recarga_b <small>recarga: trava clicando · 4 novos</small></h3><label class="cand atual">
+ <input type="radio" name="arpao_recarga_b" value="0_atual.wav">
+ <div class="info"><div class="top"><b>atual (jogo)</b><span class="dur">0.40 s</span></div>
+ <audio controls preload="none" src="arpao_recarga_b/0_atual.wav"></audio>
+ <div class="desc" title="Single metal door latch clicking, crisp mechanical lock bolt snapping into place, close-up foley recording, clean and dry, no music, no voice">Single metal door latch clicking, crisp mechanical lock bolt snapping into place, close-up foley recording, clean and dry, no music, no voice</div></div></label><label class="cand">
+ <input type="radio" name="arpao_recarga_b" value="1_trava_industrial.wav">
+ <div class="info"><div class="top"><b>1_trava_industrial</b><span class="dur">0.45 s</span></div>
+ <audio controls preload="none" src="arpao_recarga_b/1_trava_industrial.wav"></audio>
+ <div class="desc" title="0.2 second heavy industrial metal latch clicking firmly into place, crisp mechanical bolt lock snap with a tiny solid metallic thud, zero buildup, abrupt dry silence after, close-mic studio foley">0.2 second heavy industrial metal latch clicking firmly into place, crisp mechanical bolt lock snap with a tiny solid metallic thud, zero buildup, abrupt dry silence after, close-mic studio foley</div></div></label><label class="cand">
+ <input type="radio" name="arpao_recarga_b" value="2_click_blaster.wav">
+ <div class="info"><div class="top"><b>2_click_blaster</b><span class="dur">0.35 s</span></div>
+ <audio controls preload="none" src="arpao_recarga_b/2_click_blaster.wav"></audio>
+ <div class="desc" title="Quick mechanical gun cock, the metallic click-clack of a toy blaster being readied, short, dry">Quick mechanical gun cock, the metallic click-clack of a toy blaster being readied, short, dry</div></div></label><label class="cand">
+ <input type="radio" name="arpao_recarga_b" value="3_snap_revolver.wav">
+ <div class="info"><div class="top"><b>3_snap_revolver</b><span class="dur">0.32 s</span></div>
+ <audio controls preload="none" src="arpao_recarga_b/3_snap_revolver.wav"></audio>
+ <div class="desc" title="Sharp metallic revolver cylinder snap shut, crisp gun cocking click a characteristic fast strong">Sharp metallic revolver cylinder snap shut, crisp gun cocking click a characteristic fast strong</div></div></label><label class="cand">
+ <input type="radio" name="arpao_recarga_b" value="4_clack_cartoon.wav">
+ <div class="info"><div class="top"><b>4_clack_cartoon</b><span class="dur">0.72 s</span></div>
+ <audio controls preload="none" src="arpao_recarga_b/4_clack_cartoon.wav"></audio>
+ <div class="desc" title="Reloading a cartoon gun: a solid mid-range clack-clack of the slide and a firm click, punchy, rounded, no high ring, short, dry.">Reloading a cartoon gun: a solid mid-range clack-clack of the slide and a firm click, punchy, rounded, no high ring, short, dry.</div></div></label></section><section class="card" id="arpao_fisgou"><h3>arpao_fisgou <small>peixe arrancado da água · 4 novos</small></h3><label class="cand atual">
+ <input type="radio" name="arpao_fisgou" value="0_atual.wav">
+ <div class="info"><div class="top"><b>atual (jogo)</b><span class="dur">1.00 s</span></div>
+ <audio controls preload="none" src="arpao_fisgou/0_atual.wav"></audio>
+ <div class="desc" title="big Fish pulled out of the water, a lively splash and dripping splashes, big size. Dry, no reverb, no background noise.">big Fish pulled out of the water, a lively splash and dripping splashes, big size. Dry, no reverb, no background noise.</div></div></label><label class="cand">
+ <input type="radio" name="arpao_fisgou" value="1_salto_peixe.wav">
+ <div class="info"><div class="top"><b>1_salto_peixe</b><span class="dur">0.84 s</span></div>
+ <audio controls preload="none" src="arpao_fisgou/1_salto_peixe.wav"></audio>
+ <div class="desc" title="Fish jumping out of water and splashing back, game sound effect, dry, no music, 1 second">Fish jumping out of water and splashing back, game sound effect, dry, no music, 1 second</div></div></label><label class="cand">
+ <input type="radio" name="arpao_fisgou" value="2_splash_alegre.wav">
+ <div class="info"><div class="top"><b>2_splash_alegre</b><span class="dur">0.55 s</span></div>
+ <audio controls preload="none" src="arpao_fisgou/2_splash_alegre.wav"></audio>
+ <div class="desc" title="fish jumping out of water, playful splash">fish jumping out of water, playful splash</div></div></label><label class="cand">
+ <input type="radio" name="arpao_fisgou" value="3_peixe_grande.wav">
+ <div class="info"><div class="top"><b>3_peixe_grande</b><span class="dur">1.91 s</span></div>
+ <audio controls preload="none" src="arpao_fisgou/3_peixe_grande.wav"></audio>
+ <div class="desc" title="a large fish splashing out of water. a single splash">a large fish splashing out of water. a single splash</div></div></label><label class="cand">
+ <input type="radio" name="arpao_fisgou" value="4_splash_debatendo.wav">
+ <div class="info"><div class="top"><b>4_splash_debatendo</b><span class="dur">2.09 s</span></div>
+ <audio controls preload="none" src="arpao_fisgou/4_splash_debatendo.wav"></audio>
+ <div class="desc" title="Wet fish jumping out of water, heavy splash and flopping sound, crisp game sound effect">Wet fish jumping out of water, heavy splash and flopping sound, crisp game sound effect</div></div></label></section></div><h2>Escopeta de gelo</h2><div class="grid"><section class="card" id="escopeta_tiro2"><h3>escopeta_tiro2 <small>disparo (dois canos, gelado) · 4 novos</small></h3><label class="cand atual">
+ <input type="radio" name="escopeta_tiro2" value="0_atual.wav">
+ <div class="info"><div class="top"><b>atual (jogo)</b><span class="dur">1.25 s</span></div>
+ <audio controls preload="none" src="escopeta_tiro2/0_atual.wav"></audio>
+ <div class="desc" title="Arcade game SFX: ice shotgun blast. Heavy punchy shotgun with real mass and recoil, wide low-end, crisp transient. Layered with ice — sharp freezing crackle, shattering frost, cold hissing tail. Physical and cold, arcade feel, stylized, isolated, no music.">Arcade game SFX: ice shotgun blast. Heavy punchy shotgun with real mass and recoil, wide low-end, crisp transient. Layered with ice — sharp freezing crackle, shattering frost, cold hissing tail. Physical and cold, arcade feel, stylized, isolated, no music.</div></div></label><label class="cand">
+ <input type="radio" name="escopeta_tiro2" value="1_dois_canos_estilizada.wav">
+ <div class="info"><div class="top"><b>1_dois_canos_estilizada</b><span class="dur">2.00 s</span></div>
+ <audio controls preload="none" src="escopeta_tiro2/1_dois_canos_estilizada.wav"></audio>
+ <div class="desc" title="Stylized double barrel shotgun single shot sound effect, one powerful blast only, heavy close-range weapon fire, loud punchy boom, short mechanical snap, chunky sci-fi energy accent, subtle pressure wave, satisfying arcade zombie shooter shotgun, not realistic military gun, not laser, no burst, no repeated shots, no multiple shots, no music, no background ambience, no echo, clean isolated SFX, less than 1 second">Stylized double barrel shotgun single shot sound effect, one powerful blast only, heavy close-range weapon fire, loud punchy boom, short mechanical snap, chunky sci-fi energy accent, subtle pressure wave, satisfying arcade zombie shooter shotgun, not realistic military gun, not laser, no burst, no repeated shots, no multiple shots, no music, no background ambience, no echo, clean isolated SFX, less than 1 second</div></div></label><label class="cand">
+ <input type="radio" name="escopeta_tiro2" value="2_gelo_cartoon.wav">
+ <div class="info"><div class="top"><b>2_gelo_cartoon</b><span class="dur">1.08 s</span></div>
+ <audio controls preload="none" src="escopeta_tiro2/2_gelo_cartoon.wav"></audio>
+ <div class="desc" title="Stylized arcade SFX: ice shotgun blast. Punchy cartoonish blast, rounded low-end, crisp transient, snappy recoil. Layered with ice — sharp freezing crackle, glassy shatter, cold hissing tail. Playful and satisfying, isolated, no music.">Stylized arcade SFX: ice shotgun blast. Punchy cartoonish blast, rounded low-end, crisp transient, snappy recoil. Layered with ice — sharp freezing crackle, glassy shatter, cold hissing tail. Playful and satisfying, isolated, no music.</div></div></label><label class="cand">
+ <input type="radio" name="escopeta_tiro2" value="3_rajada_cristal.wav">
+ <div class="info"><div class="top"><b>3_rajada_cristal</b><span class="dur">0.49 s</span></div>
+ <audio controls preload="none" src="escopeta_tiro2/3_rajada_cristal.wav"></audio>
+ <div class="desc" title="| One upgraded ice shotgun blast: broad compressed frost burst, several tightly clustered crystal accents sounding as a single salvo. Isolated stylized game sound, one event only, immediate onset, clean short natural tail, no speech, voices, music, background ambience or long reverb.">| One upgraded ice shotgun blast: broad compressed frost burst, several tightly clustered crystal accents sounding as a single salvo. Isolated stylized game sound, one event only, immediate onset, clean short natural tail, no speech, voices, music, background ambience or long reverb.</div></div></label><label class="cand">
+ <input type="radio" name="escopeta_tiro2" value="4_estrondo_metal.wav">
+ <div class="info"><div class="top"><b>4_estrondo_metal</b><span class="dur">0.89 s</span></div>
+ <audio controls preload="none" src="escopeta_tiro2/4_estrondo_metal.wav"></audio>
+ <div class="desc" title="A massive close-range shotgun blast. A heavy, thunderous explosive boom, instantly accompanied by a deafening, high-frequency metallic shatter from the debris. Extremely punchy and brutal, completely different from a rapid-fire machine gun. Zero low-frequency mud, extremely short decay, instant cutoff. No continuous fire, no music, no voice.">A massive close-range shotgun blast. A heavy, thunderous explosive boom, instantly accompanied by a deafening, high-frequency metallic shatter from the debris. Extremely punchy and brutal, completely different from a rapid-fire machine gun. Zero low-frequency mud, extremely short decay, instant cutoff. No continuous fire, no music, no voice.</div></div></label></section><section class="card" id="escopeta_abre"><h3>escopeta_abre <small>abrir a arma · 4 novos</small></h3><label class="cand atual">
+ <input type="radio" name="escopeta_abre" value="0_atual.wav">
+ <div class="info"><div class="top"><b>atual (jogo)</b><span class="dur">0.49 s</span></div>
+ <audio controls preload="none" src="escopeta_abre/0_atual.wav"></audio>
+ <div class="desc" title="Break-action shotgun opening, lever click then heavy barrel drop clunk, close, dry, no reverb, lo-fi PS1 horror style, under 0.5 seconds.">Break-action shotgun opening, lever click then heavy barrel drop clunk, close, dry, no reverb, lo-fi PS1 horror style, under 0.5 seconds.</div></div></label><label class="cand">
+ <input type="radio" name="escopeta_abre" value="1_sobreposta_abre.wav">
+ <div class="info"><div class="top"><b>1_sobreposta_abre</b><span class="dur">0.95 s</span></div>
+ <audio controls preload="none" src="escopeta_abre/1_sobreposta_abre.wav"></audio>
+ <div class="desc" title="Over-under shotgun break action opening, top lever click and heavy hinge clack, close-mic foley, dry">Over-under shotgun break action opening, top lever click and heavy hinge clack, close-mic foley, dry</div></div></label><label class="cand">
+ <input type="radio" name="escopeta_abre" value="2_clack_pesado.wav">
+ <div class="info"><div class="top"><b>2_clack_pesado</b><span class="dur">1.43 s</span></div>
+ <audio controls preload="none" src="escopeta_abre/2_clack_pesado.wav"></audio>
+ <div class="desc" title="Double-barrel shotgun break action opening, heavy metallic clack, close-mic foley, dry">Double-barrel shotgun break action opening, heavy metallic clack, close-mic foley, dry</div></div></label><label class="cand">
+ <input type="radio" name="escopeta_abre" value="3_clack_seco.wav">
+ <div class="info"><div class="top"><b>3_clack_seco</b><span class="dur">0.56 s</span></div>
+ <audio controls preload="none" src="escopeta_abre/3_clack_seco.wav"></audio>
+ <div class="desc" title="A double-barrel shotgun breech snapped open: one crisp metallic clack of the hinge, close. One clean sound. No music, no voices, no words. Duration is 0.6 seconds.">A double-barrel shotgun breech snapped open: one crisp metallic clack of the hinge, close. One clean sound. No music, no voices, no words. Duration is 0.6 seconds.</div></div></label><label class="cand">
+ <input type="radio" name="escopeta_abre" value="4_cartoon_clack.wav">
+ <div class="info"><div class="top"><b>4_cartoon_clack</b><span class="dur">0.97 s</span></div>
+ <audio controls preload="none" src="escopeta_abre/4_cartoon_clack.wav"></audio>
+ <div class="desc" title="Cartoon gun reload, quick metallic clicks then a satisfying clack snap as the mechanism locks, toy-like, short, dry">Cartoon gun reload, quick metallic clicks then a satisfying clack snap as the mechanism locks, toy-like, short, dry</div></div></label></section><section class="card" id="escopeta_cartucho"><h3>escopeta_cartucho <small>cartuchos entrando · 4 novos</small></h3><label class="cand atual">
+ <input type="radio" name="escopeta_cartucho" value="0_atual.wav">
+ <div class="info"><div class="top"><b>atual (jogo)</b><span class="dur">0.45 s</span></div>
+ <audio controls preload="none" src="escopeta_cartucho/0_atual.wav"></audio>
+ <div class="desc" title="Two large brass shotgun shells being inserted simultaneously into a double-barrel shotgun. A quick paired hollow metallic CHUNK-CLICK sound, with two closely overlapping cartridge contacts and subtle brass resonance. Heavy, crisp and satisfying. Duration 0.4 seconds. Both shells inserted together, not one after another. No gunshots or ambience.">Two large brass shotgun shells being inserted simultaneously into a double-barrel shotgun. A quick paired hollow metallic CHUNK-CLICK sound, with two closely overlapping cartridge contacts and subtle brass resonance. Heavy, crisp and satisfying. Duration 0.4 seconds. Both shells inserted together, not one after another. No gunshots or ambience.</div></div></label><label class="cand">
+ <input type="radio" name="escopeta_cartucho" value="1_cartucho_mola.wav">
+ <div class="info"><div class="top"><b>1_cartucho_mola</b><span class="dur">1.00 s</span></div>
+ <audio controls preload="none" src="escopeta_cartucho/1_cartucho_mola.wav"></audio>
+ <div class="desc" title="Single shotgun shell insert click, firm spring push and metallic lock, short crisp foley, no tail">Single shotgun shell insert click, firm spring push and metallic lock, short crisp foley, no tail</div></div></label><label class="cand">
+ <input type="radio" name="escopeta_cartucho" value="2_cartucho_limpo.wav">
+ <div class="info"><div class="top"><b>2_cartucho_limpo</b><span class="dur">0.47 s</span></div>
+ <audio controls preload="none" src="escopeta_cartucho/2_cartucho_limpo.wav"></audio>
+ <div class="desc" title="Single shotgun shell insertion sound, subtle metallic and plastic mechanical click. Clean isolated game foley.">Single shotgun shell insertion sound, subtle metallic and plastic mechanical click. Clean isolated game foley.</div></div></label><label class="cand">
+ <input type="radio" name="escopeta_cartucho" value="3_cartucho_12.wav">
+ <div class="info"><div class="top"><b>3_cartucho_12</b><span class="dur">0.31 s</span></div>
+ <audio controls preload="none" src="escopeta_cartucho/3_cartucho_12.wav"></audio>
+ <div class="desc" title="&quot;Single 12-gauge shotgun shell loading into receiver sound effect, 0.5 seconds, isolated SFX, no music. Crisp plastic and brass shell friction sliding smoothly into a metal loading port, snapping into place with a sharp spring-loaded metallic click. Realistic video game weapon Foley, ultra-dry close-mic recording, snappy transient, zero reverb tail.&quot;">&quot;Single 12-gauge shotgun shell loading into receiver sound effect, 0.5 seconds, isolated SFX, no music. Crisp plastic and brass shell friction sliding smoothly into a metal loading port, snapping into place with a sharp spring-loaded metallic click. Realistic video game weapon Foley, ultra-dry close-mic recording, snappy transient, zero reverb tail.&quot;</div></div></label><label class="cand">
+ <input type="radio" name="escopeta_cartucho" value="4_cartucho_click.wav">
+ <div class="info"><div class="top"><b>4_cartucho_click</b><span class="dur">0.33 s</span></div>
+ <audio controls preload="none" src="escopeta_cartucho/4_cartucho_click.wav"></audio>
+ <div class="desc" title="Single shotgun shell loaded into a tube, short click, close-mic, dry, no reverb, no music, high quality game sound effect">Single shotgun shell loaded into a tube, short click, close-mic, dry, no reverb, no music, high quality game sound effect</div></div></label></section><section class="card" id="escopeta_fecha"><h3>escopeta_fecha <small>fechar (snap) · 4 novos</small></h3><label class="cand atual">
+ <input type="radio" name="escopeta_fecha" value="0_atual.wav">
+ <div class="info"><div class="top"><b>atual (jogo)</b><span class="dur">0.17 s</span></div>
+ <audio controls preload="none" src="escopeta_fecha/0_atual.wav"></audio>
+ <div class="desc" title="One close-up sound of a break-action double-barrel shotgun snapping shut. A single solid steel clack with a sharp locking click fused into the impact. Short, weighty, and completely dry. Immediate silence. No opening, shell sounds, pump action, or echo.">One close-up sound of a break-action double-barrel shotgun snapping shut. A single solid steel clack with a sharp locking click fused into the impact. Short, weighty, and completely dry. Immediate silence. No opening, shell sounds, pump action, or echo.</div></div></label><label class="cand">
+ <input type="radio" name="escopeta_fecha" value="1_snap_firme.wav">
+ <div class="info"><div class="top"><b>1_snap_firme</b><span class="dur">1.11 s</span></div>
+ <audio controls preload="none" src="escopeta_fecha/1_snap_firme.wav"></audio>
+ <div class="desc" title="Shotgun closing snap: double barrel break action shotgun snapped shut with a firm solid metallic clack">Shotgun closing snap: double barrel break action shotgun snapped shut with a firm solid metallic clack</div></div></label><label class="cand">
+ <input type="radio" name="escopeta_fecha" value="2_clack_mao.wav">
+ <div class="info"><div class="top"><b>2_clack_mao</b><span class="dur">0.50 s</span></div>
+ <audio controls preload="none" src="escopeta_fecha/2_clack_mao.wav"></audio>
+ <div class="desc" title="Break-action shotgun closed firmly by hand, heavy crisp metal clack, close-up, no extra clicks">Break-action shotgun closed firmly by hand, heavy crisp metal clack, close-up, no extra clicks</div></div></label><label class="cand">
+ <input type="radio" name="escopeta_fecha" value="3_clack_pesado.wav">
+ <div class="info"><div class="top"><b>3_clack_pesado</b><span class="dur">0.93 s</span></div>
+ <audio controls preload="none" src="escopeta_fecha/3_clack_pesado.wav"></audio>
+ <div class="desc" title="break action shotgun closing, solid heavy metal clack as the barrels snap shut, final and weighty, dry dead acoustics, tight short tail, no reverb">break action shotgun closing, solid heavy metal clack as the barrels snap shut, final and weighty, dry dead acoustics, tight short tail, no reverb</div></div></label><label class="cand">
+ <input type="radio" name="escopeta_fecha" value="4_clack_metal.wav">
+ <div class="info"><div class="top"><b>4_clack_metal</b><span class="dur">0.75 s</span></div>
+ <audio controls preload="none" src="escopeta_fecha/4_clack_metal.wav"></audio>
+ <div class="desc" title="Double barrel shotgun snapping closed, solid metal clack">Double barrel shotgun snapping closed, solid metal clack</div></div></label></section><section class="card" id="gelo_congela"><h3>gelo_congela <small>congelar (estalos de gelo) · 4 novos</small></h3><label class="cand atual">
+ <input type="radio" name="gelo_congela" value="0_atual.wav">
+ <div class="info"><div class="top"><b>atual (jogo)</b><span class="dur">0.97 s</span></div>
+ <audio controls preload="none" src="gelo_congela/0_atual.wav"></audio>
+ <div class="desc" title="quick freezing frost crackle, ice crystals forming fast, cartoon, 1 second">quick freezing frost crackle, ice crystals forming fast, cartoon, 1 second</div></div></label><label class="cand">
+ <input type="radio" name="gelo_congela" value="1_congela_magico.wav">
+ <div class="info"><div class="top"><b>1_congela_magico</b><span class="dur">0.92 s</span></div>
+ <audio controls preload="none" src="gelo_congela/1_congela_magico.wav"></audio>
+ <div class="desc" title="Magical freezing sound effect, rapid temperature drop feeling, sharp crystalline ice formation, soft crackling frost buildup, glassy ice texture growing instantly, subtle wind chill whoosh, cinematic fantasy freeze spell activation, clean single-shot sound">Magical freezing sound effect, rapid temperature drop feeling, sharp crystalline ice formation, soft crackling frost buildup, glassy ice texture growing instantly, subtle wind chill whoosh, cinematic fantasy freeze spell activation, clean single-shot sound</div></div></label><label class="cand">
+ <input type="radio" name="gelo_congela" value="2_rajada_congela.wav">
+ <div class="info"><div class="top"><b>2_rajada_congela</b><span class="dur">0.76 s</span></div>
+ <audio controls preload="none" src="gelo_congela/2_rajada_congela.wav"></audio>
+ <div class="desc" title="Sharp magical frost freeze blast, fast icy wind gust snapping into solid crackling ice crystal formation, crisp game SFX">Sharp magical frost freeze blast, fast icy wind gust snapping into solid crackling ice crystal formation, crisp game SFX</div></div></label><label class="cand">
+ <input type="radio" name="gelo_congela" value="3_crackle_seco.wav">
+ <div class="info"><div class="top"><b>3_crackle_seco</b><span class="dur">0.45 s</span></div>
+ <audio controls preload="none" src="gelo_congela/3_crackle_seco.wav"></audio>
+ <div class="desc" title="Quick ice crackle forming, short frosty crunch, not musical, dry one-shot">Quick ice crackle forming, short frosty crunch, not musical, dry one-shot</div></div></label><label class="cand">
+ <input type="radio" name="gelo_congela" value="4_liquido_congela.wav">
+ <div class="info"><div class="top"><b>4_liquido_congela</b><span class="dur">0.85 s</span></div>
+ <audio controls preload="none" src="gelo_congela/4_liquido_congela.wav"></audio>
+ <div class="desc" title="A short, realistic freezing sound effect for a 2D video game. A liquid virus rapidly freezes and transforms into solid ice. A quick, crisp icy crystallization sound with tiny sharp ice crackles forming across the liquid surface. A satisfying, delicate frozen &quot;crick-crack&quot; sound, as if water instantly turns into ice. Clean, cold, slightly magical but natural. No glass breaking, no explosions, no electrical buzzing, no long whooshing, no echo, no m">A short, realistic freezing sound effect for a 2D video game. A liquid virus rapidly freezes and transforms into solid ice. A quick, crisp icy crystallization sound with tiny sharp ice crackles forming across the liquid surface. A satisfying, delicate frozen &quot;crick-crack&quot; sound, as if water instantly turns into ice. Clean, cold, slightly magical but natural. No glass breaking, no explosions, no electrical buzzing, no long whooshing, no echo, no m</div></div></label></section><section class="card" id="gelo_quebra"><h3>gelo_quebra <small>gelo quebrando · 4 novos</small></h3><label class="cand atual">
+ <input type="radio" name="gelo_quebra" value="0_atual.wav">
+ <div class="info"><div class="top"><b>atual (jogo)</b><span class="dur">0.71 s</span></div>
+ <audio controls preload="none" src="gelo_quebra/0_atual.wav"></audio>
+ <div class="desc" title="Sharp ice crack and shatter, heavy icicle smashing and breaking on impact, crystalline ice shatter, frozen glass breaking, short and punchy">Sharp ice crack and shatter, heavy icicle smashing and breaking on impact, crystalline ice shatter, frozen glass breaking, short and punchy</div></div></label><label class="cand">
+ <input type="radio" name="gelo_quebra" value="1_estilizado.wav">
+ <div class="info"><div class="top"><b>1_estilizado</b><span class="dur">0.83 s</span></div>
+ <audio controls preload="none" src="gelo_quebra/1_estilizado.wav"></audio>
+ <div class="desc" title="A stylized ice shatter burst, a heavy frozen crack followed by crunchy breaking ice shards, punchy action game sound effect, starts instantly, short tail">A stylized ice shatter burst, a heavy frozen crack followed by crunchy breaking ice shards, punchy action game sound effect, starts instantly, short tail</div></div></label><label class="cand">
+ <input type="radio" name="gelo_quebra" value="2_bloco_suave.wav">
+ <div class="info"><div class="top"><b>2_bloco_suave</b><span class="dur">0.48 s</span></div>
+ <audio controls preload="none" src="gelo_quebra/2_bloco_suave.wav"></audio>
+ <div class="desc" title="Short fantasy game sound: a block of ice shattering. A crisp crack followed by small glassy ice shards scattering. Bright but soft on the high frequencies, fast attack, short tail, minimal reverb, no voice, no music, mono.">Short fantasy game sound: a block of ice shattering. A crisp crack followed by small glassy ice shards scattering. Bright but soft on the high frequencies, fast attack, short tail, minimal reverb, no voice, no music, mono.</div></div></label><label class="cand">
+ <input type="radio" name="gelo_quebra" value="3_pop_arcade.wav">
+ <div class="info"><div class="top"><b>3_pop_arcade</b><span class="dur">0.82 s</span></div>
+ <audio controls preload="none" src="gelo_quebra/3_pop_arcade.wav"></audio>
+ <div class="desc" title="Quick stylized ice pop and shatter, snappy frozen crunch followed by tiny glittering ice shards, bright arcade game sound effect, very short tail">Quick stylized ice pop and shatter, snappy frozen crunch followed by tiny glittering ice shards, bright arcade game sound effect, very short tail</div></div></label><label class="cand">
+ <input type="radio" name="gelo_quebra" value="4_blocos_massivos.wav">
+ <div class="info"><div class="top"><b>4_blocos_massivos</b><span class="dur">0.93 s</span></div>
+ <audio controls preload="none" src="gelo_quebra/4_blocos_massivos.wav"></audio>
+ <div class="desc" title="Massive ice blocks shattering, multiple heavy ice cubes cracking and bursting into scattered sparkling shards, rich frosty crunch, wide stereo, cinematic casual mobile game sound effect, bright, crisp, medium punchy impact, clean audio">Massive ice blocks shattering, multiple heavy ice cubes cracking and bursting into scattered sparkling shards, rich frosty crunch, wide stereo, cinematic casual mobile game sound effect, bright, crisp, medium punchy impact, clean audio</div></div></label></section></div><h2>Garrucha</h2><div class="grid"><section class="card" id="garrucha_tiro2"><h3>garrucha_tiro2 <small>disparo (pederneira + tiro) · 4 novos</small></h3><label class="cand atual">
+ <input type="radio" name="garrucha_tiro2" value="0_atual.wav">
+ <div class="info"><div class="top"><b>atual (jogo)</b><span class="dur">1.60 s</span></div>
+ <audio controls preload="none" src="garrucha_tiro2/0_atual.wav"></audio>
+ <div class="desc" title="A single muzzle-loading flintlock pistol firing at close range: a sharp metallic click of the flint striking the steel frizzen, immediately followed by a brief hiss from the flash pan igniting, then the main black powder discharge — a sharp explosive gunshot crack, tighter and less echo than an open shot, quick decay, no other sounds.">A single muzzle-loading flintlock pistol firing at close range: a sharp metallic click of the flint striking the steel frizzen, immediately followed by a brief hiss from the flash pan igniting, then the main black powder discharge — a sharp explosive gunshot crack, tighter and less echo than an open shot, quick decay, no other sounds.</div></div></label><label class="cand">
+ <input type="radio" name="garrucha_tiro2" value="1_pirata_perto.wav">
+ <div class="info"><div class="top"><b>1_pirata_perto</b><span class="dur">0.44 s</span></div>
+ <audio controls preload="none" src="garrucha_tiro2/1_pirata_perto.wav"></audio>
+ <div class="desc" title="A single antique pirate flintlock pistol firing at close range. A powerful, explosive black powder discharge with a sharp, gritty crack and a short, punchy burst of combustion. Raw, aggressive and historically authentic. Dry and immediate. No echo, no reverb, no bullet whistle, no metallic ringing, no reload sound.">A single antique pirate flintlock pistol firing at close range. A powerful, explosive black powder discharge with a sharp, gritty crack and a short, punchy burst of combustion. Raw, aggressive and historically authentic. Dry and immediate. No echo, no reverb, no bullet whistle, no metallic ringing, no reload sound.</div></div></label><label class="cand">
+ <input type="radio" name="garrucha_tiro2" value="2_estalo_eco.wav">
+ <div class="info"><div class="top"><b>2_estalo_eco</b><span class="dur">1.00 s</span></div>
+ <audio controls preload="none" src="garrucha_tiro2/2_estalo_eco.wav"></audio>
+ <div class="desc" title="A single 18th-century flintlock pistol shot, sharp crack with the hiss of the flash pan, short echo outdoors">A single 18th-century flintlock pistol shot, sharp crack with the hiss of the flash pan, short echo outdoors</div></div></label><label class="cand">
+ <input type="radio" name="garrucha_tiro2" value="3_mosquete_seco.wav">
+ <div class="info"><div class="top"><b>3_mosquete_seco</b><span class="dur">0.68 s</span></div>
+ <audio controls preload="none" src="garrucha_tiro2/3_mosquete_seco.wav"></audio>
+ <div class="desc" title="single old flintlock musket shot, sharp black powder crack with a brief smoky boom, outdoor, no echo">single old flintlock musket shot, sharp black powder crack with a brief smoky boom, outdoor, no echo</div></div></label><label class="cand">
+ <input type="radio" name="garrucha_tiro2" value="4_mosquete_rpg.wav">
+ <div class="info"><div class="top"><b>4_mosquete_rpg</b><span class="dur">2.14 s</span></div>
+ <audio controls preload="none" src="garrucha_tiro2/4_mosquete_rpg.wav"></audio>
+ <div class="desc" title="1 sn, close-up loud musket shot, sharp black powder bang, punchy, very close, no echo, no distance, single sound, fantasy RPG game sound effect, close and dry, no music, no reverb tail">1 sn, close-up loud musket shot, sharp black powder bang, punchy, very close, no echo, no distance, single sound, fantasy RPG game sound effect, close and dry, no music, no reverb tail</div></div></label></section><section class="card" id="garrucha_cao"><h3>garrucha_cao <small>engatilhar o cão · 4 novos</small></h3><label class="cand atual">
+ <input type="radio" name="garrucha_cao" value="0_atual.wav">
+ <div class="info"><div class="top"><b>atual (jogo)</b><span class="dur">0.17 s</span></div>
+ <audio controls preload="none" src="garrucha_cao/0_atual.wav"></audio>
+ <div class="desc" title="Click: one flintlock pistol hammer cock, crisp mechanical metallic double click, 0.5 seconds, dry close foley, no gunshot, no music or voice.">Click: one flintlock pistol hammer cock, crisp mechanical metallic double click, 0.5 seconds, dry close foley, no gunshot, no music or voice.</div></div></label><label class="cand">
+ <input type="radio" name="garrucha_cao" value="1_pederneira_cao.wav">
+ <div class="info"><div class="top"><b>1_pederneira_cao</b><span class="dur">0.21 s</span></div>
+ <audio controls preload="none" src="garrucha_cao/1_pederneira_cao.wav"></audio>
+ <div class="desc" title="Flintlock pistol hammer cocking click, short, no music">Flintlock pistol hammer cocking click, short, no music</div></div></label><label class="cand">
+ <input type="radio" name="garrucha_cao" value="2_click_clack_pesado.wav">
+ <div class="info"><div class="top"><b>2_click_clack_pesado</b><span class="dur">0.32 s</span></div>
+ <audio controls preload="none" src="garrucha_cao/2_click_clack_pesado.wav"></audio>
+ <div class="desc" title="Loud heavy steel revolver hammer cocking back firmly, sharp two-stage metallic click-clack, crisp mechanical tension snap, close-up studio foley, dry audio, no gunshot.">Loud heavy steel revolver hammer cocking back firmly, sharp two-stage metallic click-clack, crisp mechanical tension snap, close-up studio foley, dry audio, no gunshot.</div></div></label><label class="cand">
+ <input type="radio" name="garrucha_cao" value="3_revolver_antigo.wav">
+ <div class="info"><div class="top"><b>3_revolver_antigo</b><span class="dur">0.45 s</span></div>
+ <audio controls preload="none" src="garrucha_cao/3_revolver_antigo.wav"></audio>
+ <div class="desc" title="Hammer cocking: antique revolver hammer being cocked back, two metallic clicks, close mic, no music, no voices, no reverb">Hammer cocking: antique revolver hammer being cocked back, two metallic clicks, close mic, no music, no voices, no reverb</div></div></label><label class="cand">
+ <input type="radio" name="garrucha_cao" value="4_click_seco.wav">
+ <div class="info"><div class="top"><b>4_click_seco</b><span class="dur">0.25 s</span></div>
+ <audio controls preload="none" src="garrucha_cao/4_click_seco.wav"></audio>
+ <div class="desc" title="heavy revolver hammer cocked, sharp loud metallic click, solid mechanical lock, in-your-face, no echo">heavy revolver hammer cocked, sharp loud metallic click, solid mechanical lock, in-your-face, no echo</div></div></label></section><section class="card" id="garrucha_vareta"><h3>garrucha_vareta <small>vareta socando · 4 novos</small></h3><label class="cand atual">
+ <input type="radio" name="garrucha_vareta" value="0_atual.wav">
+ <div class="info"><div class="top"><b>atual (jogo)</b><span class="dur">1.15 s</span></div>
+ <audio controls preload="none" src="garrucha_vareta/0_atual.wav"></audio>
+ <div class="desc" title="Black powder musket reload, metal ramrod sliding into the barrel, close-mic, dry, no reverb, 1.5 seconds.">Black powder musket reload, metal ramrod sliding into the barrel, close-mic, dry, no reverb, 1.5 seconds.</div></div></label><label class="cand">
+ <input type="radio" name="garrucha_vareta" value="1_vareta_madeira.wav">
+ <div class="info"><div class="top"><b>1_vareta_madeira</b><span class="dur">0.81 s</span></div>
+ <audio controls preload="none" src="garrucha_vareta/1_vareta_madeira.wav"></audio>
+ <div class="desc" title="flint_ram: a wooden ramrod pushed down a metal barrel twice, scraping slides and taps.">flint_ram: a wooden ramrod pushed down a metal barrel twice, scraping slides and taps.</div></div></label><label class="cand">
+ <input type="radio" name="garrucha_vareta" value="2_recarga_mosquete.wav">
+ <div class="info"><div class="top"><b>2_recarga_mosquete</b><span class="dur">1.76 s</span></div>
+ <audio controls preload="none" src="garrucha_vareta/2_recarga_mosquete.wav"></audio>
+ <div class="desc" title="SFX: Antique flintlock musket reload, mechanical metal clicks, ramrod scraping inside gun barrel, gunpowder pouch rustle, detailed foley">SFX: Antique flintlock musket reload, mechanical metal clicks, ramrod scraping inside gun barrel, gunpowder pouch rustle, detailed foley</div></div></label><label class="cand">
+ <input type="radio" name="garrucha_vareta" value="3_vareta_latao.wav">
+ <div class="info"><div class="top"><b>3_vareta_latao</b><span class="dur">1.20 s</span></div>
+ <audio controls preload="none" src="garrucha_vareta/3_vareta_latao.wav"></audio>
+ <div class="desc" title="Antique flintlock pistol reloading foley, wooden ramrod sliding down brass barrel followed by crisp metallic hammer cocking click, clean studio game SFX">Antique flintlock pistol reloading foley, wooden ramrod sliding down brass barrel followed by crisp metallic hammer cocking click, clean studio game SFX</div></div></label><label class="cand">
+ <input type="radio" name="garrucha_vareta" value="4_polvora_vareta.wav">
+ <div class="info"><div class="top"><b>4_polvora_vareta</b><span class="dur">0.71 s</span></div>
+ <audio controls preload="none" src="garrucha_vareta/4_polvora_vareta.wav"></audio>
+ <div class="desc" title="Reloading an old muzzle-loading musket: powder pour, ramrod pushed twice, hammer cocked with a metallic click">Reloading an old muzzle-loading musket: powder pour, ramrod pushed twice, hammer cocked with a metallic click</div></div></label></section></div><h2>Canhão</h2><div class="grid"><section class="card" id="canhao_tiro2"><h3>canhao_tiro2 <small>disparo · 4 novos</small></h3><label class="cand atual">
+ <input type="radio" name="canhao_tiro2" value="0_atual.wav">
+ <div class="info"><div class="top"><b>atual (jogo)</b><span class="dur">1.06 s</span></div>
+ <audio controls preload="none" src="canhao_tiro2/0_atual.wav"></audio>
+ <div class="desc" title="Cartoon cannon boom launch, a punchy comedic blast with a whoosh, no voice">Cartoon cannon boom launch, a punchy comedic blast with a whoosh, no voice</div></div></label><label class="cand">
+ <input type="radio" name="canhao_tiro2" value="1_polvora_medieval.wav">
+ <div class="info"><div class="top"><b>1_polvora_medieval</b><span class="dur">1.19 s</span></div>
+ <audio controls preload="none" src="canhao_tiro2/1_polvora_medieval.wav"></audio>
+ <div class="desc" title="Powerful medieval black powder cannon firing, explosive deep bass boom, metallic barrel recoil, short rumbling decay, heavy and satisfying fantasy strategy game weapon sound.">Powerful medieval black powder cannon firing, explosive deep bass boom, metallic barrel recoil, short rumbling decay, heavy and satisfying fantasy strategy game weapon sound.</div></div></label><label class="cand">
+ <input type="radio" name="canhao_tiro2" value="2_cartoon_puff.wav">
+ <div class="info"><div class="top"><b>2_cartoon_puff</b><span class="dur">1.61 s</span></div>
+ <audio controls preload="none" src="canhao_tiro2/2_cartoon_puff.wav"></audio>
+ <div class="desc" title="Single cartoon cannon shot for a bright mobile game, punchy boom with a short thump and a quick puff of smoke, no echo, no music">Single cartoon cannon shot for a bright mobile game, punchy boom with a short thump and a quick puff of smoke, no echo, no music</div></div></label><label class="cand">
+ <input type="radio" name="canhao_tiro2" value="3_naval_pesado.wav">
+ <div class="info"><div class="top"><b>3_naval_pesado</b><span class="dur">2.50 s</span></div>
+ <audio controls preload="none" src="canhao_tiro2/3_naval_pesado.wav"></audio>
+ <div class="desc" title="One-shot: a single 18th-century black-powder naval cannon fired close by from a wooden ship at sea, a sharp heavy boom and deep blast, the iron gun jolting back on its wooden carriage, a short echo rolling over the water.">One-shot: a single 18th-century black-powder naval cannon fired close by from a wooden ship at sea, a sharp heavy boom and deep blast, the iron gun jolting back on its wooden carriage, a short echo rolling over the water.</div></div></label><label class="cand">
+ <input type="radio" name="canhao_tiro2" value="4_pirata_cartoon.wav">
+ <div class="info"><div class="top"><b>4_pirata_cartoon</b><span class="dur">2.04 s</span></div>
+ <audio controls preload="none" src="canhao_tiro2/4_pirata_cartoon.wav"></audio>
+ <div class="desc" title="Cartoon pirate ship cannon firing, punchy boom with short wooden ship creak tail, game sound effect">Cartoon pirate ship cannon firing, punchy boom with short wooden ship creak tail, game sound effect</div></div></label></section><section class="card" id="canhao_pavio"><h3>canhao_pavio <small>pavio chiando · 4 novos</small></h3><label class="cand atual">
+ <input type="radio" name="canhao_pavio" value="0_atual.wav">
+ <div class="info"><div class="top"><b>atual (jogo)</b><span class="dur">1.75 s</span></div>
+ <audio controls preload="none" src="canhao_pavio/0_atual.wav"></audio>
+ <div class="desc" title="A short fuse burning and hissing faster and faster">A short fuse burning and hissing faster and faster</div></div></label><label class="cand">
+ <input type="radio" name="canhao_pavio" value="1_pavio_cartoon.wav">
+ <div class="info"><div class="top"><b>1_pavio_cartoon</b><span class="dur">1.44 s</span></div>
+ <audio controls preload="none" src="canhao_pavio/1_pavio_cartoon.wav"></audio>
+ <div class="desc" title="Short burning fuse hissing and crackling with small sparks, urgent but cartoon, 0.4 seconds, warm and clean, mobile puzzle game, no music, no voice, dry with no reverb tail">Short burning fuse hissing and crackling with small sparks, urgent but cartoon, 0.4 seconds, warm and clean, mobile puzzle game, no music, no voice, dry with no reverb tail</div></div></label><label class="cand">
+ <input type="radio" name="canhao_pavio" value="2_pavio_acelera.wav">
+ <div class="info"><div class="top"><b>2_pavio_acelera</b><span class="dur">2.50 s</span></div>
+ <audio controls preload="none" src="canhao_pavio/2_pavio_acelera.wav"></audio>
+ <div class="desc" title="A short burning fuse hissing and sparking, a crackling sizzle that speeds up, close, dry, no reverb, no voice, no music">A short burning fuse hissing and sparking, a crackling sizzle that speeds up, close, dry, no reverb, no voice, no music</div></div></label><label class="cand">
+ <input type="radio" name="canhao_pavio" value="3_dinamite_cartoon.wav">
+ <div class="info"><div class="top"><b>3_dinamite_cartoon</b><span class="dur">2.00 s</span></div>
+ <audio controls preload="none" src="canhao_pavio/3_dinamite_cartoon.wav"></audio>
+ <div class="desc" title="Lit cartoon dynamite fuse burning: steady fizzing sizzle with tiny crackling sparks, bright and playful, close-up, clean, no music, no explosion, seamless loop">Lit cartoon dynamite fuse burning: steady fizzing sizzle with tiny crackling sparks, bright and playful, close-up, clean, no music, no explosion, seamless loop</div></div></label><label class="cand">
+ <input type="radio" name="canhao_pavio" value="4_pavio_simples.wav">
+ <div class="info"><div class="top"><b>4_pavio_simples</b><span class="dur">1.48 s</span></div>
+ <audio controls preload="none" src="canhao_pavio/4_pavio_simples.wav"></audio>
+ <div class="desc" title="Lit fuse hissing">Lit fuse hissing</div></div></label></section><section class="card" id="canhao_recarga"><h3>canhao_recarga <small>bala entrando na boca · 4 novos</small></h3><label class="cand atual">
+ <input type="radio" name="canhao_recarga" value="0_atual.wav">
+ <div class="info"><div class="top"><b>atual (jogo)</b><span class="dur">1.08 s</span></div>
+ <audio controls preload="none" src="canhao_recarga/0_atual.wav"></audio>
+ <div class="desc" title="An iron cannonball rolled into a cannon&#x27;s muzzle and rumbling down the iron barrel">An iron cannonball rolled into a cannon&#x27;s muzzle and rumbling down the iron barrel</div></div></label><label class="cand">
+ <input type="radio" name="canhao_recarga" value="1_bala_estilizada.wav">
+ <div class="info"><div class="top"><b>1_bala_estilizada</b><span class="dur">0.97 s</span></div>
+ <audio controls preload="none" src="canhao_recarga/1_bala_estilizada.wav"></audio>
+ <div class="desc" title="Light, satisfying stylized pirate ship cannonball loading SFX. A smooth metallic ball slide into a large cannon barrel, with soft chunky clunks and a gentle wooden loading thud. Clean, playful, polished video game audio. Short and subtle.">Light, satisfying stylized pirate ship cannonball loading SFX. A smooth metallic ball slide into a large cannon barrel, with soft chunky clunks and a gentle wooden loading thud. Clean, playful, polished video game audio. Short and subtle.</div></div></label><label class="cand">
+ <input type="radio" name="canhao_recarga" value="2_ka_chunk.wav">
+ <div class="info"><div class="top"><b>2_ka_chunk</b><span class="dur">0.61 s</span></div>
+ <audio controls preload="none" src="canhao_recarga/2_ka_chunk.wav"></audio>
+ <div class="desc" title="A heavy metal ka-chunk of a cannonball loading into a cannon. Clean, close, dry, no music, no voice.">A heavy metal ka-chunk of a cannonball loading into a cannon. Clean, close, dry, no music, no voice.</div></div></label><label class="cand">
+ <input type="radio" name="canhao_recarga" value="3_soquete_bala.wav">
+ <div class="info"><div class="top"><b>3_soquete_bala</b><span class="dur">1.34 s</span></div>
+ <audio controls preload="none" src="canhao_recarga/3_soquete_bala.wav"></audio>
+ <div class="desc" title="Ramrod and cannonball loading into a cannon. Single one-shot sound, clean start and end. Dry, no music, no voices, no reverb, game sound effect, high quality">Ramrod and cannonball loading into a cannon. Single one-shot sound, clean start and end. Dry, no music, no voices, no reverb, game sound effect, high quality</div></div></label><label class="cand">
+ <input type="radio" name="canhao_recarga" value="4_clunk_pesado.wav">
+ <div class="info"><div class="top"><b>4_clunk_pesado</b><span class="dur">0.74 s</span></div>
+ <audio controls preload="none" src="canhao_recarga/4_clunk_pesado.wav"></audio>
+ <div class="desc" title="“Single heavy cannonball loading clunk. Metal thud. 1 seconds. No ambience, no music, no voices.”">“Single heavy cannonball loading clunk. Metal thud. 1 seconds. No ambience, no music, no voices.”</div></div></label></section><section class="card" id="canhao_agua"><h3>canhao_agua <small>explosão debaixo d&#x27;água · 4 novos</small></h3><label class="cand atual">
+ <input type="radio" name="canhao_agua" value="0_atual.wav">
+ <div class="info"><div class="top"><b>atual (jogo)</b><span class="dur">0.71 s</span></div>
+ <audio controls preload="none" src="canhao_agua/0_atual.wav"></audio>
+ <div class="desc" title="muffled underwater cartoon explosion with bubbles">muffled underwater cartoon explosion with bubbles</div></div></label><label class="cand">
+ <input type="radio" name="canhao_agua" value="1_carga_profundidade.wav">
+ <div class="info"><div class="top"><b>1_carga_profundidade</b><span class="dur">0.54 s</span></div>
+ <audio controls preload="none" src="canhao_agua/1_carga_profundidade.wav"></audio>
+ <div class="desc" title="Short underwater depth-charge explosion sound effect for a video game. A deep, muffled &quot;boom&quot; with a heavy low thump and a brief rush of bubbles, satisfying but not harsh or ear-piercing, comfortable to hear every 2 seconds. No long rumble, no echo tail, no debris, no music, no voice. Duration 0.5–0.6 seconds.">Short underwater depth-charge explosion sound effect for a video game. A deep, muffled &quot;boom&quot; with a heavy low thump and a brief rush of bubbles, satisfying but not harsh or ear-piercing, comfortable to hear every 2 seconds. No long rumble, no echo tail, no debris, no music, no voice. Duration 0.5–0.6 seconds.</div></div></label><label class="cand">
+ <input type="radio" name="canhao_agua" value="2_mina_suave.wav">
+ <div class="info"><div class="top"><b>2_mina_suave</b><span class="dur">1.29 s</span></div>
+ <audio controls preload="none" src="canhao_agua/2_mina_suave.wav"></audio>
+ <div class="desc" title="Video game underwater mine explosion, single deep soft muffled boom with a short low rumble, round, not harsh, clean">Video game underwater mine explosion, single deep soft muffled boom with a short low rumble, round, not harsh, clean</div></div></label><label class="cand">
+ <input type="radio" name="canhao_agua" value="3_cinematica.wav">
+ <div class="info"><div class="top"><b>3_cinematica</b><span class="dur">2.31 s</span></div>
+ <audio controls preload="none" src="canhao_agua/3_cinematica.wav"></audio>
+ <div class="desc" title="Powerful cinematic underwater explosion. Sudden sharp muffled impact with massive deep bass, followed by turbulent water, rising bubbles, subtle metallic cracking and a gradually fading underwater rumble. Immersive and dramatic, no music, no voices.">Powerful cinematic underwater explosion. Sudden sharp muffled impact with massive deep bass, followed by turbulent water, rising bubbles, subtle metallic cracking and a gradually fading underwater rumble. Immersive and dramatic, no music, no voices.</div></div></label><label class="cand">
+ <input type="radio" name="canhao_agua" value="4_erupcao_superficie.wav">
+ <div class="info"><div class="top"><b>4_erupcao_superficie</b><span class="dur">2.50 s</span></div>
+ <audio controls preload="none" src="canhao_agua/4_erupcao_superficie.wav"></audio>
+ <div class="desc" title="Underwater explosion heard from above the surface, deep muffled boom followed by a big water eruption and heavy splash falling back down, no music, no voice">Underwater explosion heard from above the surface, deep muffled boom followed by a big water eruption and heavy splash falling back down, no music, no voice</div></div></label></section></div><h2>Chefes</h2><div class="grid"><section class="card" id="jamanta_raio"><h3>jamanta_raio <small>jamanta: trovão · 4 novos</small></h3><label class="cand atual">
+ <input type="radio" name="jamanta_raio" value="0_atual.wav">
+ <div class="info"><div class="top"><b>atual (jogo)</b><span class="dur">2.38 s</span></div>
+ <audio controls preload="none" src="jamanta_raio/0_atual.wav"></audio>
+ <div class="desc" title="Huge lightning strike: sharp electric zap, massive thunder crack, crackling electricity, very loud and close">Huge lightning strike: sharp electric zap, massive thunder crack, crackling electricity, very loud and close</div></div></label><label class="cand">
+ <input type="radio" name="jamanta_raio" value="1_raio_de_cima.wav">
+ <div class="info"><div class="top"><b>1_raio_de_cima</b><span class="dur">3.85 s</span></div>
+ <audio controls preload="none" src="jamanta_raio/1_raio_de_cima.wav"></audio>
+ <div class="desc" title="Thunder strike from above, a lightning bolt slams down with a sharp crack followed by a booming rumble, short">Thunder strike from above, a lightning bolt slams down with a sharp crack followed by a booming rumble, short</div></div></label><label class="cand">
+ <input type="radio" name="jamanta_raio" value="2_estalo_curto.wav">
+ <div class="info"><div class="top"><b>2_estalo_curto</b><span class="dur">1.00 s</span></div>
+ <audio controls preload="none" src="jamanta_raio/2_estalo_curto.wav"></audio>
+ <div class="desc" title="sharp lightning strike with thunder crack, punchy">sharp lightning strike with thunder crack, punchy</div></div></label><label class="cand">
+ <input type="radio" name="jamanta_raio" value="3_trovao_game.wav">
+ <div class="info"><div class="top"><b>3_trovao_game</b><span class="dur">3.35 s</span></div>
+ <audio controls preload="none" src="jamanta_raio/3_trovao_game.wav"></audio>
+ <div class="desc" title="Loud thunder lightning strike crack with electric zap, short, video game">Loud thunder lightning strike crack with electric zap, short, video game</div></div></label><label class="cand">
+ <input type="radio" name="jamanta_raio" value="4_raio_perto.wav">
+ <div class="info"><div class="top"><b>4_raio_perto</b><span class="dur">4.50 s</span></div>
+ <audio controls preload="none" src="jamanta_raio/4_raio_perto.wav"></audio>
+ <div class="desc" title="Very close lightning strike, sharp thunder crack followed by deep rumble">Very close lightning strike, sharp thunder crack followed by deep rumble</div></div></label></section><section class="card" id="coruja_grito"><h3>coruja_grito <small>coruja: grito · 4 novos</small></h3><label class="cand atual">
+ <input type="radio" name="coruja_grito" value="0_atual.wav">
+ <div class="info"><div class="top"><b>atual (jogo)</b><span class="dur">1.80 s</span></div>
+ <audio controls preload="none" src="coruja_grito/0_atual.wav"></audio>
+ <div class="desc" title="A barn owl&#x27;s single raspy screech, one bird, close-miked, dry, isolated, silence before and after. No background, no reverb.">A barn owl&#x27;s single raspy screech, one bird, close-miked, dry, isolated, silence before and after. No background, no reverb.</div></div></label><label class="cand">
+ <input type="radio" name="coruja_grito" value="1_coruja_assombrada.wav">
+ <div class="info"><div class="top"><b>1_coruja_assombrada</b><span class="dur">1.59 s</span></div>
+ <audio controls preload="none" src="coruja_grito/1_coruja_assombrada.wav"></audio>
+ <div class="desc" title="A horrifying owl screech in a dark haunted forest at night: a sudden piercing, raspy, hissing barn-owl scream that bends unnaturally in pitch, slightly distorted and drawn out, followed by two deep echoing hoots that sound almost human and wrong, with a short rustle of heavy wings flapping away. Creepy, close and chilling, horror-film creature sound, but short and punchy enough for a game. No human voices, no music, no long reverb tail.">A horrifying owl screech in a dark haunted forest at night: a sudden piercing, raspy, hissing barn-owl scream that bends unnaturally in pitch, slightly distorted and drawn out, followed by two deep echoing hoots that sound almost human and wrong, with a short rustle of heavy wings flapping away. Creepy, close and chilling, horror-film creature sound, but short and punchy enough for a game. No human voices, no music, no long reverb tail.</div></div></label><label class="cand">
+ <input type="radio" name="coruja_grito" value="2_coruja_neve.wav">
+ <div class="info"><div class="top"><b>2_coruja_neve</b><span class="dur">4.00 s</span></div>
+ <audio controls preload="none" src="coruja_grito/2_coruja_neve.wav"></audio>
+ <div class="desc" title="Snowy owl loud piercing screech, angry, nest defense">Snowy owl loud piercing screech, angry, nest defense</div></div></label><label class="cand">
+ <input type="radio" name="coruja_grito" value="3_coruja_urso.wav">
+ <div class="info"><div class="top"><b>3_coruja_urso</b><span class="dur">4.04 s</span></div>
+ <audio controls preload="none" src="coruja_grito/3_coruja_urso.wav"></audio>
+ <div class="desc" title="A monstrous owlbear cry blending a great horned owl’s harsh screech with a grizzly bear’s deep roar. The owl screech cuts through the beginning and remains layered over the bear’s guttural chest-heavy bellow. One unified creature vocalization, not two separate animals. Aggressive, feral, powerful, organic, close-range.">A monstrous owlbear cry blending a great horned owl’s harsh screech with a grizzly bear’s deep roar. The owl screech cuts through the beginning and remains layered over the bear’s guttural chest-heavy bellow. One unified creature vocalization, not two separate animals. Aggressive, feral, powerful, organic, close-range.</div></div></label><label class="cand">
+ <input type="radio" name="coruja_grito" value="4_gaviao.wav">
+ <div class="info"><div class="top"><b>4_gaviao</b><span class="dur">3.00 s</span></div>
+ <audio controls preload="none" src="coruja_grito/4_gaviao.wav"></audio>
+ <div class="desc" title="A close-up red-tailed hawk screams as if reacting to someone suddenly approaching. An immediate, explosive, raspy “KREEE-AH!” with a sharp onset and a short downward pitch sweep. Half a second of silence, then a shorter, harsher warning screech. Fierce and startling, like a guard animal warning someone back. Realistic bird sound, dry and isolated. No owl hoots, no wing flaps, no wind, no music, no echo.">A close-up red-tailed hawk screams as if reacting to someone suddenly approaching. An immediate, explosive, raspy “KREEE-AH!” with a sharp onset and a short downward pitch sweep. Half a second of silence, then a shorter, harsher warning screech. Fierce and startling, like a guard animal warning someone back. Realistic bird sound, dry and isolated. No owl hoots, no wing flaps, no wind, no music, no echo.</div></div></label></section><section class="card" id="megalodon_rugido"><h3>megalodon_rugido <small>megalodon: rugido · 4 novos</small></h3><label class="cand atual">
+ <input type="radio" name="megalodon_rugido" value="0_atual.wav">
+ <div class="info"><div class="top"><b>atual (jogo)</b><span class="dur">4.40 s</span></div>
+ <audio controls preload="none" src="megalodon_rugido/0_atual.wav"></audio>
+ <div class="desc" title="huge undead zombie monster roar, deep growl, metallic distortion, epic boss">huge undead zombie monster roar, deep growl, metallic distortion, epic boss</div></div></label><label class="cand">
+ <input type="radio" name="megalodon_rugido" value="1_tubarao_pre_historico.wav">
+ <div class="info"><div class="top"><b>1_tubarao_pre_historico</b><span class="dur">3.09 s</span></div>
+ <audio controls preload="none" src="megalodon_rugido/1_tubarao_pre_historico.wav"></audio>
+ <div class="desc" title="Deep epic roar of a gigantic prehistoric shark sea monster rising from the ocean: a huge powerful bellowing growl with watery rumble, majestic and impressive like a legendary boss in a family-friendly adventure game. Not a horror scream, no human voices, no music.">Deep epic roar of a gigantic prehistoric shark sea monster rising from the ocean: a huge powerful bellowing growl with watery rumble, majestic and impressive like a legendary boss in a family-friendly adventure game. Not a horror scream, no human voices, no music.</div></div></label><label class="cand">
+ <input type="radio" name="megalodon_rugido" value="2_tubarao_rosnado.wav">
+ <div class="info"><div class="top"><b>2_tubarao_rosnado</b><span class="dur">2.55 s</span></div>
+ <audio controls preload="none" src="megalodon_rugido/2_tubarao_rosnado.wav"></audio>
+ <div class="desc" title="Huge aggressive monster shark growl, a deep guttural snarl that rises in anger then cuts off, thick wet throat rattle and bubbling saliva, heavy sub-bass rumble you feel in your chest, teeth grinding, hostile and threatening like a predator about to attack, very close microphone, loud and punchy, horror creature game sound effect, no music, no human voice. 3sec">Huge aggressive monster shark growl, a deep guttural snarl that rises in anger then cuts off, thick wet throat rattle and bubbling saliva, heavy sub-bass rumble you feel in your chest, teeth grinding, hostile and threatening like a predator about to attack, very close microphone, loud and punchy, horror creature game sound effect, no music, no human voice. 3sec</div></div></label><label class="cand">
+ <input type="radio" name="megalodon_rugido" value="3_monstro_massivo.wav">
+ <div class="info"><div class="top"><b>3_monstro_massivo</b><span class="dur">3.10 s</span></div>
+ <audio controls preload="none" src="megalodon_rugido/3_monstro_massivo.wav"></audio>
+ <div class="desc" title="Massive monster roar, deep and powerful, echoing through mountains. Low guttural growl rising into a terrifying high-pitched scream, mixed with rumbling bass, like a dragon or giant beast unleashing its power. Cinematic, scary, and primal.">Massive monster roar, deep and powerful, echoing through mountains. Low guttural growl rising into a terrifying high-pitched scream, mixed with rumbling bass, like a dragon or giant beast unleashing its power. Cinematic, scary, and primal.</div></div></label><label class="cand">
+ <input type="radio" name="megalodon_rugido" value="4_monstro_marinho.wav">
+ <div class="info"><div class="top"><b>4_monstro_marinho</b><span class="dur">2.02 s</span></div>
+ <audio controls preload="none" src="megalodon_rugido/4_monstro_marinho.wav"></audio>
+ <div class="desc" title="Terrifying giant armored sea monster ambush roar underwater, massive guttural sub-bass growl layered with sharp snapping split-mandible screech and water pressure shockwave, tight isolated sound effect, zero background music, crisp attack transient, clean decay tail">Terrifying giant armored sea monster ambush roar underwater, massive guttural sub-bass growl layered with sharp snapping split-mandible screech and water pressure shockwave, tight isolated sound effect, zero background music, crisp attack transient, clean decay tail</div></div></label></section></div>
+<div id="saida"><textarea id="txt" readonly placeholder="marque os sons acima..."></textarea>
+<div class="lado"><button id="copiar">copiar</button><button class="sec" id="limpar">limpar escolhas</button><div id="cont"></div></div></div>
+<script>
+const NOMES = ["tridente_swing", "tridente_hit", "tridente_raio", "tridente_equip", "tridente_arremesso", "tridente_volta", "espada_swing", "espada_hit", "espada_investida", "espada_equip", "arpao_tiro2", "arpao_carretel", "arpao_recarga_a", "arpao_recarga_b", "arpao_fisgou", "escopeta_tiro2", "escopeta_abre", "escopeta_cartucho", "escopeta_fecha", "gelo_congela", "gelo_quebra", "garrucha_tiro2", "garrucha_cao", "garrucha_vareta", "canhao_tiro2", "canhao_pavio", "canhao_recarga", "canhao_agua", "jamanta_raio", "coruja_grito", "megalodon_rugido"];
+const KEY = "htf_escolha_sons";
+const sel = JSON.parse(localStorage.getItem(KEY) || "{}");
+function atualiza() {
+  const linhas = NOMES.filter(n => sel[n]).map(n => n + " = " + sel[n]);
+  document.getElementById("txt").value = linhas.join("\n");
+  document.getElementById("cont").textContent = linhas.length + " de " + NOMES.length + " escolhidos";
+  NOMES.forEach(n => document.getElementById(n).classList.toggle("ok", !!sel[n]));
+  localStorage.setItem(KEY, JSON.stringify(sel));
+}
+document.querySelectorAll("input[type=radio]").forEach(r => {
+  if (sel[r.name] === r.value) r.checked = true;
+  r.addEventListener("change", () => { sel[r.name] = r.value; atualiza(); });
+});
+document.querySelectorAll("audio").forEach(a => a.addEventListener("play", () =>
+  document.querySelectorAll("audio").forEach(b => { if (b !== a) b.pause(); })));
+document.getElementById("copiar").onclick = async () => {
+  const t = document.getElementById("txt");
+  try { await navigator.clipboard.writeText(t.value); } catch (e) { t.select(); document.execCommand("copy"); }
+  const b = document.getElementById("copiar"); b.textContent = "copiado!"; setTimeout(() => b.textContent = "copiar", 1200);
+};
+document.getElementById("limpar").onclick = () => {
+  if (!confirm("Limpar todas as escolhas?")) return;
+  for (const k in sel) delete sel[k];
+  document.querySelectorAll("input[type=radio]").forEach(r => r.checked = false); atualiza();
+};
+atualiza();
+</script></body></html>

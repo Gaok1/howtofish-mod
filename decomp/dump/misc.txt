@@ -1,0 +1,742 @@
+SpawnablePrefabs: 107
+  0: Beer
+  1: Clownfish
+  2: Bluegill
+  3: Anglerfish
+  4: Albatross Head
+  5: Pistol
+  6: Yellow Boxfish
+  7: Angelfish
+  8: Boat
+  9: Giant Piranha
+  10: Lobster
+  11: CrabMeat
+  12: Alaska Pollock
+  13: BrassKnucklesPackedBackup
+  14: Knife
+  15: Oarfish
+  16: GroundBait
+  17: Albatross
+  18: Stonefish
+  19: Piranha
+  20: Cod
+  21: Pufferfish Fin
+  22: FootSnail
+  23: AlbatrossMeat
+  24: Crab Fishing Rod
+  25: Char
+  26: Seagull
+  27: Shotgun
+  28: Client
+  29: Sniper Rifle
+  30: Voxel Fish
+  31: GiantPiranhaSkeleton
+  32: Clam
+  33: Bow
+  34: PufferfishMeat
+  35: Blue Shark
+  36: Pufferfish
+  37: Disc
+  38: Sengarat
+  39: Manta
+  40: Smg
+  41: PlayerHolderBackup
+  42: Fishing Rod
+  43: Eel
+  44: Mahi-Mahi
+  45: Whale Fin
+  46: PiranhaMeat
+  47: Pike
+  48: Tigerfish
+  49: Tench
+  50: Goldfish
+  51: Sea Urchin
+  52: KoiFish
+  53: BingBong
+  54: Mutated Bowhead Whale
+  55: Needlefish
+  56: Mackerel
+  57: Snowball1
+  58: Brass Knuckles
+  59: Red Snapper
+  60: Map
+  61: DeadPlayer
+  62: Dynamite
+  63: Radio
+  64: BrownCrab
+  65: Salmon
+  66: Perch
+  67: Halibut
+  68: The Old Pike
+  69: Carp
+  70: PlayerHolder
+  71: Badball
+  72: MoneyInABottle
+  73: Seahorse
+  74: Snowball3
+  75: Goby
+  76: Spidercrab Shell
+  77: Squid
+  78: Superdwarf Fish
+  79: Shrimp
+  80: WhaleMeat
+  81: Catfish
+  82: Starfish
+  83: Bowhead Whale
+  84: RockCrab
+  85: Flying Fish
+  86: Dogfish
+  87: Bass
+  88: Server
+  89: Tuna
+  90: Leech
+  91: Dripper
+  92: Assault Rifle
+  93: Sponge
+  94: Blobfish
+  95: Spidercrab
+  96: KnifePackedBackup
+  97: Gar
+  98: Tripod Fish
+  99: Parrotfish
+  100: Amberjack
+  101: Bowlfish
+  102: Barrel
+  103: Triggerfish
+  104: Snowball2
+  105: Sunfish
+  106: Goblin Shark
+
+Player prefab PlayerHolderBackup
+  _startingSlots = 4
+  _startingItems = [1] null
+  _itemSlots = [9] 'LeftPocket'<InventorySlot> | 'RightPocket'<InventorySlot> | 'Backpack1'<InventorySlot> | 'Backpack2'<InventorySlot> | 'Backpack3'<InventorySlot> | 'ToolbeltPocket1'<InventorySlot> | 'ToolbeltPocket2'<InventorySlot> | 'ToolbeltPocket3'<InventorySlot> | 'Cheeks'<InventorySlot>
+  _baitSlot = 'BaitSlot'<BaitSlot>
+  _extraSlotCosts = [0] 
+  _player = 'PlayerHolderBackup'<Player>
+  _inventoryCamera = 'InventoryCamera'<Camera>
+  _wishboneUpgrades = [0] 
+  _items = {Collection={} NetworkManager=null NetworkBehaviour=null }
+  _syncedCurSlot = sync:-1
+  _curBait = sync:0
+  _extraSlots = sync:0
+  _syncedWishboneIndex = sync:0
+  _ownedBaits = {Collection=[0]  NetworkManager=null NetworkBehaviour=null }
+
+Sons (ClipsInPath):
+  FireLoop  8,10s 44100Hz ch2
+  SizzlingLoop  12,54s 44100Hz ch2
+  Death  0,62s 48000Hz ch2
+  Drink  0,88s 24000Hz ch2
+  Eating  17,83s 44100Hz ch2
+  PunchSwoosh  0,28s 48000Hz ch2
+  Swallow  0,63s 44100Hz ch1
+  CrabSnip  0,24s 48000Hz ch1
+  CrabStep1  0,15s 48000Hz ch1
+  CrabStep2  0,12s 48000Hz ch1
+  CrabStep3  0,15s 48000Hz ch1
+  QuestFinished  2,08s 48000Hz ch2
+  QuestReceived  0,85s 48000Hz ch2
+  Win  1,36s 48000Hz ch1
+  DropInWater  0,24s 48000Hz ch2
+  WinRound  1,36s 48000Hz ch1
+  Error  0,20s 48000Hz ch2
+  FishPunchHit  0,37s 48000Hz ch2
+  ArrowLand  0,96s 48000Hz ch2
+  BaitInWater  0,25s 48000Hz ch2
+  BallRoll  3,12s 48000Hz ch1
+  BowCharge  1,00s 44100Hz ch1
+  BowShoot1  0,21s 48000Hz ch1
+  BulletHit  0,20s 48000Hz ch2
+  Confetti  0,35s 44100Hz ch2
+  Explosion  5,78s 44100Hz ch2
+  Ignite  1,14s 48000Hz ch2
+  DeadPlayerImpactHard  0,98s 44100Hz ch2
+  DeadPlayerImpactMedium  1,16s 44100Hz ch2
+  DeadPlayerImpactSoft  0,69s 44100Hz ch2
+  RadarPing  1,01s 48000Hz ch2
+  Poof  0,45s 44100Hz ch2
+  BossFight1  170,67s 44100Hz ch2
+  BossFightIntro  16,24s 44100Hz ch2
+  BossFightMini  164,57s 44100Hz ch2
+  BossFightMini_Intro6s  13,27s 44100Hz ch2
+  BossFightMini_Outro  8,81s 44100Hz ch2
+  BossFightOutro  8,81s 44100Hz ch2
+  CasinoHouse1  292,36s 44100Hz ch2
+  ExperimentExtra  161,87s 44100Hz ch2
+  MainMenu  359,52s 44100Hz ch2
+  Outro  41,50s 44100Hz ch2
+  Radio1  434,08s 44100Hz ch2
+  RadioNoise_loop  6,01s 48000Hz ch2
+  RapbeatExtra  166,31s 44100Hz ch2
+  BoatFire  66,67s 48000Hz ch2
+  BoatFireOffset  66,67s 48000Hz ch2
+  IslandAmbient_Loop  40,00s 48000Hz ch2
+  IslandAmbient_Loop_MonoOld  275,63s 48000Hz ch2
+  IslandAmbient_Loop_old2  45,42s 48000Hz ch2
+  IslandAmbient_Loop_StereoOld  275,63s 48000Hz ch2
+  LavaAmbient_LOOP  40,28s 48000Hz ch2
+  LavaPoof_V1  2,01s 48000Hz ch2
+  LavaPoof_V2  4,95s 48000Hz ch2
+  LavaPoof_V3  4,72s 48000Hz ch2
+  LavaPoof_V4  2,85s 48000Hz ch2
+  LavaPoof_V5  4,03s 48000Hz ch2
+  LavaPoof_V6  2,43s 48000Hz ch2
+  LavaPoof_V7  3,02s 48000Hz ch2
+  SeaAmbient_Loop_Mono  38,76s 48000Hz ch2
+  SeaAmbient_Loop_Stereo  38,76s 48000Hz ch2
+  BoatMotorBigInWater_01  3,36s 48000Hz ch1
+  BoatMotorBigOutOfWater_01  3,36s 48000Hz ch1
+  BoatMotorsBigInWater_01  3,36s 48000Hz ch1
+  BoatMotorsBigInWater_02  3,36s 48000Hz ch1
+  BoatMotorsBigOutOfWater_01  3,36s 48000Hz ch1
+  BoatMotorsBigOutOfWater_02  3,36s 48000Hz ch1
+  BONUS_BoatMotorBigStart_01  1,86s 48000Hz ch1
+  BONUS_BoatMotorBigStop_01  1,00s 48000Hz ch1
+  BONUS_BoatMotorsBigIdle_01  3,36s 48000Hz ch1
+  BONUS_BoatMotorsBigIdle_02  3,36s 48000Hz ch1
+  BoatIdle_NoWaves_Loop  38,76s 48000Hz ch2
+  BoatIdle_WithWaves_Loop  38,76s 48000Hz ch2
+  BoatLandCollisionMedium_V1  1,08s 48000Hz ch2
+  BoatLandCollisionMedium_V2  1,08s 48000Hz ch2
+  BoatLandCollisionMedium_V3  1,08s 48000Hz ch2
+  BoatLandCollisionSoft_V1  1,35s 48000Hz ch2
+  BoatLandCollisionSoft_V2  1,35s 48000Hz ch2
+  BoatLandCollisionSoft_V3  1,35s 48000Hz ch2
+  BoatMotorSmallOutOfWater_01  5,38s 48000Hz ch1
+  BONUS_MotorboatFast_Loop_Mono_01  5,38s 48000Hz ch1
+  BONUS_MotorboatIdle_Loop_Mono_01  3,36s 48000Hz ch1
+  BONUS_MotorboatStart_Mono_01  1,62s 48000Hz ch1
+  BONUS_MotorboatStop_Mono_01  1,62s 48000Hz ch1
+  AlbatrossPoop_01  0,42s 48000Hz ch2
+  AlbatrossPoop_02  0,42s 48000Hz ch2
+  AlbatrossPoop_03  0,42s 48000Hz ch2
+  AlbatrossScreamDive_01  3,96s 48000Hz ch2
+  AlbatrossScreamDive_02  3,33s 48000Hz ch2
+  AlbatrossScreamIdle_01  3,80s 48000Hz ch2
+  AlbatrossScreamIdle_02  3,75s 48000Hz ch2
+  AlbatrossScreamTakeDamage  2,92s 48000Hz ch2
+  PoopHit_01  0,42s 48000Hz ch2
+  PoopHit_02  0,42s 48000Hz ch2
+  PoopHit_03  0,47s 48000Hz ch2
+  CrabWalking_LOOP_V1  4,95s 48000Hz ch2
+  CrabWalking_LOOP_V2  4,62s 48000Hz ch2
+  FishBite_V1  1,28s 48000Hz ch2
+  FishBite_V2  1,28s 48000Hz ch2
+  FishBite_V3  1,01s 48000Hz ch2
+  LavaEruption_01  7,44s 48000Hz ch1
+  LavaHit_01  1,52s 48000Hz ch1
+  LavaHit_02  1,51s 48000Hz ch1
+  LavaHit_03  1,52s 48000Hz ch1
+  LavaWhaleDeathCry_01  9,28s 48000Hz ch1
+  LavaWhaleDeathCry_02  9,28s 48000Hz ch1
+  LavaWhaleDeathCry_03  8,35s 48000Hz ch1
+  LavaWhaleDeathExplosion  8,21s 48000Hz ch1
+  LavaWhaleLanding_01  9,26s 48000Hz ch1
+  LavaWhaleLanding_02  8,12s 48000Hz ch1
+  LavaWhaleLanding_03  7,33s 48000Hz ch1
+  LavaWhaleNoise_01  8,70s 48000Hz ch1
+  LavaWhaleNoise_02  9,99s 48000Hz ch1
+  LavaWhaleNoise_03  7,46s 48000Hz ch1
+  LavaWhaleNoise_04  5,65s 48000Hz ch1
+  MantaRayAttack_01  2,09s 48000Hz ch2
+  MantaRayAttack_02  2,39s 48000Hz ch2
+  MantaRayAttack_03  2,31s 48000Hz ch2
+  MantaRayAttack_04  2,08s 48000Hz ch2
+  MantaRayHurt_01  1,85s 48000Hz ch2
+  MantaRayHurt_02  1,85s 48000Hz ch2
+  MantaRayIdle_01  6,78s 48000Hz ch2
+  MantaRayIdle_02  5,55s 48000Hz ch2
+  MantaRayIdle_03  5,81s 48000Hz ch2
+  MantaRayIdle_04  3,70s 48000Hz ch2
+  MantaRayWaterLoop  39,44s 48000Hz ch2
+  PiranhaVomit_V1  1,93s 48000Hz ch2
+  PiranhaVomit_V2  1,85s 48000Hz ch2
+  PiranhaVomit_V3  2,10s 48000Hz ch2
+  PufferfishRoll  4,63s 48000Hz ch2
+  PufferfishRoll_LOOP_NOBUBBLES  13,20s 48000Hz ch2
+  PufferfishRoll_LOOP_WITHBUBBLES  13,20s 48000Hz ch2
+  SpiderCrabSnip_V1  0,76s 48000Hz ch2
+  SpiderCrabSnip_V2  0,76s 48000Hz ch2
+  SpiderCrabSnip_V3  0,76s 48000Hz ch2
+  SpidercrabWalk_V1  0,38s 48000Hz ch2
+  SpidercrabWalk_V2  0,38s 48000Hz ch2
+  SpidercrabWalk_V3  0,38s 48000Hz ch2
+  SpidercrabWalk_V4  0,38s 48000Hz ch2
+  SpidercrabWalk_V5  0,38s 48000Hz ch2
+  SpidercrabWalk_V6  0,38s 48000Hz ch2
+  SpidercrabWalk_V7  0,38s 48000Hz ch2
+  SpidercrabWalk_V8  0,38s 48000Hz ch2
+  BONUS_WhaleInLava_01  9,00s 48000Hz ch1
+  WhaleBurp_01  2,33s 48000Hz ch1
+  WhaleBurp_02  2,40s 48000Hz ch1
+  WhaleBurp_03  2,19s 48000Hz ch1
+  WhaleLanding_01  3,92s 48000Hz ch1
+  WhaleLanding_02  3,98s 48000Hz ch1
+  WhaleLanding_03  3,58s 48000Hz ch1
+  WhaleNoise_01  8,70s 48000Hz ch1
+  WhaleNoise_02  5,16s 48000Hz ch1
+  WhaleNoise_03  4,88s 48000Hz ch1
+  WhaleNoise_04  4,32s 48000Hz ch1
+  WhaleNoise_05  9,43s 48000Hz ch1
+  WhaleNoise_06  4,01s 48000Hz ch1
+  Buy_01  1,41s 48000Hz ch2
+  Buy_02  1,46s 48000Hz ch2
+  Buy_03  1,56s 48000Hz ch2
+  Sell_01  0,94s 48000Hz ch2
+  Sell_02  0,83s 48000Hz ch2
+  Sell_03  0,68s 48000Hz ch2
+  FishSplatHard  0,61s 48000Hz ch2
+  FishSplatMedium  0,54s 48000Hz ch2
+  FishSplatSoft  0,54s 48000Hz ch2
+  Seagull_V1  0,38s 48000Hz ch2
+  Seagull_V10  1,01s 48000Hz ch2
+  Seagull_V11  0,88s 48000Hz ch2
+  Seagull_V2  0,18s 48000Hz ch2
+  Seagull_V3  0,20s 48000Hz ch2
+  Seagull_V4  0,20s 48000Hz ch2
+  Seagull_V5  0,28s 48000Hz ch2
+  Seagull_V6  0,17s 48000Hz ch2
+  Seagull_V7  0,22s 48000Hz ch2
+  Seagull_V8  0,24s 48000Hz ch2
+  Seagull_V9  0,23s 48000Hz ch2
+  BaitHitWater_V1  0,87s 48000Hz ch2
+  BaitHitWater_V2  0,87s 48000Hz ch2
+  BaitHitWater_V3  0,87s 48000Hz ch2
+  BaitLeaveWater_noitem_V1  1,14s 48000Hz ch2
+  BaitLeaveWater_noitem_V2  1,14s 48000Hz ch2
+  BaitLeaveWater_noitem_V3  1,14s 48000Hz ch2
+  BaitLeaveWater_noitem_V4  0,87s 48000Hz ch2
+  BaitLeaveWater_V1  1,14s 48000Hz ch2
+  BaitLeaveWater_V2  1,14s 48000Hz ch2
+  BaitLeaveWater_V3  2,36s 48000Hz ch2
+  CrabFishingRodReelIn  6,35s 48000Hz ch2
+  CrabFishingRodReelOut  2,08s 48000Hz ch2
+  FishCaught_LineDrag  1,01s 48000Hz ch2
+  FishCaught_ReelFast_Loop  6,35s 48000Hz ch2
+  FishCaught_ReelSlow_Loop  7,27s 48000Hz ch2
+  FishCaught_Splash  1,14s 48000Hz ch2
+  FishingrodBailClose_V1  0,54s 48000Hz ch2
+  FishingrodBailClose_V2  0,54s 48000Hz ch2
+  FishingRodBaitSnap_WithOutTension  1,25s 48000Hz ch2
+  FishingRodBaitSnap_WithTension  1,43s 48000Hz ch2
+  FishingrodCast_V1  0,74s 48000Hz ch2
+  FishingrodCast_V2  0,74s 48000Hz ch2
+  FishingrodLineOut_V1  2,08s 48000Hz ch2
+  FishingrodLineOut_V2  3,84s 48000Hz ch2
+  FishingrodPullBack_V1  0,61s 48000Hz ch2
+  FishingrodPullBack_V2  0,61s 48000Hz ch2
+  ShinyCreatureCaught_01  4,06s 48000Hz ch2
+  ShinyCreatureCaught_02  4,06s 48000Hz ch2
+  ShinyCreatureCaught_03  4,06s 48000Hz ch2
+  IntroCrash  3,85s 48000Hz ch2
+  DropItem  0,54s 48000Hz ch2
+  EquipItem  0,54s 48000Hz ch2
+  BadbollItemImpact_Hard  0,42s 48000Hz ch2
+  BadbollItemImpact_Medium  0,42s 48000Hz ch2
+  BadbollItemImpact_Soft  0,42s 48000Hz ch2
+  BadbollItemImpact_SuperSoft  0,42s 48000Hz ch2
+  GunItemImpact_V1  1,09s 48000Hz ch2
+  GunItemImpact_V2  1,09s 48000Hz ch2
+  GunItemImpact_V3  1,09s 48000Hz ch2
+  ItemImpactHeavy_V1  0,67s 48000Hz ch2
+  ItemImpactHeavy_V2  0,67s 48000Hz ch2
+  ItemImpactHeavy_V3  0,67s 48000Hz ch2
+  ItemImpactLight_V1  0,67s 48000Hz ch2
+  ItemImpactLight_V2  0,67s 48000Hz ch2
+  ItemImpactLight_V3  0,67s 48000Hz ch2
+  MetallicItemImpact_V1  0,67s 48000Hz ch2
+  MetallicItemImpact_V2  0,67s 48000Hz ch2
+  MetallicItemImpact_V3  0,67s 48000Hz ch2
+  RodImpact_Hard  0,68s 48000Hz ch2
+  RodImpact_Medium  0,57s 48000Hz ch2
+  RodImpact_Soft  0,57s 48000Hz ch2
+  WoodItemImpact_V1  0,67s 48000Hz ch2
+  WoodItemImpact_V2  0,67s 48000Hz ch2
+  WoodItemImpact_V3  0,67s 48000Hz ch2
+  ItemHitWaterHeavy_V1  1,82s 48000Hz ch2
+  ItemHitWaterHeavy_V2  1,82s 48000Hz ch2
+  ItemHitWaterHeavy_V3  1,95s 48000Hz ch2
+  ItemHitWaterLight_V1  0,54s 48000Hz ch2
+  ItemHitWaterLight_V2  0,54s 48000Hz ch2
+  ItemHitWaterLight_V3  0,54s 48000Hz ch2
+  ItemHitWaterMedium_V1  1,21s 48000Hz ch2
+  ItemHitWaterMedium_V2  1,21s 48000Hz ch2
+  ItemHitWaterMedium_V3  0,98s 48000Hz ch2
+  MapZoom_LOOP_VERSION1  2,01s 48000Hz ch2
+  MapZoom_LOOP_VERSION2  2,01s 48000Hz ch2
+  MapZoomIn  0,67s 48000Hz ch2
+  MapZoomOut  0,67s 48000Hz ch2
+  PickUp  0,62s 48000Hz ch2
+  PickUp_V1  0,54s 48000Hz ch2
+  PickUp_V2  0,54s 48000Hz ch2
+  PickUp_V3  0,54s 48000Hz ch2
+  PickupGrab  0,50s 48000Hz ch2
+  PickupWhoosh  0,50s 48000Hz ch2
+  UnequipItem  0,54s 48000Hz ch2
+  NPCTalking_Female1_LOOP  15,92s 48000Hz ch2
+  NPCTalking_Female2_LOOP  20,67s 48000Hz ch2
+  NPCTalking_Man1_LOOP  16,67s 48000Hz ch2
+  NPCTalking_Man2_LOOP  22,00s 48000Hz ch2
+  NPCTalking_OldMan_LOOP  16,00s 48000Hz ch2
+  TakeDamage_01  0,63s 48000Hz ch2
+  TakeDamage_02  0,63s 48000Hz ch2
+  TakeDamage_03  0,63s 48000Hz ch2
+  TakeDamage_04  0,63s 48000Hz ch2
+  TakeDamage_05  0,63s 48000Hz ch2
+  BeerDrink  0,74s 48000Hz ch2
+  Eat_V1  1,09s 48000Hz ch2
+  Eat_V2  1,17s 48000Hz ch2
+  Eat_V3  1,17s 48000Hz ch2
+  Slap_01  0,65s 48000Hz ch2
+  Slap_02  0,65s 48000Hz ch2
+  Slap_03  0,65s 48000Hz ch2
+  Footstep_Grass_V1  0,60s 48000Hz ch2
+  Footstep_Grass_V2  0,60s 48000Hz ch2
+  Footstep_Grass_V3  0,60s 48000Hz ch2
+  Footstep_Grass_V4  0,60s 48000Hz ch2
+  Footstep_Grass_V5  0,60s 48000Hz ch2
+  Footstep_HardSurface_V1  0,60s 48000Hz ch2
+  Footstep_HardSurface_V2  0,60s 48000Hz ch2
+  Footstep_HardSurface_V3  0,60s 48000Hz ch2
+  Footstep_HardSurface_V4  0,60s 48000Hz ch2
+  Footstep_HardSurface_V5  0,60s 48000Hz ch2
+  Footstep_Inside_V1  0,60s 48000Hz ch2
+  Footstep_Inside_V2  0,60s 48000Hz ch2
+  Footstep_Inside_V3  0,60s 48000Hz ch2
+  Footstep_Inside_V4  0,60s 48000Hz ch2
+  Footstep_Inside_V5  0,60s 48000Hz ch2
+  Footstep_Metal_V1  0,60s 48000Hz ch2
+  Footstep_Metal_V2  0,60s 48000Hz ch2
+  Footstep_Metal_V3  0,60s 48000Hz ch2
+  Footstep_Metal_V4  0,60s 48000Hz ch2
+  Footstep_Metal_V5  0,60s 48000Hz ch2
+  Footstep_Sand_V1  0,60s 48000Hz ch2
+  Footstep_Sand_V2  0,60s 48000Hz ch2
+  Footstep_Sand_V3  0,60s 48000Hz ch2
+  Footstep_Sand_V4  0,60s 48000Hz ch2
+  Footstep_Sand_V5  0,60s 48000Hz ch2
+  Footstep_Water_V1  0,60s 48000Hz ch2
+  Footstep_Water_V2  0,60s 48000Hz ch2
+  Footstep_Water_V3  0,60s 48000Hz ch2
+  Footstep_Water_V4  0,60s 48000Hz ch2
+  Footstep_Water_V5  0,60s 48000Hz ch2
+  Footstep_Wood_V1  0,60s 48000Hz ch2
+  Footstep_Wood_V2  0,60s 48000Hz ch2
+  Footstep_Wood_V3  0,60s 48000Hz ch2
+  Footstep_Wood_V4  0,60s 48000Hz ch2
+  Footstep_Wood_V5  0,60s 48000Hz ch2
+  UnderwaterLoop  8,97s 48000Hz ch2
+  UnderwaterOnEnter_01  4,93s 48000Hz ch2
+  UnderwaterOnEnter_02  4,93s 48000Hz ch2
+  UnderwaterOnExit_01  4,39s 48000Hz ch2
+  UnderwaterOnExit_02  4,39s 48000Hz ch2
+  CasinoRoll  6,25s 48000Hz ch2
+  CasinoSpinLayer_Loop  6,99s 48000Hz ch2
+  CasinoStart_01  2,00s 48000Hz ch2
+  CasinoStart_02  2,00s 48000Hz ch2
+  CasinoStart_03  2,00s 48000Hz ch2
+  CasinoWin_01  3,50s 48000Hz ch2
+  CasinoWin_02  3,50s 48000Hz ch2
+  CasinoWinEpic  2,00s 48000Hz ch2
+  CasinoWinGrey  2,00s 48000Hz ch2
+  Back  0,71s 48000Hz ch2
+  Click  0,71s 48000Hz ch2
+  Hover  0,71s 48000Hz ch2
+  Select  0,71s 48000Hz ch2
+  AdsIn  0,52s 48000Hz ch2
+  AdsOut  0,50s 48000Hz ch2
+  ExplosionUnderwater_V1  6,06s 48000Hz ch2
+  ExplosionUnderwater_V2  6,06s 48000Hz ch2
+  ExplosionUnderwater_V3  6,06s 48000Hz ch2
+  AssaultrifleFireInside_01  1,33s 48000Hz ch2
+  AssaultrifleFireInside_02  1,33s 48000Hz ch2
+  AssaultrifleFireInside_03  1,33s 48000Hz ch2
+  AssaultrifleFireInside_04  1,33s 48000Hz ch2
+  AssaultrifleFireOutside_01  5,00s 48000Hz ch2
+  AssaultrifleFireOutside_02  5,00s 48000Hz ch2
+  AssaultrifleFireOutside_03  5,00s 48000Hz ch2
+  AssaultrifleFireOutside_04  5,00s 48000Hz ch2
+  AssaultrifleFireSupressed_01  1,33s 48000Hz ch2
+  AssaultrifleFireSupressed_02  1,33s 48000Hz ch2
+  AssaultrifleFireSupressed_03  1,33s 48000Hz ch2
+  AssaultrifleFireSupressed_04  1,33s 48000Hz ch2
+  AssaultrifleMagInsert_01  0,47s 48000Hz ch2
+  AssaultrifleMagInsert_02  0,47s 48000Hz ch2
+  AssaultrifleMagOut_01  0,46s 48000Hz ch2
+  AssaultrifleMagOut_02  0,46s 48000Hz ch2
+  AssaultriflePullLever_01  0,71s 48000Hz ch2
+  AssaultriflePullLever_02  0,71s 48000Hz ch2
+  ArrowHitGrass_01  0,69s 48000Hz ch2
+  ArrowHitGrass_02  0,69s 48000Hz ch2
+  ArrowHitGrass_03  0,69s 48000Hz ch2
+  ArrowHitGrass_04  0,69s 48000Hz ch2
+  ArrowHitGrass_05  0,69s 48000Hz ch2
+  ArrowHitSand_01  0,69s 48000Hz ch2
+  ArrowHitSand_02  0,69s 48000Hz ch2
+  ArrowHitSand_03  0,69s 48000Hz ch2
+  ArrowHitSand_04  0,69s 48000Hz ch2
+  ArrowHitSand_05  0,69s 48000Hz ch2
+  ArrowHitStone_01  0,69s 48000Hz ch2
+  ArrowHitStone_02  0,69s 48000Hz ch2
+  ArrowHitStone_03  0,69s 48000Hz ch2
+  ArrowHitStone_04  0,69s 48000Hz ch2
+  ArrowHitStone_05  0,69s 48000Hz ch2
+  ArrowHitWater_01  0,77s 48000Hz ch2
+  ArrowHitWater_02  0,77s 48000Hz ch2
+  ArrowHitWater_03  0,77s 48000Hz ch2
+  ArrowHitWater_04  0,77s 48000Hz ch2
+  ArrowHitWood_01  0,69s 48000Hz ch2
+  ArrowHitWood_02  0,69s 48000Hz ch2
+  ArrowHitWood_03  0,69s 48000Hz ch2
+  ArrowHitWood_04  0,69s 48000Hz ch2
+  ArrowHitWood_05  0,69s 48000Hz ch2
+  ArrowOnBow_01  0,62s 48000Hz ch2
+  ArrowOnBow_02  0,62s 48000Hz ch2
+  ArrowOnBow_03  0,62s 48000Hz ch2
+  ArrowOnBow_04  0,62s 48000Hz ch2
+  BowDrawbackLong_01  1,00s 48000Hz ch2
+  BowDrawbackLong_02  1,00s 48000Hz ch2
+  BowDrawbackLong_03  1,00s 48000Hz ch2
+  BowDrawbackLong_04  1,00s 48000Hz ch2
+  BowDrawbackLong_05  1,00s 48000Hz ch2
+  BowDrawbackMid_01  0,77s 48000Hz ch2
+  BowDrawbackMid_02  0,77s 48000Hz ch2
+  BowDrawbackMid_03  0,77s 48000Hz ch2
+  BowDrawbackMid_04  0,77s 48000Hz ch2
+  BowDrawbackMid_05  0,77s 48000Hz ch2
+  BowDrawbackShort_01  0,62s 48000Hz ch2
+  BowDrawbackShort_02  0,62s 48000Hz ch2
+  BowDrawbackShort_03  0,62s 48000Hz ch2
+  BowDrawbackShort_04  0,62s 48000Hz ch2
+  BowDrawbackShort_05  0,62s 48000Hz ch2
+  BowInspectFullAnimation  5,55s 48000Hz ch2
+  BowInspectLineSway  1,64s 48000Hz ch2
+  BowInspectMoveBow_First  1,08s 48000Hz ch2
+  BowInspectMoveBow_Second  1,08s 48000Hz ch2
+  BowInspectMoveBow_Third  1,08s 48000Hz ch2
+  BowInspectSnap  1,64s 48000Hz ch2
+  BowShoot_01  0,62s 48000Hz ch2
+  BowShoot_02  0,62s 48000Hz ch2
+  BowShoot_03  0,62s 48000Hz ch2
+  BowShoot_04  0,62s 48000Hz ch2
+  BowShootMedium_01  0,62s 48000Hz ch2
+  BowShootMedium_02  0,62s 48000Hz ch2
+  BowShootMedium_03  0,62s 48000Hz ch2
+  BowShootMedium_04  0,62s 48000Hz ch2
+  BowShootSilenced_01  0,62s 48000Hz ch2
+  BowShootSilenced_02  0,62s 48000Hz ch2
+  BowShootSilenced_03  0,62s 48000Hz ch2
+  BowShootSilenced_04  0,62s 48000Hz ch2
+  BowShootSilencedMedium_01  0,62s 48000Hz ch2
+  BowShootSilencedMedium_02  0,62s 48000Hz ch2
+  BowShootSilencedMedium_03  0,62s 48000Hz ch2
+  BowShootSilencedMedium_04  0,62s 48000Hz ch2
+  BowShootSilencedSoft_01  0,62s 48000Hz ch2
+  BowShootSilencedSoft_02  0,62s 48000Hz ch2
+  BowShootSilencedSoft_03  0,62s 48000Hz ch2
+  BowShootSilencedSoft_04  0,62s 48000Hz ch2
+  BowShootSoft_01  0,62s 48000Hz ch2
+  BowShootSoft_02  0,62s 48000Hz ch2
+  BowShootSoft_03  0,62s 48000Hz ch2
+  BowShootSoft_04  0,62s 48000Hz ch2
+  PistolBulletDrop_V1  0,19s 48000Hz ch2
+  PistolBulletDrop_V2  0,12s 48000Hz ch2
+  PistolBulletDrop_V3  0,13s 48000Hz ch2
+  PistolBulletDrop_V4  0,41s 48000Hz ch2
+  PistolFireInside_V1  2,11s 48000Hz ch2
+  PistolFireInside_V2  2,11s 48000Hz ch2
+  PistolFireInside_V3  2,11s 48000Hz ch2
+  PistolFireInside_V4  2,11s 48000Hz ch2
+  PistolFireOutside_V1  5,09s 48000Hz ch2
+  PistolFireOutside_V2  5,09s 48000Hz ch2
+  PistolFireOutside_V3  5,09s 48000Hz ch2
+  PistolFireOutside_V4  5,09s 48000Hz ch2
+  PistolFireSupressedInside_V1  2,50s 48000Hz ch2
+  PistolFireSupressedInside_V2  3,00s 48000Hz ch2
+  PistolFireSupressedInside_V3  2,56s 48000Hz ch2
+  PistolFireSupressedInside_V4  3,00s 48000Hz ch2
+  PistolFireSupressedOutside_V1  2,50s 48000Hz ch2
+  PistolFireSupressedOutside_V2  3,00s 48000Hz ch2
+  PistolFireSupressedOutside_V3  2,56s 48000Hz ch2
+  PistolFireSupressedOutside_V4  3,00s 48000Hz ch2
+  PistolReload_EjectMagazine_V1  0,79s 48000Hz ch2
+  PistolReload_EjectMagazine_V2  0,79s 48000Hz ch2
+  PistolReload_FULL_V1  2,11s 48000Hz ch2
+  PistolReload_FULL_V2  2,11s 48000Hz ch2
+  PistolReload_InsertMagazine_V1  0,79s 48000Hz ch2
+  PistolReload_InsertMagazine_V2  0,79s 48000Hz ch2
+  PistolReload_Slide_Full  0,70s 48000Hz ch2
+  PistolReload_SlideBack  0,70s 48000Hz ch2
+  PistolReload_SlideForward  0,70s 48000Hz ch2
+  ShellPlopTemp  0,45s 48000Hz ch2
+  ShotgunFireInside_01  3,50s 48000Hz ch2
+  ShotgunFireInside_02  3,50s 48000Hz ch2
+  ShotgunFireInside_03  3,50s 48000Hz ch2
+  ShotgunFireInside_04  3,50s 48000Hz ch2
+  ShotgunFireOutside_01  3,50s 48000Hz ch2
+  ShotgunFireOutside_02  3,50s 48000Hz ch2
+  ShotgunFireOutside_03  3,50s 48000Hz ch2
+  ShotgunFireOutside_04  3,50s 48000Hz ch2
+  ShotgunFireSupressed_01  3,50s 48000Hz ch2
+  ShotgunFireSupressed_02  3,50s 48000Hz ch2
+  ShotgunFireSupressed_03  3,50s 48000Hz ch2
+  ShotgunFireSupressed_04  3,50s 48000Hz ch2
+  ShotgunCloseBarrel_01  0,59s 48000Hz ch2
+  ShotgunCloseBarrel_02  0,79s 48000Hz ch2
+  ShotgunLeverButton  0,50s 48000Hz ch2
+  ShotgunShellsEject_01  0,50s 48000Hz ch2
+  ShotgunShellsEject_02  0,50s 48000Hz ch2
+  ShotgunShellsInsert_01  0,50s 48000Hz ch2
+  ShotgunShellsInsert_02  0,50s 48000Hz ch2
+  SMGFireInside_V1  1,94s 48000Hz ch2
+  SMGFireInside_V2  1,94s 48000Hz ch2
+  SMGFireInside_V3  1,94s 48000Hz ch2
+  SMGFireInside_V4  1,94s 48000Hz ch2
+  SMGFireOutside_V1  1,94s 48000Hz ch2
+  SMGFireOutside_V2  1,94s 48000Hz ch2
+  SMGFireOutside_V3  1,94s 48000Hz ch2
+  SMGFireOutside_V4  1,94s 48000Hz ch2
+  SMGFireSupressedInside_V1  1,01s 48000Hz ch2
+  SMGFireSupressedInside_V2  1,01s 48000Hz ch2
+  SMGFireSupressedInside_V3  1,01s 48000Hz ch2
+  SMGFireSupressedInside_V4  1,01s 48000Hz ch2
+  SMGFireSupressedOutside_V1  1,01s 48000Hz ch2
+  SMGFireSupressedOutside_V2  1,01s 48000Hz ch2
+  SMGFireSupressedOutside_V3  1,01s 48000Hz ch2
+  SMGFireSupressedOutside_V4  1,01s 48000Hz ch2
+  SMGReload_Bolt_V1  0,69s 48000Hz ch2
+  SMGReload_Bolt_V2  0,69s 48000Hz ch2
+  SMGReload_EjectMagazine_V1  0,50s 48000Hz ch2
+  SMGReload_EjectMagazine_V2  0,50s 48000Hz ch2
+  SMGReload_InsertMagazine_V1  0,50s 48000Hz ch2
+  SMGReload_InsertMagazine_V2  0,50s 48000Hz ch2
+  SniperrifleBoltAction_CloseBolt_V1  0,70s 48000Hz ch2
+  SniperrifleBoltAction_CloseBolt_V2  0,70s 48000Hz ch2
+  SniperrifleBoltAction_OpenBolt_V1  0,79s 48000Hz ch2
+  SniperrifleBoltAction_OpenBolt_V2  0,79s 48000Hz ch2
+  SniperrifleBoltAction_PistonTurn_V1  0,70s 48000Hz ch2
+  SniperrifleBulletCasing  0,29s 48000Hz ch2
+  SniperrifleBulletDrop_V1  1,08s 48000Hz ch2
+  SniperrifleBulletDrop_V2  1,08s 48000Hz ch2
+  SniperrifleBulletDrop_V3  1,08s 48000Hz ch2
+  SniperrifleBulletDrop_V4  1,08s 48000Hz ch2
+  SniperrifleEjectMagazine  0,70s 48000Hz ch2
+  SniperrifleFireInside_V1  3,08s 48000Hz ch2
+  SniperrifleFireInside_V2  3,08s 48000Hz ch2
+  SniperrifleFireInside_V3  3,08s 48000Hz ch2
+  SniperrifleFireInside_V4  3,08s 48000Hz ch2
+  SniperrifleFireOutside_V1  4,58s 48000Hz ch2
+  SniperrifleFireOutside_V2  5,94s 48000Hz ch2
+  SniperrifleFireOutside_V3  5,73s 48000Hz ch2
+  SniperrifleFireOutside_V4  6,01s 48000Hz ch2
+  SniperRifleFireSupressed_V1  2,96s 48000Hz ch2
+  SniperRifleFireSupressed_V2  3,04s 48000Hz ch2
+  SniperRifleFireSupressed_V3  3,02s 48000Hz ch2
+  SniperRifleFireSupressed_V4  3,02s 48000Hz ch2
+  SniperrifleInsertMagazine  0,70s 48000Hz ch2
+  Hitmarker  0,05s 48000Hz ch2
+  KnifeAttack_01  0,63s 48000Hz ch2
+  KnifeAttack_02  0,63s 48000Hz ch2
+  KnifeAttack_03  0,63s 48000Hz ch2
+  KnifeHit_01  0,42s 48000Hz ch2
+  KnifeHit_02  0,42s 48000Hz ch2
+  KnifeHit_03  0,42s 48000Hz ch2
+  KnifeHit_04  0,42s 48000Hz ch2
+  Pufferfish  4,44s 44100Hz ch2
+  Typing1  0,11s 48000Hz ch1
+  Typing2  0,07s 48000Hz ch1
+  Typing3  0,11s 48000Hz ch1
+  TypingClick1  0,26s 48000Hz ch1
+  TypingClick2  0,18s 48000Hz ch1
+  TypingClick3  0,09s 48000Hz ch1
+  UIHover  0,23s 44100Hz ch2
+  UISelect  0,24s 44100Hz ch2
+
+Materiais carregados:
+  Birdpoop  [Shader Graphs/URPDecal]  props=_BaseMap,unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks,_NoiseMap
+  Blood 1  [Shader Graphs/URPDecal]  props=_BaseMap,unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks,_NoiseMap
+  Blood 2  [Shader Graphs/URPDecal]  props=_BaseMap,unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks,_NoiseMap
+  Blood 3  [Shader Graphs/URPDecal]  props=_BaseMap,unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks,_NoiseMap
+  BloodParticle  [Shader Graphs/DefaultParticle]  props=_MainTex,unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks,_Noise
+  Boat  [Shader Graphs/BoatShader]  props=unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks,_Colors,_Normal_Map
+  BulletHole  [Shader Graphs/URPDecal]  props=_BaseMap,unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks,_NoiseMap
+  Character  [Shader Graphs/CharacterShader]  props=unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks,_Colors,_Normal_Map
+  Character (Instance)  [Shader Graphs/CharacterShader]  props=unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks,_Colors,_Normal_Map
+  Character (Instance)  [Shader Graphs/CharacterShader]  props=unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks,_Colors,_Normal_Map
+  Character (Instance)  [Shader Graphs/CharacterShader]  props=unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks,_Colors,_Normal_Map
+  Character (Instance)  [Shader Graphs/CharacterShader]  props=unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks,_Colors,_Normal_Map
+  Character (Instance)  [Shader Graphs/CharacterShader]  props=unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks,_Colors,_Normal_Map
+  Character (Instance)  [Shader Graphs/CharacterShader]  props=unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks,_Colors,_Normal_Map
+  CharacterNPC 1  [Shader Graphs/CharacterShader]  props=unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks,_Colors,_Normal_Map
+  CharacterNPC 2  [Shader Graphs/CharacterShader]  props=unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks,_Colors,_Normal_Map
+  CharacterNPC 3  [Shader Graphs/CharacterShader]  props=unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks,_Colors,_Normal_Map
+  CloudsBackgroundFar  [Shader Graphs/CloudSphereShader]  props=unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks
+  CloudsBackgroundTop  [Shader Graphs/CloudSphereShader]  props=unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks
+  CookableGlass  [Shader Graphs/CookableGlassShader]  props=unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks,_Colors,_Normal_Texture
+  Default  [Shader Graphs/DefaultShader]  props=unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks,_Colors,_Normal_Map
+  DefaultMoving  [Shader Graphs/DefaultMoving]  props=unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks,_Colors,_Normal_Map
+  DefaultUI  [Shader Graphs/UI]  props=_MainTex,unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks,_NoiseTex
+  DustParticles  [Shader Graphs/DefaultParticle]  props=_MainTex,unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks,_Noise
+  FishingLine  [Shader Graphs/LineShader]  props=unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks
+  Glass2  [Shader Graphs/GlassShader]  props=unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks,_Colors,_Normal_Texture
+  LaserDot  [Shader Graphs/LaserDotDecal]  props=unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks
+  LaserSight  [Shader Graphs/LaserSight]  props=unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks
+  Lava  [Shader Graphs/LavaShader]  props=_Normal_Bumps_Map,unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks
+  Lavaball  [Shader Graphs/LavaballShader]  props=_Normal_Bumps_Map,unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks
+  Lavapool  [Shader Graphs/LavaballShader]  props=_Normal_Bumps_Map,unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks
+  Level  [Shader Graphs/LevelShader]  props=unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks,_Colors,_Normal_Map
+  MapBackground  [Shader Graphs/MapBackground]  props=_MainTex,unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks
+  MapDot  [Shader Graphs/MapObject]  props=_MainTex,unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks
+  MapLine  [Shader Graphs/MapLine]  props=_MainTex,unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks
+  Outlined  [Shader Graphs/Outline Shader]  props=unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks,_Colors
+  PoopParticles  [Shader Graphs/DefaultParticle]  props=_MainTex,unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks,_Noise
+  RedDot  [Shader Graphs/RedDot]  props=_MainTex,unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks
+  SkyboxTesting  [Shader Graphs/SkyboxShader]  props=unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks
+  SniperAim  [Shader Graphs/SniperAim]  props=_MainTex,unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks
+  SplashParticle  [Shader Graphs/DefaultParticle]  props=_MainTex,unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks,_Noise
+  Stencil Id:1, Op:Replace, Comp:Always, WriteMask:255, ReadMask:255, ColorMask:All AlphaClip:True (UIBlur)  [Shader Graphs/UIBlur]  props=_MainTex,unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks
+  Stencil Id:1, Op:Zero, Comp:Always, WriteMask:255, ReadMask:255, ColorMask:0 AlphaClip:True (UIBlur)  [Shader Graphs/UIBlur]  props=_MainTex,unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks
+  Thinking  [Shader Graphs/ThinkingShader]  props=_MainTex,unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks
+  UIBlur  [Shader Graphs/UIBlur]  props=_MainTex,unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks
+  UIVitals  [Shader Graphs/UI]  props=_MainTex,unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks,_NoiseTex
+  Underwater  [Shader Graphs/UnderwaterShader]  props=_MainTex,unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks
+  Vignette  [Shader Graphs/VignetteShader]  props=_MainTex,unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks
+  Water  [Shader Graphs/WaterShader]  props=_Normal_Bumps_Map,unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks
+  WindyDecoration  [Shader Graphs/WindyDecorations]  props=unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks,_Texture,_Noise_Map
+  WindyDefault  [Shader Graphs/WindyDefault]  props=unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks,_Normal_Map,_Texture
+  WindyGrass  [Shader Graphs/Grass]  props=unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks,_Texture,_Noise_Map
+  WindyGrassDev  [Shader Graphs/Grass]  props=unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks,_Texture,_Noise_Map
+  WindyGrassIsland2  [Shader Graphs/Grass]  props=unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks,_Texture,_Noise_Map
+  WindyGrassIsland3  [Shader Graphs/Grass]  props=unity_Lightmaps,unity_LightmapsInd,unity_ShadowMasks,_Texture,_Noise_Map
+
+Camadas:
+  0: Default
+  1: TransparentFX
+  2: Ignore Raycast
+  3: Player
+  4: Water
+  5: UI
+  6: Item
+  7: ItemInHand
+  8: Level
+  9: ItemPart
+  10: BoatItemCollider
+  11: InvisibleColliders
+  12: InvisibleGroundCollider
+  13: InvisiblePlayerCollider
+  14: NoCollision
+  15: OutlinedObject
+  16: DecorationBlock
+  17: ItemPartNoPlayerCol
+  18: OutlinedObjectNoPlayerCol
+  19: InventoryItem
+  20: SellTrigger
+  21: Interactable
+  22: Gambling
+  23: Boat
+  24: LocalPlayer
+  25: Lava
+  26: Skybox
+  27: BoatDynamic
+  28: NPC

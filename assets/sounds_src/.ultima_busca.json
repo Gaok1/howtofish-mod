@@ -1,0 +1,195 @@
+{
+ "termos": "warning beep tick short",
+ "itens": [
+  {
+   "n": 1,
+   "id": "4CKitTeXFzvJawML5cak",
+   "dur": 0.6,
+   "downloads": 0,
+   "loop": false,
+   "cat": "BEEPTimer",
+   "desc": "Short warning beep tick, game timer running out, single soft beep",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/user_0501m8svbtxnfgzae5h1114c24b8/sfx/4CKitTeXFzvJawML5cak/preview.mp3"
+  },
+  {
+   "n": 2,
+   "id": "B2Fp2F0lyB6J07kqzuqQ",
+   "dur": 0.48,
+   "downloads": 0,
+   "loop": false,
+   "cat": "UIClick",
+   "desc": "One single tiny sharp tick, extremely short, like one click of a Geiger counter or one tick of a fast stopwatch, a dry crisp click that starts and stops instantly, then a long silence, no tone, no beep, no ringing, no noise, no wind, no hiss, no reverb. (Context: a warning tick in a game interface, very close, no echo.)",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/user_3601m6xy1rx2ecmar2rzp2hnd4et/sfx/B2Fp2F0lyB6J07kqzuqQ/preview.mp3"
+  },
+  {
+   "n": 3,
+   "id": "FiDyfvx7rEHOe4c21FsG",
+   "dur": 0.6,
+   "downloads": 0,
+   "loop": false,
+   "cat": "BEEP",
+   "desc": "Exactly one short, crisp electronic warning beep from a cartoon trapped Christmas present. Slightly high-pitched, clear and urgent but not piercing. A tiny digital pulse with an immediate attack and a very short decay. Designed to be repeated at increasing speed by a video game engine. Single beep only, no second beep, no ticking sequence, no explosion, no music, no background noise, no reverberation.",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/user_4701kxm4pv3jfxpr6y14j517v1ph/sfx/FiDyfvx7rEHOe4c21FsG/preview.mp3"
+  },
+  {
+   "n": 4,
+   "id": "fSe9ETOPWvlXBlHWQfAS",
+   "dur": 0.48,
+   "downloads": 1,
+   "loop": false,
+   "cat": "GAMEVideo",
+   "desc": "A single urgent mechanical countdown tick for the final seconds of an intense video game timer. Sharp metallic click combined with a short electronic warning beep and a subtle deep bass pulse. Tense, alarming, crisp and punchy. Designed to be repeated twice per second. One isolated sound with immediate attack and very short decay. No music, no voices, no background ambience.",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/XT4fsj3vZ7gZxx6SnXAK554NJ5J2/sfx/fSe9ETOPWvlXBlHWQfAS/preview.mp3"
+  },
+  {
+   "n": 5,
+   "id": "z9vxjRLvgA9i11zhHCTO",
+   "dur": 0.48,
+   "downloads": 0,
+   "loop": false,
+   "cat": "UIAlert",
+   "desc": "Low-ammo warning played once mid-firefight: two short sharp amber caution ticks from a military HUD, crisp and dry, not a beep, no music",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/user_1601m8zxa6gge22vqpdgftdw75cg/sfx/z9vxjRLvgA9i11zhHCTO/preview.mp3"
+  },
+  {
+   "n": 6,
+   "id": "yW8oDVVEu2an4gpPh1tJ",
+   "dur": 0.48,
+   "downloads": 0,
+   "loop": false,
+   "cat": "UIAlert",
+   "desc": "Low-ammo warning played once mid-firefight: two short sharp amber caution ticks from a military HUD, crisp and dry, not a beep, no music",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/user_1601m8zxa6gge22vqpdgftdw75cg/sfx/yW8oDVVEu2an4gpPh1tJ/preview.mp3"
+  },
+  {
+   "n": 7,
+   "id": "edtZPkAtT4KzHkfO3XmJ",
+   "dur": 0.48,
+   "downloads": 0,
+   "loop": false,
+   "cat": "UIAlert",
+   "desc": "Low-ammo warning played once mid-firefight: two short sharp amber caution ticks from a military HUD, crisp and dry, not a beep, no music",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/user_1601m8zxa6gge22vqpdgftdw75cg/sfx/edtZPkAtT4KzHkfO3XmJ/preview.mp3"
+  },
+  {
+   "n": 8,
+   "id": "HoNsT0GprANXauXOy64O",
+   "dur": 0.48,
+   "downloads": 0,
+   "loop": false,
+   "cat": "UIAlert",
+   "desc": "Low-ammo warning played once mid-firefight: two short sharp amber caution ticks from a military HUD, crisp and dry, not a beep, no music",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/user_1601m8zxa6gge22vqpdgftdw75cg/sfx/HoNsT0GprANXauXOy64O/preview.mp3"
+  },
+  {
+   "n": 9,
+   "id": "UGPLyBBr6tZUR9zP6Aql",
+   "dur": 0.6,
+   "downloads": 1,
+   "loop": true,
+   "cat": "ALRMMisc",
+   "desc": "A short urgent warning pulse combining a low wooden knock, a strained fishing string vibration and a muted metallic tick. Clear and recognizable danger feedback for an antique nautical fishing gauge. No modern electronic beeps, no harsh alarm, no music.",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/PGHgLdowXNcKgd7tVAHrzXf1vny1/sfx/UGPLyBBr6tZUR9zP6Aql/preview.mp3"
+  },
+  {
+   "n": 10,
+   "id": "zn0vN0GnDJVaJQvs3bqV",
+   "dur": 0.48,
+   "downloads": 0,
+   "loop": false,
+   "cat": "ALRMElec",
+   "desc": "Short urgent high-pitched tick with a metallic edge, tense warning beep feel, single hit.",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/user_9901kqes7hbkfc6rmrq82rbap43x/sfx/zn0vN0GnDJVaJQvs3bqV/preview.mp3"
+  },
+  {
+   "n": 11,
+   "id": "rCpYNdrUJ7p3Wxz0sf7M",
+   "dur": 0.6,
+   "downloads": 0,
+   "loop": true,
+   "cat": "ALRMMisc",
+   "desc": "A short urgent warning pulse combining a low wooden knock, a strained fishing string vibration and a muted metallic tick. Clear and recognizable danger feedback for an antique nautical fishing gauge. No modern electronic beeps, no harsh alarm, no music.",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/PGHgLdowXNcKgd7tVAHrzXf1vny1/sfx/rCpYNdrUJ7p3Wxz0sf7M/preview.mp3"
+  },
+  {
+   "n": 12,
+   "id": "gsRscTA6dEOam6DIpK8Q",
+   "dur": 0.6,
+   "downloads": 0,
+   "loop": true,
+   "cat": "ALRMMisc",
+   "desc": "A short urgent warning pulse combining a low wooden knock, a strained fishing string vibration and a muted metallic tick. Clear and recognizable danger feedback for an antique nautical fishing gauge. No modern electronic beeps, no harsh alarm, no music.",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/PGHgLdowXNcKgd7tVAHrzXf1vny1/sfx/gsRscTA6dEOam6DIpK8Q/preview.mp3"
+  },
+  {
+   "n": 13,
+   "id": "A11cKNRWOqKa0WGcDi2a",
+   "dur": 0.6,
+   "downloads": 0,
+   "loop": true,
+   "cat": "ALRMMisc",
+   "desc": "A short urgent warning pulse combining a low wooden knock, a strained fishing string vibration and a muted metallic tick. Clear and recognizable danger feedback for an antique nautical fishing gauge. No modern electronic beeps, no harsh alarm, no music.",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/PGHgLdowXNcKgd7tVAHrzXf1vny1/sfx/A11cKNRWOqKa0WGcDi2a/preview.mp3"
+  },
+  {
+   "n": 14,
+   "id": "2YVigKfLel9mIg4brU59",
+   "dur": 0.48,
+   "downloads": 1,
+   "loop": false,
+   "cat": "UIBeep",
+   "desc": "Single sharp digital countdown tick, a tense electronic clock beep with a short metallic edge, final seconds warning in a mobile battle game, dry, no echo, no music",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/ckCZIYIDBYUq2KlKcH1cYM0Vybn1/sfx/2YVigKfLel9mIg4brU59/preview.mp3"
+  },
+  {
+   "n": 15,
+   "id": "cn0hJcaWyEYC5PxoSM3s",
+   "dur": 0.68,
+   "downloads": 0,
+   "loop": false,
+   "cat": "MUSCStngr",
+   "desc": "A short, dark warning tone for a medieval fantasy game. A firm, low-pitched acoustic pulse with a subtle metallic resonance. Urgent, tense, and moderately weighty. One distinct warning sound with a quick decay. No electronic beeps, modern alarms, ticking, dramatic fanfare, or magical effects.",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/yBISdlzfR2QcBbiPPWXVlMUCzzG3/sfx/cn0hJcaWyEYC5PxoSM3s/preview.mp3"
+  },
+  {
+   "n": 16,
+   "id": "xlf1tC0aijfauu8pzWtp",
+   "dur": 0.6,
+   "downloads": 0,
+   "loop": false,
+   "cat": "EXPLDsgn",
+   "desc": "An explosive barrel detonating against the player: tight sci-fi cache burst, short shrapnel tick and compact pressure thump, 0.32 seconds. One explosion contact, no long rumble or warning beep. Dry mono game SFX, no voice or music.",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/user_1601kds6t7qmetnvrtkdhqxjt9k8/sfx/xlf1tC0aijfauu8pzWtp/preview.mp3"
+  },
+  {
+   "n": 17,
+   "id": "OdAlpBvuvrkCsHQdt9ND",
+   "dur": 0.6,
+   "downloads": 0,
+   "loop": false,
+   "cat": "GAMEVideo",
+   "desc": "A damage field biting the player: grainy electrical sting and short body sizzle, 0.25 seconds. One contact tick, not a long buzz. Dry mono game SFX, no warning beep, voice, or music.",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/user_1601kds6t7qmetnvrtkdhqxjt9k8/sfx/OdAlpBvuvrkCsHQdt9ND/preview.mp3"
+  },
+  {
+   "n": 18,
+   "id": "gQeS69zEcLpq0vigFHZ2",
+   "dur": 0.6,
+   "downloads": 0,
+   "loop": false,
+   "cat": "EXPLDsgn",
+   "desc": "A compact sci-fi cache or barrel detonating after a red danger ring fills: a short electrical tick into a tight metallic explosion and brief debris clatter, 0.6 seconds. No huge cinematic bass or warning beep. Clean game SFX, dry mono, no voice, music, or vocals.",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/user_1601kds6t7qmetnvrtkdhqxjt9k8/sfx/gQeS69zEcLpq0vigFHZ2/preview.mp3"
+  },
+  {
+   "n": 19,
+   "id": "wN1hrVmEkAsMIOpVELTf",
+   "dur": 0.48,
+   "downloads": 0,
+   "loop": false,
+   "cat": "TOONMisc",
+   "desc": "A three-second cartoon bomb countdown. Three short electronic warning beeps, evenly spaced one second apart. Each beep rises slightly in pitch and urgency. A faint mechanical ticking texture underneath. Dry, clear, and tightly controlled, ending cleanly after the third beep. No explosion, music, or voices.",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/user_8001m0kqa5ddf79r5rcw6e9k64w4/sfx/wN1hrVmEkAsMIOpVELTf/preview.mp3"
+  }
+ ]
+}
