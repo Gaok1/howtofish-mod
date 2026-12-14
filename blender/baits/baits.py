@@ -291,7 +291,7 @@ def moeda():
 
 # ------------------------------------------------------------------ CrabCarcass
 def carcaca():
-    """Pedaco de costela de baleia: carne vermelha, gordura, couro e ossos brancos."""
+    """Pedaco de costela de baleia: carne espectral, gordura, couro e ossos brancos."""
     p = Part('carcaca_ribs')
     x0 = -.017
     f3 = lambda u, v, d: (x0 + u, d, v)
@@ -300,10 +300,10 @@ def carcaca():
 
     def red(k, j):
         if k == -1:
-            return '#c8283c'
+            return '#18505c'
         if k == 0:
-            return ('#e04050', '#b82038')[j % 2]
-        return ('#8f1e2e', '#a02434')[j % 2]
+            return ('#30888b', '#1f5464')[j % 2]
+        return ('#142c42', '#15364b')[j % 2]
     slab(p, meat, [(-.025, .90), (-.014, 1), (.010, 1)], f3, red)
 
     def fat(k, j):
@@ -323,11 +323,12 @@ def carcaca():
                (x0 + xr * 1.09, -.036, -.044), (x0 + xr * 1.11, -.024, -.080), (x0 + xr * 1.12, -.014, -.099)]
         tube(p, pts, [.010, .0112, .0112, .010, .008, .0042],
              lambda k, j: (BONE, IVORY, BONE, '#ffffff', IVORY, BONE)[j % 6], 6)
+    alma = Part('alma', 'glow')
     # nacos de carne presos entre as costelas (da volume)
     for xr, z in ((-.050, -.010), (0.0, .012), (.049, -.014)):
-        blob(p, (x0 + xr * 1.05, -.024, z), (.017, .010, .030), lambda k, j: ('#d83448', '#b82038')[(j + k) % 2],
+        blob(alma, (x0 + xr * 1.05, -.024, z), (.017, .010, .030), lambda k, j: ('#42f4d6', '#a1ffff')[(j + k) % 2],
              seg=6, rings=3, noise=.08, seed=int(xr * 1000) + 60)
-    return [p]
+    return [p, alma]
 
 
 CATALOG = [
@@ -338,7 +339,7 @@ CATALOG = [
     (krill, 'Bola de Krill', 'Professional Lure', 0),
     (fantasma, 'Isca Fantasma', 'Scientific Lure', 0),
     (moeda, 'Dobrão Amaldiçoado', 'Scientific Lure', 0),
-    (carcaca, 'Carcaça de Baleia', 'CrabCarcass', 90),
+    (carcaca, 'Carcaça Assombrada', 'CrabCarcass', 90),
 ]
 
 if __name__ == '__main__':

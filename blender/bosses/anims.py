@@ -167,34 +167,38 @@ def _shark_clips():
     c = {}
     def tl(f):
         return dict(pose=lambda t: shark(f(t)), hinge=lambda t: {"Bone.001": f(t)})
-    c["Cerco"] = dict(length=1.6, loop=True, **tl(lambda t: 18 * sin(t * 2 * pi / 0.8)), root=lambda t: (0.0, -8.0, 0.0))
+    c["Despertar"] = dict(length=2.05, loop=False, **tl(lambda t: 12*sin(t*2*pi/1.38)),
+        root=lambda t: (kf(t, [(0,0),(.58,28),(1.13,22),(1.46,14),(1.86,-13),(2.05,0)]),
+                        kf(t, [(0,0),(.64,-7),(1.41,4),(2.05,0)]),0))
+    c["Cerco"] = dict(length=2.4, loop=True, **tl(lambda t: 16 * sin(t * 2 * pi / 1.2)),
+        root=lambda t: (1.6 * sin(t * 2 * pi / 2.4), 3.2 * sin(t * 2 * pi / 1.2 - .6), 0.0))
     # Bote: afunda parado (aviso), sobe batendo a cauda, cai de barriga
-    c["BoteAviso"] = dict(length=1.3, loop=False, **tl(lambda t: 6 * sin(t * 2 * pi * 1.5) * (1 - ss(t, 0.8, 1.2)) + kf(t, [(0, 0), (1.1, 0), (1.3, 38)])),
-        root=lambda t: (kf(t, [(0, 0), (0.6, -25), (1.0, 20), (1.3, 62)]), 0.0, 0.0),
+    c["BoteAviso"] = dict(length=1.3, loop=False, **tl(lambda t: kf(t, [(0,0),(.34,13),(.82,-15),(1.23,26),(1.3,20)])),
+        root=lambda t: (kf(t, [(0,0),(.45,-14),(.88,6),(1.3,49)]), 0.0, 0.0),
         sounds=[dict(t=0.0, name="megalodon_bolhas", vol=1.0)], events=[(1.3, "bote_salto")])
-    c["Bote"] = dict(length=0.9, loop=False, **tl(lambda t: 36 * sin(t * 2 * pi * 3.3 + pi / 2) * (1 - 0.5 * ss(t, 0.5, 0.9))),
-        root=lambda t: (kf(t, [(0, 62), (0.5, 40), (0.9, -5)]), kf(t, [(0, 0), (0.9, 22)]), 0.0),
+    c["Bote"] = dict(length=1.4, loop=False, **tl(lambda t: 24 * math.cos(2*pi*t*1.65)*(1-.83*ss(t,.18,1.3))),
+        root=lambda t: (kf(t, [(0,49),(.23,57),(.8,31),(1.4,1)]), kf(t, [(0,0),(.72,9),(1.4,21)]), 0.0),
         sounds=[dict(t=0.0, name="megalodon_rugido", vol=1.2), dict(t=0.05, name="megalodon_salto_agua", vol=1.0)])
-    c["BoteQueda"] = dict(length=1.5, loop=False, **tl(lambda t: kf(t, [(0, 20), (0.3, -30), (0.6, 22), (0.9, -12), (1.5, 0)])),
-        root=lambda t: (kf(t, [(0, -5), (0.25, -38), (0.4, 0), (1.5, 0)]), kf(t, [(0, 22), (0.3, 60), (0.9, 20), (1.5, 0)]), 0.0),
-        sounds=[dict(t=0.3, name="megalodon_impacto", vol=1.3)], events=[(0.3, "bote_explosao")])
+    c["BoteQueda"] = dict(length=2.4, loop=False, **tl(lambda t: kf(t, [(0,0),(.42,-16),(.92,12),(1.42,-11),(2.4,0)])),
+        root=lambda t: (kf(t, [(0,1),(.66,-30),(1.24,-4),(2.4,0)]), kf(t, [(0,21),(.88,49),(1.36,28),(2.4,0)]), 0.0),
+        sounds=[dict(t=0.88, name="megalodon_impacto", vol=1.3)], events=[(0.88, "bote_explosao")])
     # Mordida que arrasta: enrola a cauda mirando (aviso 0.9 s), dispara, sacode a presa
-    c["MordidaAviso"] = dict(length=0.9, loop=False, **tl(lambda t: kf(t, [(0, 0), (0.6, 42), (0.8, 46), (0.9, -30)]) + 3 * sin(t * 2 * pi * 10) * ss(t, 0.3, 0.6) * (1 - ss(t, 0.8, 0.9))),
-        root=lambda t: (kf(t, [(0, 0), (0.6, 8), (0.9, 0)]), 0.0, 0.0),
+    c["MordidaAviso"] = dict(length=.9, loop=False, **tl(lambda t: kf(t, [(0,0),(.37,-9),(.73,30),(.9,0)])),
+        root=lambda t: (kf(t, [(0,0),(.57,9),(.9,4)]), -8*sin(t*pi/.9), 0.0),
         sounds=[dict(t=0.0, name="megalodon_rosnado", vol=1.1)], events=[(0.9, "mordida_disparo")])
-    c["Mordida"] = dict(length=0.5, loop=True, **tl(lambda t: 30 * sin(t * 2 * pi * 4)), root=lambda t: (4.0, 0.0, 0.0),
+    c["Mordida"] = dict(length=0.65, loop=True, **tl(lambda t: -22 * sin(t * 2 * pi / .65)), root=lambda t: (4.0, 0.0, 0.0),
         sounds=[dict(t=0.0, name="megalodon_investida", vol=1.0)])
-    c["Arrasto"] = dict(length=1.2, loop=False, **tl(lambda t: 34 * sin(t * 2 * pi * 2.5 + pi) * (1 - ss(t, 0.9, 1.2))),
-        root=lambda t: (kf(t, [(0, 4), (0.9, 10), (1.05, 30), (1.2, 0)]), 0.0, 220.0 * math.cos(t * 2 * pi * 2.5) * (1 - ss(t, 0.9, 1.1))),
+    c["Arrasto"] = dict(length=1.2, loop=False, **tl(lambda t: 21 * sin(t * 2 * pi * 1.9 + pi) * (1 - ss(t, 0.9, 1.2))),
+        root=lambda t: (kf(t, [(0, 4), (0.9, 10), (1.05, 30), (1.2, 0)]), 0.0, 78.0 * math.cos(t * 2 * pi * 1.9) * (1 - ss(t, 0.9, 1.1))),
         sounds=[dict(t=0.0, name="FishBite_V#", vol=1.2), dict(t=0.4, name="FishBite_V#", vol=1.0), dict(t=0.8, name="FishBite_V#", vol=1.0)],
         events=[(0.0, "arrasto_tick"), (0.4, "arrasto_tick"), (0.8, "arrasto_tick"), (1.05, "arrasto_solta")])
     # Rugido: cabeca fora d'agua, cauda lenta
-    c["Rugido"] = dict(length=2.0, loop=False, **tl(lambda t: 14 * sin(t * 2 * pi * 1.0) + 5 * sin(t * 2 * pi * 9) * ss(t, 0.6, 0.8) * (1 - ss(t, 1.5, 1.7))),
+    c["Rugido"] = dict(length=2.0, loop=False, **tl(lambda t: 12 * sin(t * pi) * (1 - ss(t, 1.45, 2))),
         root=lambda t: (kf(t, [(0, 0), (0.6, 38), (1.5, 42), (2.0, 0)]), 0.0, 0.0),
         sounds=[dict(t=0.55, name="megalodon_rugido", vol=1.5)], events=[(0.9, "rugido_invoca")])
     # Furia (troca de fase): debate-se girando
-    c["Furia"] = dict(length=3.0, loop=False, **tl(lambda t: 44 * sin(t * 2 * pi * 3) * ss(t, 0, 0.3) * (1 - ss(t, 2.6, 3.0))),
-        root=lambda t: (kf(t, [(0, 0), (0.4, 25), (2.4, 25), (2.6, 55), (3.0, 0)]), 30 * sin(t * 2 * pi * 1.5), 200.0 * ss(t, 0.2, 0.6) * (1 - ss(t, 2.2, 2.6))),
+    c["Furia"] = dict(length=3.0, loop=False, **tl(lambda t: 28 * sin(t * 2 * pi * 1.8) * ss(t, 0, 0.3) * (1 - ss(t, 2.6, 3.0))),
+        root=lambda t: (kf(t, [(0, 0), (0.4, 25), (2.4, 25), (2.6, 55), (3.0, 0)]), 19 * sin(t * 2 * pi), 148.0 * ss(t, 0.2, 0.6) * (1 - ss(t, 2.2, 2.6))),
         sounds=[dict(t=0.0, name="megalodon_rosnado", vol=1.3), dict(t=2.5, name="megalodon_rugido", vol=1.6)], events=[(2.6, "fase2_explosao")])
     return c
 

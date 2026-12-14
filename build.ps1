@@ -3,6 +3,7 @@
 
         .\build.ps1              compila e instala (BepInEx + plugin + assets) na pasta do jogo
         .\build.ps1 -Package     idem e gera dist\ArquipelagoPerdido-<versao>.zip (extrair na pasta do jogo)
+        .\build.ps1 -Package -NoInstall   so gera o zip, sem instalar (a pasta do jogo nao e tocada)
         .\build.ps1 -Models      regera os modelos 3D no Blender antes de compilar
         .\build.ps1 -Run         idem e abre o jogo pelo Steam
         .\build.ps1 -Uninstall   tira o BepInEx e o plugin da pasta do jogo
@@ -15,6 +16,7 @@ param(
     [switch]$Package,
     [switch]$Models,
     [switch]$Run,
+    [switch]$NoInstall,
     [switch]$Uninstall,
     [string]$Configuration = "Release",
     [string]$Tools = "D:\tools"
@@ -68,17 +70,26 @@ Copy-Item $Pack $Stage -Recurse
 $StagePlugin = Join-Path $Stage "BepInEx\plugins\ArquipelagoPerdido"
 New-Item -ItemType Directory -Force $StagePlugin | Out-Null
 Copy-Item $Dll $StagePlugin
-foreach ($sub in "models", "sounds", "anims") {
+foreach ($sub in "models", "sounds", "anims", "art") {
     $src = Join-Path $Assets $sub
     if (Test-Path $src) { Copy-Item $src (Join-Path $StagePlugin $sub) -Recurse }
 }
 Copy-Item (Join-Path $Repo "README.md") (Join-Path $StagePlugin "LEIA-ME.md") -ErrorAction SilentlyContinue
+# Radar Nautico (complemento separado, o DLL fica versionado em vendor\RadarNautico): vai em todo zip, senao a
+# instalacao apaga a pasta do plugin e os amigos ficam com o radar antigo
+$Radar = Join-Path $Repo "vendor\RadarNautico"
+if (-not (Test-Path (Join-Path $Radar "RadarNautico.dll"))) { throw "vendor\RadarNautico\RadarNautico.dll nao encontrado." }
+Copy-Item (Join-Path $Radar "RadarNautico.dll") $StagePlugin
+Copy-Item (Join-Path $Radar "LEIA-ME-Radar.md") $StagePlugin
+Copy-Item (Join-Path $Repo "docs\LEIA-ME-INSTALAR.txt") (Join-Path $Stage "LEIA-ME-INSTALAR.txt")
 
-# ---- instala no jogo (o mesmo conteudo do zip) ----
-if (Get-Process "How to Fish" -ErrorAction SilentlyContinue) { throw "Feche o How to Fish antes de instalar." }
-if (Test-Path $PluginDir) { Remove-Item $PluginDir -Recurse -Force }
-Copy-Item (Join-Path $Stage "*") $GameDir -Recurse -Force
-Write-Host "==> instalado em $GameDir" -ForegroundColor Green
+# ---- instala no jogo (o mesmo conteudo do zip); -NoInstall so monta o pacote, sem tocar na pasta do jogo ----
+if (-not $NoInstall) {
+    if (Get-Process "How to Fish" -ErrorAction SilentlyContinue) { throw "Feche o How to Fish antes de instalar." }
+    if (Test-Path $PluginDir) { Remove-Item $PluginDir -Recurse -Force }
+    Copy-Item (Join-Path $Stage "*") $GameDir -Recurse -Force
+    Write-Host "==> instalado em $GameDir" -ForegroundColor Green
+}
 
 if ($Package) {
     $ver = (Select-String -Path (Join-Path $Repo "src\ArquipelagoPerdido\Plugin.cs") -Pattern 'Version = "([^"]+)"').Matches[0].Groups[1].Value

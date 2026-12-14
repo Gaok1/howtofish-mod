@@ -1,0 +1,1001 @@
+{
+ "tridente_swing": [
+  {
+   "file": "0_atual.wav",
+   "id": "xRjCM8eTImRVRhqwHKhA",
+   "title": "A heavy golden trident swings fast through the air, creating a sharp, powerful whoosh with water spraying off the blade.",
+   "duration": 0.58,
+   "antigo": true
+  },
+  {
+   "file": "1_lanca_pesada.wav",
+   "id": "FIiLaE2LxsWGivzaFunY",
+   "title": "Heavy powerful wooden spear swing whoosh, deep air cut, dry melee foley, no reverb",
+   "duration": 0.35,
+   "dur_bruto": 0.6,
+   "link": "https://elevenlabs.io/app/sound-effects?q=spear+swing+whoosh#FIiLaE2LxsWGivzaFunY"
+  },
+  {
+   "file": "2_cajado_ferro.wav",
+   "id": "bomdwRRpYXDSV21OAh1l",
+   "title": "WUKONG - HEAVY STAFF SWING. One short powerful iron staff sweep: a dense low WUMPH with a tiny taut metallic hum trailing the motion, compact and weighty. 0.7 seconds. Close, dry fantasy combat Foley; rounded low-mid body, clear fast attack. Metal resonance is subtle. No long windy hiss, airy storm, sword shing, impact hit, orchestra, melody, instruments, explosion, ambience or voice.",
+   "duration": 0.54,
+   "dur_bruto": 0.7,
+   "link": "https://elevenlabs.io/app/sound-effects?q=heavy+staff+swing#bomdwRRpYXDSV21OAh1l"
+  },
+  {
+   "file": "4_lanca_leve.wav",
+   "id": "ZBZSLxhzhGFffAULm0Mo",
+   "title": "Spear light swing whoosh: one quick swing, only the air, dry long hiss of a shaft piercing the air, no impact, close",
+   "duration": 0.43,
+   "dur_bruto": 0.5,
+   "link": "https://elevenlabs.io/app/sound-effects?q=spear+swing+whoosh#ZBZSLxhzhGFffAULm0Mo"
+  }
+ ],
+ "tridente_hit": [
+  {
+   "file": "1_estocada_splash.wav",
+   "id": "S1oKo62Rz1YnI3hGatpk",
+   "title": "Trident stab hitting a small monster with a small water splash, short sharp impact, cute mobile game hit sound effect",
+   "duration": 0.63,
+   "dur_bruto": 1.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=trident+hit+impact#S1oKo62Rz1YnI3hGatpk"
+  },
+  {
+   "file": "2_lamina_agua.wav",
+   "id": "IilcTxzRAtnj2da5qijH",
+   "title": "Fast water blade slash hitting a target, sharp swish into a punchy watery splash impact, cartoon game hit, no music, no voice, very short",
+   "duration": 1.07,
+   "dur_bruto": 2.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=cartoon+punch+hit+water#IilcTxzRAtnj2da5qijH"
+  },
+  {
+   "file": "3_estocada_metal.wav",
+   "id": "rgFFMNhrQF2PDE0zpAau",
+   "title": "Spear thrust hitting armor, fast swoosh then a hard metallic stab impact, close up, cinematic battle",
+   "duration": 0.7,
+   "dur_bruto": 1.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=metal+spear+stab+impact#rgFFMNhrQF2PDE0zpAau"
+  },
+  {
+   "file": "4_golpe_tridente.wav",
+   "id": "Vu4kciKH32EqyRnbNoRo",
+   "title": "A single powerful strike of a massive steel trident wielded by an aquatic warlord. A sharp, heavy metallic impact layered with a deep, punchy body thud, a dense burst of displaced water and a brief vibrating steel resonance. Brutal, weighty and aggressive AAA dark fantasy boss combat sound. Immediate contact and rapid decay. Isolated one-shot. No preceding swing, explosion, screams or music.",
+   "duration": 0.79,
+   "dur_bruto": 0.9,
+   "link": "https://elevenlabs.io/app/sound-effects?q=trident+summon+water#Vu4kciKH32EqyRnbNoRo"
+  }
+ ],
+ "tridente_raio": [
+  {
+   "file": "1_raio_magia.wav",
+   "id": "bw89JsQU8k1aD7pTtfFs",
+   "title": "Lightning bolt spell, electric crackling thunder zap, sharp shocking impact, 0.6 seconds, fantasy magic game sound effect",
+   "duration": 2.0,
+   "dur_bruto": 2.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=electric+zap#bw89JsQU8k1aD7pTtfFs"
+  },
+  {
+   "file": "2_arco_corrente.wav",
+   "id": "mCmaZu6UERcjgYO7Tssf",
+   "title": "Electric lightning arc chain, a sharp crackling zap with quick jumping buzzes, bright and snappy",
+   "duration": 0.85,
+   "dur_bruto": 0.9,
+   "link": "https://elevenlabs.io/app/sound-effects?q=lightning+arc+chain#mCmaZu6UERcjgYO7Tssf"
+  },
+  {
+   "file": "3_choque_curto.wav",
+   "id": "4kJIgj5iAkDS9t7QNH2C",
+   "title": "Electric shock zap, sharp crackling burst of electricity with buzzing sparks, short and punchy, game sound effect, clean ending, no reverb",
+   "duration": 0.74,
+   "dur_bruto": 1.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=electric+zap#4kJIgj5iAkDS9t7QNH2C"
+  },
+  {
+   "file": "4_choque_cartoon.wav",
+   "id": "s0GDTy4cv6Q1VmtZuhTv",
+   "title": "Cartoon electric shock zap, short crackling high-voltage buzz with a comedic twang, punchy, no music, no voice",
+   "duration": 0.53,
+   "dur_bruto": 1.2,
+   "link": "https://elevenlabs.io/app/sound-effects?q=cartoon+electric+shock#s0GDTy4cv6Q1VmtZuhTv"
+  }
+ ],
+ "tridente_equip": [
+  {
+   "file": "1_invoca_agua.wav",
+   "id": "pFVBz3Jma1GkBXZDuHZn",
+   "title": "A short, polished magical water creature summoning sound effect for a premium fantasy trading card video game. Begins with a rapidly gathering swirl of flowing water, building into a concentrated magical splash with a soft crystalline resonance, followed by delicate dissipating water droplets. Fluid, refreshing, powerful and satisfying. Smooth liquid movement with a clearly defined magical impact. Clean professional video game sound design.",
+   "duration": 0.87,
+   "dur_bruto": 1.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=trident+summon+water#pFVBz3Jma1GkBXZDuHZn"
+  },
+  {
+   "file": "2_equip_celestial.wav",
+   "id": "fZdob3jAB2ii8htD3d7W",
+   "title": "Create an original celestial weapon equip sound, EXACT duration: 1.5 seconds. Start with a soft metallic activation click, followed by beautiful golden crystal resonance and a short icy-blue energy shimmer. Finish with a subtle magical chime. Elegant, mysterious, powerful. No voices, no music.",
+   "duration": 0.97,
+   "dur_bruto": 1.5,
+   "link": "https://elevenlabs.io/app/sound-effects?q=weapon+equip+magic#fZdob3jAB2ii8htD3d7W"
+  },
+  {
+   "file": "3_tink_brilho.wav",
+   "id": "tfgmWH9DiFbRKlKbVtDv",
+   "title": "Short satisfying medieval fantasy item pickup sound. A crisp magical metallic tink followed by a subtle sparkling crystal shimmer and soft suction-like magical energy pulse. Quick, clean and rewarding, suitable for collecting weapons, armor, materials and loot from the ground. Distinct from an equipment click. Very short transient, no music, no voices.",
+   "duration": 0.52,
+   "dur_bruto": 0.6,
+   "link": "https://elevenlabs.io/app/sound-effects?q=weapon+equip+magic#tfgmWH9DiFbRKlKbVtDv"
+  },
+  {
+   "file": "4_metal_pesado.wav",
+   "id": "Vwhl9YW4ZJ7h9KOeLRqs",
+   "title": "A large, heavy medieval steel weapon being forcefully moved, producing a deep, dense, muffled metallic whomp that blooms into a brighter, hollow steel vibration. A thick low-frequency body with a higher ringing overtone that shimmers and gradually fades. One powerful, cohesive sound with a rounded attack and resonant tail. Weighty, slightly gritty, close-up dark fantasy RPG equipment sound. No repeated strikes, sharp clanks, music or ambience.",
+   "duration": 0.51,
+   "dur_bruto": 0.6,
+   "link": "https://elevenlabs.io/app/sound-effects?q=power+up+shimmer+equip#Vwhl9YW4ZJ7h9KOeLRqs"
+  }
+ ],
+ "tridente_arremesso": [
+  {
+   "file": "1_dardo_punchy.wav",
+   "id": "y5HlLuIvA5a6EylcZXff",
+   "title": "Powerful javelin spear throw, sharp heavy whoosh with a quick snap, satisfying punchy game sound effect, no music",
+   "duration": 0.54,
+   "dur_bruto": 1.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=spear+throw#y5HlLuIvA5a6EylcZXff"
+  },
+  {
+   "file": "3_lanca_focada.wav",
+   "id": "wAnVXQKgMDnc0wxcUUvM",
+   "title": "Spear throw sound effect, fast air ‘whoosh’ with a narrow focused pass, light wooden shaft movement, subtle metallic tip hiss, sharp attack, very short decay, clean and realistic, no reverb. Game-ready spear throw, balanced ‘whoosh’ with light wood and metal texture, no harsh frequencies, tight and short, clear in a busy combat mix. Use “whoosh / whip / swish” Add “narrow / focused” → makes it feel like a projectile Keep it short. medieval sphere",
+   "duration": 0.63,
+   "dur_bruto": 1.2,
+   "link": "https://elevenlabs.io/app/sound-effects?q=spear+throw#wAnVXQKgMDnc0wxcUUvM"
+  },
+  {
+   "file": "4_lanca_raio.wav",
+   "id": "drztUaJZOFPVOKVeuxpK",
+   "title": "Lightning spear throw, electric whoosh, fantasy tower defense game, punchy, polished, clean mix, 0.8 seconds",
+   "duration": 0.78,
+   "dur_bruto": 0.8,
+   "link": "https://elevenlabs.io/app/sound-effects?q=spear+throw#drztUaJZOFPVOKVeuxpK"
+  }
+ ],
+ "tridente_volta": [
+  {
+   "file": "1_retorno_magico.wav",
+   "id": "NhBK8jJNk8IX4cIdXGVG",
+   "title": "boomerang return whoosh, spinning blade return, magic weapon recall, whirling blade approach\nSÜRE: 0.3 seconds",
+   "duration": 1.55,
+   "dur_bruto": 2.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=boomerang+return+whoosh#NhBK8jJNk8IX4cIdXGVG"
+  },
+  {
+   "file": "3_vortice_agua.wav",
+   "id": "lNGSRTdsFaZLfhCpXgv8",
+   "title": "A spinning magic umbrella flying away and coming back, airy whirring vortex with swirling rain droplets and soft shimmering glass chimes, the whirr fades as it flies away then rises again as it returns, gentle and sparkly, anime game sound effect, no voice",
+   "duration": 1.28,
+   "dur_bruto": 1.3,
+   "link": "https://elevenlabs.io/app/sound-effects?q=magic+whirl+return#lNGSRTdsFaZLfhCpXgv8"
+  },
+  {
+   "file": "4_energia_mao.wav",
+   "id": "0iUhvOifgf1QH7ZRWTKE",
+   "title": "Quick dark magical energy swirling into a hand, a soft rising whirl of sparkly purple magic coiling tightly, cute spooky cartoon fantasy game, dry, no reverb, 0.3 seconds",
+   "duration": 0.49,
+   "dur_bruto": 0.5,
+   "link": "https://elevenlabs.io/app/sound-effects?q=magic+whirl+return#0iUhvOifgf1QH7ZRWTKE"
+  }
+ ],
+ "espada_swing": [
+  {
+   "file": "1_katana.wav",
+   "id": "eR0GOmUSMAjxD1K7Hhdh",
+   "title": "Fast single katana sword swing from a close guarded position forward across the body, sharp accelerating blade whoosh with a clean peak, brief pause at full extension, followed by a softer return whoosh, agile samurai attack, stylized mobile fantasy game sound effect, punchy and clean, no impact, no footsteps, no voice, no music, 0.83 seconds",
+   "duration": 0.61,
+   "dur_bruto": 2.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=sword+swing#eR0GOmUSMAjxD1K7Hhdh"
+  },
+  {
+   "file": "2_swing_leve.wav",
+   "id": "qFBxcvrq20JkqdRXhw9M",
+   "title": "A sword swings through empty air with a quick, airy whoosh and nothing is hit, a missed attack in a medieval fantasy game. One light, fast swish, a quarter of a second, ending immediately. No impact, no metal, no reverb or cinematic effects.",
+   "duration": 0.31,
+   "dur_bruto": 0.5,
+   "link": "https://elevenlabs.io/app/sound-effects?q=sword+swing#qFBxcvrq20JkqdRXhw9M"
+  }
+ ],
+ "espada_hit": [
+  {
+   "file": "1_cristal_chime.wav",
+   "id": "AEKi2cdlzYIPmZctogRX",
+   "title": "Ice crystal sword hit, glassy crisp impact with a frosty shatter chime and sparkle, short, no music, game sound effect",
+   "duration": 0.57,
+   "dur_bruto": 0.6,
+   "link": "https://elevenlabs.io/app/sound-effects?q=ice+sword+hit#AEKi2cdlzYIPmZctogRX"
+  },
+  {
+   "file": "2_lamina_gelo.wav",
+   "id": "KckmsPtKSPvYuOsp2NfO",
+   "title": "Ice sword hitting an enemy: a sharp icy blade impact with a cold crystalline crack and brief frozen shatter. No voice, no music, no magic charge-up, no extra effects.",
+   "duration": 0.96,
+   "dur_bruto": 1.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=ice+sword+hit#KckmsPtKSPvYuOsp2NfO"
+  },
+  {
+   "file": "3_impacto_magico.wav",
+   "id": "4zGkkAYhsmVtfDt9F59i",
+   "title": "Sudden magical ice freeze impact: a sharp crystalline whoosh with a deep sub-bass thump on hit, instant crackling frost spreading, high glassy ice-shard shimmer, short icy crackle tail decaying into silence. Cinematic, fast attack, fantasy winter transformation, no music, no voice.",
+   "duration": 0.85,
+   "dur_bruto": 1.2,
+   "link": "https://elevenlabs.io/app/sound-effects?q=ice+impact#4zGkkAYhsmVtfDt9F59i"
+  },
+  {
+   "file": "4_gelo_cartoon.wav",
+   "id": "jx7xjjIblZnliXt4TDKi",
+   "title": "A short magical ice-freezing impact sound for a colorful cartoon mobile puzzle game.\n\nInstant crisp ice crackle, followed by a delicate crystalline shimmer as a magic ice shell forms around a ball.\n\nCool, bright, glossy and satisfying. Soft frozen crystal texture with a quick sparkling finish.\n\nSingle isolated sound effect, no harsh crashes, no explosions, no music, no voice or background noise.",
+   "duration": 1.0,
+   "dur_bruto": 1.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=ice+impact#jx7xjjIblZnliXt4TDKi"
+  }
+ ],
+ "espada_investida": [
+  {
+   "file": "0_atual.wav",
+   "id": "82BGaTQeI1qnpbSHvWm4",
+   "title": "Extremely fast sword dash whoosh, character rapidly lunging forward, sharp air displacement, aggressive anime action game SFX, very short and punchy",
+   "duration": 0.74,
+   "antigo": true
+  },
+  {
+   "file": "2_dash_espada.wav",
+   "id": "91rwAshP3B35QclYS49G",
+   "title": "fast dash with a sharp sword swoosh, fighting game sound effect",
+   "duration": 0.63,
+   "dur_bruto": 0.7,
+   "link": "https://elevenlabs.io/app/sound-effects?q=fast+dash#91rwAshP3B35QclYS49G"
+  },
+  {
+   "file": "3_dash_rajada.wav",
+   "id": "uaikuyVEhxHECin6uUcs",
+   "title": "A short, sharp and satisfying dash whoosh sound effect, approximately 0.7 seconds long. A sudden burst of air rushing at high speed, with a smooth low-frequency sweep, crisp airy texture and a subtle sharp transient at the beginning. Fast, lightweight and fluid, conveying rapid movement through the air. Clean attack, smooth decay, polished fantasy RPG game sound design. No magic, no music, no voices, no impacts, no extra sound layers. Only one qu",
+   "duration": 0.68,
+   "dur_bruto": 0.7,
+   "link": "https://elevenlabs.io/app/sound-effects?q=dash+whoosh#uaikuyVEhxHECin6uUcs"
+  },
+  {
+   "file": "4_dash_ninja.wav",
+   "id": "KT4XdThS454bnywfSxth",
+   "title": "Fast sharp ninja anime dash whoosh, swift agile movement cutting through the air, crisp and snappy action swoosh, clean dry recording, isolated sound effect",
+   "duration": 0.58,
+   "dur_bruto": 2.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=dash+whoosh#KT4XdThS454bnywfSxth"
+  }
+ ],
+ "espada_equip": [
+  {
+   "file": "0_atual.wav",
+   "id": "5RmFeSbuMpICwVvVqkK8",
+   "title": "Sleek crystalline metallic sword draw with light frosty ice chime, video game equip SFX, no music",
+   "duration": 0.42,
+   "antigo": true
+  },
+  {
+   "file": "1_saque_ring.wav",
+   "id": "9FoJVvm0KKw4AMi8YhQ5",
+   "title": "Unsheathe sword draw: a sword drawn quickly from its scabbard, crisp metallic slide ending in a bright ring, close-up game sound",
+   "duration": 0.52,
+   "dur_bruto": 0.8,
+   "link": "https://elevenlabs.io/app/sound-effects?q=sword+draw+ice#9FoJVvm0KKw4AMi8YhQ5"
+  },
+  {
+   "file": "3_saque_gelo.wav",
+   "id": "1yGWqF1c4j4RWgEBVjN3",
+   "title": "Frostfall charge: a regal ice queen draws a sword overhead in midair. Very fast inward suction of fine frost, delicate crystalline tension rising to a tight bright blade resonance within half a second, then a restrained shimmering sustain. Elegant but powerful, detailed glass facets and cold air pressure, dry close perspective, clean start and short decay. No impact, no voice, no music, no ambience.",
+   "duration": 1.0,
+   "dur_bruto": 1.2,
+   "link": "https://elevenlabs.io/app/sound-effects?q=sword+draw+ice#1yGWqF1c4j4RWgEBVjN3"
+  },
+  {
+   "file": "4_shing_aco.wav",
+   "id": "PM9Cr0MNmGxOJ6mWrpTp",
+   "title": "Sharp and fast medieval steel sword unsheathing sound. A sudden aggressive metallic SHING as a knight quickly pulls a sword out of its leather scabbard in one swift motion. Short, crisp blade scraping followed by a powerful bright metallic ring with a quick decay. Strong, punchy and impactful. No slow movement, no chainmail, no armor rattling, no footsteps, no music, no voices. Sound effect only, 0.5–1 second.",
+   "duration": 0.54,
+   "dur_bruto": 0.8,
+   "link": "https://elevenlabs.io/app/sound-effects?q=sword+unsheathe#PM9Cr0MNmGxOJ6mWrpTp"
+  }
+ ],
+ "arpao_tiro2": [
+  {
+   "file": "1_thwip_cartoon.wav",
+   "id": "F1ocQh7gkx1as0BNHWCH",
+   "title": "sp_fire - cartoon harpoon launcher shot, springy thwip",
+   "duration": 1.3,
+   "dur_bruto": 2.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=harpoon+shot#F1ocQh7gkx1as0BNHWCH"
+  },
+  {
+   "file": "2_ar_comprimido.wav",
+   "id": "v17W7rPjC6UAMRSG5RTS",
+   "title": "Loud punchy close-up harpoon gun shot underwater, powerful compressed-air blast and heavy metallic thunk, strong bass impact, then a fast rush of bubbles behind the spear, open ocean, loud and clear, no room echo",
+   "duration": 1.89,
+   "dur_bruto": 2.4,
+   "link": "https://elevenlabs.io/app/sound-effects?q=harpoon+shot#v17W7rPjC6UAMRSG5RTS"
+  },
+  {
+   "file": "3_ar_assobio.wav",
+   "id": "dmtEfx2JGThquFFIla55",
+   "title": "Single sharp pneumatic air-cannon shot, tight punchy thump with a fast high whistle of a small projectile leaving, dry, close-mic, no reverb, no music",
+   "duration": 0.44,
+   "dur_bruto": 2.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=pneumatic+air+shot#dmtEfx2JGThquFFIla55"
+  },
+  {
+   "file": "4_ar_seco.wav",
+   "id": "I2RooeAW5WVqRV1yrPbK",
+   "title": "Pneumatic air release, one-shot, sharp burst of compressed air firing forward, tight percussive attack, short decay, no tail, punchy",
+   "duration": 0.8,
+   "dur_bruto": 0.8,
+   "link": "https://elevenlabs.io/app/sound-effects?q=pneumatic+air+shot#I2RooeAW5WVqRV1yrPbK"
+  }
+ ],
+ "arpao_carretel": [
+  {
+   "file": "1_catraca_rapida.wav",
+   "id": "jH3syNd9bCJXh8O4s3nh",
+   "title": "`a taut rope being reeled in fast with a ratcheting whir, 0.8 seconds`",
+   "duration": 0.78,
+   "dur_bruto": 0.8,
+   "link": "https://elevenlabs.io/app/sound-effects?q=rope+reel#jH3syNd9bCJXh8O4s3nh"
+  },
+  {
+   "file": "3_puxao_cartoon.wav",
+   "id": "AsgbIcPblWBXMgarSDoe",
+   "title": "Grapple, przyciąganie (1 s): Rope reeling in fast, tight zip and tension creak, character yanked forward, cartoon",
+   "duration": 1.0,
+   "dur_bruto": 1.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=rope+reel#AsgbIcPblWBXMgarSDoe"
+  }
+ ],
+ "arpao_recarga_a": [
+  {
+   "file": "0_atual.wav",
+   "id": "tF0RDkYrdbOfAnd2nE7c",
+   "title": "Loading a crossbow bolt: a wooden arrow laid into a wooden groove and slid back onto the string, short wood-on-wood slide followed by a soft tap, close up, realistic weapon foley, under 0.5 seconds",
+   "duration": 0.4,
+   "antigo": true
+  },
+  {
+   "file": "1_arpao_pesado.wav",
+   "id": "NYGpIWjafLms90bP6ybT",
+   "title": "A heavy underwater harpoon rifle being reloaded. Large metal harpoon slides into the chamber, cable mechanism retracts, compressed-gas system charges, followed by a heavy mechanical lock.",
+   "duration": 1.2,
+   "dur_bruto": 1.2,
+   "link": "https://elevenlabs.io/app/sound-effects?q=harpoon+reload#NYGpIWjafLms90bP6ybT"
+  },
+  {
+   "file": "4_haste_metal.wav",
+   "id": "DUJFPI1XVxwnSJGGMtjZ",
+   "title": "Thin metal rod sliding out of a metal tube, short scrape and light clink",
+   "duration": 1.76,
+   "dur_bruto": 2.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=metal+rod+slide+in#DUJFPI1XVxwnSJGGMtjZ"
+  }
+ ],
+ "arpao_recarga_b": [
+  {
+   "file": "0_atual.wav",
+   "id": "3ivIQ6RJ9OQNkst4Odp3",
+   "title": "Single metal door latch clicking, crisp mechanical lock bolt snapping into place, close-up foley recording, clean and dry, no music, no voice",
+   "duration": 0.4,
+   "antigo": true
+  },
+  {
+   "file": "1_trava_industrial.wav",
+   "id": "UwF1nIobsKJ245XzmGrb",
+   "title": "0.2 second heavy industrial metal latch clicking firmly into place, crisp mechanical bolt lock snap with a tiny solid metallic thud, zero buildup, abrupt dry silence after, close-mic studio foley",
+   "duration": 0.45,
+   "dur_bruto": 0.6,
+   "link": "https://elevenlabs.io/app/sound-effects?q=bolt+snap+lock#UwF1nIobsKJ245XzmGrb"
+  },
+  {
+   "file": "2_click_blaster.wav",
+   "id": "AoKrRkC7JQHowFBwmtBn",
+   "title": "Quick mechanical gun cock, the metallic click-clack of a toy blaster being readied, short, dry",
+   "duration": 0.35,
+   "dur_bruto": 0.5,
+   "link": "https://elevenlabs.io/app/sound-effects?q=gun+cock+click#AoKrRkC7JQHowFBwmtBn"
+  },
+  {
+   "file": "4_clack_cartoon.wav",
+   "id": "KnGTwg7QyMia1L8v2ID4",
+   "title": "Reloading a cartoon gun: a solid mid-range clack-clack of the slide and a firm click, punchy, rounded, no high ring, short, dry.",
+   "duration": 0.72,
+   "dur_bruto": 1.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=cartoon+gun+reload+click#KnGTwg7QyMia1L8v2ID4"
+  }
+ ],
+ "arpao_fisgou": [
+  {
+   "file": "0_atual.wav",
+   "id": "1PiA8ypcu46dITmQuyTG",
+   "title": "big Fish pulled out of the water, a lively splash and dripping splashes, big size. Dry, no reverb, no background noise.",
+   "duration": 1.0,
+   "antigo": true
+  },
+  {
+   "file": "1_salto_peixe.wav",
+   "id": "9kalD16ppNWxikhkwzRk",
+   "title": "Fish jumping out of water and splashing back, game sound effect, dry, no music, 1 second",
+   "duration": 0.84,
+   "dur_bruto": 1.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=fish+jump+out+of+water+splash#9kalD16ppNWxikhkwzRk"
+  },
+  {
+   "file": "2_splash_alegre.wav",
+   "id": "rNb04n9c7kSUw7lrdMPV",
+   "title": "fish jumping out of water, playful splash",
+   "duration": 0.55,
+   "dur_bruto": 0.6,
+   "link": "https://elevenlabs.io/app/sound-effects?q=fish+jump+out+of+water+splash#rNb04n9c7kSUw7lrdMPV"
+  },
+  {
+   "file": "3_peixe_grande.wav",
+   "id": "AwrFUx29XXARXeS5CMlJ",
+   "title": "a large fish splashing out of water. a single splash",
+   "duration": 1.91,
+   "dur_bruto": 3.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=splash+out+of+water#AwrFUx29XXARXeS5CMlJ"
+  },
+  {
+   "file": "4_splash_debatendo.wav",
+   "id": "tuzMuLO3U8HcAxsG7ARX",
+   "title": "Wet fish jumping out of water, heavy splash and flopping sound, crisp game sound effect",
+   "duration": 2.09,
+   "dur_bruto": 3.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=fish+jump+out+of+water+splash#tuzMuLO3U8HcAxsG7ARX"
+  }
+ ],
+ "escopeta_tiro2": [
+  {
+   "file": "2_gelo_cartoon.wav",
+   "id": "rjWP0mZHdEp8vDLlOuzC",
+   "title": "Stylized arcade SFX: ice shotgun blast. Punchy cartoonish blast, rounded low-end, crisp transient, snappy recoil. Layered with ice — sharp freezing crackle, glassy shatter, cold hissing tail. Playful and satisfying, isolated, no music.",
+   "duration": 1.08,
+   "dur_bruto": 1.9,
+   "link": "https://elevenlabs.io/app/sound-effects?q=ice+shotgun#rjWP0mZHdEp8vDLlOuzC"
+  },
+  {
+   "file": "3_rajada_cristal.wav",
+   "id": "YllkpZ2oIg2jalcsmzF7",
+   "title": "| One upgraded ice shotgun blast: broad compressed frost burst, several tightly clustered crystal accents sounding as a single salvo. Isolated stylized game sound, one event only, immediate onset, clean short natural tail, no speech, voices, music, background ambience or long reverb.",
+   "duration": 0.49,
+   "dur_bruto": 0.5,
+   "link": "https://elevenlabs.io/app/sound-effects?q=ice+shotgun#YllkpZ2oIg2jalcsmzF7"
+  },
+  {
+   "file": "4_estrondo_metal.wav",
+   "id": "9RRu4OjFFIaYxNbOHhsk",
+   "title": "A massive close-range shotgun blast. A heavy, thunderous explosive boom, instantly accompanied by a deafening, high-frequency metallic shatter from the debris. Extremely punchy and brutal, completely different from a rapid-fire machine gun. Zero low-frequency mud, extremely short decay, instant cutoff. No continuous fire, no music, no voice.",
+   "duration": 0.89,
+   "dur_bruto": 1.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=shotgun+blast#9RRu4OjFFIaYxNbOHhsk"
+  }
+ ],
+ "escopeta_abre": [
+  {
+   "file": "0_atual.wav",
+   "id": "IybeMfAGiKoRPDBgVZEY",
+   "title": "Break-action shotgun opening, lever click then heavy barrel drop clunk, close, dry, no reverb, lo-fi PS1 horror style, under 0.5 seconds.",
+   "duration": 0.49,
+   "antigo": true
+  },
+  {
+   "file": "2_clack_pesado.wav",
+   "id": "HrQuQ32r2XirOOy8ckla",
+   "title": "Double-barrel shotgun break action opening, heavy metallic clack, close-mic foley, dry",
+   "duration": 1.43,
+   "dur_bruto": 3.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=shotgun+break+open#HrQuQ32r2XirOOy8ckla"
+  },
+  {
+   "file": "3_clack_seco.wav",
+   "id": "ZaMZOAytjdApRbc5uczE",
+   "title": "A double-barrel shotgun breech snapped open: one crisp metallic clack of the hinge, close. One clean sound. No music, no voices, no words. Duration is 0.6 seconds.",
+   "duration": 0.56,
+   "dur_bruto": 0.6,
+   "link": "https://elevenlabs.io/app/sound-effects?q=shotgun+open#ZaMZOAytjdApRbc5uczE"
+  },
+  {
+   "file": "4_cartoon_clack.wav",
+   "id": "aANl8IQsYPrKqB6WlTXw",
+   "title": "Cartoon gun reload, quick metallic clicks then a satisfying clack snap as the mechanism locks, toy-like, short, dry",
+   "duration": 0.97,
+   "dur_bruto": 2.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=cartoon+gun+reload+click#aANl8IQsYPrKqB6WlTXw"
+  }
+ ],
+ "escopeta_cartucho": [
+  {
+   "file": "0_atual.wav",
+   "id": "yh18kbaAXQmk9aTl5fCl",
+   "title": "Two large brass shotgun shells being inserted simultaneously into a double-barrel shotgun. A quick paired hollow metallic CHUNK-CLICK sound, with two closely overlapping cartridge contacts and subtle brass resonance. Heavy, crisp and satisfying. Duration 0.4 seconds. Both shells inserted together, not one after another. No gunshots or ambience.",
+   "duration": 0.45,
+   "antigo": true
+  },
+  {
+   "file": "1_cartucho_mola.wav",
+   "id": "6fOIAFVBpKXkSan7VUS3",
+   "title": "Single shotgun shell insert click, firm spring push and metallic lock, short crisp foley, no tail",
+   "duration": 1.0,
+   "dur_bruto": 1.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=shotgun+shell+insert#6fOIAFVBpKXkSan7VUS3"
+  },
+  {
+   "file": "2_cartucho_limpo.wav",
+   "id": "qIbvYv5p7yK4fBk1jHmh",
+   "title": "Single shotgun shell insertion sound, subtle metallic and plastic mechanical click. Clean isolated game foley.",
+   "duration": 0.47,
+   "dur_bruto": 0.7,
+   "link": "https://elevenlabs.io/app/sound-effects?q=shotgun+shell+insert#qIbvYv5p7yK4fBk1jHmh"
+  },
+  {
+   "file": "4_cartucho_click.wav",
+   "id": "WtbHtrt3J38t30WW7ARt",
+   "title": "Single shotgun shell loaded into a tube, short click, close-mic, dry, no reverb, no music, high quality game sound effect",
+   "duration": 0.33,
+   "dur_bruto": 0.5,
+   "link": "https://elevenlabs.io/app/sound-effects?q=shells+loading#WtbHtrt3J38t30WW7ARt"
+  }
+ ],
+ "escopeta_fecha": [
+  {
+   "file": "0_atual.wav",
+   "id": "velPdz8zMa18BNStJlTi",
+   "title": "One close-up sound of a break-action double-barrel shotgun snapping shut. A single solid steel clack with a sharp locking click fused into the impact. Short, weighty, and completely dry. Immediate silence. No opening, shell sounds, pump action, or echo.",
+   "duration": 0.17,
+   "antigo": true
+  },
+  {
+   "file": "1_snap_firme.wav",
+   "id": "JydlM180GQkdvkogaNJQ",
+   "title": "Shotgun closing snap: double barrel break action shotgun snapped shut with a firm solid metallic clack",
+   "duration": 1.11,
+   "dur_bruto": 1.9,
+   "link": "https://elevenlabs.io/app/sound-effects?q=shotgun+close+snap#JydlM180GQkdvkogaNJQ"
+  },
+  {
+   "file": "3_clack_pesado.wav",
+   "id": "bt03RRw6z9KXAxveIfTg",
+   "title": "break action shotgun closing, solid heavy metal clack as the barrels snap shut, final and weighty, dry dead acoustics, tight short tail, no reverb",
+   "duration": 0.93,
+   "dur_bruto": 1.6,
+   "link": "https://elevenlabs.io/app/sound-effects?q=break+action+close#bt03RRw6z9KXAxveIfTg"
+  },
+  {
+   "file": "4_clack_metal.wav",
+   "id": "5rKSTe334UMFeA1lK5eG",
+   "title": "Double barrel shotgun snapping closed, solid metal clack",
+   "duration": 0.75,
+   "dur_bruto": 0.9,
+   "link": "https://elevenlabs.io/app/sound-effects?q=shotgun+close+snap#5rKSTe334UMFeA1lK5eG"
+  }
+ ],
+ "gelo_congela": [
+  {
+   "file": "1_congela_magico.wav",
+   "id": "WgUrt2NXvxwt6yVfiXOJ",
+   "title": "Magical freezing sound effect, rapid temperature drop feeling, sharp crystalline ice formation, soft crackling frost buildup, glassy ice texture growing instantly, subtle wind chill whoosh, cinematic fantasy freeze spell activation, clean single-shot sound",
+   "duration": 0.92,
+   "dur_bruto": 1.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=freeze#WgUrt2NXvxwt6yVfiXOJ"
+  },
+  {
+   "file": "2_rajada_congela.wav",
+   "id": "tITIBMbXes6F5ocZvgRp",
+   "title": "Sharp magical frost freeze blast, fast icy wind gust snapping into solid crackling ice crystal formation, crisp game SFX",
+   "duration": 0.76,
+   "dur_bruto": 0.9,
+   "link": "https://elevenlabs.io/app/sound-effects?q=frost+blast#tITIBMbXes6F5ocZvgRp"
+  },
+  {
+   "file": "3_crackle_seco.wav",
+   "id": "pSvz99xirBVsxuBKIZPo",
+   "title": "Quick ice crackle forming, short frosty crunch, not musical, dry one-shot",
+   "duration": 0.45,
+   "dur_bruto": 0.6,
+   "link": "https://elevenlabs.io/app/sound-effects?q=ice+forming+crackle#pSvz99xirBVsxuBKIZPo"
+  },
+  {
+   "file": "4_liquido_congela.wav",
+   "id": "ETtguedxpIP1z1oFDWJR",
+   "title": "A short, realistic freezing sound effect for a 2D video game. A liquid virus rapidly freezes and transforms into solid ice. A quick, crisp icy crystallization sound with tiny sharp ice crackles forming across the liquid surface. A satisfying, delicate frozen \"crick-crack\" sound, as if water instantly turns into ice. Clean, cold, slightly magical but natural. No glass breaking, no explosions, no electrical buzzing, no long whooshing, no echo, no m",
+   "duration": 0.85,
+   "dur_bruto": 1.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=ice+forming+crackle#ETtguedxpIP1z1oFDWJR"
+  }
+ ],
+ "gelo_quebra": [
+  {
+   "file": "0_atual.wav",
+   "id": "u4qggmMa9OMq8fG6NNWk",
+   "title": "Sharp ice crack and shatter, heavy icicle smashing and breaking on impact, crystalline ice shatter, frozen glass breaking, short and punchy",
+   "duration": 0.71,
+   "antigo": true
+  },
+  {
+   "file": "2_bloco_suave.wav",
+   "id": "SsZbubHSxh8pRHD0fRkG",
+   "title": "Short fantasy game sound: a block of ice shattering. A crisp crack followed by small glassy ice shards scattering. Bright but soft on the high frequencies, fast attack, short tail, minimal reverb, no voice, no music, mono.",
+   "duration": 0.48,
+   "dur_bruto": 0.6,
+   "link": "https://elevenlabs.io/app/sound-effects?q=ice+shatter#SsZbubHSxh8pRHD0fRkG"
+  },
+  {
+   "file": "3_pop_arcade.wav",
+   "id": "TaiUM4m2txGdbm49WeBk",
+   "title": "Quick stylized ice pop and shatter, snappy frozen crunch followed by tiny glittering ice shards, bright arcade game sound effect, very short tail",
+   "duration": 0.82,
+   "dur_bruto": 1.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=ice+shatter#TaiUM4m2txGdbm49WeBk"
+  }
+ ],
+ "garrucha_tiro2": [
+  {
+   "file": "0_atual.wav",
+   "id": "etNZ36z5RIHAl9FtJCds",
+   "title": "A single muzzle-loading flintlock pistol firing at close range: a sharp metallic click of the flint striking the steel frizzen, immediately followed by a brief hiss from the flash pan igniting, then the main black powder discharge — a sharp explosive gunshot crack, tighter and less echo than an open shot, quick decay, no other sounds.",
+   "duration": 1.6,
+   "antigo": true
+  },
+  {
+   "file": "1_pirata_perto.wav",
+   "id": "08eXJZtiKZvsj9sS2YHE",
+   "title": "A single antique pirate flintlock pistol firing at close range. A powerful, explosive black powder discharge with a sharp, gritty crack and a short, punchy burst of combustion. Raw, aggressive and historically authentic. Dry and immediate. No echo, no reverb, no bullet whistle, no metallic ringing, no reload sound.",
+   "duration": 0.44,
+   "dur_bruto": 0.6,
+   "link": "https://elevenlabs.io/app/sound-effects?q=flintlock+pistol#08eXJZtiKZvsj9sS2YHE"
+  },
+  {
+   "file": "2_estalo_eco.wav",
+   "id": "T1Lt9s3DidrikVekALja",
+   "title": "A single 18th-century flintlock pistol shot, sharp crack with the hiss of the flash pan, short echo outdoors",
+   "duration": 1.0,
+   "dur_bruto": 1.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=flintlock+pistol#T1Lt9s3DidrikVekALja"
+  },
+  {
+   "file": "3_mosquete_seco.wav",
+   "id": "IbgPES38xQJAXcXwIwu5",
+   "title": "single old flintlock musket shot, sharp black powder crack with a brief smoky boom, outdoor, no echo",
+   "duration": 0.68,
+   "dur_bruto": 1.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=musket+shot#IbgPES38xQJAXcXwIwu5"
+  }
+ ],
+ "garrucha_cao": [
+  {
+   "file": "2_click_clack_pesado.wav",
+   "id": "ipIUii7OY7VqQHdYi7Jj",
+   "title": "Loud heavy steel revolver hammer cocking back firmly, sharp two-stage metallic click-clack, crisp mechanical tension snap, close-up studio foley, dry audio, no gunshot.",
+   "duration": 0.32,
+   "dur_bruto": 0.8,
+   "link": "https://elevenlabs.io/app/sound-effects?q=hammer+cock+revolver#ipIUii7OY7VqQHdYi7Jj"
+  },
+  {
+   "file": "3_revolver_antigo.wav",
+   "id": "e3LIDvWEM3ufZtbPmHDT",
+   "title": "Hammer cocking: antique revolver hammer being cocked back, two metallic clicks, close mic, no music, no voices, no reverb",
+   "duration": 0.45,
+   "dur_bruto": 1.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=hammer+cock+revolver#e3LIDvWEM3ufZtbPmHDT"
+  },
+  {
+   "file": "4_click_seco.wav",
+   "id": "6mJqtlBvHjXfm1lCMeXB",
+   "title": "heavy revolver hammer cocked, sharp loud metallic click, solid mechanical lock, in-your-face, no echo",
+   "duration": 0.25,
+   "dur_bruto": 0.5,
+   "link": "https://elevenlabs.io/app/sound-effects?q=hammer+cock+revolver#6mJqtlBvHjXfm1lCMeXB"
+  }
+ ],
+ "garrucha_vareta": [
+  {
+   "file": "1_vareta_madeira.wav",
+   "id": "VhCCNMUPYNtTSgJiCxgM",
+   "title": "flint_ram: a wooden ramrod pushed down a metal barrel twice, scraping slides and taps.",
+   "duration": 0.81,
+   "dur_bruto": 0.8,
+   "link": "https://elevenlabs.io/app/sound-effects?q=ramrod#VhCCNMUPYNtTSgJiCxgM"
+  },
+  {
+   "file": "2_recarga_mosquete.wav",
+   "id": "dNuNK3LaWKvHgSnzRDzg",
+   "title": "SFX: Antique flintlock musket reload, mechanical metal clicks, ramrod scraping inside gun barrel, gunpowder pouch rustle, detailed foley",
+   "duration": 1.76,
+   "dur_bruto": 2.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=ramrod#dNuNK3LaWKvHgSnzRDzg"
+  },
+  {
+   "file": "4_polvora_vareta.wav",
+   "id": "Tdr3SZT87fLnvu3Sx8Pa",
+   "title": "Reloading an old muzzle-loading musket: powder pour, ramrod pushed twice, hammer cocked with a metallic click",
+   "duration": 0.71,
+   "dur_bruto": 1.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=ramrod#Tdr3SZT87fLnvu3Sx8Pa"
+  }
+ ],
+ "canhao_tiro2": [
+  {
+   "file": "0_atual.wav",
+   "id": "WuvCRa9APzTHNwtzbka2",
+   "title": "Cartoon cannon boom launch, a punchy comedic blast with a whoosh, no voice",
+   "duration": 1.06,
+   "antigo": true
+  },
+  {
+   "file": "1_polvora_medieval.wav",
+   "id": "6By145l7b1KQWKR13ehg",
+   "title": "Powerful medieval black powder cannon firing, explosive deep bass boom, metallic barrel recoil, short rumbling decay, heavy and satisfying fantasy strategy game weapon sound.",
+   "duration": 1.19,
+   "dur_bruto": 1.8,
+   "link": "https://elevenlabs.io/app/sound-effects?q=cannon+fire#6By145l7b1KQWKR13ehg"
+  },
+  {
+   "file": "2_cartoon_puff.wav",
+   "id": "rmFTVz5yzr6cyg1orBQC",
+   "title": "Single cartoon cannon shot for a bright mobile game, punchy boom with a short thump and a quick puff of smoke, no echo, no music",
+   "duration": 1.61,
+   "dur_bruto": 2.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=cannon+boom+cartoon#rmFTVz5yzr6cyg1orBQC"
+  },
+  {
+   "file": "4_pirata_cartoon.wav",
+   "id": "hcyNCYLd5qxFu0hd3peL",
+   "title": "Cartoon pirate ship cannon firing, punchy boom with short wooden ship creak tail, game sound effect",
+   "duration": 2.04,
+   "dur_bruto": 3.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=cannon+boom+cartoon#hcyNCYLd5qxFu0hd3peL"
+  }
+ ],
+ "canhao_pavio": [
+  {
+   "file": "0_atual.wav",
+   "id": "TgEjuun5TIyWijn8xKwc",
+   "title": "A short fuse burning and hissing faster and faster",
+   "duration": 1.75,
+   "antigo": true
+  },
+  {
+   "file": "2_pavio_acelera.wav",
+   "id": "eHty2o34Xx2ZkjGtEcaw",
+   "title": "A short burning fuse hissing and sparking, a crackling sizzle that speeds up, close, dry, no reverb, no voice, no music",
+   "duration": 2.5,
+   "dur_bruto": 3.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=fuse+hiss#eHty2o34Xx2ZkjGtEcaw"
+  },
+  {
+   "file": "3_dinamite_cartoon.wav",
+   "id": "wjkhq2uzjiWQ8O8QDuwX",
+   "title": "Lit cartoon dynamite fuse burning: steady fizzing sizzle with tiny crackling sparks, bright and playful, close-up, clean, no music, no explosion, seamless loop",
+   "duration": 2.0,
+   "dur_bruto": 2.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=dynamite+fuse#wjkhq2uzjiWQ8O8QDuwX"
+  },
+  {
+   "file": "4_pavio_simples.wav",
+   "id": "US52NrWDEW1j45Ga1Yw1",
+   "title": "Lit fuse hissing",
+   "duration": 1.48,
+   "dur_bruto": 1.5,
+   "link": "https://elevenlabs.io/app/sound-effects?q=fuse+hiss#US52NrWDEW1j45Ga1Yw1"
+  }
+ ],
+ "canhao_recarga": [
+  {
+   "file": "1_bala_estilizada.wav",
+   "id": "MHufuEDSJGpgrW3YWHnI",
+   "title": "Light, satisfying stylized pirate ship cannonball loading SFX. A smooth metallic ball slide into a large cannon barrel, with soft chunky clunks and a gentle wooden loading thud. Clean, playful, polished video game audio. Short and subtle.",
+   "duration": 0.97,
+   "dur_bruto": 1.2,
+   "link": "https://elevenlabs.io/app/sound-effects?q=cannonball+load#MHufuEDSJGpgrW3YWHnI"
+  },
+  {
+   "file": "2_ka_chunk.wav",
+   "id": "E6Hd9Q5L4SMEyba6bxyn",
+   "title": "A heavy metal ka-chunk of a cannonball loading into a cannon. Clean, close, dry, no music, no voice.",
+   "duration": 0.61,
+   "dur_bruto": 0.6,
+   "link": "https://elevenlabs.io/app/sound-effects?q=cannonball+load#E6Hd9Q5L4SMEyba6bxyn"
+  },
+  {
+   "file": "3_soquete_bala.wav",
+   "id": "7UgmIIUKRtijz3f57kfJ",
+   "title": "Ramrod and cannonball loading into a cannon. Single one-shot sound, clean start and end. Dry, no music, no voices, no reverb, game sound effect, high quality",
+   "duration": 1.34,
+   "dur_bruto": 2.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=cannonball+load#7UgmIIUKRtijz3f57kfJ"
+  },
+  {
+   "file": "4_clunk_pesado.wav",
+   "id": "ViJ0hVm9g2LA6nXr6jH4",
+   "title": "“Single heavy cannonball loading clunk. Metal thud. 1 seconds. No ambience, no music, no voices.”",
+   "duration": 0.74,
+   "dur_bruto": 1.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=cannonball+load#ViJ0hVm9g2LA6nXr6jH4"
+  }
+ ],
+ "canhao_agua": [
+  {
+   "file": "1_carga_profundidade.wav",
+   "id": "6wmsKqLdVrvtCgXtwmMZ",
+   "title": "Short underwater depth-charge explosion sound effect for a video game. A deep, muffled \"boom\" with a heavy low thump and a brief rush of bubbles, satisfying but not harsh or ear-piercing, comfortable to hear every 2 seconds. No long rumble, no echo tail, no debris, no music, no voice. Duration 0.5–0.6 seconds.",
+   "duration": 0.54,
+   "dur_bruto": 0.6,
+   "link": "https://elevenlabs.io/app/sound-effects?q=underwater+explosion#6wmsKqLdVrvtCgXtwmMZ"
+  },
+  {
+   "file": "2_mina_suave.wav",
+   "id": "ltNbgyMcqhuWjJGFlluw",
+   "title": "Video game underwater mine explosion, single deep soft muffled boom with a short low rumble, round, not harsh, clean",
+   "duration": 1.29,
+   "dur_bruto": 1.5,
+   "link": "https://elevenlabs.io/app/sound-effects?q=underwater+explosion#ltNbgyMcqhuWjJGFlluw"
+  },
+  {
+   "file": "3_cinematica.wav",
+   "id": "X4H0Xc34MX1uR1KPXvyy",
+   "title": "Powerful cinematic underwater explosion. Sudden sharp muffled impact with massive deep bass, followed by turbulent water, rising bubbles, subtle metallic cracking and a gradually fading underwater rumble. Immersive and dramatic, no music, no voices.",
+   "duration": 2.31,
+   "dur_bruto": 2.4,
+   "link": "https://elevenlabs.io/app/sound-effects?q=underwater+explosion#X4H0Xc34MX1uR1KPXvyy"
+  },
+  {
+   "file": "4_erupcao_superficie.wav",
+   "id": "4afwsuIgeAN3zeuYkKvk",
+   "title": "Underwater explosion heard from above the surface, deep muffled boom followed by a big water eruption and heavy splash falling back down, no music, no voice",
+   "duration": 2.5,
+   "dur_bruto": 3.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=underwater+explosion#4afwsuIgeAN3zeuYkKvk"
+  }
+ ],
+ "jamanta_raio": [
+  {
+   "file": "1_raio_de_cima.wav",
+   "id": "aO5utb9zMxpqb3mRZQso",
+   "title": "Thunder strike from above, a lightning bolt slams down with a sharp crack followed by a booming rumble, short",
+   "duration": 3.85,
+   "dur_bruto": 4.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=thunder+strike#aO5utb9zMxpqb3mRZQso"
+  },
+  {
+   "file": "2_estalo_curto.wav",
+   "id": "il7UNo3IVJtQX83ba0BR",
+   "title": "sharp lightning strike with thunder crack, punchy",
+   "duration": 1.0,
+   "dur_bruto": 1.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=lightning+thunder+crack#il7UNo3IVJtQX83ba0BR"
+  },
+  {
+   "file": "3_trovao_game.wav",
+   "id": "AWr0aB926CGI9ddwdKET",
+   "title": "Loud thunder lightning strike crack with electric zap, short, video game",
+   "duration": 3.35,
+   "dur_bruto": 4.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=lightning+thunder+crack#AWr0aB926CGI9ddwdKET"
+  },
+  {
+   "file": "4_raio_perto.wav",
+   "id": "tdNL4WOE5sk36Xoyd7YI",
+   "title": "Very close lightning strike, sharp thunder crack followed by deep rumble",
+   "duration": 4.5,
+   "dur_bruto": 5.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=lightning+thunder+crack#tdNL4WOE5sk36Xoyd7YI"
+  }
+ ],
+ "coruja_grito": [
+  {
+   "file": "1_coruja_assombrada.wav",
+   "id": "yOJMNVIK5AyiYyf4WskF",
+   "title": "A horrifying owl screech in a dark haunted forest at night: a sudden piercing, raspy, hissing barn-owl scream that bends unnaturally in pitch, slightly distorted and drawn out, followed by two deep echoing hoots that sound almost human and wrong, with a short rustle of heavy wings flapping away. Creepy, close and chilling, horror-film creature sound, but short and punchy enough for a game. No human voices, no music, no long reverb tail.",
+   "duration": 1.59,
+   "dur_bruto": 1.8,
+   "link": "https://elevenlabs.io/app/sound-effects?q=owl+hoot+scream#yOJMNVIK5AyiYyf4WskF"
+  },
+  {
+   "file": "3_coruja_urso.wav",
+   "id": "Fbklbym180OtLKJPt4YB",
+   "title": "A monstrous owlbear cry blending a great horned owl’s harsh screech with a grizzly bear’s deep roar. The owl screech cuts through the beginning and remains layered over the bear’s guttural chest-heavy bellow. One unified creature vocalization, not two separate animals. Aggressive, feral, powerful, organic, close-range.",
+   "duration": 4.04,
+   "dur_bruto": 5.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=owl+screech#Fbklbym180OtLKJPt4YB"
+  },
+  {
+   "file": "4_gaviao.wav",
+   "id": "b9XbZRSrwMXrheDWarCg",
+   "title": "A close-up red-tailed hawk screams as if reacting to someone suddenly approaching. An immediate, explosive, raspy “KREEE-AH!” with a sharp onset and a short downward pitch sweep. Half a second of silence, then a shorter, harsher warning screech. Fierce and startling, like a guard animal warning someone back. Realistic bird sound, dry and isolated. No owl hoots, no wing flaps, no wind, no music, no echo.",
+   "duration": 3.0,
+   "dur_bruto": 3.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=owl+hoot+scream#b9XbZRSrwMXrheDWarCg"
+  }
+ ],
+ "megalodon_rugido": [
+  {
+   "file": "0_atual.wav",
+   "id": "8SWEXE12O5PQJRxVU1z2",
+   "title": "huge undead zombie monster roar, deep growl, metallic distortion, epic boss",
+   "duration": 4.4,
+   "antigo": true
+  },
+  {
+   "file": "2_tubarao_rosnado.wav",
+   "id": "WRIMqYjp4ykwGHgd45NL",
+   "title": "Huge aggressive monster shark growl, a deep guttural snarl that rises in anger then cuts off, thick wet throat rattle and bubbling saliva, heavy sub-bass rumble you feel in your chest, teeth grinding, hostile and threatening like a predator about to attack, very close microphone, loud and punchy, horror creature game sound effect, no music, no human voice. 3sec",
+   "duration": 2.55,
+   "dur_bruto": 3.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=shark+monster+growl#WRIMqYjp4ykwGHgd45NL"
+  },
+  {
+   "file": "4_monstro_marinho.wav",
+   "id": "ulyD19tYFfqHbbUMLtzD",
+   "title": "Terrifying giant armored sea monster ambush roar underwater, massive guttural sub-bass growl layered with sharp snapping split-mandible screech and water pressure shockwave, tight isolated sound effect, zero background music, crisp attack transient, clean decay tail",
+   "duration": 2.02,
+   "dur_bruto": 2.2,
+   "link": "https://elevenlabs.io/app/sound-effects?q=sea+monster+roar#ulyD19tYFfqHbbUMLtzD"
+  }
+ ],
+ "gelo_assobio": [
+  {
+   "file": "5_quebra_estilhaco.wav",
+   "id": "EaBYXMYU1MEMLFeE1mxx",
+   "title": "1,5 s    Icicle breaking off and falling, ice crack, short whistle, glassy shatter on impact",
+   "duration": 1.48,
+   "link": "https://elevenlabs.io/app/sound-effects?q=icicle+falling+whistle#EaBYXMYU1MEMLFeE1mxx"
+  },
+  {
+   "file": "6_lanca_assobio.wav",
+   "id": "L4stVEwbDydORIJEe95Y",
+   "title": "0.8 second, A huge ice spear falling from the sky: cold whistling whoosh rising in pitch, crystalline shimmer.",
+   "duration": 0.81,
+   "link": "https://elevenlabs.io/app/sound-effects?q=ice+shard+falling+from+sky+whoosh#L4stVEwbDydORIJEe95Y"
+  },
+  {
+   "file": "7_cristal_caindo.wav",
+   "id": "hAm3MdJzG3hCNXlvrVZu",
+   "title": "Giant crystal shard falling from the sky at high speed, whistling glassy whoosh getting closer",
+   "duration": 1.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=ice+shard+falling+from+sky+whoosh#hAm3MdJzG3hCNXlvrVZu"
+  },
+  {
+   "file": "8_granizo_curto.wav",
+   "id": "KqVVGX6Si9IuWF4Fo7VM",
+   "title": "Falling hailstone: one large shard of ice falling from above and hitting the ground: a short high whistle down, then a hard bright crack of ice breaking on stone, with a few small piecesof ice scattering. Short and dry, video game sound effect, clean, no music, no voice",
+   "duration": 0.49,
+   "link": "https://elevenlabs.io/app/sound-effects?q=falling+ice+spike+whistle+short#KqVVGX6Si9IuWF4Fo7VM"
+  },
+  {
+   "file": "9_tres_estalactites.wav",
+   "id": "jTbRGfnNRKKIxM6ySAvY",
+   "title": "A single attack of three heavy icicles dropping rapidly through the air. A tight layered downward whoosh with a cold high whistle, rough icy edges, and a little crystalline rattling. Fast, sharp, and threatening, with an immediate onset and a short clean tail. Isolated dark fantasy game sound effect. No ground impact, no shattering, no voice, no music, no background wind.",
+   "duration": 1.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=icicle+drop#jTbRGfnNRKKIxM6ySAvY"
+  }
+ ],
+ "gelo_onda": [
+  {
+   "file": "1_onda_estalos.wav",
+   "id": "xxSJM7urYIR7Bt9diNgU",
+   "title": "Fast wave of frost spreading across the ground with crisp ice cracks",
+   "duration": 1.4,
+   "link": "https://elevenlabs.io/app/sound-effects?q=frost+wave+spreading+ice+cracking+ground#xxSJM7urYIR7Bt9diNgU"
+  }
+ ],
+ "gelo_estalos": [
+  {
+   "file": "1_onda_estalos.wav",
+   "id": "xxSJM7urYIR7Bt9diNgU",
+   "title": "Fast wave of frost spreading across the ground with crisp ice cracks",
+   "duration": 1.4,
+   "link": "https://elevenlabs.io/app/sound-effects?q=frost+wave+spreading+ice+cracking+ground#xxSJM7urYIR7Bt9diNgU"
+  }
+ ]
+}

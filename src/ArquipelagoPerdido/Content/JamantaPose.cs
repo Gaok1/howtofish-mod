@@ -15,6 +15,8 @@ namespace ArquipelagoPerdido.Content
     ///  - hinge: angulo-alvo da mola de cada asa (graus, + = asa para cima), como BowheadWhale.ResetHingeRigidbody;
     ///  - root: [pitch, roll, yawRate] do corpo em relacao a direcao de viagem (pitch + = nariz para cima).
     /// O sinal de cada junta sai da geometria (eixo da junta x braco da asa contra o "para cima" do corpo).
+    /// Jamanta (1.1.5): fora dos clipes as asas batem sem parar (Drive, chamado pelo cerebro a cada tick), com
+    /// frequencia e amplitude pela velocidade; o alvo da mola anda no maximo 720 graus/s para nao estalar na troca.
     /// </summary>
     internal sealed class JamantaPose : MonoBehaviour
     {
@@ -65,12 +67,24 @@ namespace ArquipelagoPerdido.Content
         private int _id = 204;
         private readonly List<(HingeJoint j, string bone, float sign, bool limits)> _joints = new List<(HingeJoint, string, float, bool)>();
         private Clip _cur;
-        private float _t;
+        private float _t, _rate = 1f;
         private bool _springsOn;
+
+        // batida procedural (asas da Jamanta ou cauda do Megalodon): alvo = bias + amp*sen(fase) +- bank
+        private float _hz, _amp, _bias, _bank, _phase, _drivenUntil;
+        private const float MaxWingSpeed = 720f; // graus/s do alvo da mola
 
         public string Current => _cur?.Name;
         public int JointCount => _joints.Count;
         public static int Played;
+        /// <summary>Batidas de asa completas desde o comeco da luta (teste).</summary>
+        public static int Flaps;
+
+        /// <summary>Seno da fase da batida (-1..1): o cerebro ondula o corpo com isto.</summary>
+        public float Bob => Mathf.Sin(_phase);
+
+        // Entre passos da física, a malha segue a mesma onda que move a junta.
+        public float SwimPhase => _phase + Mathf.Clamp(Time.time - Time.fixedTime, 0f, Time.fixedDeltaTime) * _hz * Mathf.PI * 2f;
 
         private void Awake()
         {
@@ -111,18 +125,29 @@ namespace ArquipelagoPerdido.Content
             }
         }
 
-        public void Play(string name)
+        public void Play(string name, float duration = 0f)
         {
             if (!Clips.TryGetValue(name, out var c)) return;
             _cur = c;
             _t = 0f;
+            _rate = duration > 0f ? c.Length / duration : 1f;
             Played++;
         }
 
         public void Stop()
         {
             _cur = null;
-            Springs(false);
+            if (Time.time >= _drivenUntil) Springs(false);
+        }
+
+        /// <summary>
+        /// Jamanta: batida de asas fora dos clipes. hz = batidas por segundo, amp = meia amplitude (graus), bias = angulo
+        /// medio (+ = asas para cima), bank = diferenca entre as asas na curva (+ = direita sobe). Vale por 0,2 s.
+        /// </summary>
+        public void Drive(float hz, float amp, float bias, float bank)
+        {
+            _hz = hz; _amp = amp; _bias = bias; _bank = bank;
+            _drivenUntil = Time.time + 0.2f;
         }
 
         private void Springs(bool on)
@@ -133,7 +158,16 @@ namespace ArquipelagoPerdido.Content
             {
                 if (!j) continue;
                 j.useSpring = on;
-                j.useLimits = on ? false : limits;
+                if (_id == 225)
+                {
+                    // A mola não deve deixar a cauda dobrar sobre o tronco em colisões.
+                    var range = j.limits;
+                    range.min = -42f;
+                    range.max = 42f;
+                    j.limits = range;
+                    j.useLimits = true;
+                }
+                else j.useLimits = on ? false : limits;
                 if (on)
                 {
                     j.useMotor = false;
@@ -176,48 +210,51 @@ namespace ArquipelagoPerdido.Content
 
         private void FixedUpdate()
         {
-            if (!_boss || _boss.IsDead) { Stop(); return; }
-            if (_cur == null) return;
-            _t += Time.fixedDeltaTime;
-            if (_t > _cur.Length)
+            if (!_boss || _boss.IsDead) { _drivenUntil = 0f; Stop(); return; }
+            float dt = Time.fixedDeltaTime;
+            bool driven = Time.time < _drivenUntil;
+            if (driven)
             {
-                if (_cur.Loop) _t %= _cur.Length;
-                else { Stop(); return; }
+                _phase += dt * _hz * Mathf.PI * 2f;
+                if (_phase > Mathf.PI * 2f) { _phase -= Mathf.PI * 2f; Flaps++; }
             }
+            if (_cur != null)
+            {
+                _t += dt * _rate;
+                if (_t > _cur.Length)
+                {
+                    if (_cur.Loop) _t %= _cur.Length;
+                    else { _cur = null; if (!driven) { Springs(false); return; } }
+                }
+            }
+            if (_cur == null && !driven) { Springs(false); return; }
             Springs(true);
+            float flap = _amp * Mathf.Sin(_phase);
             foreach (var (j, bone, sign, _) in _joints)
             {
-                if (!j || !_cur.Hinge.TryGetValue(bone, out var keys)) continue;
+                if (!j) continue;
+                float target;
+                if (_id == 225 && driven)
+                {
+                    target = _bias + flap;
+                    if (_cur != null && _cur.Hinge.TryGetValue(bone, out var accent))
+                        target = Mathf.Lerp(target, Sample(accent, _t), .32f);
+                }
+                else if (_cur != null)
+                {
+                    if (!_cur.Hinge.TryGetValue(bone, out var keys)) continue;
+                    target = Sample(keys, _t);
+                }
+                else target = _bias + flap + (bone == "wing_r" ? _bank : -_bank);
+                target *= sign;
                 var sp = j.spring;
-                sp.targetPosition = Sample(keys, _t) * sign;
+                float speed = _id == 225 ? 315f : MaxWingSpeed;
+                sp.targetPosition = Mathf.MoveTowards(sp.targetPosition, target, dt * speed);
                 j.spring = sp;
             }
         }
 
         /// <summary>Atitude do clipe agora (pitch, roll, yawRate); zeros sem clipe. O cerebro do Megalodon orienta o corpo com isto.</summary>
         public (float pitch, float roll, float yaw) RootNow => _cur != null && _cur.Root.Count > 0 ? SampleRoot(_t) : (0f, 0f, 0f);
-
-        /// <summary>Depois do movimento do Manta (que escreve a velocidade angular): impoe a atitude do clipe.</summary>
-        internal void AfterMovement()
-        {
-            if (_cur == null || !_rig || _rig.isKinematic || _cur.Root.Count == 0) return;
-            var (pitch, roll, yaw) = SampleRoot(_t);
-            var fwd = _rig.transform.forward; fwd.y = 0f;
-            if (fwd.sqrMagnitude < 1e-4f) fwd = transform.forward;
-            var target = Quaternion.LookRotation(fwd.normalized, Vector3.up) * Quaternion.Euler(-pitch, 0f, -roll);
-            var w = DazedUtils.GetAngularVelocityToTarget(_rig.rotation, target) * 6f;
-            _rig.angularVelocity = w + Vector3.up * (yaw * Mathf.Deg2Rad);
-        }
-    }
-
-    [HarmonyPatch(typeof(Manta), "UpdateMovement")]
-    internal static class P_JamantaPoseRoot
-    {
-        static void Postfix(Manta __instance)
-        {
-            if (__instance.ID != 204) return;
-            var p = __instance.GetComponent<JamantaPose>();
-            if (p) p.AfterMovement();
-        }
     }
 }

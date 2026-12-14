@@ -18,7 +18,7 @@ namespace ArquipelagoPerdido.Content
         private static Vector3 _point, _local;
         private static Transform _follow;
         private static bool _pulls, _active;
-        private static float _setAt = -999f, _reelAt, _slowFor;
+        private static float _setAt = -999f, _reelAt, _slowFor, _pullTime = PullTime;
         private static Vector3 _lastPos;
         private static GameObject _rope;
 
@@ -41,7 +41,11 @@ namespace ArquipelagoPerdido.Content
             var p = Player.LocalPlayer;
             if (_active || !p || !p.Transform) return _active;
             if (Time.time - _setAt > AnchorLife || !_pulls) return false;
-            if (Vector3.Distance(WeaponPowers.OwnerPos(p), Anchor) > MaxDist) return false;
+            // Oficina do Arpao (1.2.1): a corda reforcada alcanca +5 m por nivel; o tempo do puxao acompanha a distancia
+            float range = HarpoonWorkshop.RopeRange(p.Holding.HeldItem);
+            float dist = Vector3.Distance(WeaponPowers.OwnerPos(p), Anchor);
+            if (dist > range) return false;
+            _pullTime = Mathf.Max(PullTime, dist / Speed + 0.6f);
             _active = true;
             _reelAt = Time.time;
             _slowFor = 0f;
@@ -70,7 +74,7 @@ namespace ArquipelagoPerdido.Content
             float t = Time.time - _reelAt;
             var target = Anchor + Vector3.up * 1.0f;
             var to = target - rig.position;
-            if (t > PullTime || to.magnitude < 1.5f || p.Dying.IsDead) { Release(); return; }
+            if (t > _pullTime || to.magnitude < 1.5f || p.Dying.IsDead) { Release(); return; }
             // bateu em algo: andou menos de 2 m/s por 0,25 s depois do arranque
             float sp = (rig.position - _lastPos).magnitude / Mathf.Max(Time.fixedDeltaTime, 1e-4f);
             _lastPos = rig.position;

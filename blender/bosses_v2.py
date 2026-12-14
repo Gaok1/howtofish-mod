@@ -19,7 +19,7 @@ PREV = os.path.join(L.ROOT, "build", "previews")
 # id -> (arquivo, fator de comprimento no export (None = chefe), escala final proposta (ExtraScale), orcamento)
 INFO = {
     "jamanta":   ("boss_jamanta",   None, 4.6, 9000),
-    "megalodon": ("fish_megalodon", 1.0,  7.0, 9000),
+    "megalodon": ("fish_megalodon", 1.0,  9.5, 16000),
     "coruja":    ("boss_coruja",    None, 1.15, 9000),
     "barracuda": ("fish_barracuda", 1.25, 1.0, 5000),
     "narval":    ("fish_narval",    1.05, 1.0, 5000),
@@ -62,197 +62,287 @@ def teeth_row(M, pts, direction, length, tw, tt=None, color="#f2efe2", lean=None
 
 # ====================================================================== MEGALODON (base Blue Shark)
 def megalodon():
-    M = Model("megalodon", "BlueShark", L.W_BLUESHARK, ["Bone", "Bone.001"])
+    # A mandíbula fóssil mede 6,28 x 4,12 m. X aponta para a cauda.
+    # A mandíbula é uma peça separada para o movimento em MegalodonBody.cs.
+    weights = L.w_fish([(-.07, 0), (.12, .19), (.31, .57), (.60, .88), (.91, 1)])
+    M = Model("megalodon", "BlueShark", weights, ["Bone", "Bone.001"])
+    M.tris["bone"] = []
+    M.tris["pupil"] = []
+    M.tris["ribs"] = []
+    M.tris["specter"] = []
+    M.tris["jaw"] = []
     B = Body([
-        (-0.99, 0.060, 0.020, 0.020, 0.020),
-        (-0.95, 0.060, 0.100, 0.085, 0.130),
-        (-0.86, 0.050, 0.195, 0.170, 0.230),
-        (-0.70, 0.040, 0.290, 0.275, 0.315),
-        (-0.52, 0.030, 0.335, 0.315, 0.350),
-        (-0.30, 0.025, 0.345, 0.320, 0.345),
-        (-0.05, 0.030, 0.335, 0.300, 0.315),
-        (0.25, 0.040, 0.270, 0.235, 0.235),
-        (0.55, 0.050, 0.175, 0.150, 0.140),
-        (0.80, 0.060, 0.100, 0.085, 0.070),
-        (0.96, 0.065, 0.075, 0.065, 0.045),
-        (1.06, 0.070, 0.085, 0.075, 0.022),
-    ], e=0.92)
-    BACK, BACK2, RIDGE, FLANK, BELLY, BELLY2 = "#2c3742", "#35424f", "#222b34", "#4a5866", "#d6d8cf", "#b9bdb6"
-    def skin(c, n):
-        x = clamp(c.x, B.x0, B.x1)
-        zc, ht, hb, w, e = B.par(x)
-        zr = (c.z - zc) / (ht if c.z > zc else hb)
-        # linha de contra-sombra serrilhada (como tubarao-branco)
-        tri = abs(((x * 5.5) % 1.0) - 0.5) * 2
-        lim = -0.18 + 0.2 * tri - 0.12 * smooth((x - 0.3) / 0.6)
-        if x < -0.84:
-            lim = -0.35
-        if zr < lim:
-            return BELLY2 if zr > lim - 0.16 else BELLY
-        if zr > 0.82 and abs(c.y) < w * 0.45:
-            return RIDGE
-        if zr < lim + 0.28:
-            return FLANK
-        h = hsh(int(x * 7), int(zr * 4), 1 if c.y > 0 else 2)
-        return BACK2 if h > 0.8 else BACK
-    xs = [-0.99, -0.97, -0.95, -0.92, -0.89, -0.83, -0.77, -0.71, -0.65, -0.59, -0.53, -0.47, -0.40, -0.33, -0.25, -0.16,
-          -0.07, 0.03, 0.13, 0.23, 0.33, 0.43, 0.53, 0.63, 0.72, 0.80, 0.88, 0.96, 1.02, 1.06]
-    mouth = dict(x0=-0.89, xh=-0.47, km=6, open=31.0, chin=0.03, jaw_w=0.93, palate=0.45, blend=0.3,
-                 phim=lambda x: D(lerp(122, 108, smooth((x + 0.89) / 0.42))),
-                 inside="#7d1b22", tongue="#a8383f", throat="#1e070b")
-    info = L.fish_hull(M, B, xs, skin, nseg=20, mouth=mouth)
-    jm = info["jawm"]
-    # ---------------- dentes
-    TOOTH, TOOTH2, GUM = "#f4f1e4", "#d8d3c0", "#5e1a20"
-    for side in (1, -1):
-        ux = [-0.872 + i * 0.039 for i in range(10)]
-        up = [info["up"](x, side) + V((0, -side * 0.012, 0.004)) for x in ux]
-        teeth_row(M, up, lambda i, p: V((-0.10, side * 0.10, -1)), lambda i: 0.105 - 0.004 * i, 0.04, 0.016, TOOTH)
-        # segunda fileira (por dentro, menor)
-        up2 = [info["up"](x + 0.0195, side) + V((0, -side * 0.04, 0.012)) for x in ux[:-1]]
-        teeth_row(M, up2, lambda i, p: V((-0.05, 0, -1)), 0.05, 0.026, 0.011, TOOTH2)
-        M.add(L.tube([info["up"](x, side) + V((0, -side * 0.006, 0.006)) for x in [-0.89] + ux + [-0.48]], 0.014, n=4), GUM)
-        lo = [info["lo"](x, side) + V((0, -side * 0.012, -0.004)) for x in ux]
-        teeth_row(M, lo, lambda i, p: V((0.06, side * 0.08, 1)), lambda i: 0.095 - 0.004 * i, 0.038, 0.015, TOOTH, m=jm)
-        lo2 = [info["lo"](x + 0.0195, side) + V((0, -side * 0.04, -0.012)) for x in ux[:-1]]
-        teeth_row(M, lo2, lambda i, p: V((0.03, 0, 1)), 0.045, 0.025, 0.011, TOOTH2, m=jm)
-        M.add(L.tube([info["lo"](x, side) + V((0, -side * 0.006, -0.006)) for x in [-0.89] + ux + [-0.48]], 0.014, n=4), GUM, m=jm)
-    # frente: dentes de cima pendurados no arco do focinho, e os da ponta da mandibula
-    fu = info["front_up"]
-    fpts = []
-    for i in range(len(fu) - 1):
-        for f in (0.25, 0.75):
-            fpts.append(fu[i].lerp(fu[i + 1], f) + V((0.012, 0, 0.012)))
-    teeth_row(M, fpts, lambda i, p: V((-0.22, 0, -1)), 0.095, 0.038, 0.016, TOOTH)
-    M.add(L.tube([p + V((0.004, 0, 0.008)) for p in fu], 0.013, n=4), GUM)
-    a, b = info["front_lo"]
-    a = a + V((0.0, -0.006, 0)); b = b + V((0.0, 0.006, 0))
-    fl = [a.lerp(b, f) + V((-0.012 * math.sin(PI * f), 0, -0.002)) for f in (0.0, 0.2, 0.4, 0.6, 0.8, 1.0)]
-    teeth_row(M, fl, lambda i, p: V((-0.25, 0, 1)), 0.075, 0.03, 0.013, TOOTH, m=jm)
-    # ---------------- olhos pequenos e malvados + sobrancelha ossuda
-    for side in (1, -1):
-        ex, eph = -0.745, D(60) * side
-        p = B.pt(ex, eph); n = B.nrm(ex, eph)
-        M.add(L.ico(p - n * 0.006, 0.024, (1.15, 0.8, 1.0)), "#0b0d10")
-        M.add(L.ico(p + n * 0.012 + V((-0.005, 0, 0.002)), 0.011), "#ff3b1f", mat="glow")
-        brow = [B.pt(ex - 0.055, eph * 0.80, 0.004), B.pt(ex + 0.005, eph * 0.66, 0.022), B.pt(ex + 0.06, eph * 0.80, 0.008),
-                B.pt(ex + 0.05, eph * 0.93, 0.02), B.pt(ex - 0.045, eph * 1.0, 0.02)]
-        M.add(L.plate(brow, -n * 0.03), RIDGE)
-        # narina
-        M.add(L.ribbon_on(B, [(-0.925, D(100) * side), (-0.905, D(108) * side), (-0.885, D(100) * side)], 0.012, 0.002), "#14181c", recalc=False, orient=B.nrm(-0.9, D(100) * side))
-        # guelras (5 fendas)
-        for g in range(5):
-            gx = -0.44 + g * 0.036
-            pts = [(gx + 0.012 * math.sin(f * PI), D(lerp(70, 106 - g * 2, f)) * side) for f in (0, 0.25, 0.5, 0.75, 1.0)]
-            M.add(L.ribbon_on(B, pts, 0.016, 0.003), "#161b21", recalc=False, orient=B.nrm(gx, D(88) * side))
-    # ---------------- nadadeiras
-    FIN, FIN2 = "#27313b", "#3a4653"
-    def fincol(c, n):
-        return FIN2 if hsh(int(c.x * 21), int(c.z * 21), int(c.y * 9)) > 0.7 else FIN
-    # dorsal rasgada
-    rows = [(0.00, -0.02, 0.44), (0.05, 0.02, 0.44), (0.10, 0.065, 0.415), (0.13, 0.095, 0.37), (0.16, 0.125, 0.415),
-            (0.21, 0.175, 0.43), (0.245, 0.21, 0.395), (0.275, 0.245, 0.44), (0.32, 0.30, 0.455), (0.355, 0.36, 0.45), (0.375, 0.415, 0.445)]
-    add_fin(M, rows, (-0.16, 0, 0.30), (1, 0, 0), (0, 0, 1), 0.06, fincol)
-    # segunda dorsal, anal, pelvicas
-    add_fin(M, [(0, 0, 0.13), (0.035, 0.03, 0.135), (0.07, 0.075, 0.15), (0.085, 0.12, 0.155)], (0.56, 0, B.top(0.62) - 0.02), (1, 0, 0), (0, 0, 1), 0.025, fincol)
-    add_fin(M, [(0, 0, 0.12), (0.035, 0.03, 0.125), (0.065, 0.07, 0.14), (0.08, 0.11, 0.145)], (0.60, 0, B.bot(0.66) + 0.02), (1, 0, 0), (0, 0, -1), 0.025, fincol)
-    for side in (1, -1):
-        # peitorais longas em foice, com ponta rasgada
-        o = B.pt(-0.36, D(118) * side, -0.03)
-        Bv = V((0.38, 0.74 * side, -0.56)).normalized()
-        rows = [(0.00, -0.03, 0.27), (0.07, 0.0, 0.275), (0.15, 0.03, 0.27), (0.23, 0.065, 0.25), (0.30, 0.10, 0.235),
-                (0.35, 0.125, 0.19), (0.39, 0.15, 0.225), (0.45, 0.185, 0.22), (0.50, 0.215, 0.235), (0.54, 0.25, 0.245)]
-        add_fin(M, rows, o, (1, 0, 0), Bv, 0.055, lambda c, n: (BELLY2 if n.z < -0.3 else fincol(c, n)), warp=lambda p, f: p + V((0, 0, -0.06 * f * f)))
-        # pelvicas
-        o = B.pt(0.40, D(150) * side, -0.02)
-        add_fin(M, [(0, 0, 0.14), (0.05, 0.04, 0.15), (0.10, 0.09, 0.16), (0.12, 0.135, 0.165)], o, (1, 0, 0), V((0.2, 0.5 * side, -0.8)), 0.03, fincol)
-        # quilha lateral do pedunculo
-        o = V((0.80, 0.045 * side, 0.062))
-        add_fin(M, [(0, 0, 0.26), (0.03, 0.03, 0.24), (0.045, 0.08, 0.2)], o, (1, 0, 0), (0, side, 0), 0.03, FIN2)
-    # caudal lunada (lobo de cima maior), rasgada
-    o = V((0.93, 0, 0.065))
-    up = [(0.00, -0.05, 0.19), (0.07, 0.0, 0.215), (0.15, 0.06, 0.245), (0.24, 0.135, 0.285), (0.30, 0.185, 0.275), (0.34, 0.22, 0.325),
-          (0.42, 0.29, 0.365), (0.50, 0.365, 0.415), (0.57, 0.435, 0.465), (0.62, 0.50, 0.51)]
-    add_fin(M, up, o, (1, 0, 0), (0, 0, 1), 0.05, fincol)
-    lo = [(0.00, -0.05, 0.19), (0.06, 0.0, 0.205), (0.13, 0.05, 0.225), (0.20, 0.105, 0.25), (0.25, 0.15, 0.235), (0.29, 0.18, 0.275),
-          (0.36, 0.24, 0.315), (0.42, 0.30, 0.35), (0.46, 0.35, 0.375)]
-    add_fin(M, lo, o, (1, 0, 0), (0, 0, -1), 0.05, fincol)
-    # ---------------- cicatrizes (marcas de garra em grupos) e uma no olho
-    SC, SC2 = "#c7a9a4", "#8f9aa5"
-    def scar(x, ph, dx, dph, w=0.014, col=SC, k=5):
-        pts = [(x + dx * f, D(ph + dph * f)) for f in [i / k for i in range(k + 1)]]
-        M.add(L.ribbon_on(B, pts, w, 0.005), col, recalc=False, orient=B.nrm(x + dx / 2, D(ph + dph / 2)))
-    for side in (1, -1):
-        s = side
-        for j in range(3):
-            scar(-0.25 + j * 0.05, s * (38 + j * 2), 0.16, s * 34, 0.016, SC)
-        for j in range(3):
-            scar(0.22 + j * 0.045, s * 50, 0.11, s * 40, 0.013, SC2 if side > 0 else SC)
-    scar(-0.80, 30, 0.13, 42, 0.014, SC)          # cruza o olho direito
-    scar(-0.62, -20, 0.20, -30, 0.015, SC)
-    scar(-0.05, -75, 0.22, -28, 0.016, SC2)
-    scar(0.50, 20, 0.16, 50, 0.012, SC)
-    scar(-0.48, 125, 0.18, 18, 0.014, SC2)
-    # ---------------- cracas
-    rnd = random.Random(7)
-    def cluster(x, ph, k, spread=0.045, size=0.02):
-        for i in range(k):
-            xx = x + rnd.uniform(-spread, spread)
-            pp = D(ph) + rnd.uniform(-spread, spread) / 0.25
-            r = size * rnd.uniform(0.6, 1.25)
-            add_all(M, L.barnacle(B.pt(xx, pp), B.nrm(xx, pp), r, r * rnd.uniform(0.9, 1.5), rnd.randrange(999)))
-    cluster(-0.86, -25, 5); cluster(-0.60, 22, 4, size=0.024); cluster(-0.30, -50, 5, size=0.024)
-    cluster(0.33, 12, 4); cluster(-0.70, 150, 4); cluster(0.70, -40, 3, size=0.016); cluster(-0.45, 78, 3, size=0.016)
-    cluster(0.05, 100, 4, size=0.02)
-    # ---------------- algas penduradas
-    for i, (x, ph, ln) in enumerate([(-0.62, 165, 0.16), (-0.5, -170, 0.2), (-0.2, 172, 0.24), (-0.05, -165, 0.17), (0.2, 175, 0.2),
-                                     (0.45, -172, 0.14), (-0.33, 150, 0.15), (0.05, -150, 0.13)]):
-        algae(M, B.pt(x, D(ph), -0.01), ln, i + 1)
-    for side in (1, -1):
-        for j, f in enumerate((0.45, 0.7, 0.9)):
-            o = B.pt(-0.36, D(118) * side, -0.03) + V((0.38, 0.74 * side, -0.56)).normalized() * 0.5 * f + V((0.2, 0, -0.03))
-            algae(M, o, 0.13 + 0.05 * j, 20 + j + (5 if side > 0 else 0), width=0.012)
-    algae(M, V((1.22, 0, -0.25)), 0.14, 31, width=0.012); algae(M, V((0.2, 0.0, 0.55)), 0.1, 32, sway=(0.9, 0.3), width=0.01)
-    # ---------------- arpoes velhos cravados nas costas (tema Cemiterio de Navios)
-    WOOD, WOOD2, IRON, RUST, ROPE = "#6b4a2b", "#4f361f", "#555b62", "#8a4a2a", "#b89c6a"
-    def harpoon(x, ph, tilt, length, seed, rope=0.3, flag=False):
-        p = B.pt(x, D(ph)); n = B.nrm(x, D(ph))
-        d = (n + V(tilt)).normalized()
-        base = p - d * 0.04
-        end = p + d * length
-        up = V((1, 0, 0))
-        M.add(L.tube([base, p + d * length * 0.5, end], [0.011, 0.012, 0.010], n=6, up=up), lambda c, nn: WOOD if hsh(int(c.x * 60), int(c.z * 60)) > 0.35 else WOOD2, anchor=p)
-        M.add(L.tube([p + d * 0.0, p + d * 0.05], [0.02, 0.014], n=6, up=up), IRON, anchor=p)        # soquete de ferro
-        M.add(L.tube([end - d * 0.03, end + d * 0.012], [0.016, 0.016], n=6, up=up), RUST, anchor=p)  # anel
-        # ferida em volta
-        M.add(L.tube([p - n * 0.01, p + n * 0.008], [0.036, 0.024], n=6, up=up), "#7d1b22", anchor=p)
-        # corda arrebentada: sai do anel, cai sobre o dorso e vai para tras
-        if rope:
-            pts = [end]
-            for i in range(1, 7):
-                f = i / 6
-                xx = x + length * 0.3 + rope * f
-                q = B.pt(min(xx, 0.9), D(ph) * (1 + 0.5 * f), 0.012)
-                pts.append(end.lerp(q, smooth(f * 1.6)) + V((0, 0, 0.03 * math.sin(PI * f))))
-            M.add(L.tube(pts, 0.0065, n=4), ROPE, anchor=None)
-        if flag:
-            q = end - d * 0.02
-            fl = [q, q + V((0.12, 0.01, -0.02)), q + V((0.10, 0.0, -0.05)), q + V((0.15, -0.01, -0.09)), q + V((0.02, 0, -0.10)) - d * 0.06]
-            M.add(L.plate(fl, V((0, 0.006, 0))), "#8c2f2a", anchor=p)
-    harpoon(-0.38, 14, (0.5, 0.0, 0.1), 0.34, 1, rope=0.42)
-    harpoon(-0.02, -24, (0.35, -0.2, 0.0), 0.30, 2, rope=0.3, flag=True)
-    harpoon(0.30, 20, (0.6, 0.15, 0.0), 0.26, 3, rope=0.25)
-    harpoon(-0.60, -38, (0.25, -0.3, 0.2), 0.22, 4, rope=0.0)
-    # anzol gigante enferrujado preso no canto da boca + elos de corrente
-    hk = info["up"](-0.53, 1) + V((0, 0.012, -0.01))
-    hook = [hk + V((0.0, 0.0, 0.03)), hk + V((0.0, 0.02, -0.03)), hk + V((-0.02, 0.03, -0.08)), hk + V((-0.05, 0.03, -0.105)),
-            hk + V((-0.085, 0.025, -0.09)), hk + V((-0.095, 0.02, -0.055))]
-    M.add(L.tube(hook, [0.011, 0.011, 0.011, 0.011, 0.009, 0.002], n=5, up=V((0, 1, 0))), RUST)
-    for i in range(4):
-        c = hk + V((0.012 * i, 0.012 + 0.004 * i, 0.045 + 0.034 * i))
-        M.add(L.box(c, (0.03, 0.012, 0.03) if i % 2 == 0 else (0.012, 0.03, 0.03)), IRON if i % 2 else RUST)
-    return M
+        (-1.149, .064, .002, .002, .006), (-1.12, .069, .037, .032, .112),
+        (-1.058, .039, .089, .018, .179), (-.99, .028, .152, .081, .225),
+        (-.89, .009, .198, .125, .271), (-.75, -.012, .245, .161, .308),
+        (-.63, -.016, .278, .188, .326), (-.54, 0, .28, .223, .33),
+        (-.36, .016, .277, .262, .327), (-.16, .025, .25, .261, .30),
+        (.10, .033, .211, .224, .25), (.35, .036, .162, .164, .175),
+        (.6, .035, .108, .11, .10), (.84, .04, .064, .073, .06),
+        (1.02, .05, .059, .056, .047), (1.14, .075, .066, .047, .022)
+    ], e=.94)
+    ink, deep, slate, teal, mist = "#080d19", "#101626", "#172b3b", "#225363", "#62848c"
+    ivory, spirit = "#ebdec1", "#a2bea0"
+    def hide(p, n):
+        z, ht, hb, _, _ = B.par(p.x)
+        level = (p.z-z) / (ht if p.z > z else hb)
+        line = -.29 + .075*math.sin(17*p.x) + .04*math.cos(36*p.x)
+        if level < line-.18: return "#8fafa9" if level < -.72 else mist
+        if level < line: return teal
+        if level < .20: return slate
+        return deep if level < .77 else ink
 
+    # Duas metades assimétricas, com focinho saliente, palato côncavo e queixo recuado.
+    def lip(x, s=1):
+        z, _, _, w, _ = B.par(x)
+        return V((x, w*s, z))
+    hinge = (-.54, 0, 0)
+    rest = L.rot_y(-11, hinge)
+    def half(x, jaw):
+        angles = [PI*(i/16-.5) for i in range(17)]
+        arc = [B.pt(x, PI-a if jaw else a) for a in angles]
+        z, ht, hb, w, _ = B.par(x)
+        if jaw: arc = [V((p.x,p.y*.918,p.z)) for p in arc]
+        roof = [arc[-1].lerp(arc[0], i/10) + V((0,0,(-.22*hb if jaw else .32*ht)*math.sin(PI*i/10))) for i in range(1,10)]
+        return arc+roof
+    def palate(p, n):
+        z, ht, hb, w, _ = B.par(p.x)
+        if n.z < -.35 and p.z >= z-.001: return "#091022" if p.x > -.85 else "#213448"
+        if p.z-z < .028 and abs(p.y) > .86*w: return slate
+        return hide(p,n)
+    def chin(p,n):
+        q = rest.inverted() @ p
+        if (rest.inverted().to_3x3() @ n).z > .35: return "#182338" if q.x < -.85 else ink
+        return "#988e80" if q.z > B.par(q.x)[0]-.045 else "#d4cfba"
+    xs = [-1.058,-1.026,-.99,-.94,-.89,-.83,-.75,-.68,-.63,-.59,-.54]
+    M.add(L.loft([half(x,False) for x in xs]), palate,mat="specter")
+    # O interior da boca fica em sombra, sem a luz nem a transparência do dorso.
+    roof, skin = [], []
+    for tri in M.tris["specter"]:
+        (roof if tri[3] in ("#091022","#213448") else skin).append(tri)
+    M.tris["default"].extend(roof)
+    M.tris["specter"]=skin
+    # Focinho em cunha com uma aresta transversal curva em vez de tampa frontal.
+    # As faixas dorsal e ventral compartilham os mesmos vértices na crista.
+    def nose(t, phase):
+        rear=B.pt(-1.058,phase)
+        f=abs(rear.y)/.179
+        tip=V((-1.157+.086*f**2.4,rear.y*.91,.066+.009*f-.035*f*f))
+        a=t*PI*.5
+        return V((lerp(rear.x,tip.x,math.sin(a)),lerp(rear.y,tip.y,1-math.cos(a)),
+                  lerp(rear.z,tip.z,1-math.cos(a))))
+    rows=[[nose(t,j*PI/16) for j in range(32)] for t in (0,.28,.56,.78,1)]
+    M.add(L.loft(rows,True,False),lambda p,n: ink if n.z>.38 else deep if n.z>-.27 else slate,mat="specter")
+    for s in (-1,1):
+        nostril=[nose(t,s*D(phi))+V((-.001,0,-.001)) for t,phi in [(.69,136),(.65,128),(.55,121),(.37,114)]]
+        M.add(L.tube(nostril,[.001,.006,.007,.001],n=5),"#030511")
+    jaws = [half(x,True) for x in xs[1:]]
+    jaws.insert(0,[V((-1.055, p.y*.71,p.z*.62+.012)) for p in jaws[0]])
+    M.add(L.loft(jaws),chin,mat="jaw",m=rest)
+    # A garganta recua no crânio. A dobradiça não deixa fendas quando abre.
+    rings = [B.ring(x, L.even_phis(32)) for x in [-.54,-.49,-.44,-.39,-.34,-.29,-.24,-.18,-.11,-.04,.04,.12,.21,.31,.41,.51,.60,.69,.77,.84,.92,1.02,1.09,1.14]]
+    M.add(L.loft(rings),lambda p,n: "#070c19" if p.x < -.539 else hide(p,n),mat="specter")
+    # A tampa atrás da espiral também tem que bloquear a luz.
+    neck = M.tris["specter"]
+    M.tris["default"].extend(t for t in neck if t[3]=="#070c19")
+    M.tris["specter"]=[t for t in neck if t[3]!="#070c19"]
+    # O fundo da garganta é uma espiral de dentes voltados para dentro.
+    for i in range(3):
+        r = .167-.036*i
+        def throat(t,dist):
+            return V((-.605+.022*i,dist*math.cos(t),-.055+.69*dist*math.sin(t)))
+        arc = [throat(2*PI*j/24,r) for j in range(25)]
+        M.add(L.tube(arc,.012,n=5,up=V((1,0,0))),deep)
+        M.add(L.tube([p-V((.010,0,0)) for p in arc],.004,n=4,up=V((1,0,0))),
+              spirit if i else teal)
+        for j in range(13-2*i):
+            t=2*PI*j/(13-2*i)+.31*i
+            base=throat(t,r)
+            tip=throat(t+.14,r-.04)+V((.008,0,0))
+            M.add(L.tooth(base,tip,V((0,-math.sin(t),math.cos(t))),.027,.012),"#598a90")
+    M.add(L.ico((-.551,0,-.064),.083,(.13,1.08,.79),sub=2),"#050511")
+    # A fileira da frente desenha o arco da ilha. As lâminas internas são menores.
+    for jaw in (False,True):
+        mat = "jaw" if jaw else "default"
+        m = rest if jaw else None
+        edge = []
+        for s in (-1,1):
+            side = [lip(x,s) for x in [-.99,-.944,-.89,-.83,-.759,-.69,-.63,-.579]]
+            if jaw:
+                side = [V((p.x,p.y*.918,p.z)) for p in side]
+            front = []
+            for j in range(5):
+                u = (j+.5)/5
+                front.append(V(((-1.05 if jaw else -1.084)+.055*u*u,s*.202*u,
+                               (.028 if jaw else .044)-(.003 if jaw else .018)*u*u)))
+            path = front + side
+            edge = list(reversed(path)) + edge if s < 0 else edge + path
+        M.add(L.tube(edge,.015,n=7), "#645249" if jaw else "#897465",mat=mat,m=m)
+        for i,p in enumerate(edge):
+            span = edge[min(len(edge)-1,i+1)]-edge[max(0,i-1)]
+            inward = V((span.y,-span.x,0)).normalized()
+            hook = i in ((6,10,15,19) if jaw else (4,8,17,21))
+            length = (.093 if jaw else .123)*(.72+.34*hsh(i,2,jaw))*clamp((-p.x-.54)*2.42,.19,1)
+            if hook: length *= 1.37
+            for row in (0,1):
+                if row==0 and i==(3 if jaw else 23): continue
+                d = length*(.61 if row else 1)
+                base = p + inward*((.024 if jaw else -.004)+.038*row)
+                tip = base + V((d*(.27 if hook else .16),0,d*(1 if jaw else -1))) + inward*d*(.13 if jaw else .026)
+                tw = min(.076,span.length*.51)*(.8 if row else 1)
+                if not row:
+                    # Presas recurvadas, com raiz escurecida e aresta de esmalte.
+                    axis=span.normalized()
+                    sections=[]
+                    for u,r in [(0,1),(.39,.68),(.76,.31),(1,.012)]:
+                        q=base.lerp(tip,u)-V((d*.11*math.sin(PI*u),0,0))
+                        sections.append([q+axis*tw*r*.54,q+inward*r*.013,q-axis*tw*r*.54,q-inward*r*.013])
+                    M.add(L.loft(sections), "#fff6da" if hook else ivory,mat=mat,m=m)
+                else:
+                    M.add(L.tooth(base,tip,span,tw,.016),"#799899",mat=mat,m=m)
+    # Olhos fundos, crista supraorbital, cicatrizes e fendas branquiais.
+    def stripe(s, coords, width, col, lift=.005):
+        pts = [(x,D(a)*s) for x,a in coords]
+        M.add(L.ribbon_on(B,pts,width,lift),col,
+              recalc=False,orient=B.nrm(*pts[len(pts)//2]))
+    # Os arcos da órbita nascem na maxila. Partes do osso se perderam de um lado.
+    def bone(p, n):
+        stain=hsh(p.x,p.y,p.z)
+        if stain<.085: return "#8d7155"
+        return "#e4ce99" if stain>.63 else "#cbb486" if stain>.26 else "#baa076"
+
+    def ridge(s, coords, radii, color=bone, mat="default", squash=(1,.7)):
+        path = [B.pt(x,D(angle)*s,lift) for x,angle,lift in coords]
+        if color != bone:
+            M.add(L.tube(path,radii,n=6,squash=squash),color,mat=mat)
+            return
+        if mat=="default": mat="bone"
+        rings=[]
+        frames=L.frames(path)
+        for i,(p,radius) in enumerate(zip(path,radii)):
+            _,u,w=frames[i]
+            ring=[]
+            for j in range(8):
+                a=PI*.25*j
+                factor=1+.118*(2*hsh(p.x,s,j)-1)
+                if i>0 and i<len(path)-1 and hsh(i,p.x,j)<.095: factor*=.62
+                ring.append(p+(math.cos(a)*squash[0]*u+math.sin(a)*squash[1]*w)*radius*factor)
+            if i:
+                # Entalhe de erosão no osso, afundado entre dois cortes.
+                prev=rings[-1]
+                if (p-path[i-1]).length>.067 and i%2==0:
+                    groove=[q.lerp(z,.49+.16*hsh(i,s,j)) for j,(q,z) in enumerate(zip(prev,ring))]
+                    middle=sum(groove,V((0,0,0)))/8
+                    rings.extend([[q.lerp(z,.15) for q,z in zip(groove,prev)],
+                                  [q.lerp(middle,.11+.28*hsh(s,i,j)) for j,q in enumerate(groove)],
+                                  [q.lerp(z,.11) for q,z in zip(groove,ring)]])
+            rings.append(ring)
+        M.add(L.loft(rings),bone,mat=mat)
+
+    for s in (-1,1):
+        # Uma fenda preta sob a testa partida, com três pontos de luz em profundidade.
+        brow = [(-1.09,68,.003),(-1.02,75,.039),(-.945,67,.045),(-.862,53,.032),
+                (-.77,42,.028),(-.655,37,.018),(-.525,37,.003)]
+        ridge(s,brow,[.009,.031,.049,.067,.063,.035,.007])
+        ridge(s,[(-1.12,52,.005),(-1.045,37,.012),(-.973,28,.018),(-.91,26,.01),(-.789,24,.001)],
+              [.002,.022,.029,.023,.003])
+        ridge(s,[(-1.045,84,.002),(-.98,79,.022),(-.88,72,.025),(-.797,65,.018),(-.721,54,.004)],
+              [.009,.025,.059,.047,.003],"#030512",squash=(1,.85))
+        # Orla inferior da órbita segue para trás e se divide junto do ouvido.
+        ridge(s,[(-1.042,91,.002),(-.968,90,.006),(-.88,86,.013),(-.784,76,.02),
+                 (-.705,55,.014),(-.59,45,.008),(-.494,36,.002)],
+              [.006,.014,.022,.036,.047,.033,.002])
+        ridge(s,[(-.786,76,.011),(-.714,77,.016),(-.633,72,.012),(-.568,60,.004)],
+              [.023,.034,.026,.002])
+        # A sombra das pálpebras continua em volta da íris quando vista de frente.
+        for ix,(x,ang,r,lift) in enumerate([(-.962,77,.036,.044),(-.841,68,.017,.068),(-.78,57,.012,.051)]):
+            center=B.pt(x,D(ang)*s,lift)
+            normal=V((-.785,s*.62,.02)).normalized() if ix==0 else B.nrm(x,D(ang)*s)
+            across=V((abs(normal.y),-normal.x*s,0)).normalized()
+            up=across.cross(normal)*s
+            def orb(u,v,w):
+                return center+r*(u*across+(.84*v+.16*u)*up+w*normal)
+            def oval(a,b,z,slant=0,count=16):
+                return [orb(a*math.cos(t),b*math.sin(t)+slant*math.cos(t),z)
+                        for t in (PI*2*j/count for j in range(count))]
+            M.add(L.loft([oval(1.1,.81,-1.05,.35),oval(1.98,1.1,-.54,.56),
+                          oval(1.67,.91,.015,.42),oval(1,.8,.12,.13)]),"#050410")
+            # Borda escarlate e fibras radiais da íris. O centro preto contrai na Fúria.
+            M.add(L.loft([oval(1.39,.68,.09,.36),oval(1.09,.602,.22,.28),
+                          oval(.91,.47,.28,.19)]),"#68080a",mat="default")
+            M.add(L.loft([oval(.78,.68,.25,.09),oval(.69,.625,.32,.06),oval(.41,.53,.38,.02)]),
+                  lambda p,n:"#ff5326" if (p-center).dot(normal)<r*.32 else
+                  ("#ffb328" if hsh(p.x,p.y,p.z)>.32 else "#ff7c00"),mat="glow")
+            M.add(L.loft([oval(.277,.53,.39,0,8),oval(.245,.578,.428,0,8)]),"#070311",mat="pupil" if ix==0 else "default")
+            if ix==0:
+                M.add(L.ico(orb(-.43,.26,.396),.0038),"#ffe4a1",mat="glow")
+        # Suturas a céu aberto no crânio, entre o focinho e a grande crista.
+        side = .016 if s>0 else -.01
+        ridge(s,[(-.827,18,.003),(-.717,20,.009),(-.631,18,.021),(-.55,18,.047),
+                 (-.412+side,18,.091),(-.28+side,18,.144)],
+              [.003,.036,.054,.057,.037,.001])
+        # Três arcos branquiais rasgados. A base das costelas é embutida no flanco.
+        for g in range(5):
+            gx=-.503+g*.052
+            cuts=[(gx-.054,39+g*4),(gx,62),(gx+.019,85),(gx+.008,108),(gx-.024,135-g*4)]
+            stripe(s,cuts,.029,"#122428",.008)
+            if g in (0,2,4):
+                length = (.154-.014*g) * (.67 if s==-1 and g==2 else 1)
+                ridge(s,[(gx-.017,124,0),(gx+.044,102,.012),(gx+.052,83,.019),
+                         (gx+.034,62,.029),(gx+.055,48,.068),(gx+.185,42,length)],
+                      [.003,.021,.029,.032,.024,.001],mat="ribs")
+        # Costelas por baixo da membrana. As últimas se perdem na névoa da cauda.
+        for i in range(8):
+            x=-.185+i*.101
+            root=B.pt(x,0)
+            root.z=B.par(x)[0]+.42*B.par(x)[1]
+            path=[root]
+            for dx,a in [(.018,37),(.055,61),(.069,85),(.053,108),(.019,135-i*2)]:
+                q=B.pt(x+dx,D(a)*s)
+                mid=V((q.x,0,B.par(q.x)[0]))
+                path.append(mid.lerp(q,.86-.013*i))
+            r=.024-i*.00165
+            if i==4 and s<0: path=path[:-2]
+            M.add(L.tube(path,[r*f for f in (1,.84,.79,.59,.4,.045)][:len(path)],n=5),bone,mat="bone")
+    # Vértebras articuladas pelos mesmos pesos que movem a pele.
+    for i in range(14):
+        x=-.185+i*.094
+        z,h,_,w,_=B.par(x)
+        r=min(.052,w*.48)
+        M.add(L.tube([(x+d,0,z+.42*h) for d in (-.045,0,.045)],[r,.7*r,r],n=6),bone,mat="bone")
+
+    def blade(rows, origin, axis, thick, col=deep, **kw):
+        add_fin(M,rows,origin,(1,0,0),axis,thick,col,mat="specter",**kw)
+    # Dorsal em foice e cauda heterocerca, com entalhes na borda de fuga.
+    dorsal=[(0,-.267,.231),(.075,-.218,.155),(.148,-.168,.106),(.193,-.12,.139),
+            (.215,-.10,.041),(.265,-.056,.066),(.29,-.029,.122),(.31,-.011,.064),
+            (.388,.08,.118),(.478,.20,.22),(.505,.252,.257)]
+    blade(dorsal,(0,0,.205),(0,0,1),.085,lambda p,n: ink if p.z>.44 else deep)
+    # Espinho da própria dorsal exposto acima da pele, com membrana rasgada atrás.
+    M.add(L.tube([(x,0,h+.205) for h,x,_ in dorsal],[.012,.025,.028,.022,.022,.021,.019,.018,.016,.01,.001],n=6),bone,mat="bone")
+    for i in range(3):
+        x=.115+i*.177
+        h=.235-i*.048
+        blade([(0,-.045,.138),(.05,.012,.11),(h*.60,.075,.132),(h,.211,.216)],
+              (x,0,B.top(x)-.062),(0,0,1),.046,ink)
+    for s in (-1,1):
+        blade([(0,-.369,-.033),(.096,-.31,-.064),(.23,-.219,-.035),(.31,-.146,.064),
+               (.33,-.131,-.024),(.39,-.076,.056),(.414,-.048,.011),(.505,.045,.102),
+               (.61,.163,.178)],(0,.215*s,-.085),(0,s,-.22),.058,
+              lambda p,n: ink if abs(p.y)>.65 else (slate if n.z>0 else mist),
+              warp=lambda p,f:p+V((0,0,-.066*math.sin(PI*f))),anchor=(-.2,0,0))
+        blade([(0,.34,.56),(.07,.424,.57),(.153,.575,.599)],(0,.08*s,-.068),(0,s,-.5),.034)
+        # Quilha lateral.
+        M.add(L.tube([(x,s*y,.04) for x,y in [(.62,.08),(.82,.068),(.99,.061),(1.14,.02)]],
+                     [.018,.021,.024,.006],n=6,squash=(1,.38)),slate,mat="specter")
+    for s in (1,-1):
+        blade([(0,.601,.783),(.055,.662,.754),(.112,.772,.785)],(0,0,.109 if s>0 else -.024),(0,0,s),.026)
+    tail=[(0,.926,1.215),(.09,1.029,1.235),(.18,1.115,1.266),(.29,1.204,1.32),
+          (.385,1.299,1.394),(.4,1.318,1.37),(.416,1.338,1.426),(.49,1.445,1.49),(.521,1.501,1.51)]
+    blade(tail,(0,0,.031),(0,0,1),.072,lambda p,n: ink if p.z>.44 else deep)
+    blade([(0,.944,1.21),(.07,1.044,1.226),(.17,1.106,1.25),(.28,1.198,1.303),
+           (.361,1.30,1.36),(.41,1.38,1.394)],(0,0,.041),(0,0,-1),.068,deep)
+    return M
 
 def eye(M, B, x, phi, r, col="#0b0d10", pupil=None, pupil_mat="glow", pr=0.42, squash=(1.1, 0.8, 1.0), sink=0.25, mat="default", poff=(-0.2, 0, 0.1)):
     p = B.pt(x, phi); n = B.nrm(x, phi)

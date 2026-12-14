@@ -1,0 +1,125 @@
+Escolhas de som (formulario) - salvo em 2026-12-13 00:08:46
+
+coruja_pio:
+  usar no jogo: 1_pio_duplo.wav
+  legais: 1_pio_duplo.wav, 3_hoo_hoo.wav, 4_pio_suave.wav
+coruja_alerta:
+  usar no jogo: 1_coruja_estridente.wav
+  legais: 1_coruja_estridente.wav, 2_latido_coruja.wav
+coruja_dor:
+  usar no jogo: 1_grasnado_dor.wav
+  legais: 1_grasnado_dor.wav, 2_grasnado_dor_b.wav
+coruja_asas:
+  usar no jogo: 1_batidas_lentas.wav
+  legais: 1_batidas_lentas.wav
+gelo_forma:
+  usar no jogo: 3_congela_curto.wav
+  legais: 2_cristais_crescendo.wav, 3_congela_curto.wav
+  nota: use os dois :)
+gelo_assobio:
+  usar no jogo: 4_quebra_assobio_c.wav
+  legais: 2_quebra_assobio.wav, 3_quebra_assobio_b.wav, 4_quebra_assobio_c.wav
+gelo_onda:
+  usar no jogo: 2_gelo_espalhando.wav
+  legais: 2_gelo_espalhando.wav
+gelo_estalos:
+  usar no jogo: 2_gelo_espalhando.wav
+  legais: 2_gelo_espalhando.wav
+nevasca:
+  usar no jogo: 2_tempestade_floresta.wav
+  legais: 2_tempestade_floresta.wav
+arpao_carretel:
+  usar no jogo: 4_guincho_medieval.wav
+  legais: 0_atual.wav, 2_manivela_zip.wav, 4_guincho_medieval.wav
+arpao_corda:
+  usar no jogo: 4_corda_estalo_molhado.wav
+  legais: 2_corda_puxao_duplo.wav, 4_corda_estalo_molhado.wav
+arpao_fisgou:
+  usar no jogo: 5_lamina_agua.wav
+  legais: 5_lamina_agua.wav
+  nota: 2_lamina_agua seria interessante aq
+arpao_recarga_a:
+  usar no jogo: 3_click_clunk.wav
+  legais: 2_cartoon_mola.wav, 3_click_clunk.wav
+arpao_recarga_b:
+  usar no jogo: 3_snap_revolver.wav
+  legais: 3_snap_revolver.wav
+arpao_tiro2:
+  usar no jogo: 0_atual.wav
+  legais: 0_atual.wav
+canhao_agua:
+  usar no jogo: 7_cartoon_bolhas.wav
+  legais: 7_cartoon_bolhas.wav
+canhao_pavio:
+  usar no jogo: 1_pavio_cartoon.wav
+  legais: 1_pavio_cartoon.wav
+canhao_recarga:
+  usar no jogo: 7_prompt_fast_industrial.wav
+  legais: 7_prompt_fast_industrial.wav
+canhao_tiro2:
+  usar no jogo: 3_naval_pesado.wav
+  legais: 3_naval_pesado.wav
+coruja_grito:
+  usar no jogo: 0_atual.wav
+  legais: 0_atual.wav, 2_coruja_neve.wav
+  nota: o 2 teria que tirar ruido... o 0_atual ta bom tmb...
+escopeta_abre:
+  usar no jogo: 1_sobreposta_abre.wav
+  legais: 1_sobreposta_abre.wav
+escopeta_cartucho:
+  usar no jogo: 3_cartucho_12.wav
+  legais: 3_cartucho_12.wav
+escopeta_fecha:
+  usar no jogo: 2_clack_mao.wav
+  legais: 2_clack_mao.wav
+escopeta_tiro2:
+  usar no jogo: 9_mistura_atual_dois_canos.wav
+  legais: 0_atual.wav, 1_dois_canos_estilizada.wav, 9_mistura_atual_dois_canos.wav
+espada_equip:
+  usar no jogo: 2_shing_estilo.wav
+  legais: 2_shing_estilo.wav
+espada_hit:
+  usar no jogo: 5_ice_sword_stab.wav
+  legais: 5_ice_sword_stab.wav
+espada_investida:
+  usar no jogo: 1_dash_seco.wav
+  legais: 1_dash_seco.wav
+espada_swing:
+  usar no jogo: 4_swish_seco.wav
+  legais: 0_atual.wav, 3_swish_shing.wav, 4_swish_seco.wav
+garrucha_cao:
+  usar no jogo: 1_pederneira_cao.wav
+  legais: 0_atual.wav, 1_pederneira_cao.wav
+garrucha_tiro2:
+  usar no jogo: 4_mosquete_rpg.wav
+  legais: 4_mosquete_rpg.wav
+  nota: temos que procurar como compor o audio preparando o click + tiro de mosquete.  não vamos achar pronto o audio que queremos
+garrucha_vareta:
+  usar no jogo: 3_vareta_latao.wav
+  legais: 0_atual.wav, 3_vareta_latao.wav
+gelo_congela:
+  usar no jogo: 0_atual.wav
+  legais: 0_atual.wav
+gelo_quebra:
+  usar no jogo: 1_estilizado.wav
+  legais: 1_estilizado.wav, 4_blocos_massivos.wav
+jamanta_raio:
+  usar no jogo: 0_atual.wav
+  legais: 0_atual.wav
+megalodon_rugido:
+  usar no jogo: 3_monstro_massivo.wav
+  legais: 1_tubarao_pre_historico.wav, 3_monstro_massivo.wav
+tridente_arremesso:
+  usar no jogo: 2_lanca_grega.wav
+  legais: 2_lanca_grega.wav
+tridente_equip:
+  usar no jogo: 9_troca_tridente.wav
+  legais: 9_troca_tridente.wav
+tridente_swing:
+  usar no jogo: 3_fwip_cartoon.wav
+  legais: 3_fwip_cartoon.wav
+tridente_volta:
+  usar no jogo: 2_bumerangue_vento.wav
+  legais: 2_bumerangue_vento.wav
+
+PRONTO (o usuario terminou) em 13/12/2026, 00:08:46

@@ -1,0 +1,51 @@
+[
+  {
+    "nome": "pinguim_grasna_1",
+    "id": "3eMTZsqgnmkZcvouoQ13",
+    "dur": 1.0,
+    "desc": "Penguin squawk call, short braying",
+    "link": "https://elevenlabs.io/app/sound-effects?q=penguin+call+bray#3eMTZsqgnmkZcvouoQ13"
+  },
+  {
+    "nome": "pinguim_grasna_2",
+    "id": "VZhYX34E5g1JroHsZSmg",
+    "dur": 2.0,
+    "desc": "Penguin squawking braying call, close-up, clean, no background noise",
+    "link": "https://elevenlabs.io/app/sound-effects?q=penguin+call+bray#VZhYX34E5g1JroHsZSmg"
+  },
+  {
+    "nome": "pinguim_alarme",
+    "id": "xL7QE49MW22wNxNVkz3d",
+    "dur": 2.0,
+    "desc": "A few penguins squawking and honking on ice, playful, 2 seconds",
+    "link": "https://elevenlabs.io/app/sound-effects?q=penguin+squawk+honk#xL7QE49MW22wNxNVkz3d"
+  },
+  {
+    "nome": "pinguim_grasna_3",
+    "id": "ZrR9QTJ9WuVCteGXxR4q",
+    "dur": 1.0,
+    "desc": "One short penguin squawk, nasal and honking, a little comical",
+    "link": "https://elevenlabs.io/app/sound-effects?q=penguin+squawk+honk#ZrR9QTJ9WuVCteGXxR4q"
+  },
+  {
+    "nome": "pinguim_grasna_4",
+    "id": "I8UFkTjXKKj3QupdqKLe",
+    "dur": 1.5,
+    "desc": "Cartoon penguin squawking, short funny honk",
+    "link": "https://elevenlabs.io/app/sound-effects?q=penguin+squawk+honk#I8UFkTjXKKj3QupdqKLe"
+  },
+  {
+    "nome": "pinguim_grasna_5",
+    "id": "3JvWOATr182i7fywW8Kx",
+    "dur": 2.0,
+    "desc": "A penguin braying call, short, close microphone, outdoors, no music.",
+    "link": "https://elevenlabs.io/app/sound-effects?q=penguin+call+bray#3JvWOATr182i7fywW8Kx"
+  },
+  {
+    "nome": "pinguim_grasna_6",
+    "id": "DiazHqiFH2pfL4xL51QF",
+    "dur": 3.0,
+    "desc": "A short penguin bray call, one honking squawk with a little trill at the end, single short close-up recording, natural and characterful but not cartoonish, clean studio isolation, no background noise, no music, quick fade out",
+    "link": "https://elevenlabs.io/app/sound-effects?q=penguin+call+bray#DiazHqiFH2pfL4xL51QF"
+  }
+]

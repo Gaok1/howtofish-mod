@@ -89,7 +89,7 @@ namespace ArquipelagoPerdido.Islands
             Add(new IslandDef
             {
                 Id = FirstId + 2, Key = "cemiterio", NamePt = "Cemiterio de Navios", NameEn = "Shipwreck Graveyard",
-                WorldPos = new Vector3(1000f, 0f, -1000f), NeedsMaxIsland = 5, NeedsBoss = 214, DotColor = new Color(0.55f, 1f, 0.6f),
+                WorldPos = new Vector3(1000f, 0f, -1000f), NeedsMaxIsland = 5, NeedsBoss = 214, Size = 96f, DotColor = new Color(0.55f, 1f, 0.6f),
             });
         }
 
@@ -193,8 +193,13 @@ namespace ArquipelagoPerdido.Islands
             var clam = Templates.Find("CreatureSpawners/ClamSpawner");
             if (clam)
             {
-                b.Place(clam, "spawn_beach_1", new Vector3(0, 2f, 0));
-                b.Place(clam, "spawn_beach_2", new Vector3(0, 2f, 0));
+                var s1 = b.Place(clam, "spawn_beach_1", new Vector3(0, 2f, 0));
+                var s2 = b.Place(clam, "spawn_beach_2", new Vector3(0, 2f, 0));
+                // Geleira: no lugar dos mariscos, dois bandos de pinguins
+                if (def.Key == "geleira")
+                    foreach (var s in new[] { s1, s2 })
+                        try { Content.Penguins.MakeFlock(s, s.position - Vector3.up * 2f); }
+                        catch (Exception e) { Plugin.L.LogError("[pinguim] bando: " + e); }
             }
 
             ModSounds.AttachAmbience(b.Root, def.Key);

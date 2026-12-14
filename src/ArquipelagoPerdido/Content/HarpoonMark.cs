@@ -18,8 +18,15 @@ namespace ArquipelagoPerdido.Content
 
         private Creature _c;
         private Player _shooter;
-        private float _until;
+        private float _until, _bonus = Bonus;
         private GameObject _rope;
+
+        /// <summary>Multiplicador de dano da marca atual (farpa da Oficina do Arpao: +5 pontos por nivel).</summary>
+        public static float BonusOf(Creature c)
+        {
+            var m = c ? c.GetComponent<HarpoonMark>() : null;
+            return m ? m._bonus : Bonus;
+        }
 
         public static void Apply(Creature c, Player shooter)
         {
@@ -28,6 +35,7 @@ namespace ArquipelagoPerdido.Content
             m._c = c;
             m._shooter = shooter;
             m._until = Time.time + Duration;
+            m._bonus = HarpoonWorkshop.MarkBonus(shooter && shooter.Holding ? shooter.Holding.HeldItem : null);
             m.enabled = true;
             Plugin.L.LogInfo($"[poderes] arpao: {c.name} marcado por {Duration:0} s");
         }
@@ -77,7 +85,7 @@ namespace ArquipelagoPerdido.Content
         {
             try
             {
-                if (__2 > 0 && HarpoonMark.IsMarked(__0)) __2 = Mathf.CeilToInt(__2 * HarpoonMark.Bonus);
+                if (__2 > 0 && HarpoonMark.IsMarked(__0)) __2 = Mathf.CeilToInt(__2 * HarpoonMark.BonusOf(__0));
             }
             catch (Exception e) { Plugin.L.LogWarning("[poderes] marca: " + e.Message); }
         }

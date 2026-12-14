@@ -22,6 +22,8 @@ namespace ArquipelagoPerdido.Content
     {
         // codigos (1000 + ataque*10 + etapa)
         public const int JamMergulhoAviso = 1010, JamMergulhoImpacto = 1011, JamRaio = 1020, JamDescarga = 1030, JamChicote = 1040, JamFase2 = 1050;
+        // 1.1.5 (Jamanta de 7 m): meia-lua de raios da cauda (b = direcao de tras) e respingo de queda dos voos (b.x = forca)
+        public const int JamChicoteRaio = 1041, JamQueda = 1061;
 
         public static int Received; // eventos que chegaram neste cliente (teste)
         private static BossFx _inst;
@@ -57,14 +59,16 @@ namespace ArquipelagoPerdido.Content
             fx.PlayCues(boss, code, a, warn);
             switch (code)
             {
+                // Jamanta (1.1.5): sem marcacao no chao. Quem joga le os detalhes: o nariz dela apontando no topo do salto,
+                // faiscas miudas na agua onde o raio/mergulho vai cair, faiscas no corpo (Descarga) e na cauda (Chicote)
                 case JamMergulhoAviso:
-                    fx.Warn("fx_aviso_impacto", Ground(a), 9f, b.x > 0f ? b.x : 2.5f, null);
+                    fx.StartCoroutine(fx.Static(Ground(a), b.x > 0f ? b.x : 1.5f, 1.4f));
                     break;
                 case JamMergulhoImpacto:
                 {
                     var p = Ground(a);
-                    fx.Shockwave(p, 14f);
-                    fx.Pulse("fx_respingo", p, 6f, 0.8f);
+                    fx.Shockwave(p, 9f); // = raio do dano (a jamanta de 7 m nao tem mais corpo para "explicar" 14 m)
+                    fx.Pulse("fx_respingo", p, 4f, 0.8f);
                     try { VFXManager.Play("WaterExplosion", p, Vector3.zero); } catch { }
                     Vfx.Splash(p, 2.4f);
                     Vfx.Discharge(p, 9f, Vfx.Yellow, 0.3f, 8); // mergulho-TROVAO: a queda descarrega em volta
@@ -72,27 +76,69 @@ namespace ArquipelagoPerdido.Content
                     break;
                 }
                 case JamRaio:
-                    fx.Warn("fx_aviso_raio", Ground(a), 3f, warn > 0f ? warn : 1.4f, null);
+                    fx.StartCoroutine(fx.Static(Ground(a), warn > 0f ? warn : 1.4f, 1f));
                     fx.StartCoroutine(fx.BoltAfter(Ground(a), warn > 0f ? warn : 1.4f));
                     break;
                 case JamDescarga:
-                    fx.Warn("fx_aviso_raio", Center(boss), 11.5f, 1.0f, boss ? boss.transform : null);
+                {
+                    // 1 s de carga: faiscas correndo pelo corpo (e as asas subindo, tremendo); depois o anel eletrico
+                    // corre pela agua ate 11,5 m em 0,35 s (o servidor fere quando a frente da onda passa)
+                    fx.StartCoroutine(fx.Sparks(boss, 1.0f));
                     fx.StartCoroutine(fx.After(1.0f, () =>
                     {
-                        var c = Center(boss);
-                        fx.Pulse("fx_descarga", c, 11.5f, 0.3f);
-                        Vfx.Discharge(Ground(c), 11.5f, Vfx.Yellow, 0.34f, 10);
+                        var c = Ground(Center(boss));
+                        Vfx.Ring(c, 0.6f, 11.5f, 0.35f, 0.7f, 1.3f, Vfx.Yellow);
+                        Vfx.Ring(c, 0.3f, 10.5f, 0.45f, 0.4f, 0.5f, Vfx.Foam, false);
+                        Vfx.Flash(c + Vector3.up * 1.2f, Vfx.Yellow, 40f, 0.3f, 12f);
+                        Vfx.Splash(c, 0.9f);
+                        for (int i = 0; i < 10; i++)
+                        {
+                            float ang = (i + UnityEngine.Random.value * 0.7f) * Mathf.PI * 2f / 10f;
+                            var dir = new Vector3(Mathf.Cos(ang), 0f, Mathf.Sin(ang));
+                            float delay = UnityEngine.Random.Range(0f, 0.12f);
+                            Vfx.After(delay, () => Vfx.Bolt(c + Vector3.up * 0.4f, c + dir * Mathf.Lerp(6f, 11.5f, delay / 0.12f) + Vector3.up * 0.15f,
+                                0.3f, 0.3f, Vfx.Yellow, 1, 0.16f));
+                        }
                         Shake(c, 1200f);
                     }));
                     break;
+                }
                 case JamChicote:
                 {
-                    // aviso atras dela (onde a cauda varre), 0,6 s
-                    var fw = boss && boss.Rig ? boss.Rig.transform.forward : Vector3.forward; fw.y = 0f;
-                    if (fw.sqrMagnitude < 1e-4f) fw = Vector3.forward;
-                    var tail = Ground(Center(boss) - fw.normalized * 9f);
-                    fx.Warn("fx_aviso_impacto", tail, 6f, b.y > 0f ? b.y : 0.6f, null);
-                    fx.StartCoroutine(fx.After(b.y > 0f ? b.y : 0.6f, () => Vfx.Splash(tail, 1.4f)));
+                    // 0,6 s: ela freia e rola; a ponta da cauda estala (a meia-lua sai para tras)
+                    fx.StartCoroutine(fx.TailSparks(boss, b.y > 0f ? b.y : 0.6f));
+                    break;
+                }
+                case JamChicoteRaio:
+                {
+                    // a cauda estala e solta uma meia-lua de raios no setor de 130 graus de tras, ate 15 m
+                    var back = new Vector3(b.x, 0f, b.z);
+                    if (back.sqrMagnitude < 1e-4f) break;
+                    back.Normalize();
+                    var root = a + back * 2.6f + Vector3.up * 0.5f;
+                    var arc = new List<Vector3>();
+                    for (int i = 0; i <= 8; i++)
+                    {
+                        var d = Quaternion.AngleAxis(Mathf.Lerp(-65f, 65f, i / 8f), Vector3.up) * back;
+                        arc.Add(a + d * UnityEngine.Random.Range(12f, 15f) + Vector3.up * 0.3f);
+                    }
+                    for (int i = 0; i < arc.Count; i++)
+                    {
+                        var end = arc[i];
+                        Vfx.After(i * 0.018f, () => Vfx.Bolt(root, end, 0.32f, 0.32f, Vfx.Yellow, 1, 0.14f));
+                        if (i > 0) { var from = arc[i - 1]; Vfx.After(0.06f + i * 0.018f, () => Vfx.Bolt(from, end, 0.22f, 0.28f, Vfx.Yellow, 0, 0.2f)); }
+                    }
+                    Vfx.Flash(root, Vfx.Yellow, 34f, 0.25f, 10f);
+                    Vfx.Splash(a + back * 8f, 1.0f);
+                    Shake(a, 900f);
+                    break;
+                }
+                case JamQueda:
+                {
+                    var p = Ground(a);
+                    float pw = b.x > 0f ? b.x : 1f;
+                    Vfx.Splash(p, pw);
+                    if (p.y <= WaterManager.WaterHeight + 0.2f) { try { VFXManager.Play("WaterSplash", p, Vector3.zero); } catch { } }
                     break;
                 }
                 case JamFase2:
@@ -178,8 +224,11 @@ namespace ArquipelagoPerdido.Content
         }
 
         /// <summary>Circulo de aviso piscando (1,00/1,06 a 3 Hz; 6 Hz no ultimo terco), opcionalmente preso a um alvo.</summary>
+        public static int Marks; // circulos/faixas de aviso desenhados (teste: a Coruja e a Jamanta 1.1.5 nao desenham nenhum)
+
         private void Warn(string model, Vector3 pos, float radius, float dur, Transform follow)
         {
+            Marks++;
             var go = Make(model);
             if (!go) return;
             NoGlow(go);
@@ -248,6 +297,57 @@ namespace ArquipelagoPerdido.Content
                 yield return null;
             }
             if (go) Destroy(go);
+        }
+
+        /// <summary>
+        /// Estatica na agua (ou no chao) onde um raio vai cair: arcos miudos, raros no comeco e mais seguidos no fim.
+        /// E a unica pista do ponto: discreta de proposito, para quem presta atencao.
+        /// </summary>
+        private IEnumerator Static(Vector3 g, float dur, float size)
+        {
+            for (float t = 0f; t < dur;)
+            {
+                float k = t / dur;
+                int n = k > 0.66f ? 2 : 1;
+                for (int i = 0; i < n; i++)
+                {
+                    var off = UnityEngine.Random.insideUnitCircle * 1.2f * size;
+                    var a = g + new Vector3(off.x, 0.04f, off.y);
+                    var d = UnityEngine.Random.insideUnitCircle.normalized * UnityEngine.Random.Range(0.3f, 0.75f) * size;
+                    Vfx.Bolt(a, a + new Vector3(d.x, UnityEngine.Random.Range(0.05f, 0.25f), d.y), 0.04f + 0.05f * k, 0.09f, Vfx.Yellow, 0, 0.35f);
+                }
+                float gap = Mathf.Lerp(0.3f, 0.08f, k);
+                yield return new WaitForSeconds(gap);
+                t += gap;
+            }
+        }
+
+        /// <summary>Estalos na ponta da cauda antes da chicotada.</summary>
+        private IEnumerator TailSparks(Creature boss, float dur)
+        {
+            for (float t = 0f; t < dur && boss; t += 0.06f)
+            {
+                var fw = boss.Rig ? boss.Rig.transform.forward : Vector3.forward;
+                var tip = Center(boss) - fw * 2.8f + Vector3.up * 0.3f;
+                Vfx.Bolt(tip, tip + UnityEngine.Random.insideUnitSphere * 0.9f, 0.07f, 0.08f, Vfx.Yellow, 0, 0.3f);
+                yield return new WaitForSeconds(0.06f);
+            }
+        }
+
+        /// <summary>Faiscas curtas pulando pelo corpo do chefe enquanto ele carrega (Descarga).</summary>
+        private IEnumerator Sparks(Creature boss, float dur)
+        {
+            for (float t = 0f; t < dur && boss; t += 0.07f)
+            {
+                var c = Center(boss);
+                var r = boss.Rig ? boss.Rig.transform.right : Vector3.right;
+                var f = boss.Rig ? boss.Rig.transform.forward : Vector3.forward;
+                float k = 0.6f + t / dur; // cresce com a carga
+                var a = c + r * UnityEngine.Random.Range(-3.2f, 3.2f) + f * UnityEngine.Random.Range(-1.5f, 2f) + Vector3.up * 0.4f;
+                var b = a + UnityEngine.Random.insideUnitSphere * 1.6f * k + Vector3.up * UnityEngine.Random.Range(0.2f, 1.2f) * k;
+                Vfx.Bolt(a, b, 0.12f * k, 0.12f, Vfx.Yellow, 0, 0.3f);
+                yield return new WaitForSeconds(0.07f);
+            }
         }
 
         private IEnumerator BoltAfter(Vector3 ground, float delay)

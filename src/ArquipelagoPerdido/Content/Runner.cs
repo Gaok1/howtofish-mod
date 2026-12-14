@@ -17,6 +17,16 @@ namespace ArquipelagoPerdido.Content
             Instance = go.AddComponent<Runner>();
         }
 
+        private void Update()
+        {
+            VillageMarket.UpdateMeal();
+            PenguinTaming.Tick();
+            try { Arena.ServerTick(); } catch (System.Exception e) { Plugin.L.LogError("[arena] servidor: " + e); }
+            try { Handshake.ServerTick(); } catch (System.Exception e) { Plugin.L.LogError("[versão] " + e); }
+            Arena.ClientTick();
+            try { Jackpot.Tick(); } catch (System.Exception e) { Plugin.L.LogError("[jackpot] " + e); }
+        }
+
         private IEnumerator Start()
         {
             // rede: assim que o NetworkManager existir (antes de qualquer conexao)

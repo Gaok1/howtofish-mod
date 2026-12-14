@@ -84,8 +84,8 @@ namespace ArquipelagoPerdido.Content
                     if (b.ID == 204 || b.ID == 214 || b.ID == 225) MarkKilled(b.ID);
                     if (b.ID == 225)
                         ChatManager.ChatMessage(Util.ModText.IsPortuguese
-                            ? "<b>O Megalodon caiu!</b> Você venceu o Arquipélago Perdido."
-                            : "<b>The Megalodon has fallen!</b> You conquered the Lost Archipelago.");
+                            ? "<b>O espectro descansou. Os dentes se apagaram!</b> Você venceu o Arquipélago Perdido."
+                            : "<b>The wraith is at rest. The teeth have gone dark!</b> You conquered the Lost Archipelago.");
                 }
                 catch (Exception e) { Plugin.L.LogWarning("[progresso] " + e.Message); }
             }

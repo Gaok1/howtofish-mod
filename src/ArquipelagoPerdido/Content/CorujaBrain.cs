@@ -9,37 +9,68 @@ using UnityEngine;
 namespace ArquipelagoPerdido.Content
 {
     /// <summary>
-    /// Cerebro da Coruja-das-Neves (214), so no servidor (docs/boss_fights.md secao 4).
-    /// Fora dos ataques ela e o Albatross do jogo (orbita e mergulha). O cerebro toma o corpo para os ataques proprios:
-    /// Rasante (faixa no chao), Chuva de Estalactites (circulos), Grito Gelido (lentidao) e, na fase 2, Garras.
-    /// O corpo do albatroz e cinematico: move-se escrevendo transform.position, como o Albatross.Move.
-    /// Enquanto o cerebro manda, um prefixo segura Albatross.UpdateMovement/FindTarget. O coco do albatroz fica sempre
-    /// desligado nela. A pose vem dos estados de animacao do proprio albatroz (_animState: 2 mergulho, 3 batendo asas,
-    /// 4 subindo), que ja sincronizam e tocam os gritos em todos os clientes.
+    /// Cerebro da Coruja-das-Neves (214), so no servidor. 1.1.5 (docs/superpowers/specs/2026-12-12-coruja-redesign-design.md):
+    /// depois da chegada ao ninho (que ainda e do albatroz do jogo) o cerebro voa o corpo o tempo todo, como cacadora
+    /// silenciosa: orbita o alvo planando em curvas inclinadas, a altura segue o chao adiante, e os ataques entram e saem
+    /// em arco (sem o corpo virar de uma vez). Ataques com o mesmo dano e alcance da 1.1.4, sem marca no chao:
+    /// Rasante, Chuva de Estalactites, Grito Gelido e, na fase 2 (nevasca com fog alto), Garras que saem da neblina.
+    /// 1.1.6 (docs/superpowers/specs/2026-12-13-coruja-leva-corpo-design.md): dano 2x, e o Rasante que mata agarra o corpo
+    /// (DeadPlayer) sem parar, voa com ele ate o ninho e larga la; se nao sobrou ninguem vivo, ela vai embora depois.
+    /// O corpo do albatroz e cinematico: move-se escrevendo transform.position/rotation. O modo da pose vai em
+    /// Albatross._animState (1 voo, 2 mergulho, 3 pairar, 4 subir, 5 grito, 6 garras, 7 giro, 8 carregando), lido pela CorujaPose.
     /// </summary>
     internal sealed class CorujaBrain : MonoBehaviour
     {
-        // contadores para o teste (DevBridge qa_luta coruja)
-        public static int Swoops, Rains, Icicles, Screams, Claws, Grabs, Phase2, Hits;
+        // contadores para o teste (DevBridge qa_luta coruja, qa_leva)
+        public static int Swoops, Rains, Icicles, Screams, Claws, Grabs, Phase2, Hits, Alerts, Stalls;
+        public static int Snatches, Drops, FlyAways, EndHeld, LevelPassed;
+        public static float MaxSpeed, DryClip, Flown, MaxCarryLag, LastDropDist, CarrySecs;
         public static Vector3 LastWarn;
         /// <summary>Teste: forca o proximo ataque ("rasante", "chuva", "grito", "garras").</summary>
         public static string Force;
 
         private Creature _boss;
         private Albatross _alb;
-        private bool _phase2, _changing, _busy;
+        private bool _phase2, _changing, _busy, _controls;
         private float _nextAttack, _swoopReady, _rainReady, _screamReady, _clawReady;
-        private float _started;
+        private float _started, _retarget, _flipAt, _stallT;
+        private int _orbit = 1;
         private System.Random _rng;
         private Coroutine _action;
+        private Player _target;
+        private Vector3 _vel, _lastPos, _measured, _stallPos;
+        private float _roll;
 
-        // numeros da secao 4.2
-        private const float SwoopLen = 40f, SwoopSpeed = 34f, SwoopHalfWidth = 3.5f;
-        private const int SwoopDmg = 40, IcicleDmg = 22, ScreamDmg = 10, ClawDmg = 15;
-        private const float IcicleRadius = 2.2f;
+        // 1.1.6: o corpo nas garras, a hora em que agarrou, e o fim da luta segurado enquanto ela leva o corpo
+        private OwlCarry _carry;
+        private float _gripAt, _snatchHold;
+        private bool _endPending, _leaving, _inCarry; // _inCarry: da agarrada ate o fim do grito no ninho
+        private Vector3? _nest;
+        private bool _nestLooked;
 
-        /// <summary>O cerebro esta movendo o corpo: a IA do albatroz espera.</summary>
+        // numeros (1.1.5, mais agressiva a pedido do usuario: "ataca pouco e e facil de escapar"): rasante mais rapido e
+        // um pouco mais largo, estalactite um pouco maior, garras mais rapidas e com alcance maior.
+        // 1.1.6: dano 2x ("achei que a coruja ta dando pouco dano ... 2x o dano")
+        private const float SwoopLen = 40f, SwoopSpeed = 40f, SwoopHalfWidth = 4f;
+        private const int SwoopDmg = 80, IcicleDmg = 44, ScreamDmg = 50, ClawDmg = 60;
+        private const float IcicleRadius = 2.5f, ClawSpeed = 42f, ClawReach = 3f;
+
+        /// <summary>O cerebro esta movendo o corpo num ataque.</summary>
         public bool Busy => _busy || _changing;
+        /// <summary>Depois da chegada o corpo e sempre do cerebro.</summary>
+        public bool Controls => _controls;
+        public bool InPhase2 => _phase2;
+        /// <summary>Carregando um corpo para o ninho (teste).</summary>
+        public bool Carrying => _carry != null;
+        public DeadPlayer CarriedBody => _carry != null ? _carry.Body : null;
+        /// <summary>
+        /// 1.1.6: um rasante acabou de acertar alguem (o corpo pode estar para aparecer), ela carrega um corpo ou esta
+        /// indo embora: se o ultimo vivo morreu, a luta so acaba quando ela terminar (P_CorujaBase.PlayerCount).
+        /// </summary>
+        public bool HoldsEnd => _carry != null || _inCarry || _leaving || Time.time < _snatchHold;
+
+        /// <summary>O jogo ia apagar o chefe (todos mortos), mas ela esta levando o corpo: fica para depois.</summary>
+        public void HoldEnd() { _endPending = true; EndHeld++; }
 
         public static void Attach(Creature c)
         {
@@ -49,56 +80,113 @@ namespace ArquipelagoPerdido.Content
 
         private void Start()
         {
-            Swoops = Rains = Icicles = Screams = Claws = Grabs = Phase2 = Hits = 0;
+            Swoops = Rains = Icicles = Screams = Claws = Grabs = Phase2 = Hits = Alerts = Stalls = 0;
+            Snatches = Drops = FlyAways = EndHeld = LevelPassed = 0;
+            MaxSpeed = DryClip = Flown = MaxCarryLag = LastDropDist = CarrySecs = 0f;
             Force = null;
             _boss = GetComponent<Creature>();
             _alb = _boss as Albatross;
             _rng = new System.Random(Environment.TickCount);
             float now = Time.time;
             _started = now;
-            _nextAttack = now + 7f;
-            _swoopReady = now + 7f;
-            _rainReady = now + 9f;
-            _screamReady = now + 12f;
-            _clawReady = now;
+            _nextAttack = now + 5f;
+            _swoopReady = now + 5f;
+            _rainReady = now + 7f;
+            _screamReady = now + 9f;
+            _clawReady = now + 10f;
+            _flipAt = now + 14f;
+            _lastPos = transform.position;
+            _stallPos = transform.position;
             Plugin.L.LogInfo("[coruja] cerebro ligado (servidor)");
         }
 
         private float MaxHp => BossManager.BossMaxHp > 0 ? BossManager.BossMaxHp : Mathf.Max(1, _boss.MaxHp);
-        private float Gap => _phase2 ? 4.5f : 6.5f;
+        private float Gap => _phase2 ? 2.8f : 4f;
+        private static float Dt => Time.fixedDeltaTime;
 
         private void FixedUpdate()
         {
             if (!_boss || _boss.IsDead) { Destroy(this); return; }
             if (!_boss.IsServerInitialized || !_alb) return;
             float now = Time.time;
+            var pos = transform.position;
+            _measured = (pos - _lastPos) / Dt;
+            _lastPos = pos;
 
-            if (!_phase2 && !_changing && _boss.Hp <= MaxHp * 0.5f)
+            if (!_controls)
+            {
+                // chegada: o albatroz voa ate a comida do ninho (limite de 20 s); depois o corpo e do cerebro
+                if (now - _started < 20f && HasStartingItem()) return;
+                TakeOver();
+            }
+            Stats();
+
+            // fim da luta que ficou segurado: ela ja largou (ou nao chegou a agarrar) e continua sem ninguem vivo
+            if (_endPending && !HoldsEnd)
+            {
+                _endPending = false;
+                if (Alive().Count == 0)
+                {
+                    Plugin.L.LogInfo("[coruja] todos mortos: fim da luta");
+                    _boss.DestroyItem(0);
+                    return;
+                }
+            }
+
+            // a troca de fase espera ela largar o corpo
+            if (!_phase2 && !_changing && _carry == null && !_inCarry && !_leaving && _boss.Hp <= MaxHp * 0.5f)
             {
                 if (_action != null) StopCoroutine(_action);
                 _busy = false;
                 _action = StartCoroutine(PhaseChange());
                 return;
             }
-            if (Busy || now < _nextAttack) return;
+            if (Busy) return;
 
-            // chegada: enquanto ela ainda voa ate a comida do ninho, nao ataca (limite de 20 s)
-            if (now - _started < 20f && HasStartingItem()) { _nextAttack = now + 1f; return; }
+            Cruise(now);
+            if (now < _nextAttack) return;
 
             var players = Alive();
             if (players.Count == 0) return;
             var target = Visible(players);
-            if (!target) { _nextAttack = now + 1.5f; return; } // todos sob teto: espera, como o albatroz
+            if (!target) { _nextAttack = now + 1.5f; return; } // todos sob teto: espera
 
             string pick = Choose(now, target);
             if (pick == null) { _nextAttack = now + 1f; return; }
             _nextAttack = now + Gap; // recontado no fim do ataque
+            _target = target;
             switch (pick)
             {
-                case "rasante": _swoopReady = now + 8f; _action = StartCoroutine(Run(Swoop(target, false))); break;
-                case "chuva": _rainReady = now + 10f; _action = StartCoroutine(Run(Rain(target, players))); break;
-                case "grito": _screamReady = now + 12f; _action = StartCoroutine(Run(Scream(target))); break;
-                case "garras": _clawReady = now + 14f; _action = StartCoroutine(Run(ClawDive(target))); break;
+                case "rasante": _swoopReady = now + 6f; _action = StartCoroutine(Run(Swoop(target, false))); break;
+                case "chuva": _rainReady = now + 8f; _action = StartCoroutine(Run(Rain(target))); break;
+                case "grito": _screamReady = now + 10f; _action = StartCoroutine(Run(Scream(target))); break;
+                case "garras": _clawReady = now + (_phase2 ? 6f : 9f); _action = StartCoroutine(Run(ClawDive(target))); break;
+            }
+        }
+
+        private void TakeOver()
+        {
+            _controls = true;
+            try { _alb.ResetTarget(); } catch { }
+            _vel = _measured.sqrMagnitude > 4f ? _measured : transform.forward * 10f;
+            if (_vel.magnitude > 30f) _vel = _vel.normalized * 30f;
+            Plugin.L.LogInfo($"[coruja] cerebro assume o voo ({_vel.magnitude:0.0} m/s)");
+        }
+
+        private void Stats()
+        {
+            float v = _vel.magnitude;
+            MaxSpeed = Mathf.Max(MaxSpeed, v);
+            Flown += v * Dt;
+            try { if (Physics.CheckSphere(transform.position, 0.6f, GameInfo.LevelLayer, QueryTriggerInteraction.Ignore)) DryClip += Dt; }
+            catch { }
+            // presa: andou menos de 2 m em 2 s fora de ataque (nao deveria acontecer voando)
+            _stallT += Dt;
+            if (_stallT >= 2f)
+            {
+                if (!Busy && (transform.position - _stallPos).magnitude < 2f) { Stalls++; _vel += Vector3.up * 8f; }
+                _stallPos = transform.position;
+                _stallT = 0f;
             }
         }
 
@@ -109,18 +197,17 @@ namespace ArquipelagoPerdido.Content
             if (now >= _swoopReady) opts.Add(("rasante", 3));
             if (now >= _rainReady) opts.Add(("chuva", 3));
             if (now >= _screamReady && Flat(target.Transform.position - transform.position) < 45f) opts.Add(("grito", 2));
-            if (_phase2 && now >= _clawReady) opts.Add(("garras", 2));
+            if (now >= _clawReady) opts.Add(("garras", _phase2 ? 4 : 2)); // na nevasca: o mergulho que sai da neblina
             if (opts.Count == 0) return null;
             int total = opts.Sum(o => o.w), r = _rng.Next(total);
             foreach (var o in opts) { if (r < o.w) return o.name; r -= o.w; }
             return opts[0].name;
         }
 
-        /// <summary>Roda um ataque com o corpo na mao do cerebro e devolve ao albatroz no fim.</summary>
+        /// <summary>Roda um ataque com o corpo na mao do cerebro; no fim ela segue voando com a velocidade que tinha.</summary>
         private IEnumerator Run(IEnumerator attack)
         {
             _busy = true;
-            try { _alb.ResetTarget(); } catch { }
             while (true)
             {
                 object cur;
@@ -132,17 +219,9 @@ namespace ArquipelagoPerdido.Content
                 catch (Exception e) { Plugin.L.LogWarning("[coruja] ataque: " + e); break; }
                 yield return cur;
             }
-            Release();
-        }
-
-        private void Release()
-        {
             _busy = false;
             _action = null;
             _nextAttack = Time.time + Gap;
-            // endireita o corpo para o albatroz retomar o voo
-            var f = transform.forward; f.y = 0f;
-            if (f.sqrMagnitude > 1e-4f) transform.rotation = Quaternion.LookRotation(f.normalized, Vector3.up);
         }
 
         // ------------------------------------------------------------------ ajuda
@@ -152,6 +231,10 @@ namespace ArquipelagoPerdido.Content
         private static List<Player> Alive() => PlayerManager.AlivePlayers.Where(p => p && p.Transform).ToList();
 
         private static float Flat(Vector3 v) { v.y = 0f; return v.magnitude; }
+
+        private static Vector3 FlatV(Vector3 v) { v.y = 0f; return v; }
+
+        private static bool Dead(Player p) => !p || !p.Transform || (p.Dying && p.Dying.IsDead);
 
         private bool HasStartingItem()
         {
@@ -178,16 +261,65 @@ namespace ArquipelagoPerdido.Content
             catch { }
         }
 
-        /// <summary>Um passo de voo ate 'dest' a 'speed' m/s; devolve true quando chegou. 'face' = para onde olhar.</summary>
-        private bool Step(Vector3 dest, float speed, Vector3 face)
+        /// <summary>Topo do que houver embaixo (chao, telhado, penhasco) ou a agua, o que for mais alto.</summary>
+        private static float Top(Vector3 p)
         {
-            var to = dest - transform.position;
-            float step = speed * Time.fixedDeltaTime;
-            bool arrived = to.magnitude <= step;
-            transform.position = arrived ? dest : transform.position + to.normalized * step;
-            if (face.sqrMagnitude > 1e-4f)
-                transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(face.normalized, Vector3.up), 10f * Time.fixedDeltaTime);
-            return arrived;
+            float y = WaterManager.WaterHeight;
+            try
+            {
+                if (Physics.Raycast(new Vector3(p.x, WaterManager.WaterHeight + 140f, p.z), Vector3.down, out var h, 220f, GameInfo.LevelLayer, QueryTriggerInteraction.Ignore))
+                    y = Mathf.Max(y, h.point.y);
+            }
+            catch { }
+            return y;
+        }
+
+        /// <summary>Chao mais alto no caminho dos proximos ~2 s de voo.</summary>
+        private float TopAhead(Vector3 p)
+        {
+            var v = FlatV(_vel);
+            float y = Top(p);
+            y = Mathf.Max(y, Top(p + v * 0.6f));
+            y = Mathf.Max(y, Top(p + v * 1.2f));
+            y = Mathf.Max(y, Top(p + v * 2.0f));
+            return y;
+        }
+
+        /// <summary>
+        /// Um passo de voo: a velocidade vai ate 'want' com aceleracao limitada (isso faz as curvas), nunca abaixo de
+        /// 'clear' m do chao. A inclinacao vem da curva. 'face' = para onde olhar quando quase parada (pairando).
+        /// </summary>
+        private void Fly(Vector3 want, float accel, float clear, Vector3 face = default)
+        {
+            var before = FlatV(_vel);
+            _vel = Vector3.MoveTowards(_vel, want, accel * Dt);
+            var p = transform.position + _vel * Dt;
+            float floor = Top(p) + clear;
+            if (p.y < floor)
+            {
+                p.y = Mathf.Lerp(p.y, floor, 0.35f);
+                if (_vel.y < 0f) _vel.y = Mathf.Lerp(_vel.y, 0f, 0.5f);
+            }
+            transform.position = p;
+            var after = FlatV(_vel);
+            float yawRate = before.sqrMagnitude > 1f && after.sqrMagnitude > 1f ? Vector3.SignedAngle(before, after, Vector3.up) / Dt : 0f;
+            _roll = Mathf.Lerp(_roll, Mathf.Clamp(-yawRate * 0.5f, -42f, 42f), 1f - Mathf.Exp(-5f * Dt));
+            var look = _vel.magnitude > 3f ? _vel : (face.sqrMagnitude > 1e-3f ? face : transform.forward);
+            Face(look, _vel.magnitude > 3f ? 7f : 5f);
+        }
+
+        /// <summary>Gira suave para 'dir' (inclinacao de nariz limitada a 55 graus) com a rolagem da curva.</summary>
+        private void Face(Vector3 dir, float rate)
+        {
+            if (dir.sqrMagnitude < 1e-4f) return;
+            dir.Normalize();
+            float pitch = Mathf.Asin(Mathf.Clamp(dir.y, -1f, 1f)) * Mathf.Rad2Deg;
+            float lim = Mathf.Clamp(pitch, -55f, 55f);
+            var flat = FlatV(dir);
+            if (flat.sqrMagnitude < 1e-4f) flat = FlatV(transform.forward);
+            if (flat.sqrMagnitude < 1e-4f) flat = Vector3.forward;
+            var want = Quaternion.LookRotation(flat.normalized, Vector3.up) * Quaternion.Euler(-lim, 0f, _roll);
+            transform.rotation = Quaternion.Slerp(transform.rotation, want, 1f - Mathf.Exp(-rate * Dt));
         }
 
         private void Hit(Player p, int baseDmg, byte type, Vector3 push)
@@ -201,62 +333,125 @@ namespace ArquipelagoPerdido.Content
             catch (Exception e) { Plugin.L.LogWarning("[coruja] dano: " + e.Message); }
         }
 
+        // ------------------------------------------------------------------ voo entre ataques
+
+        /// <summary>Orbita o alvo planando: raio 18 m a 14 m do chao (fase 2: 22 m a 16 m, dentro da neblina de ~18 m).</summary>
+        private void Cruise(float now)
+        {
+            if (now >= _retarget || Dead(_target))
+            {
+                _retarget = now + 6f;
+                var vis = Visible(Alive());
+                if (vis) _target = vis;
+            }
+            if (now >= _flipAt) { _flipAt = now + 12f + (float)_rng.NextDouble() * 9f; _orbit = -_orbit; }
+            var p = transform.position;
+            Vector3 c = !Dead(_target) ? _target.Transform.position : BossFx.IslandCenter(p);
+            var rel = FlatV(p - c);
+            float dist = rel.magnitude;
+            var radial = dist > 0.5f ? rel / dist : FlatV(transform.forward).normalized;
+            var tangent = Vector3.Cross(Vector3.up, radial) * _orbit;
+            float R = _phase2 ? 22f : 18f, H = _phase2 ? 16f : 14f;
+            var dir = (tangent - radial * Mathf.Clamp((dist - R) / 8f, -1.2f, 1.2f)).normalized;
+            float speed = _phase2 ? 18f : 15f;
+            float yWant = Mathf.Max(c.y, TopAhead(p)) + H;
+            float vy = Mathf.Clamp((yWant - p.y) * 0.8f, -6f, 7f);
+            // algo na frente (penhasco, torre): sobe forte
+            try
+            {
+                var fv = FlatV(_vel);
+                if (fv.sqrMagnitude > 1f && Physics.SphereCast(p, 1.5f, fv.normalized, out _, fv.magnitude * 1.3f, GameInfo.LevelLayer, QueryTriggerInteraction.Ignore))
+                    vy = 10f;
+            }
+            catch { }
+            Fly(dir * speed + Vector3.up * vy, 9f, 5f);
+            Anim(vy > 2f ? (byte)4 : (byte)1);
+        }
+
+        /// <summary>Voa ate 'dest' (freando perto) e devolve ao chegar ou no tempo limite.</summary>
+        private IEnumerator FlyTo(Func<Vector3> dest, float speed, float arrive, float maxTime, Func<Vector3> face, float clear = 3f)
+        {
+            for (float t = 0f; t < maxTime && !Gone; t += Dt)
+            {
+                var d = dest() - transform.position;
+                float dist = d.magnitude;
+                if (dist < arrive && _vel.magnitude < 6f) yield break;
+                float want = Mathf.Min(speed, dist * 1.4f);
+                Fly(d.normalized * want, 30f, clear, face());
+                Anim(dist < 9f ? (byte)3 : d.y > 2f ? (byte)4 : (byte)1);
+                yield return new WaitForFixedUpdate();
+            }
+        }
+
+        /// <summary>Paira perto de 'point' olhando para 'face'.</summary>
+        private void Hover(Vector3 point, Vector3 face, byte mode = 3)
+        {
+            var d = point - transform.position;
+            Fly(Vector3.ClampMagnitude(d * 2f, 5f), 20f, 2f, face);
+            if (_vel.magnitude < 3f) Face(face, 6f);
+            Anim(mode);
+        }
+
         // ------------------------------------------------------------------ Rasante
 
         private IEnumerator Swoop(Player target, bool chained)
         {
-            int passes = _phase2 ? 2 : 1;
+            int passes = chained ? 2 : _phase2 ? (_rng.Next(2) == 0 ? 3 : 2) : (_rng.NextDouble() < 0.35 ? 2 : 1);
             Vector3 firstDir = Vector3.zero;
             for (int k = 0; k < passes && !Gone; k++)
             {
-                if (!target || !target.Transform || target.Dying.IsDead) target = Visible(Alive());
+                if (Dead(target)) target = Visible(Alive());
                 if (!target) break;
                 var tp = target.Transform.position;
 
                 // direcao: da coruja para o alvo; a segunda passada cruza a primeira em X (70 a 110 graus)
                 Vector3 dir;
-                if (k == 0) { dir = tp - transform.position; dir.y = 0f; }
+                if (k == 0) dir = FlatV(tp - transform.position);
                 else dir = Quaternion.Euler(0f, (_rng.Next(2) == 0 ? 1f : -1f) * (70f + (float)_rng.NextDouble() * 40f), 0f) * firstDir;
-                if (dir.sqrMagnitude < 1f) dir = transform.forward;
-                dir.y = 0f; dir.Normalize();
+                if (dir.sqrMagnitude < 1f) dir = FlatV(transform.forward);
+                dir.Normalize();
                 if (k == 0) firstDir = dir;
 
                 // paira 8 m acima do inicio da linha, que passa pelo alvo (14 m antes dele)
                 var startG = BossFx.Ground(tp - dir * 14f);
                 var hover = startG + Vector3.up * 8f;
                 hover.y = Mathf.Max(hover.y, tp.y + 8f);
-                Anim(3);
-                for (float t = 0f; t < 2.5f && !Gone; t += Time.fixedDeltaTime)
-                {
-                    if (Step(hover, 30f, dir)) break;
-                    yield return new WaitForFixedUpdate();
-                }
+                var d0 = dir;
+                yield return FlyTo(() => hover, 34f, 2.5f, 3.5f, () => d0);
                 if (Gone) yield break;
 
-                float warn = k == 0 && !chained ? 1.2f : 0.8f;
+                // aviso: paira de frente para a linha, cabeca travada no alvo, grita (sem faixa no chao)
+                float warn = k == 0 && !chained ? 0.9f : 0.6f;
                 Swoops++;
                 LastWarn = startG;
                 Plugin.L.LogInfo($"[coruja] Rasante ({k + 1}/{passes}), aviso {warn:0.0} s");
                 BossFx.Send(_boss, BossFx.CorRasante, startG, new Vector3(dir.x * SwoopLen, warn, dir.z * SwoopLen));
-                for (float t = 0f; t < warn && !Gone; t += Time.fixedDeltaTime)
+                for (float t = 0f; t < warn && !Gone; t += Dt)
                 {
-                    Step(hover, 6f, dir);
+                    Hover(hover + Vector3.up * (t / warn) * 1.2f, dir); // sobe um pouco: arma o bote
                     yield return new WaitForFixedUpdate();
                 }
                 if (Gone) yield break;
 
-                // passada: reto a 34 m/s, 2,5 m acima do chao (sobe por cima de pedra e telhado)
+                // passada: reto ate 34 m/s, 2,5 m acima do chao (sobe por cima de pedra e telhado)
                 Anim(2);
                 var hit = new HashSet<Player>();
-                float s = 0f;
+                float s = 0f, v = 10f;
+                var from = transform.position;
                 while (s < SwoopLen && !Gone)
                 {
-                    s += SwoopSpeed * Time.fixedDeltaTime;
+                    v = Mathf.Min(SwoopSpeed, v + 90f * Dt);
+                    s += v * Dt;
                     var g = BossFx.Ground(startG + dir * s);
-                    float h = Mathf.Lerp(8f, 2.5f, Mathf.Clamp01(s / 8f));
-                    var pos = new Vector3(g.x, Mathf.Lerp(transform.position.y, g.y + h, 0.5f), g.z);
+                    float h = Mathf.Lerp(Mathf.Max(2.5f, from.y - g.y), 2.5f, Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(s / 9f)));
+                    var aim = new Vector3(g.x, Mathf.Lerp(transform.position.y, g.y + h, 0.5f), g.z);
+                    // voa ate a linha: no maximo 1,6x a velocidade da passada (se nao chegou no ponto de partida, alcanca a
+                    // linha em curva em vez de pular de uma vez)
+                    var pos = Vector3.MoveTowards(transform.position, aim, Mathf.Max(v, 20f) * 1.6f * Dt);
+                    _vel = (pos - transform.position) / Dt;
                     transform.position = pos;
-                    transform.rotation = Quaternion.LookRotation(dir, Vector3.up);
+                    _roll = Mathf.Lerp(_roll, 0f, 0.2f);
+                    Face(_vel, 14f);
                     foreach (var p in Alive())
                     {
                         if (hit.Contains(p)) continue;
@@ -265,58 +460,266 @@ namespace ArquipelagoPerdido.Content
                         d.y = 0f;
                         if (d.magnitude > SwoopHalfWidth) continue;
                         hit.Add(p);
+                        _snatchHold = Time.time + 0.8f;
                         Hit(p, SwoopDmg, 1, dir * 14f + Vector3.up * 5f);
                     }
+                    // 1.1.6: alguem morreu na passada: agarra o corpo sem parar e sai dali direto com ele
+                    if (TrySnatch(hit)) break;
                     yield return new WaitForFixedUpdate();
                 }
                 if (hit.Count > 0) Plugin.L.LogInfo($"[coruja] rasante acertou {hit.Count}");
                 if (Gone) yield break;
+                if (_carry != null) { yield return Carry(dir); yield break; }
+                _vel = dir * SwoopSpeed;
 
-                // saida: sobe de costas para os jogadores (janela de dano); entre as duas passadas da fase 2 e curta
-                Anim(4);
+                // saida: sobe em arco de costas para os jogadores (janela de dano); entre as passadas da fase 2 e curta
                 float outT = k + 1 < passes ? 0.7f : 2f;
-                for (float t = 0f; t < outT && !Gone; t += Time.fixedDeltaTime)
+                for (float t = 0f; t < outT && !Gone; t += Dt)
                 {
-                    transform.position += (dir * 8f + Vector3.up * 6f) * Time.fixedDeltaTime;
+                    Fly(dir * 14f + Vector3.up * 9f, 30f, 2f);
+                    Anim(4);
+                    // o corpo pode aparecer no servidor um pouco depois do golpe: ainda agarra na saida
+                    if (TrySnatch(hit)) break;
                     yield return new WaitForFixedUpdate();
                 }
+                if (Gone) yield break;
+                if (_carry != null) { yield return Carry(dir); yield break; }
+            }
+        }
+
+        // ------------------------------------------------------------------ Leva o corpo para o ninho (1.1.6)
+
+        /// <summary>Chao do ninho da Geleira (o AlbatrossSpawner "ArqOwlNest"); null fora da Geleira.</summary>
+        private Vector3? Nest()
+        {
+            if (_nestLooked) return _nest;
+            _nestLooked = true;
+            try
+            {
+                var nest = FindObjectsByType<AlbatrossSpawner>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)
+                    .FirstOrDefault(s => s && s.name == "ArqOwlNest");
+                if (!nest) return _nest = null;
+                var trig = nest.GetComponents<Collider>().FirstOrDefault(c => c.isTrigger) ?? nest.GetComponentInChildren<Collider>();
+                var at = trig ? trig.bounds.center : nest.transform.position;
+                if (Physics.Raycast(at + Vector3.up * 4f, Vector3.down, out var h, 12f, GameInfo.LevelLayer, QueryTriggerInteraction.Ignore))
+                    at = h.point;
+                _nest = at;
+                Plugin.L.LogInfo($"[coruja] ninho em {at}");
+            }
+            catch (Exception e) { Plugin.L.LogWarning("[coruja] ninho: " + e.Message); _nest = null; }
+            return _nest;
+        }
+
+        /// <summary>
+        /// Algum atingido desta passada morreu (o servidor ja criou o DeadPlayer dele): comeca a carregar esse corpo.
+        /// Um corpo por vez; sem ninho nao agarra.
+        /// </summary>
+        private bool TrySnatch(HashSet<Player> hit)
+        {
+            if (_carry != null) return true;
+            if (hit.Count == 0 || Nest() == null) return false;
+            foreach (var p in hit)
+            {
+                DeadPlayer body = null;
+                try { body = p && p.Dying ? p.Dying.DeadPlayer : null; } catch { }
+                if (!body || body.IsDestroying || body.Holder || !body.Rig) continue;
+                _carry = new OwlCarry(body, _boss);
+                _gripAt = Time.time;
+                Snatches++;
+                BossFx.Send(_boss, BossFx.CorPegou, body.transform.position, Vector3.zero);
+                Plugin.L.LogInfo($"[coruja] agarrou o corpo de {body.GetName()} a {(body.transform.position - transform.position).magnitude:0.0} m");
+                return true;
+            }
+            return false;
+        }
+
+        private bool Holding => _carry != null && _carry.Alive && !Gone;
+
+        /// <summary>Um passo segurando: o tronco fica logo abaixo das garras; o puxao cresce em 0,25 s.</summary>
+        private void Grip()
+        {
+            if (_carry == null) return;
+            float since = Time.time - _gripAt;
+            float k = Mathf.SmoothStep(0f, 1f, since / 0.25f);
+            var fly = _vel.sqrMagnitude > 1f ? _vel : transform.forward;
+            var grip = CorujaPose.Talons(_boss) - Vector3.up * 0.45f;
+            _carry.Step(grip, _vel, fly, k);
+            if (since > 0.6f) MaxCarryLag = Mathf.Max(MaxCarryLag, _carry.Lag);
+            LevelPassed = Mathf.Max(LevelPassed, _carry.Passed);
+        }
+
+        /// <summary>Solta o corpo (se ainda segura) com 'vel'.</summary>
+        private void LetGo(Vector3 vel)
+        {
+            if (_carry == null) return;
+            CarrySecs = Time.time - _gripAt;
+            _carry.Release(vel);
+            _carry = null;
+        }
+
+        /// <summary>
+        /// Sai da passada subindo com o corpo, voa em curva ate o ninho seguindo o relevo, desce pairando, larga e grita.
+        /// Sem ninguem vivo depois disso, vai embora e a luta acaba.
+        /// </summary>
+        private IEnumerator Carry(Vector3 dir)
+        {
+            _inCarry = true;
+            try
+            {
+                var inner = CarryRoute(dir);
+                while (true)
+                {
+                    object cur;
+                    try { if (!inner.MoveNext()) break; cur = inner.Current; }
+                    catch (Exception e) { Plugin.L.LogWarning("[coruja] carregar: " + e); break; }
+                    if (cur is IEnumerator sub) { while (sub.MoveNext()) yield return sub.Current; }
+                    else yield return cur;
+                }
+            }
+            finally
+            {
+                _inCarry = false;
+                LetGo(_vel * 0.5f);
+            }
+        }
+
+        private IEnumerator CarryRoute(Vector3 dir)
+        {
+            var nest = Nest() ?? transform.position;
+            float t0 = Time.time;
+            Plugin.L.LogInfo($"[coruja] levando o corpo para o ninho ({Flat(nest - transform.position):0} m)");
+
+            // 1) o embalo da passada vira a subida, ja inclinando para o lado do ninho (em rota desde a agarrada)
+            for (float t = 0f; t < 0.8f && Holding; t += Dt)
+            {
+                var toNest = FlatV(nest - transform.position);
+                var head = toNest.sqrMagnitude > 1f ? Vector3.Slerp(dir, toNest.normalized, Mathf.Clamp01(t / 0.8f) * 0.6f) : dir;
+                Fly(head.normalized * 22f + Vector3.up * 9f, 32f, 3f);
+                Anim(8);
+                Grip();
+                yield return new WaitForFixedUpdate();
+            }
+
+            // 2) rota: curva aberta ate ~14 m acima do ninho, freando ao chegar
+            while (Holding && Time.time - t0 < 16f)
+            {
+                var p = transform.position;
+                var flat = FlatV(nest - p);
+                float d = flat.magnitude;
+                if (d < 9f) break;
+                float speed = Mathf.Lerp(12f, 21f, Mathf.Clamp01((d - 10f) / 30f));
+                float yWant = Mathf.Max(nest.y + 14f, TopAhead(p) + 9f);
+                float vy = Mathf.Clamp((yWant - p.y) * 0.9f, -6f, 9f);
+                try
+                {
+                    var fv = FlatV(_vel);
+                    if (fv.sqrMagnitude > 1f && Physics.SphereCast(p, 1.5f, fv.normalized, out _, fv.magnitude * 1.3f, GameInfo.LevelLayer, QueryTriggerInteraction.Ignore))
+                        vy = 10f;
+                }
+                catch { }
+                Fly(flat / d * speed + Vector3.up * vy, 20f, 6f);
+                Anim(8);
+                Grip();
+                yield return new WaitForFixedUpdate();
+            }
+
+            // 3) desce pairando ate ~3 m do chao do ninho
+            var drop = nest + Vector3.up * 3.2f;
+            for (float t = 0f; t < 4f && Holding; t += Dt)
+            {
+                var d = drop - transform.position;
+                if (d.magnitude < 0.8f && _vel.magnitude < 2.5f) break;
+                Fly(Vector3.ClampMagnitude(d * 1.6f, 9f), 16f, 2f, FlatV(transform.forward));
+                Anim(d.magnitude < 4f ? (byte)3 : (byte)8);
+                Grip();
+                yield return new WaitForFixedUpdate();
+            }
+
+            // 4) larga e grita (se o corpo ainda era dela: alguem pode ter pego, ou ele reviveu)
+            bool delivered = Holding;
+            var body = _carry != null ? _carry.Body : null;
+            LetGo(_vel * 0.5f + Vector3.down);
+            if (Gone) yield break;
+            if (delivered)
+            {
+                Drops++;
+                BossFx.Send(_boss, BossFx.CorNinho, nest, Vector3.zero);
+                Plugin.L.LogInfo($"[coruja] largou o corpo no ninho depois de {CarrySecs:0.0} s");
+            }
+            var over = transform.position;
+            for (float t = 0f; t < 1.4f && !Gone; t += Dt)
+            {
+                Hover(over + Vector3.up * (t / 1.4f) * 0.8f, FlatV(transform.forward), delivered ? (byte)5 : (byte)3);
+                yield return new WaitForFixedUpdate();
+            }
+            if (body) LastDropDist = Flat(body.transform.position - nest);
+            if (Gone) yield break;
+
+            // 5) ninguem vivo: vai embora com o fim da luta
+            if (Alive().Count == 0) yield return FlyAway();
+        }
+
+        /// <summary>Sobe e se afasta da ilha por ~4,5 s e so entao apaga o chefe (o fim normal quando todos morrem).</summary>
+        private IEnumerator FlyAway()
+        {
+            _leaving = true;
+            FlyAways++;
+            Plugin.L.LogInfo("[coruja] todos mortos: leva o corpo e vai embora");
+            var away = FlatV(transform.position - BossFx.IslandCenter(transform.position));
+            if (away.sqrMagnitude < 1f) away = FlatV(transform.forward);
+            if (away.sqrMagnitude < 1e-3f) away = Vector3.forward;
+            away.Normalize();
+            for (float t = 0f; t < 4.5f && !Gone; t += Dt)
+            {
+                if (Alive().Count > 0) { _leaving = false; yield break; } // alguem voltou: a luta segue
+                Fly(away * 24f + Vector3.up * 12f, 16f, 6f);
+                Anim(t < 1.2f ? (byte)4 : (byte)1);
+                yield return new WaitForFixedUpdate();
+            }
+            _leaving = false;
+            if (!Gone && Alive().Count == 0)
+            {
+                _endPending = false;
+                Plugin.L.LogInfo("[coruja] sumiu no ceu: fim da luta");
+                _boss.DestroyItem(0);
             }
         }
 
         // ------------------------------------------------------------------ Chuva de Estalactites
 
-        private IEnumerator Rain(Player target, List<Player> players)
+        private IEnumerator Rain(Player target)
         {
-            int n = _phase2 ? 9 : 5;
+            int n = _phase2 ? 12 : 7;
             int volleys = _phase2 ? 2 : 1;
+            var tp0 = target.Transform.position;
+            var hover = BossFx.Ground(tp0) + Vector3.up * 14f;
+            hover.y = Mathf.Max(hover.y, tp0.y + 14f);
+            yield return FlyTo(() => hover, 26f, 3f, 3f, () => FlatV(tp0 - transform.position));
+            if (Gone) yield break;
             Rains++;
             Plugin.L.LogInfo($"[coruja] Chuva de Estalactites: {n} pontos em {volleys} salva(s)");
-            Anim(3);
             for (int v = 0; v < volleys && !Gone; v++)
             {
-                if (!target || !target.Transform || target.Dying.IsDead) target = Visible(Alive());
+                if (Dead(target)) target = Visible(Alive());
                 if (!target) break;
                 var tp = target.Transform.position;
-                int count = volleys == 1 ? n : (v == 0 ? 5 : n - 5);
+                int count = volleys == 1 ? n : (v == 0 ? 6 : n - 6);
                 var pts = new List<Vector3>();
                 if (v == 0)
-                    foreach (var p in players)
-                        if (p && p.Transform && Flat(p.Transform.position - tp) < 40f) pts.Add(Lead(p));
+                    foreach (var p in Alive())
+                        if (Flat(p.Transform.position - tp) < 40f) pts.Add(Lead(p));
                 while (pts.Count < count)
                 {
-                    double ang = _rng.NextDouble() * Math.PI * 2, r = 2 + _rng.NextDouble() * 5;
+                    double ang = _rng.NextDouble() * Math.PI * 2, r = 1.5 + _rng.NextDouble() * 4;
                     pts.Add(tp + new Vector3((float)(Math.Cos(ang) * r), 0f, (float)(Math.Sin(ang) * r)));
                 }
-                const float warn = 1.0f;
+                // a estalactite se forma no ceu acima do ponto: quem olha para cima ve onde cai
+                float warn = _phase2 ? 1.1f : 1.3f;
                 LastWarn = pts[0];
                 foreach (var pt in pts) StartCoroutine(Icicle(pt, warn));
-
-                // paira de pe 14 m acima do alvo enquanto a salva cai
-                var hover = BossFx.Ground(tp) + Vector3.up * 14f;
-                for (float t = 0f; t < warn + (v + 1 < volleys ? 0.5f : 0.6f) && !Gone; t += Time.fixedDeltaTime)
+                for (float t = 0f; t < warn + (v + 1 < volleys ? 0.5f : 0.6f) && !Gone; t += Dt)
                 {
-                    var face = tp - transform.position; face.y = 0f;
-                    Step(hover, 14f, face);
+                    Hover(hover, FlatV(tp - transform.position));
                     yield return new WaitForFixedUpdate();
                 }
             }
@@ -326,7 +729,7 @@ namespace ArquipelagoPerdido.Content
         {
             var v = p.Movement ? p.Movement.Velocity : Vector3.zero;
             v.y = 0f;
-            return p.Transform.position + v * 0.5f;
+            return p.Transform.position + v * 0.8f;
         }
 
         private IEnumerator Icicle(Vector3 pt, float warn)
@@ -352,17 +755,11 @@ namespace ArquipelagoPerdido.Content
         {
             // desce a 8 m, a uns 9 m do alvo, de frente para ele
             var tp = target.Transform.position;
-            var from = transform.position - tp; from.y = 0f;
-            if (from.sqrMagnitude < 1f) from = -transform.forward;
+            var from = FlatV(transform.position - tp);
+            if (from.sqrMagnitude < 1f) from = -FlatV(transform.forward);
             var spot = BossFx.Ground(tp + from.normalized * 9f);
-            spot.y = Mathf.Max(spot.y, tp.y) + 8f; // alvo em cima de um penhasco: 8 m acima DELE, nao do mar la embaixo
-            Anim(3);
-            for (float t = 0f; t < 2.5f && !Gone; t += Time.fixedDeltaTime)
-            {
-                var face = tp - transform.position; face.y = 0f;
-                if (Step(spot, 28f, face)) break;
-                yield return new WaitForFixedUpdate();
-            }
+            spot.y = Mathf.Max(spot.y, tp.y) + 8f; // alvo num penhasco: 8 m acima DELE, nao do mar la embaixo
+            yield return FlyTo(() => spot, 28f, 2.5f, 2.8f, () => FlatV(tp - transform.position));
             if (Gone) yield break;
 
             Screams++;
@@ -370,9 +767,10 @@ namespace ArquipelagoPerdido.Content
             float slow = _phase2 ? 4.5f : 3.5f;
             Plugin.L.LogInfo("[coruja] Grito Gelido");
             BossFx.Send(_boss, BossFx.CorGrito, transform.position, new Vector3(slow, 0.8f, 0.5f));
-            for (float t = 0f; t < 0.9f && !Gone; t += Time.fixedDeltaTime)
+            for (float t = 0f; t < 0.9f && !Gone; t += Dt)
             {
-                if (target && target.Transform) { var face = target.Transform.position - transform.position; face.y = 0f; Step(spot, 2f, face); }
+                var face = !Dead(target) ? FlatV(target.Transform.position - transform.position) : FlatV(transform.forward);
+                Hover(spot, face, 5);
                 yield return new WaitForFixedUpdate();
             }
             if (Gone) yield break;
@@ -380,7 +778,11 @@ namespace ArquipelagoPerdido.Content
             if (_phase2)
                 foreach (var p in Alive())
                     if (BossFx.ScreamReaches(BossFx.Center(_boss), p)) Hit(p, ScreamDmg, 0, Vector3.zero);
-            yield return new WaitForSeconds(0.5f);
+            for (float t = 0f; t < 0.5f && !Gone; t += Dt)
+            {
+                Hover(spot, FlatV(transform.forward), 5);
+                yield return new WaitForFixedUpdate();
+            }
             if (Gone) yield break;
 
             // fase 2: emenda um Rasante
@@ -396,38 +798,60 @@ namespace ArquipelagoPerdido.Content
         private IEnumerator ClawDive(Player target)
         {
             Claws++;
+            Alerts++;
             int hp0 = _boss.Hp;
             Plugin.L.LogInfo("[coruja] Garras");
-            BossFx.Send(_boss, BossFx.CorGarras, target.Transform.position, new Vector3(0f, 1.0f, 0f));
-            Anim(2);
-            bool got = false;
-            for (float t = 0f; t < 3f && !Gone; t += Time.fixedDeltaTime)
+            // alerta: a cabeca trava no alvo, o olho brilha e ela solta um grito curto da direcao dela (~1 s antes)
+            BossFx.Send(_boss, BossFx.CorAlerta, target.Transform.position, new Vector3(0f, 1.0f, 0f));
+            for (float t = 0f; t < 1.0f && !Gone; t += Dt)
             {
-                if (!target || !target.Transform || target.Dying.IsDead) break;
+                if (Dead(target)) break;
+                var away = FlatV(transform.position - target.Transform.position).normalized;
+                Fly(away * 4f + Vector3.up * 3f, 18f, 4f, FlatV(target.Transform.position - transform.position)); // recua e sobe: arma
+                if (_vel.magnitude < 6f) Face(FlatV(target.Transform.position - transform.position), 8f);
+                Anim(3);
+                yield return new WaitForFixedUpdate();
+            }
+            if (Gone || Dead(target)) yield break;
+
+            BossFx.Send(_boss, BossFx.CorGarras, target.Transform.position, new Vector3(0f, 1.0f, 0f));
+            Anim(6);
+            bool got = false;
+            for (float t = 0f; t < 3f && !Gone; t += Dt)
+            {
+                if (Dead(target)) break;
                 var aim = target.Transform.position + Vector3.up * 1.2f;
                 var to = aim - transform.position;
                 // desiste: tomou 250 de dano no mergulho, ou o alvo entrou sob teto
-                if (hp0 - _boss.Hp >= 250) { Plugin.L.LogInfo("[coruja] garras canceladas pelo dano"); Anim(3); break; }
+                if (hp0 - _boss.Hp >= 250)
+                {
+                    Plugin.L.LogInfo("[coruja] garras canceladas pelo dano");
+                    BossFx.Send(_boss, BossFx.CorDor, transform.position, Vector3.zero);
+                    break;
+                }
                 if (Physics.Raycast(transform.position, to, to.magnitude - 0.3f, GameInfo.LevelLayer, QueryTriggerInteraction.Ignore)) break;
-                if (to.magnitude < 2.5f) { got = true; break; }
-                Step(aim, 36f, to);
+                if (to.magnitude < ClawReach) { got = true; break; }
+                // passou do alvo (ele desviou): nao volta, segue e sobe
+                if (t > 0.6f && Vector3.Dot(_vel, to) < 0f && to.magnitude > 4f) break;
+                Fly(to.normalized * ClawSpeed, 95f, 0.6f);
                 yield return new WaitForFixedUpdate();
             }
             if (Gone) yield break;
-            var fw = transform.forward; fw.y = 0f;
+            var fw = FlatV(_vel.sqrMagnitude > 1f ? _vel : transform.forward);
             if (fw.sqrMagnitude < 1e-4f) fw = Vector3.forward;
             fw.Normalize();
-            if (got && target && target.Transform)
+            if (got && !Dead(target))
             {
                 Grabs++;
                 Hit(target, ClawDmg, 2, Vector3.up * 18f + fw * 6f); // arremesso para cima
+                BossFx.Send(_boss, BossFx.CorPegou, target.Transform.position, Vector3.zero);
                 Plugin.L.LogInfo("[coruja] garras pegaram");
             }
             // sobe por 1 s
-            Anim(4);
-            for (float t = 0f; t < 1f && !Gone; t += Time.fixedDeltaTime)
+            for (float t = 0f; t < 1f && !Gone; t += Dt)
             {
-                transform.position += (fw * 6f + Vector3.up * 9f) * Time.fixedDeltaTime;
+                Fly(fw * 8f + Vector3.up * 10f, 40f, 2f);
+                Anim(4);
                 yield return new WaitForFixedUpdate();
             }
         }
@@ -438,27 +862,29 @@ namespace ArquipelagoPerdido.Content
         {
             _changing = true;
             Phase2++;
-            Plugin.L.LogInfo("[coruja] fase 2");
-            try { _alb.ResetTarget(); } catch { }
+            Plugin.L.LogInfo("[coruja] fase 2: nevasca");
             BossManager.ToggleImmortal(true);
             BossFx.Send(_boss, BossFx.CorFase2, BossFx.Center(_boss), Vector3.zero);
-            Anim(4);
-            // gira subindo: duas voltas em torno do proprio eixo (clipe Fase2: de 0,4 s a 2,2 s)
-            var fw = transform.forward; fw.y = 0f;
+            Anim(7);
+            // freia e gira subindo: duas voltas em torno do proprio eixo (de 0,4 s a 2,2 s)
+            var fw = FlatV(transform.forward);
             if (fw.sqrMagnitude < 1e-4f) fw = Vector3.forward;
             fw.Normalize();
             var baseRot = Quaternion.LookRotation(fw, Vector3.up);
-            for (float t = 0f; t < 2.5f && !Gone; t += Time.fixedDeltaTime)
+            var v0 = _vel;
+            for (float t = 0f; t < 2.5f && !Gone; t += Dt)
             {
                 float k = Mathf.Clamp01((t - 0.4f) / 1.8f);
                 float roll = 720f * (k * k * (3f - 2f * k));
-                transform.rotation = baseRot * Quaternion.Euler(0f, 0f, roll);
-                transform.position += Vector3.up * (2f * Time.fixedDeltaTime);
+                _vel = Vector3.Lerp(v0, Vector3.up * 2f, Mathf.Clamp01(t / 0.5f));
+                transform.position += _vel * Dt;
+                transform.rotation = Quaternion.Slerp(transform.rotation, baseRot * Quaternion.Euler(0f, 0f, roll), t < 0.4f ? 0.2f : 1f);
                 yield return new WaitForFixedUpdate();
             }
             if (!Gone)
             {
                 transform.rotation = baseRot;
+                _roll = 0f;
                 // chuva de 9 pontos em volta dela
                 var c = BossFx.Ground(transform.position);
                 Rains++;
@@ -473,6 +899,7 @@ namespace ArquipelagoPerdido.Content
             _phase2 = true;
             _changing = false;
             _action = null;
+            _vel = fw * 8f + Vector3.up * 4f; // sai subindo para dentro da neblina
             _nextAttack = Time.time + 4.5f;
         }
 
@@ -480,12 +907,14 @@ namespace ArquipelagoPerdido.Content
         {
             // se morreu no meio da troca de fase, nao deixa o proximo chefe imortal
             if (_changing) { try { BossManager.ToggleImmortal(false); } catch { } }
+            // morreu (ou sumiu) carregando: o corpo cai de onde estava
+            try { LetGo(_vel * 0.5f); } catch { }
         }
     }
 
     /// <summary>
-    /// Coruja (214): o coco do albatroz fica desligado, e a IA do albatroz espera enquanto o cerebro faz um ataque.
-    /// UpdateMovement tambem cuida da animacao de morte, mas ai o cerebro ja se destruiu e nada e segurado.
+    /// Coruja (214): o coco do albatroz fica desligado, e a IA do albatroz espera enquanto o cerebro voa (sempre, depois
+    /// da chegada). UpdateMovement tambem cuida da animacao de morte, mas ai o cerebro ja se destruiu e nada e segurado.
     /// </summary>
     [HarmonyPatch]
     internal static class P_CorujaBase
@@ -494,7 +923,7 @@ namespace ArquipelagoPerdido.Content
         {
             if (a.ID != 214 || a.IsDead) return false;
             var b = a.GetComponent<CorujaBrain>();
-            return b && b.Busy;
+            return b && (b.Controls || b.Busy);
         }
 
         [HarmonyPatch(typeof(Albatross), "UpdateMovement"), HarmonyPrefix]
@@ -505,5 +934,25 @@ namespace ArquipelagoPerdido.Content
 
         [HarmonyPatch(typeof(Albatross), "PoopInIntervals"), HarmonyPrefix]
         private static bool Poop(Albatross __instance) => __instance.ID != 214;
+
+        /// <summary>
+        /// 1.1.6: com todos mortos o jogo apaga o chefe na hora. Se a coruja esta levando um corpo (ou acabou de acertar o
+        /// rasante que matou), o fim espera ela largar no ninho e ir embora (CorujaBrain.FlyAway apaga o chefe).
+        /// </summary>
+        [HarmonyPatch(typeof(BossManager), "OnPlayerCountChange"), HarmonyPrefix]
+        private static bool PlayerCount()
+        {
+            try
+            {
+                var boss = BossManager.Boss;
+                if (!boss || boss.ID != 214 || boss.IsDead || PlayerManager.AlivePlayers.Count > 0) return true;
+                var b = boss.GetComponent<CorujaBrain>();
+                if (!b || !b.HoldsEnd) return true;
+                b.HoldEnd();
+                Plugin.L.LogInfo("[coruja] todos mortos, mas ela esta levando o corpo: a luta acaba quando ela for embora");
+                return false;
+            }
+            catch { return true; }
+        }
     }
 }

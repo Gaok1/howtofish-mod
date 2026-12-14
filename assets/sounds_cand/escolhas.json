@@ -1,0 +1,335 @@
+{
+ "gelo_onda": {
+  "legal": [
+   "2_gelo_espalhando.wav"
+  ],
+  "usar": "2_gelo_espalhando.wav",
+  "mais": false,
+  "nota": ""
+ },
+ "gelo_estalos": {
+  "legal": [
+   "2_gelo_espalhando.wav"
+  ],
+  "usar": "2_gelo_espalhando.wav",
+  "mais": false,
+  "nota": ""
+ },
+ "tridente_swing": {
+  "legal": [
+   "3_fwip_cartoon.wav"
+  ],
+  "usar": "3_fwip_cartoon.wav",
+  "mais": false,
+  "nota": ""
+ },
+ "tridente_equip": {
+  "legal": [
+   "9_troca_tridente.wav"
+  ],
+  "usar": "9_troca_tridente.wav",
+  "mais": false,
+  "nota": ""
+ },
+ "tridente_arremesso": {
+  "legal": [
+   "2_lanca_grega.wav"
+  ],
+  "usar": "2_lanca_grega.wav",
+  "mais": false,
+  "nota": ""
+ },
+ "tridente_volta": {
+  "legal": [
+   "2_bumerangue_vento.wav"
+  ],
+  "usar": "2_bumerangue_vento.wav",
+  "mais": false,
+  "nota": ""
+ },
+ "espada_hit": {
+  "legal": [
+   "5_ice_sword_stab.wav"
+  ],
+  "usar": "5_ice_sword_stab.wav",
+  "mais": false,
+  "nota": ""
+ },
+ "espada_equip": {
+  "legal": [
+   "2_shing_estilo.wav"
+  ],
+  "usar": "2_shing_estilo.wav",
+  "mais": false,
+  "nota": ""
+ },
+ "arpao_tiro2": {
+  "legal": [
+   "0_atual.wav"
+  ],
+  "usar": "0_atual.wav",
+  "mais": false,
+  "nota": ""
+ },
+ "escopeta_tiro2": {
+  "legal": [
+   "0_atual.wav",
+   "1_dois_canos_estilizada.wav",
+   "9_mistura_atual_dois_canos.wav"
+  ],
+  "usar": "9_mistura_atual_dois_canos.wav",
+  "mais": false,
+  "nota": ""
+ },
+ "garrucha_tiro2": {
+  "legal": [
+   "4_mosquete_rpg.wav"
+  ],
+  "usar": "4_mosquete_rpg.wav",
+  "mais": false,
+  "nota": "temos que procurar como compor o audio preparando o click + tiro de mosquete.  não vamos achar pronto o audio que queremos"
+ },
+ "garrucha_vareta": {
+  "legal": [
+   "0_atual.wav",
+   "3_vareta_latao.wav"
+  ],
+  "usar": "3_vareta_latao.wav",
+  "mais": false,
+  "nota": ""
+ },
+ "canhao_recarga": {
+  "legal": [
+   "7_prompt_fast_industrial.wav"
+  ],
+  "usar": "7_prompt_fast_industrial.wav",
+  "mais": false,
+  "nota": ""
+ },
+ "canhao_agua": {
+  "legal": [
+   "7_cartoon_bolhas.wav"
+  ],
+  "usar": "7_cartoon_bolhas.wav",
+  "mais": false,
+  "nota": ""
+ },
+ "coruja_grito": {
+  "legal": [
+   "0_atual.wav",
+   "2_coruja_neve.wav"
+  ],
+  "usar": "0_atual.wav",
+  "mais": false,
+  "nota": "o 2 teria que tirar ruido... o 0_atual ta bom tmb..."
+ },
+ "arpao_corda": {
+  "legal": [
+   "2_corda_puxao_duplo.wav",
+   "4_corda_estalo_molhado.wav"
+  ],
+  "usar": "4_corda_estalo_molhado.wav",
+  "mais": false,
+  "nota": ""
+ },
+ "coruja_pio": {
+  "legal": [
+   "1_pio_duplo.wav",
+   "3_hoo_hoo.wav",
+   "4_pio_suave.wav"
+  ],
+  "usar": "1_pio_duplo.wav",
+  "mais": false,
+  "nota": ""
+ },
+ "coruja_alerta": {
+  "legal": [
+   "1_coruja_estridente.wav",
+   "2_latido_coruja.wav"
+  ],
+  "usar": "1_coruja_estridente.wav",
+  "mais": false,
+  "nota": ""
+ },
+ "coruja_dor": {
+  "legal": [
+   "1_grasnado_dor.wav",
+   "2_grasnado_dor_b.wav"
+  ],
+  "usar": "1_grasnado_dor.wav",
+  "mais": false,
+  "nota": ""
+ },
+ "coruja_asas": {
+  "legal": [
+   "1_batidas_lentas.wav"
+  ],
+  "usar": "1_batidas_lentas.wav",
+  "mais": false,
+  "nota": ""
+ },
+ "gelo_forma": {
+  "legal": [
+   "2_cristais_crescendo.wav",
+   "3_congela_curto.wav"
+  ],
+  "usar": "3_congela_curto.wav",
+  "mais": false,
+  "nota": "use os dois :)"
+ },
+ "gelo_assobio": {
+  "legal": [
+   "2_quebra_assobio.wav",
+   "3_quebra_assobio_b.wav",
+   "4_quebra_assobio_c.wav"
+  ],
+  "usar": "4_quebra_assobio_c.wav",
+  "mais": false,
+  "nota": ""
+ },
+ "nevasca": {
+  "legal": [
+   "2_tempestade_floresta.wav"
+  ],
+  "usar": "2_tempestade_floresta.wav",
+  "mais": false,
+  "nota": ""
+ },
+ "espada_swing": {
+  "legal": [
+   "0_atual.wav",
+   "3_swish_shing.wav",
+   "4_swish_seco.wav"
+  ],
+  "usar": "4_swish_seco.wav",
+  "mais": false,
+  "nota": ""
+ },
+ "espada_investida": {
+  "legal": [
+   "1_dash_seco.wav"
+  ],
+  "usar": "1_dash_seco.wav",
+  "mais": false,
+  "nota": ""
+ },
+ "arpao_carretel": {
+  "legal": [
+   "0_atual.wav",
+   "2_manivela_zip.wav",
+   "4_guincho_medieval.wav"
+  ],
+  "usar": "4_guincho_medieval.wav",
+  "mais": false,
+  "nota": ""
+ },
+ "arpao_recarga_a": {
+  "legal": [
+   "2_cartoon_mola.wav",
+   "3_click_clunk.wav"
+  ],
+  "usar": "3_click_clunk.wav",
+  "mais": false,
+  "nota": ""
+ },
+ "arpao_recarga_b": {
+  "legal": [
+   "3_snap_revolver.wav"
+  ],
+  "usar": "3_snap_revolver.wav",
+  "mais": false,
+  "nota": ""
+ },
+ "arpao_fisgou": {
+  "legal": [
+   "5_lamina_agua.wav"
+  ],
+  "usar": "5_lamina_agua.wav",
+  "mais": false,
+  "nota": "2_lamina_agua seria interessante aq"
+ },
+ "escopeta_abre": {
+  "legal": [
+   "1_sobreposta_abre.wav"
+  ],
+  "usar": "1_sobreposta_abre.wav",
+  "mais": false,
+  "nota": ""
+ },
+ "escopeta_cartucho": {
+  "legal": [
+   "3_cartucho_12.wav"
+  ],
+  "usar": "3_cartucho_12.wav",
+  "mais": false,
+  "nota": ""
+ },
+ "escopeta_fecha": {
+  "legal": [
+   "2_clack_mao.wav"
+  ],
+  "usar": "2_clack_mao.wav",
+  "mais": false,
+  "nota": ""
+ },
+ "gelo_congela": {
+  "legal": [
+   "0_atual.wav"
+  ],
+  "usar": "0_atual.wav",
+  "mais": false,
+  "nota": ""
+ },
+ "gelo_quebra": {
+  "legal": [
+   "1_estilizado.wav",
+   "4_blocos_massivos.wav"
+  ],
+  "usar": "1_estilizado.wav",
+  "mais": false,
+  "nota": ""
+ },
+ "garrucha_cao": {
+  "legal": [
+   "0_atual.wav",
+   "1_pederneira_cao.wav"
+  ],
+  "usar": "1_pederneira_cao.wav",
+  "mais": false,
+  "nota": ""
+ },
+ "canhao_tiro2": {
+  "legal": [
+   "3_naval_pesado.wav"
+  ],
+  "usar": "3_naval_pesado.wav",
+  "mais": false,
+  "nota": ""
+ },
+ "canhao_pavio": {
+  "legal": [
+   "1_pavio_cartoon.wav"
+  ],
+  "usar": "1_pavio_cartoon.wav",
+  "mais": false,
+  "nota": ""
+ },
+ "jamanta_raio": {
+  "legal": [
+   "0_atual.wav"
+  ],
+  "usar": "0_atual.wav",
+  "mais": false,
+  "nota": ""
+ },
+ "megalodon_rugido": {
+  "legal": [
+   "1_tubarao_pre_historico.wav",
+   "3_monstro_massivo.wav"
+  ],
+  "usar": "3_monstro_massivo.wav",
+  "mais": false,
+  "nota": ""
+ },
+ "_pronto": "13/12/2026, 00:08:46"
+}

@@ -40,16 +40,30 @@ namespace ArquipelagoPerdido.Dev
                 case "qa_bait": return QaBait(a[1], a.Length > 2 ? int.Parse(a[2]) : 300);
                 case "qa_boss": return QaBoss(a[1]);
                 case "qa_luta": return QaLuta(a.Length > 1 ? a[1] : "jamanta");
+                case "qa_leva": return QaLeva(a.Length > 1 && a[1] == "rec");
                 case "qa_trailer": return QaTrailer(a.Length > 1 ? a[1] : "jamanta");
+                case "qa_rec_arma": return QaRecArma(a.Length > 1 ? a[1] : "arqarpao");
+                case "qa_ritmo": return QaRitmo(a.Length > 1 ? a[1] : "jamanta", a.Length > 2 ? F(a[2]) : 120f);
                 case "vfx": return QaVfx(a.Length > 1 ? a[1] : "raio");
                 case "qa_push": return QaPush(new Vector3(F(a[1]), F(a[2]), F(a[3])));
                 case "qa_arpao": return QaArpao();
                 case "qa_mira": return QaMira();
+                case "qa_mira_ads": return QaMiraAds(a.Length > 1 ? a[1] : null);
+                case "qa_mira_cal": return QaMiraCal();
+                case "qa_mira_anda": return QaMiraAnda();
+                case "qa_oficina": return QaOficina();
                 case "qa_tridente": return QaTridente();
                 case "qa_npc": return QaNpc((byte)int.Parse(a[1]), a[2]);
                 case "qa_shop": return QaShop();
                 case "qa_buy": return QaBuy(a[1]);
                 case "qa_prog": return QaProg(a.Length > 1 ? a[1] : null);
+                case "npcrig": return NpcRig((byte)int.Parse(a[1]));
+                case "qa_npcvida": return QaNpcVida((byte)int.Parse(a[1]), a.Length > 2 && a[2] == "rec");
+                case "qa_pinguins": return QaPinguins(a.Length > 1 && a[1] == "rec");
+                case "qa_domesticar": return QaPet();
+                case "qa_pet_save": return QaPetSave(false);
+                case "qa_pet_load": return QaPetSave(true);
+                case "pinguim_volta": PinguimVolta(); return Nothing();
                 default: return null;
             }
         }
@@ -405,6 +419,8 @@ namespace ArquipelagoPerdido.Dev
             Save(ScreenCapture.CaptureScreenshotAsTexture(), name, 1280);
         }
 
+        private static Vector3 LastImpact(Creature boss) => boss ? BossFx.Ground(BossFx.Center(boss)) : JamantaBrain.LastWarn;
+
         /// <summary>Foto de fora, de cima e de lado, enquadrando o ponto (camera livre, nao mexe no jogador).</summary>
         private IEnumerator Overhead(Vector3 pt, string name, float dist = 30f)
         {
@@ -452,55 +468,66 @@ namespace ArquipelagoPerdido.Dev
             yield return new WaitForSecondsRealtime(0.5f);
             Ok(boss.GetComponent<JamantaBrain>(), "cerebro da jamanta ligado no servidor");
 
-            // 1) de longe (>12 m): Tempestade e Mergulho
-            int st0 = JamantaBrain.Storms, dv0 = JamantaBrain.Dives, im0 = JamantaBrain.Impacts;
-            bool shotStorm = false, shotDive = false, shotImpact = false;
-            for (float t = 0; t < 50f && boss && !boss.IsDead; t += 0.1f)
+            // 0) movimento (1.1.5): rasantes rapidos, asas batendo sem parar, saltos, nunca parada em terra
+            int fl0 = JamantaPose.Flaps;
+            bool shotLeap = false, shotPass = false;
+            int lp0 = JamantaBrain.Leaps;
+            for (float t = 0; t < 16f && boss && !boss.IsDead; t += 0.1f)
             {
-                if (!shotStorm && JamantaBrain.Storms > st0) { var w = JamantaBrain.LastWarn; yield return new WaitForSecondsRealtime(0.6f); yield return Overhead(w, "luta_tempestade_aviso", 26f); yield return new WaitForSecondsRealtime(0.7f); yield return Overhead(w, "luta_tempestade_raio", 34f); shotStorm = true; }
-                if (!shotDive && JamantaBrain.Dives > dv0) { yield return new WaitForSecondsRealtime(0.7f); yield return Overhead(BossFx.Center(boss), "luta_mergulho_salto", 45f); shotDive = true; }
-                if (!shotImpact && JamantaBrain.Impacts > im0) { yield return new WaitForSecondsRealtime(0.15f); yield return Overhead(BossFx.Center(boss), "luta_mergulho_impacto", 40f); shotImpact = true; }
-                if (shotStorm && shotImpact) break;
+                if (!shotLeap && JamantaBrain.Leaps > lp0) { yield return new WaitForSecondsRealtime(0.35f); yield return Overhead(BossFx.Center(boss), "luta_salto", 22f); shotLeap = true; }
+                if (!shotPass && t > 5f) { yield return Overhead(BossFx.Center(boss), "luta_rasante", 22f); shotPass = true; }
                 yield return new WaitForSecondsRealtime(0.1f);
             }
+            if (JamantaBrain.Leaps == lp0)
+            {
+                JamantaBrain.Force = "salto";
+                for (float t = 0; t < 6f && JamantaBrain.Leaps == lp0; t += 0.1f) yield return new WaitForSecondsRealtime(0.1f);
+                if (JamantaBrain.Leaps > lp0) { yield return new WaitForSecondsRealtime(0.35f); yield return Overhead(BossFx.Center(boss), "luta_salto", 22f); }
+            }
+            Log($"[qa] jamanta: vel max {JamantaBrain.MaxSpeed:0.0} m/s, rasantes {JamantaBrain.Passes}, saltos {JamantaBrain.Leaps}, " +
+                $"voltas ao mar {JamantaBrain.Returns} (teleporte {JamantaBrain.Teleports}, empacou {JamantaBrain.Stalls}), em terra {JamantaBrain.DryTime:0.0} s, batidas {JamantaPose.Flaps - fl0}");
+            Ok(JamantaBrain.MaxSpeed >= 15f, $"rasante rapido ({JamantaBrain.MaxSpeed:0.0} m/s)");
+            Ok(JamantaBrain.Passes >= 2, $"passou pelo alvo e voltou ({JamantaBrain.Passes} rasantes)");
+            Ok(JamantaPose.Flaps - fl0 >= 8, $"asas batendo fora dos ataques ({JamantaPose.Flaps - fl0} batidas)");
+            Ok(JamantaBrain.Leaps > lp0, $"saltou para fora d'agua ({JamantaBrain.Leaps - lp0}x)");
+
+            // 1) Tempestade e Mergulho (forcados: nao depende da distancia sorteada)
+            int st0 = JamantaBrain.Storms, dv0 = JamantaBrain.Dives, im0 = JamantaBrain.Impacts;
+            JamantaBrain.Force = "tempestade";
+            for (float t = 0; t < 10f && JamantaBrain.Storms == st0; t += 0.1f) yield return new WaitForSecondsRealtime(0.1f);
+            if (JamantaBrain.Storms > st0) { var w = JamantaBrain.LastWarn; yield return new WaitForSecondsRealtime(0.6f); yield return Overhead(w, "luta_tempestade_aviso", 26f); yield return new WaitForSecondsRealtime(0.7f); yield return Overhead(w, "luta_tempestade_raio", 34f); }
             Ok(JamantaBrain.Storms > st0, $"Tempestade aconteceu ({JamantaBrain.Storms - st0}x, {JamantaBrain.Bolts} raios)");
+            yield return new WaitForSecondsRealtime(2.5f);
+            JamantaBrain.Force = "mergulho";
+            bool shotDive = false, shotImpact = false;
+            for (float t = 0; t < 12f && boss && !boss.IsDead && JamantaBrain.Impacts == im0; t += 0.05f)
+            {
+                if (!shotDive && JamantaBrain.Dives > dv0) { yield return new WaitForSecondsRealtime(0.55f); yield return Overhead(BossFx.Center(boss), "luta_mergulho_salto", 30f); shotDive = true; }
+                yield return new WaitForSecondsRealtime(0.05f);
+            }
+            if (JamantaBrain.Impacts > im0 && !shotImpact) { yield return new WaitForSecondsRealtime(0.1f); yield return Overhead(LastImpact(boss), "luta_mergulho_impacto", 30f); }
             Ok(JamantaBrain.Dives > dv0, $"Mergulho-Trovao aconteceu ({JamantaBrain.Dives - dv0}x)");
             Ok(JamantaBrain.Impacts > im0, $"mergulho explodiu ao cair ({JamantaBrain.Impacts - im0}x)");
+            yield return new WaitForSecondsRealtime(3f);
 
-            // 2) colado nela: Descarga
+            // 2) Descarga: carga de 1 s e anel ate 11,5 m
             int dc0 = JamantaBrain.Discharges;
-            for (float t = 0; t < 25f && boss && !boss.IsDead && JamantaBrain.Discharges == dc0; t += 0.5f)
-            {
-                // traz a jamanta para perto do jogador (o jogador fica na praia: debaixo d'agua o filtro azul cobre as fotos)
-                var pp = p.Transform.position;
-                var fwd = p.Camera.CamTransform.forward; fwd.y = 0f; fwd.Normalize();
-                var spot = pp + fwd * 9f;
-                spot.y = Mathf.Max(WaterManager.WaterHeight - 0.5f, BossFx.Ground(spot).y + 1.5f);
-                boss.transform.position = spot + (boss.transform.position - BossFx.Center(boss));
-                if (boss.Rig) boss.Rig.linearVelocity = Vector3.zero;
-                Physics.SyncTransforms();
-                yield return new WaitForSecondsRealtime(0.5f);
-            }
-            if (JamantaBrain.Discharges > dc0) { yield return new WaitForSecondsRealtime(0.4f); yield return Overhead(BossFx.Center(boss), "luta_descarga_aviso", 40f); yield return new WaitForSecondsRealtime(0.5f); yield return Overhead(BossFx.Center(boss), "luta_descarga", 40f); }
-            Ok(JamantaBrain.Discharges > dc0, "Descarga contra quem fica colado");
-            yield return new WaitForSecondsRealtime(1f);
+            JamantaBrain.Force = "descarga";
+            for (float t = 0; t < 8f && JamantaBrain.Discharges == dc0; t += 0.1f) yield return new WaitForSecondsRealtime(0.1f);
+            if (JamantaBrain.Discharges > dc0) { yield return new WaitForSecondsRealtime(0.6f); yield return Overhead(BossFx.Center(boss), "luta_descarga_aviso", 26f); yield return new WaitForSecondsRealtime(0.45f); yield return Overhead(BossFx.Center(boss), "luta_descarga", 30f); }
+            Ok(JamantaBrain.Discharges > dc0, "Descarga (anel eletrico)");
+            yield return new WaitForSecondsRealtime(2f);
             Ok(JamantaBrain.Hits > 0, $"ataques acertaram o jogador ({JamantaBrain.Hits} acertos no servidor)");
 
-            // Cauda-Chicote: jamanta de costas para o jogador, a 10 m
-            int wh0 = JamantaBrain.Whips;
-            for (float t = 0; t < 12f && boss && !boss.IsDead && JamantaBrain.Whips == wh0; t += 0.5f)
-            {
-                var pp = p.Transform.position;
-                var fwd = p.Camera.CamTransform.forward; fwd.y = 0f; fwd.Normalize();
-                var spot = pp + fwd * 10f;
-                spot.y = Mathf.Max(WaterManager.WaterHeight - 0.5f, BossFx.Ground(spot).y + 1.5f);
-                boss.transform.position = spot + (boss.transform.position - BossFx.Center(boss));
-                if (boss.Rig) { boss.Rig.rotation = Quaternion.LookRotation(fwd, Vector3.up); boss.Rig.linearVelocity = Vector3.zero; boss.Rig.angularVelocity = Vector3.zero; }
-                Physics.SyncTransforms();
-                yield return new WaitForSecondsRealtime(0.5f);
-            }
-            if (JamantaBrain.Whips > wh0) { yield return new WaitForSecondsRealtime(0.3f); yield return Overhead(BossFx.Center(boss), "luta_chicote_aviso", 36f); yield return new WaitForSecondsRealtime(0.45f); yield return Overhead(BossFx.Center(boss), "luta_chicote_giro", 36f); }
-            Ok(JamantaBrain.Whips > wh0, "Cauda-Chicote contra quem fica atras");
+            // Cauda-Chicote: meia-lua de raios no setor de tras
+            int wh0 = JamantaBrain.Whips, ls0 = JamantaBrain.Lashes;
+            JamantaBrain.Force = "chicote";
+            for (float t = 0; t < 8f && JamantaBrain.Lashes == ls0; t += 0.05f) yield return new WaitForSecondsRealtime(0.05f);
+            if (JamantaBrain.Lashes > ls0) { yield return new WaitForSecondsRealtime(0.05f); yield return Overhead(BossFx.Center(boss), "luta_chicote_raio", 28f); }
+            Ok(JamantaBrain.Whips > wh0 && JamantaBrain.Lashes > ls0, "Cauda-Chicote soltou a meia-lua");
+            yield return new WaitForSecondsRealtime(2f);
+            Log($"[qa] jamanta depois dos ataques: em terra {JamantaBrain.DryTime:0.0} s no total, voltas {JamantaBrain.Returns}, teleportes {JamantaBrain.Teleports}, acertos de voo {JamantaBrain.FlightHits}");
+            Ok(JamantaBrain.DryTime < 6f, $"nao fica rastejando em terra ({JamantaBrain.DryTime:0.0} s fora d'agua sem voar)");
             var pose = boss ? boss.GetComponent<JamantaPose>() : null;
             Ok(pose && pose.JointCount >= 2, $"poses: juntas das asas achadas ({(pose ? pose.JointCount : 0)})");
             Ok(JamantaPose.Played > 0, $"poses tocadas nos ataques ({JamantaPose.Played})");

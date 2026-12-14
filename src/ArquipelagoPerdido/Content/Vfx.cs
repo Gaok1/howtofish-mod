@@ -18,6 +18,7 @@ namespace ArquipelagoPerdido.Content
 
         public static Vector2 Pal(int col, int row) => new Vector2((col + 0.5f) / 32f, 1f - (row + 0.5f) / 32f);
 
+        public static readonly Vector2 Mint = Pal(13, 16);    // aparição do Espectro
         public static readonly Vector2 Cyan = Pal(16, 16);     // a1ffff: raio do tridente
         public static readonly Vector2 Yellow = Pal(8, 16);    // ffffa1: raio da Jamanta
         public static readonly Vector2 Ice = Pal(17, 16);      // a1f7ff
@@ -64,7 +65,7 @@ namespace ArquipelagoPerdido.Content
             try { a(); } catch (Exception e) { Plugin.L.LogWarning("[vfx] " + e.Message); }
         }
 
-        private static GameObject MeshObject(string name, out Mesh mesh)
+        internal static GameObject MeshObject(string name, out Mesh mesh)
         {
             var go = new GameObject(name);
             mesh = new Mesh { name = name };
@@ -78,7 +79,7 @@ namespace ArquipelagoPerdido.Content
         }
 
         /// <summary>Monta a malha com os canais que o shader do jogo espera. 'glow' = brilha (emissao na mesma cor).</summary>
-        private static void Fill(Mesh m, List<Vector3> v, List<Vector3> n, List<int> t, Vector2 uv, bool glow)
+        internal static void Fill(Mesh m, List<Vector3> v, List<Vector3> n, List<int> t, Vector2 uv, bool glow)
         {
             m.Clear();
             if (v.Count == 0) return;
@@ -391,7 +392,7 @@ namespace ArquipelagoPerdido.Content
 
         private static readonly Dictionary<string, Mesh> Cubes = new Dictionary<string, Mesh>();
 
-        private static Mesh Cube(Vector2 uv, bool glow)
+        internal static Mesh Cube(Vector2 uv, bool glow)
         {
             string key = uv.x + "," + uv.y + glow;
             if (Cubes.TryGetValue(key, out var m) && m) return m;
@@ -488,12 +489,145 @@ namespace ArquipelagoPerdido.Content
             catch (Exception e) { Plugin.L.LogWarning("[vfx] jato: " + e.Message); }
         }
 
+        /// <summary>
+        /// Jato dirigido (1.1.5, Coruja): como o Burst, mas as pecas saem num cone de 'spread' graus em volta de 'dir'
+        /// (neve soprada pelo vento, vapor puxado para o bico).
+        /// </summary>
+        public static void Jet(Vector3 at, Vector3 dir, float spread, Vector2 uv, int count, float vMin, float vMax, float lifeMin,
+                               float lifeMax, float size, float gravity, bool glow, float stretch = 3f)
+        {
+            try
+            {
+                if (dir.sqrMagnitude < 1e-6f) dir = Vector3.up;
+                dir.Normalize();
+                var root = new GameObject("ArqJato");
+                root.transform.position = at;
+                var fx = root.AddComponent<BurstFx>();
+                fx.Parts = new Transform[count]; fx.Vel = new Vector3[count]; fx.Life = new float[count]; fx.Size = new float[count];
+                fx.Gravity = gravity; fx.Stretch = stretch;
+                var mesh = Cube(uv, glow);
+                for (int i = 0; i < count; i++)
+                {
+                    var go = new GameObject("p");
+                    go.transform.SetParent(root.transform, false);
+                    go.AddComponent<MeshFilter>().sharedMesh = mesh;
+                    var mr = go.AddComponent<MeshRenderer>();
+                    mr.sharedMaterial = ModMaterials.Default;
+                    mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                    var d = Quaternion.AngleAxis(UnityEngine.Random.Range(0f, spread), Perp(dir)) * dir;
+                    d = Quaternion.AngleAxis(UnityEngine.Random.Range(0f, 360f), dir) * d;
+                    fx.Vel[i] = d * UnityEngine.Random.Range(vMin, vMax);
+                    fx.Life[i] = UnityEngine.Random.Range(lifeMin, lifeMax);
+                    fx.Size[i] = size * UnityEngine.Random.Range(0.6f, 1.4f);
+                    go.transform.position = at;
+                    go.transform.localScale = Vector3.one * fx.Size[i];
+                    fx.Parts[i] = go.transform;
+                }
+                Bursts++;
+            }
+            catch (Exception e) { Plugin.L.LogWarning("[vfx] jato dirigido: " + e.Message); }
+        }
+
+        // ------------------------------------------------------------------ espinho e geada (Coruja 1.1.5)
+
+        public static int Spikes, Frosts;
+
+        private sealed class SpikeFx : MonoBehaviour
+        {
+            public float Height, Width, Life, Grow = 0.12f;
+            private float _t;
+
+            private void Update()
+            {
+                _t += Time.deltaTime;
+                if (_t >= Life) { Destroy(gameObject); return; }
+                float up = Mathf.Clamp01(_t / Grow);
+                up = 1f - (1f - up) * (1f - up);
+                float fade = _t > Life - 0.35f ? (Life - _t) / 0.35f : 1f;
+                transform.localScale = new Vector3(Width * fade, Width * fade, Height * up * Mathf.Lerp(0.6f, 1f, fade)); // ponta a Height do chao, base enterrada
+            }
+        }
+
+        /// <summary>Espinho de gelo que brota do chao em 0,12 s, fica e afunda nos ultimos 0,35 s (onda do Grito, crosta).</summary>
+        public static void Spike(Vector3 ground, float height, float width, float life, Vector2 uv, bool glow = true, float tilt = 18f)
+        {
+            try
+            {
+                var go = new GameObject("ArqEspinho");
+                go.AddComponent<MeshFilter>().sharedMesh = Cube(uv, glow);
+                var mr = go.AddComponent<MeshRenderer>();
+                mr.sharedMaterial = ModMaterials.Default;
+                mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                var up = Quaternion.Euler(UnityEngine.Random.Range(-tilt, tilt), 0f, UnityEngine.Random.Range(-tilt, tilt)) * Vector3.up;
+                go.transform.position = ground + Vector3.up * 0.05f;
+                go.transform.rotation = Quaternion.LookRotation(up, Vector3.forward);
+                go.transform.localScale = new Vector3(width, width, 0.01f);
+                var fx = go.AddComponent<SpikeFx>();
+                fx.Height = height; fx.Width = width; fx.Life = life;
+                Spikes++;
+            }
+            catch (Exception e) { Plugin.L.LogWarning("[vfx] espinho: " + e.Message); }
+        }
+
+        private sealed class FrostFx : MonoBehaviour
+        {
+            public float Life;
+            private float _t;
+            private Vector3 _s0;
+
+            private void Start() { _s0 = transform.localScale; transform.localScale = _s0 * 0.2f; }
+
+            private void Update()
+            {
+                _t += Time.deltaTime;
+                if (_t >= Life) { Destroy(gameObject); return; }
+                float k = _t < 0.25f ? Mathf.Lerp(0.2f, 1f, _t / 0.25f) : _t > Life - 1f ? Life - _t : 1f;
+                transform.localScale = _s0 * Mathf.Max(0.01f, k);
+            }
+        }
+
+        /// <summary>
+        /// Geada no chao: estrela de cristais chata (raios finos e pontudos em volta de um miolo), abre em 0,25 s e encolhe
+        /// no ultimo segundo. Fica onde o gelo caiu ou passou; nunca antes do golpe.
+        /// </summary>
+        public static void Frost(Vector3 ground, float radius, float life, Vector2 uv)
+        {
+            try
+            {
+                var go = MeshObject("ArqGeada", out var mesh);
+                var v = new List<Vector3>(); var n = new List<Vector3>(); var t = new List<int>();
+                int rays = UnityEngine.Random.Range(9, 13);
+                float a0 = UnityEngine.Random.Range(0f, 360f);
+                for (int i = 0; i < rays; i++)
+                {
+                    float a = (a0 + i * 360f / rays + UnityEngine.Random.Range(-10f, 10f)) * Mathf.Deg2Rad;
+                    var d = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
+                    var side = new Vector3(-d.z, 0f, d.x);
+                    float len = radius * UnityEngine.Random.Range(0.55f, 1f), w = radius * 0.09f;
+                    int b = v.Count;
+                    v.Add(side * w); v.Add(d * len); v.Add(-side * w);
+                    // galhinho no meio do raio
+                    var m = d * len * 0.5f;
+                    var br = Quaternion.AngleAxis(UnityEngine.Random.value < 0.5f ? 40f : -40f, Vector3.up) * d;
+                    v.Add(m + side * w * 0.5f); v.Add(m + br * len * 0.35f); v.Add(m - side * w * 0.5f);
+                    for (int k = 0; k < 6; k++) n.Add(Vector3.up);
+                    t.Add(b); t.Add(b + 1); t.Add(b + 2);
+                    t.Add(b + 3); t.Add(b + 4); t.Add(b + 5);
+                }
+                Fill(mesh, v, n, t, uv, false);
+                go.transform.position = ground + Vector3.up * 0.04f;
+                go.AddComponent<FrostFx>().Life = life;
+                Frosts++;
+            }
+            catch (Exception e) { Plugin.L.LogWarning("[vfx] geada: " + e.Message); }
+        }
+
         /// <summary>Respingo de agua/espuma grande (queda de chefe, saida do bote): espuma branca e gotas azuis.</summary>
-        public static void Splash(Vector3 at, float power)
+        public static void Splash(Vector3 at, float power, bool ring = true)
         {
             Burst(at, Foam, Mathf.RoundToInt(14 * power), 5f * power, 11f * power, 0.6f, 1.2f, 0.28f * power, 16f, false, 0.9f, 1.6f);
             Burst(at, Sea, Mathf.RoundToInt(10 * power), 4f * power, 9f * power, 0.5f, 1.0f, 0.2f * power, 16f, false, 0.8f, 2.2f);
-            Ring(at, 0.5f, 5f * power, 0.6f, 0.5f * power, 0.35f * power, Foam, false);
+            if (ring) Ring(at, 0.5f, 5f * power, 0.6f, 0.5f * power, 0.35f * power, Foam, false);
         }
 
         // ------------------------------------------------------------------ rastro

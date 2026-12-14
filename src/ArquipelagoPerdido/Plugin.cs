@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using BepInEx;
 using BepInEx.Configuration;
@@ -13,7 +13,7 @@ namespace ArquipelagoPerdido
     {
         public const string Guid = "gaok1.howtofish.arquipelagoperdido";
         public const string Name = "Arquipelago Perdido";
-        public const string Version = "1.0.8";
+        public const string Version = "1.2.2";
 
         internal static Plugin Instance;
         internal static ManualLogSource L;
@@ -61,3 +61,4 @@ namespace ArquipelagoPerdido
         }
     }
 }
+

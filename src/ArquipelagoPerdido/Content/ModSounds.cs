@@ -126,14 +126,14 @@ namespace ArquipelagoPerdido.Content
         /// So o cliente local toca: chame em cada cliente a partir de um evento sincronizado.
         /// Sem distancia: Long para chefes/canhao, Medium para o resto.
         /// </summary>
-        public static void PlayAt(string name, Vector3 pos, float vol = 1f, AudioDistance? dist = null)
+        public static void PlayAt(string name, Vector3 pos, float vol = 1f, AudioDistance? dist = null, bool variation = false)
         {
             var full = Full(name);
             if (string.IsNullOrEmpty(full)) return;
             try
             {
                 if (!EnsureRegistered()) return;
-                AudioManager.PlayClipAt(full, pos, variation: false, dist ?? DefaultDistance(full), vol, minDelay: 0.05f);
+                AudioManager.PlayClipAt(full, pos, variation, dist ?? DefaultDistance(full), vol, minDelay: 0.05f);
             }
             catch (Exception e) { Plugin.L.LogWarning($"[sons] PlayAt {full}: {e.Message}"); }
         }

@@ -28,10 +28,10 @@ namespace ArquipelagoPerdido.Content
         private static void Recife(IslandBuild b)
         {
             QuestNpc(b, 200, "Grillmaster NPC", new Vector3(0.55f, 0.36f, 0.25f),
-                Quest(new[] { "leao", "cirurgiao", "moreia" }, 3, QuestType.GiveBait, ModContent.Bait("trovao"),
-                    L(("Quer a Isca Trovão? Me traz 3 peixes daqui: Peixe-leão, Cirurgião-patela ou Moreia-pintada.", "Want the Thunder Bait? Bring me 3 local fish: Lionfish, Blue Tang or Spotted Moray."),
-                      ("Os três mordem a Isca de Coral, que vende ali na loja. Mate o peixe e largue aqui nos meus pés.", "All three bite the Coral Lure from the shop over there. Kill the fish and drop it here at my feet."),
-                      ("Peixe-leão, Cirurgião-patela ou Moreia-pintada: mate o peixe e largue aqui nos meus pés. São 3.", "Lionfish, Blue Tang or Spotted Moray: kill the fish and drop it here at my feet. I need 3.")),
+                Quest(new[] { "leao", "cirurgiao", "moreia", "borboleta", "trombeta", "garoupa" }, 3, QuestType.GiveBait, ModContent.Bait("trovao"),
+                    L(("Quer a Isca Trovão? Me traz 3 peixes daqui do recife, qualquer espécie.", "Want the Thunder Bait? Bring me 3 fish from this reef, any species."),
+                      ("Todos mordem a Isca de Coral, que vende ali na loja. Mate o peixe e largue aqui nos meus pés.", "They all bite the Coral Lure from the shop over there. Kill the fish and drop it here at my feet."),
+                      ("Leão, cirurgião, moreia, borboleta, trombeta ou garoupa: mate e largue aqui nos meus pés. São 3.", "Lionfish, tang, moray, butterflyfish, trumpetfish or grouper: kill it and drop it at my feet. I need 3.")),
                     L(("Isso! Que peixe bonito.", "Yes! What a pretty fish."), ("Mais um pro aquário.", "Another one for the aquarium.")),
                     L(("Toma! A Isca Trovão. Joga ali no círculo de pedras e reza.", "Here! The Thunder Bait. Throw it near the stone circle and pray."),
                       ("Fechado! Joga a isca no círculo de pedras e cuidado com o choque.", "Deal! Throw the bait at the stone circle and mind the shock.")),
@@ -65,7 +65,7 @@ namespace ArquipelagoPerdido.Content
             {
                 VanillaBaits = new[] { "Hot Dog", "Homemade Lure", "Soap", "Quality Lure", "Professional Lure", "Scientific Lure" },
                 ModBaits = new[] { "congelada", "krill", "coral" },
-                Weapons = new[] { "espada_peixe", "escopeta_glacial" },
+                Weapons = new[] { "tridente", "arpao", "espada_peixe", "escopeta_glacial" }, // 1.2.1: armas das ilhas anteriores tambem
                 SharpExtra = 2, BulletExtra = 2, Roulette = true,
             });
             OwlNest(b);
@@ -73,22 +73,23 @@ namespace ArquipelagoPerdido.Content
 
         private static void Cemiterio(IslandBuild b)
         {
+            b.Root.gameObject.AddComponent<GraveyardFog>();
             QuestNpc(b, 204, "WeaponSeller NPC", new Vector3(0.45f, 0.3f, 0.2f),
                 Quest(new[] { "esqueleto", "pirata", "dobrao" }, 5, QuestType.GiveBait, ModContent.Bait("carcaca"),
-                    L(("Arrr! Chegou no Cemitério de Navios, marujo.", "Arrr! You've reached the Shipwreck Graveyard, sailor."),
-                      ("Traz 5 peixes amaldiçoados e eu te dou a carcaça que chama o Megalodon.", "Bring me 5 cursed fish and I'll give you the carcass that calls the Megalodon."),
-                      ("Aquela boca de pedra ali? Não é pedra. É dente.", "That stone mouth over there? It's not stone. It's a tooth.")),
+                    L(("Conhece o arco do cais? É a mandíbula do último Megalodon.", "See the arch by the pier? Those jaws belonged to the last Megalodon."),
+                      ("Traz 5 peixes amaldiçoados. Vou usar as almas deles pra preparar uma Carcaça Assombrada.", "Bring me 5 cursed fish. I can bind their souls to a Haunted Carcass."),
+                      ("A gente enterrou o bicho. A fome dele ficou por aqui.", "We buried the beast. Its hunger stayed behind.")),
                     L(("Hehe, mais um.", "Heh, another one."), ("Esse aí ainda mexe!", "This one's still moving!")),
-                    L(("Toma a Carcaça de Baleia. Joga perto da boca do Megalodon... e corre.", "Take the Whale Carcass. Throw it by the Megalodon's mouth... and run.")),
+                    L(("Lança a Carcaça Assombrada no mar, perto do cais. Quando os dentes acenderem, sai da frente!", "Cast the Haunted Carcass off the pier. When those teeth light up, get out of the way!")),
                     L(("Pega logo, que fede!", "Take it already, it stinks!"))));
             BuyerNpc(b, 205, "Roulette NPC", new Vector3(0.5f, 0.4f, 0.3f),
-                L(("Compro peixe e não faço pergunta.", "I buy fish and ask no questions."),
+                L(("Uma noite vi o arco brilhar verde. Aí vi os mesmos dentes debaixo do meu barco.", "One night the arch glowed sea green. Then I saw those same teeth under my boat."),
                   ("Pago 50% a mais por Orca-Mirim ou Tubarão-Fantasma. O Dobrão Amaldiçoado atrai os dois.", "I pay 50% extra for Little Orca or Ghost Shark. Cursed Doubloons attract both.")));
             Shops(b, new ShopPlan
             {
                 VanillaBaits = new[] { "Hot Dog", "Soap", "Professional Lure", "Scientific Lure", "Rotten Shrimp Lure" },
-                ModBaits = new[] { "fantasma", "moeda", "carcaca", "congelada" },
-                Weapons = new[] { "garrucha", "canhao_mao" },
+                ModBaits = new[] { "fantasma", "moeda", "carcaca", "congelada", "coral" }, // 1.2.1: iscas das ilhas anteriores
+                Weapons = new[] { "tridente", "arpao", "espada_peixe", "escopeta_glacial", "garrucha", "canhao_mao" },
                 SharpExtra = Upgrades.Extra, BulletExtra = Upgrades.Extra, PirateMotor = true, Roulette = true,
             });
         }
@@ -106,6 +107,22 @@ namespace ArquipelagoPerdido.Content
                 if (isl) all.AddRange(isl.GetComponentsInChildren<NPC>(true));
             }
             return all.FirstOrDefault(n => n.name == preferred) ?? all.FirstOrDefault();
+        }
+
+        internal static void Vendor(IslandBuild b, Transform counter, byte id, string template, string pt, string en)
+        {
+            var source = TemplateNpc(template);
+            if (!source) return;
+            var quest = ScriptableObject.CreateInstance<NPCQuest>();
+            R.Set(quest, "_type", QuestType.Nothing);
+            R.Set(quest, "_linesLocalized", L((pt, en)));
+            var npc = Object.Instantiate(source, counter, false);
+            npc.name = "ArqVendedor_" + id;
+            npc.transform.localPosition = new Vector3(0, -.8f, -1.04f);
+            npc.transform.localRotation = Quaternion.identity;
+            R.Set(npc, "_id", id);
+            R.Set(npc, "_quests", new List<NPCQuest> { quest });
+            npc.gameObject.SetActive(true);
         }
 
         private static NPC MakeNpc(IslandBuild b, string marker, byte id, string preferred, Vector3 skin, List<NPCQuest> quests)
@@ -185,7 +202,10 @@ namespace ArquipelagoPerdido.Content
                 205 => item.ID == ModContent.C("orca")?.Id || item.ID == ModContent.C("fantasma")?.Id,
                 _ => false,
             };
-            PersonalWallet.Sell(item, featured ? item.TotalWorth / 2 : 0);
+            int bonus = featured ? item.TotalWorth / 2 : 0;
+            if (buyer.ID == 201 || buyer.ID == 203 || buyer.ID == 205)
+                bonus += VillageMarket.OrderBonus(item, buyer.ID);
+            PersonalWallet.Sell(item, bonus);
         }
 
         [HarmonyPatch(typeof(NPC), "EatItem")]
@@ -223,7 +243,7 @@ namespace ArquipelagoPerdido.Content
         {
             if (!b.TryMarker(marker, out _, out _)) return false;
             var info = ModContent.Bait(Bait);
-            var t = Template("Hot Dog (Purchasable)") ?? Templates.FindComponent<BaitPurchasable>();
+            var t = Template("Hot Dog (Purchasable)") as BaitPurchasable ?? Templates.FindComponent<BaitPurchasable>();
             if (!info || !t) { Plugin.L.LogWarning($"[loja] isca {Bait} sem molde"); return false; }
             var p = (BaitPurchasable)b.Place(t, marker, new Vector3(0, 0.15f, 0));
             p.name = "ArqBait_" + Bait;
@@ -283,9 +303,15 @@ namespace ArquipelagoPerdido.Content
                 Vanilla(b, "dock_2", "DualMotors");
                 if (plan.PirateMotor) PirateMotor(b, "dock_3");
                 Vanilla(b, "dock_radar", "Boat Radar");
-                if (!shop) { int j = 1; foreach (var k in plan.ModBaits) if (Shop(b, "bait_" + j, k)) j++; }
+                try { VillageMarket.Build(b); }
+                catch (Exception e) { Plugin.L.LogError($"[vila] {b.Def.Key}: {e}"); }
+                Vanilla(b, "rod_1", "Cast Fishing Rod");
+                if (!Vanilla(b, "rod_2", "Crab Fishing Rod")) Vanilla(b, "rod_2", "CrabFishingRod");
+                int shelf = 7;
+                foreach (var key in plan.ModBaits)
+                    if (Shop(b, "bait_" + shelf, key)) shelf++;
                 Slots(b, "shop_8");
-                if (plan.Roulette) Roulette(b);
+                if (plan.Roulette) { Roulette(b); try { Jackpot.Build(b); } catch (Exception e) { Plugin.L.LogError("[jackpot] " + b.Def.Key + ": " + e); } }
                 Grill(b);
                 return;
             }
@@ -320,7 +346,7 @@ namespace ArquipelagoPerdido.Content
             foreach (var k in plan.ModBaits) { if (i > 7) break; if (Shop(b, "shop_" + i, k)) i++; }
             Slots(b, "shop_8");
 
-            if (plan.Roulette) Roulette(b);
+            if (plan.Roulette) { Roulette(b); try { Jackpot.Build(b); } catch (Exception e) { Plugin.L.LogError("[jackpot] " + b.Def.Key + ": " + e); } }
             Grill(b);
         }
 
@@ -400,8 +426,11 @@ namespace ArquipelagoPerdido.Content
         /// <summary>Armaria da ilha 4 no marcador bld_gunshop: predio + todas as lojas dentro dele.</summary>
         private static bool GunShopBuilding(IslandBuild b, ShopPlan plan)
         {
-            var defs = plan.Weapons.Select(k => ModWeapons.All.FirstOrDefault(w => w.Key == k)).Where(d => d != null && d.Prefab).ToList();
-            return Building(b, "bld_gunshop", GunShopMeshes, 5.5f, (p, t) =>
+            // 1.2.1: como no jogo, a armaria de cada ilha vende TODAS as armas das ilhas anteriores. O predio da ilha 4
+            // entra inteiro (faca, soco-ingles, pistola, espingarda, submetralhadora, sniper); numa estante nova na parede
+            // em frente entram o Fuzil de Assalto (Vulcao) e as armas do mod desta ilha e das anteriores.
+            var clones = new Dictionary<string, Purchasable>();
+            bool ok = Building(b, "bld_gunshop", GunShopMeshes, 5.5f, (p, t) =>
             {
                 var n = Norm(t.name);
                 if (n == "sharpness") R.Set(p, "_maxSharpnessUpgrade", Upgrades.SharpCap(plan.SharpExtra));
@@ -409,10 +438,110 @@ namespace ArquipelagoPerdido.Content
                 else if (t is ItemPurchasable ip)
                 {
                     var baseItem = R.Get<Item>(typeof(ItemPurchasable), ip, "_itemToPurchase");
-                    var d = baseItem ? defs.FirstOrDefault(w => Norm(w.BaseName) == Norm(baseItem.name)) : null;
-                    if (d != null) { defs.Remove(d); MakeWeaponShop(p, t, d); }
+                    if (baseItem) clones[Norm(baseItem.name)] = p;
                 }
             });
+            if (!ok) return false;
+            try { WeaponRack(b, plan, clones); }
+            catch (Exception e) { Plugin.L.LogError($"[loja] estante de armas {b.Def.Key}: {e}"); }
+            return true;
+        }
+
+        /// <summary>
+        /// Deita a arma da vitrine sobre a tabua: o eixo mais comprido da malha ao longo da prateleira, o do meio para
+        /// cima, apoiada no topo da tabua e centrada no lugar dela. Serve para qualquer arma (fuzil, faca, tridente...).
+        /// </summary>
+        private static void LayOnShelf(Purchasable p, Vector3 slotTop, Vector3 along)
+        {
+            MeshFilter mf = null;
+            foreach (var m in p.GetComponentsInChildren<MeshFilter>(true))
+                if (m.sharedMesh && (!mf || m.sharedMesh.bounds.size.sqrMagnitude * m.transform.lossyScale.sqrMagnitude >
+                                     mf.sharedMesh.bounds.size.sqrMagnitude * mf.transform.lossyScale.sqrMagnitude)) mf = m;
+            var rend = mf ? mf.GetComponent<Renderer>() : null;
+            if (!mf || !rend) return;
+            var sz = mf.sharedMesh.bounds.size;
+            int a0 = sz.x >= sz.y && sz.x >= sz.z ? 0 : (sz.y >= sz.z ? 1 : 2);
+            int a1 = -1;
+            for (int i = 0; i < 3; i++) if (i != a0 && (a1 < 0 || sz[i] > sz[a1])) a1 = i;
+            Vector3 Ax(int i) => i == 0 ? Vector3.right : i == 1 ? Vector3.up : Vector3.forward;
+            var longL = Ax(a0); var midL = Ax(a1);
+            var local = Quaternion.LookRotation(Vector3.Cross(longL, midL), midL);
+            var world = Quaternion.LookRotation(Vector3.Cross(along, Vector3.up), Vector3.up);
+            var want = world * Quaternion.Inverse(local);           // rotacao que a malha deve ter no mundo
+            var rel = Quaternion.Inverse(p.transform.rotation) * mf.transform.rotation;
+            p.transform.rotation = want * Quaternion.Inverse(rel);
+            var bnd = rend.bounds;
+            p.transform.position += new Vector3(slotTop.x - bnd.center.x, slotTop.y + 0.01f - bnd.min.y, slotTop.z - bnd.center.z);
+        }
+
+        /// <summary>Estante na parede oposta a das armas do jogo: Fuzil de Assalto + armas do mod (ate esta ilha).</summary>
+        private static void WeaponRack(IslandBuild b, ShopPlan plan, Dictionary<string, Purchasable> clones)
+        {
+            var anchor = b.Root.Find("ArqGunShop");
+            var probe = anchor ? anchor.Find("ArqGunShopProbe") : null;
+            if (!anchor || !probe || clones.Count == 0) { Plugin.L.LogWarning("[loja] estante: armaria sem sonda ou sem armas"); return; }
+            clones.TryGetValue("sniperrifle", out var rifleShelf);
+
+            // o que entra: (molde da loja, de onde copiar a pose na prateleira, arma do mod ou null)
+            var items = new List<(Purchasable tpl, Purchasable pose, WeaponDef def)>();
+            var ar = VanillaTemplate("AssaultRifle");
+            if (ar && rifleShelf) items.Add((ar, rifleShelf, null));
+            foreach (var k in plan.Weapons)
+            {
+                var d = ModWeapons.All.FirstOrDefault(w => w.Key == k);
+                if (d == null || !d.Prefab) continue;
+                var key = Norm(d.BaseName);
+                if (!clones.TryGetValue(key, out var src)) { Plugin.L.LogWarning($"[loja] estante: sem molde {d.BaseName} para {k}"); continue; }
+                items.Add((src, src, d));
+            }
+            if (items.Count == 0) return;
+
+            // parede das armas do jogo = para onde ficam as armas clonadas; a estante vai na parede oposta
+            var c = probe.position; c.y = anchor.position.y;
+            var back = Vector3.zero;
+            foreach (var p in clones.Values) back += p.transform.position;
+            back /= clones.Count; back.y = c.y;
+            var f = -(back - c).normalized;                       // da sonda para a parede da estante
+            var right = Vector3.Cross(Vector3.up, f);
+            var from = c + Vector3.up * 1.4f;
+            var wall = Physics.Raycast(from, f, out var h, 6f, ~0, QueryTriggerInteraction.Ignore) ? h.point : from + f * 2f;
+            wall.y = anchor.position.y;
+            var center = wall - f * 0.02f - right * 0.55f;        // a porta fica no canto direito dessa parede
+
+            var faceWall = Quaternion.LookRotation(f, Vector3.up);
+            var turn = Quaternion.AngleAxis(180f, Vector3.up);    // pose da prateleira do jogo, virada para a outra parede
+            int shelves = (items.Count + 1) / 2;
+            for (int k = 0; k < shelves; k++)
+            {
+                float y = 0.95f + 0.48f * k;
+                if (Htfm.Exists("prop_prateleira"))
+                {
+                    var go = Htfm.Spawn(Htfm.Load("prop_prateleira"), anchor, anchor.gameObject.layer);
+                    go.name = "ArqPrateleira" + k;
+                    go.transform.position = center + Vector3.up * y;
+                    go.transform.rotation = faceWall;
+                }
+            }
+            for (int i = 0; i < items.Count; i++)
+            {
+                var (tpl, pose, def) = items[i];
+                float y = 0.95f + 0.48f * (i / 2);
+                float side = items.Count - i == 1 && i % 2 == 0 ? 0f : (i % 2 == 0 ? -0.58f : 0.58f);
+                // altura do item acima da tabua: a mesma que a peca do jogo tem acima da prateleira dela (~1,1 m do chao)
+                float lift = pose.transform.position.y - anchor.position.y - 1.05f;
+                var p = Object.Instantiate(tpl, anchor, false);
+                p.gameObject.SetActive(true);
+                p.transform.position = center + right * side - f * 0.13f + Vector3.up * (y + Mathf.Clamp(lift, 0.02f, 0.15f));
+                p.transform.rotation = turn * pose.transform.rotation;
+                p.transform.localScale = pose.transform.localScale;
+                if (def != null) MakeWeaponShop(p, tpl, def);
+                else p.name = "ArqRack_" + Norm(tpl.name);
+                LayOnShelf(p, center + right * side - f * 0.13f + Vector3.up * y, right);
+            }
+            Plugin.L.LogInfo($"[loja] estante de armas: {items.Count} itens em {shelves} prateleira(s)");
+            // Oficina do Arpao: bancada no meio da sala, de costas para a estante
+            try { HarpoonWorkshop.Build(anchor, center - f * 1.15f, Quaternion.LookRotation(f, Vector3.up)); }
+            catch (Exception e) { Plugin.L.LogError("[oficina] bancada: " + e); }
         }
 
         /// <summary>Loja/balcao de iscas da ilha 4 no marcador bld_shop; as iscas mais caras viram as do mod.</summary>

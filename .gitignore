@@ -16,3 +16,6 @@ tmp/**/obj/
 # Blender e Python
 __pycache__/
 *.blend1
+
+# Copias de DLLs e da instalacao antiga do jogo (centenas de MB)
+backups/

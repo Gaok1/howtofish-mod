@@ -36,7 +36,21 @@ namespace ArquipelagoPerdido.Content
     internal sealed class HideBaseParts : MonoBehaviour
     {
         public Renderer Keep;
+        /// <summary>1.2.0 (arpao): miras e laser da arma base ficam visiveis. O jogo nao tem reticula na tela, entao sem
+        /// a alca de mira nao da pra saber pra onde o tiro vai. A mira de ferro da sniper continua escondida: o arpao tem
+        /// a alca propria (HarpoonSight); red dot, luneta e laser comprados sao os do jogo.</summary>
+        public bool KeepSights;
         [SerializeField] private List<Renderer> _parts = new List<Renderer>();
+
+        private static bool IsSight(Transform t)
+        {
+            for (; t; t = t.parent)
+            {
+                if (t.name == "DefaultSight") return false;
+                if (t.name == "Sights" || t.name == "LaserSight") return true;
+            }
+            return false;
+        }
 
         public int Collect(Item it)
         {
@@ -44,6 +58,7 @@ namespace ArquipelagoPerdido.Content
             foreach (var r in it.GetComponentsInChildren<Renderer>(true))
             {
                 if (r == Keep || r is ParticleSystemRenderer || r is LineRenderer) continue;
+                if (KeepSights && IsSight(r.transform)) continue;
                 if (r.name.IndexOf("Hand", StringComparison.OrdinalIgnoreCase) >= 0) continue;
                 if (r is SkinnedMeshRenderer sk && sk.sharedMesh && sk.sharedMesh.name.IndexOf("Hand", StringComparison.OrdinalIgnoreCase) >= 0) continue;
                 r.forceRenderingOff = true;
@@ -63,16 +78,16 @@ namespace ArquipelagoPerdido.Content
     {
         public static readonly List<WeaponDef> All = new List<WeaponDef>
         {
-            new WeaponDef { Key = "tridente", BaseName = "Knife", Id = 230, Pt = "Tridente de Coral", En = "Coral Trident", Cost = 2400, DmgMul = 1.7f, SizeMul = 2.6f, Swing = "tridente_swing", Equip = "tridente_equip",
+            new WeaponDef { Key = "tridente", BaseName = "Knife", Id = 230, Pt = "Tridente de Coral", En = "Coral Trident", Cost = 22000, DmgMul = 1.7f, SizeMul = 2.6f, Swing = "tridente_swing", // sem som de equipar: o jogo nao tem um (1.1.7)
                 Tweak = it => MulMelee(it, "_range", 1.8f) },
-            new WeaponDef { Key = "arpao", BaseName = "Sniperrifle", Id = 231, Pt = "Arpão", En = "Harpoon Gun", Cost = 6500, DmgMul = 1.8f, ReloadScale = 0.65f, SizeMul = 1.0f, Fire = "arpao_tiro2", Reload = new[] { "arpao_recarga_a", "arpao_recarga_b" },
+            new WeaponDef { Key = "arpao", BaseName = "Sniperrifle", Id = 231, Pt = "Arpão", En = "Harpoon Gun", Cost = 25000, DmgMul = 1.8f, ReloadScale = 0.65f, SizeMul = 1.0f, Fire = "arpao_tiro2", Reload = new[] { "arpao_recarga_a", "arpao_recarga_b" },
                 Tweak = it => Mag(it, 1, 2) },
-            new WeaponDef { Key = "espada_peixe", BaseName = "Knife", Id = 232, Pt = "Peixe-Espada Congelado", En = "Frozen Swordfish", Cost = 5200, DmgMul = 2.3f, SizeMul = 2.2f, Swing = "espada_swing", Equip = "espada_equip",
+            new WeaponDef { Key = "espada_peixe", BaseName = "Knife", Id = 232, Pt = "Peixe-Espada Congelado", En = "Frozen Swordfish", Cost = 32000, DmgMul = 2.3f, SizeMul = 2.2f, Swing = "espada_swing", Equip = "espada_equip",
                 Tweak = it => MulMelee(it, "_range", 1.4f) },
-            new WeaponDef { Key = "escopeta_glacial", BaseName = "Shotgun", Id = 233, Pt = "Escopeta Glacial", En = "Glacial Shotgun", Cost = 7800, DmgMul = 1.6f, SizeMul = 1.0f, Fire = "escopeta_tiro2", Reload = new[] { "escopeta_abre", "escopeta_cartucho", "escopeta_fecha" } },
-            new WeaponDef { Key = "garrucha", BaseName = "Pistol", Id = 234, Pt = "Garrucha Pirata", En = "Pirate Flintlock", Cost = 6000, DmgMul = 2.6f, SizeMul = 1.15f, Fire = "garrucha_tiro2", Reload = new[] { "garrucha_vareta", "garrucha_cao" },
+            new WeaponDef { Key = "escopeta_glacial", BaseName = "Shotgun", Id = 233, Pt = "Escopeta Glacial", En = "Glacial Shotgun", Cost = 40000, DmgMul = 1.6f, SizeMul = 1.0f, Fire = "escopeta_tiro2", Reload = new[] { "escopeta_abre", "escopeta_cartucho", "escopeta_fecha" } },
+            new WeaponDef { Key = "garrucha", BaseName = "Pistol", Id = 234, Pt = "Garrucha Pirata", En = "Pirate Flintlock", Cost = 50000, DmgMul = 2.6f, SizeMul = 1.15f, Fire = "garrucha_tiro2", Reload = new[] { "garrucha_vareta", "garrucha_cao" },
                 Tweak = it => { SetGun(it, "_recoilKnockback", 9); MulInfo(it, 5f); } },
-            new WeaponDef { Key = "canhao_mao", BaseName = "Shotgun", Id = 235, Pt = "Canhão de Mão", En = "Hand Cannon", Cost = 16000, DmgMul = 2.8f, SizeMul = 1.15f, Fire = "canhao_tiro2", Reload = new[] { "canhao_recarga", "escopeta_fecha" },
+            new WeaponDef { Key = "canhao_mao", BaseName = "Shotgun", Id = 235, Pt = "Canhão de Mão", En = "Hand Cannon", Cost = 70000, DmgMul = 2.8f, SizeMul = 1.15f, Fire = "canhao_tiro2", Reload = new[] { "canhao_recarga", "escopeta_fecha" },
                 Tweak = it => { SetGun(it, "_recoilKnockback", 12); SetGun(it, "_projectileCountPerShot", 1); Mag(it, 1, 2); MulGun(it, "_spread", 0.2f); MulGun(it, "_timeBetweenShots", 1.6f); } },
         };
 
@@ -156,8 +171,13 @@ namespace ArquipelagoPerdido.Content
             var m = it.GetComponentInChildren<Melee>(true);
             if (m && d.Swing != null)
             {
+                // com _swingSounds > 0 o jogo sorteia entre <nome>1 .. <nome>N a cada golpe (Melee.cs:336).
+                // Conta quantas variacoes existem em assets/sounds, para o golpe nao repetir sempre o mesmo clipe.
+                int n = 0;
+                while (n < 9 && ModSounds.Get(d.Swing + (n + 1))) n++;
                 R.Set(typeof(Melee), m, "_swingSound", "Arq_" + d.Swing);
-                R.Set(typeof(Melee), m, "_swingSounds", 0);
+                R.Set(typeof(Melee), m, "_swingSounds", n);
+                Plugin.L.LogInfo($"[armas] {d.Key}: golpe com {(n > 0 ? n + " variacoes" : "um som so")}");
             }
         }
 
@@ -403,7 +423,11 @@ namespace ArquipelagoPerdido.Content
             // religa esses objetos ao trocar acessorio, entao um componente os mantem escondidos o tempo todo
             var hide = it.gameObject.GetComponent<HideBaseParts>() ?? it.gameObject.AddComponent<HideBaseParts>();
             hide.Keep = main;
+            hide.KeepSights = d.Key == "arpao";
             int hidden = hide.Collect(it);
+            if (d.Key == "arpao")
+                try { HarpoonSight.Setup(it, main, mesh); }
+                catch (Exception e) { Plugin.L.LogWarning("[mira] arpao: " + e); }
             if (d.SizeMul > 1.05f)
             {
                 var pick = R.Get<Collider>(typeof(Item), it, "_pickUpCollider") as BoxCollider;

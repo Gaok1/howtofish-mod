@@ -42,6 +42,11 @@ namespace ArquipelagoPerdido.Content
         {
             private static void Postfix(NetworkManager ____netMan)
             {
+                VillageMarket.Register(____netMan);
+                Arena.Register(____netMan);
+                Handshake.Register(____netMan);
+                Jackpot.Register(____netMan);
+                HarpoonWorkshop.Register(____netMan);
                 GenericWriter<WalletRequest>.SetWrite((w, m) =>
                 {
                     w.WriteInt32(m.Recipient);
@@ -83,6 +88,11 @@ namespace ArquipelagoPerdido.Content
             private static void Prefix(NetworkManager ____netMan)
             {
                 if (!____netMan) return;
+                VillageMarket.Unregister(____netMan);
+                HarpoonWorkshop.Unregister(____netMan);
+                Arena.Unregister(____netMan);
+                Handshake.Unregister(____netMan);
+                Jackpot.Unregister(____netMan);
                 ____netMan.ServerManager.UnregisterBroadcast<WalletRequest>(ReceiveRequest);
                 ____netMan.ClientManager.UnregisterBroadcast<WalletUpdate>(ReceiveBalance);
             }
@@ -186,18 +196,40 @@ namespace ArquipelagoPerdido.Content
             if (update.Result == Receipt.Balance || update.Result == Receipt.Initial) return;
             string name = NameFor(FindPlayer(update.Counterparty), update.Counterparty);
             string amount = (update.Currency == Currency.Euro ? "€" : "$") + update.Amount.ToString("N0");
+            string pt = null, en = null;
             switch (update.Result)
             {
-                case Receipt.Sent: Say($"Você enviou {amount} para {name}.", $"You sent {amount} to {name}."); break;
-                case Receipt.Received: Say($"Você recebeu {amount} de {name}.", $"You received {amount} from {name}."); break;
-                case Receipt.PlayerGone: Say("Escolha outro jogador conectado.", "Choose another connected player."); break;
-                case Receipt.InvalidAmount: Say("Informe um valor inteiro positivo.", "Enter a positive whole amount."); break;
-                case Receipt.Insufficient: Say("Saldo insuficiente.", "Insufficient funds."); break;
-                case Receipt.Full: Say("O bolso do destinatário está cheio.", "The recipient's wallet is full."); break;
+                case Receipt.Sent: pt = $"Você enviou {amount} para {name}."; en = $"You sent {amount} to {name}."; break;
+                case Receipt.Received: pt = $"Você recebeu {amount} de {name}."; en = $"You received {amount} from {name}."; break;
+                case Receipt.PlayerGone: pt = "Escolha outro jogador conectado."; en = "Choose another connected player."; break;
+                case Receipt.InvalidAmount: pt = "Informe um valor inteiro positivo."; en = "Enter a positive whole amount."; break;
+                case Receipt.Insufficient: pt = "Saldo insuficiente."; en = "Insufficient funds."; break;
+                case Receipt.Full: pt = "O bolso do destinatário está cheio."; en = "The recipient's wallet is full."; break;
             }
+            if (pt == null) return;
+            // Quem mandou pelo menu da pausa vê o resultado no próprio menu; quem recebe sempre vê no chat.
+            if (update.Result != Receipt.Received && MoneyMenu.ShowTransferResult(ModText.Pick(pt, en), update.Result != Receipt.Sent))
+                return;
+            Say(pt, en);
         }
 
         private static void Say(string pt, string en) => ChatManager.ChatMessage(ModText.Pick(pt, en));
+
+        /// <summary>Cliente: pede ao servidor para mandar dinheiro a outro jogador (mesmo caminho do /pagar).</summary>
+        internal static void RequestTransfer(int recipientClientId, int amount, Currency currency)
+        {
+            var player = Player.LocalPlayer;
+            if (!player) return;
+            player.NetworkManager.ClientManager.Broadcast(new WalletRequest
+            {
+                Recipient = recipientClientId,
+                Amount = amount,
+                Currency = currency,
+            });
+        }
+
+        /// <summary>Nome do jogador seguro para TextMeshPro (sem tags).</summary>
+        internal static string NameOf(Player player) => player ? NameFor(player, player.Owner.ClientId) : "?";
 
         [HarmonyPatch(typeof(DazedCommands), nameof(DazedCommands.IsServerCommand))]
         private static class WalletCommands

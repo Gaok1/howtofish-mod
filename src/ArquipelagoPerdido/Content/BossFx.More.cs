@@ -14,8 +14,15 @@ namespace ArquipelagoPerdido.Content
     {
         public const int Empurrao = 1900;
         public const int CorRasante = 2010, CorChuva = 2020, CorGrito = 2030, CorGarras = 2040, CorFase2 = 2050;
+        // 1.1.5: garras pegaram (a = alvo), grito de dor (garras canceladas), alerta das garras (a = alvo, b.y = tempo ate o mergulho)
+        public const int CorPegou = 2041, CorDor = 2042, CorAlerta = 2060;
+        // 1.1.6: largou o corpo no ninho (a = ponto do ninho)
+        public const int CorNinho = 2043;
         public const int MegBoteAviso = 3010, MegBoteQueda = 3011, MegMordidaAviso = 3020, MegMordidaPegou = 3021,
-                         MegIscas = 3030, MegRugido = 3040, MegInvoca = 3041, MegFuria = 3050;
+                         MegIscas = 3030, MegRugido = 3040, MegInvoca = 3041, MegFuria = 3050, MegRetorno = 3051, MegDespertar = 3052;
+
+        public const int MegHunt = 3060, MegSnap = 3061, MegCross = 3070, MegTail = 3071,
+                         MegInhale = 3080, MegFangs = 3081, MegFrozen = 3090;
 
         public const float GritoRaio = 16f;
 
@@ -64,6 +71,7 @@ namespace ArquipelagoPerdido.Content
         public static float NoseDist(Creature c)
         {
             if (!c) return 0f;
+            if (c.ID == 225 && c.Rig) return MegalodonBody.Reach(c) + 1.62f;
             int id = c.GetInstanceID();
             if (Nose.TryGetValue(id, out var d)) return d;
             d = 4f;
@@ -91,6 +99,7 @@ namespace ArquipelagoPerdido.Content
         {
             if (!c) return Vector3.zero;
             var fw = c.Rig ? c.Rig.transform.forward : c.transform.forward;
+            if (c.ID == 225 && c.Rig) return MegalodonBody.Mouth(c);
             return Center(c) + fw * Mathf.Max(1f, NoseDist(c) - 1f);
         }
 
@@ -118,93 +127,64 @@ namespace ArquipelagoPerdido.Content
 
         private void OnEventMore(Creature boss, int code, Vector3 a, Vector3 b, float warn)
         {
+            if (boss && boss.ID == 225) MegFin.Of(boss)?.Cue(code, warn);
             switch (code)
             {
                 case Empurrao:
                     if (LocalNear(a, 3f)) BossForces.Push(b);
                     break;
 
-                // ---------------------------------------------------------- Coruja
-                case CorRasante:
-                {
-                    var d = new Vector3(b.x, 0f, b.z);
-                    float len = d.magnitude;
-                    if (len < 1f) break;
-                    d /= len;
-                    float w = warn > 0f ? warn : 1.2f;
-                    Strip("fx_faixa_rasante", a, d, 6f, len, w + len / 34f * 0.7f);
-                    StartCoroutine(ShadowRun(boss, w, len / 34f + 0.5f));
-                    if (boss)
-                    {
-                        // riscos de vento gelado saindo das pontas das asas, so durante a passada
-                        float pass = len / 34f + 0.4f;
-                        StartCoroutine(After(w, () =>
-                        {
-                            if (!boss) return;
-                            Vfx.Trail(boss.transform, new Vector3(2.4f, 0.2f, 0f), 0.45f, 0.45f, pass, Vfx.Ice, true);
-                            Vfx.Trail(boss.transform, new Vector3(-2.4f, 0.2f, 0f), 0.45f, 0.45f, pass, Vfx.Ice, true);
-                        }));
-                    }
-                    break;
-                }
-                case CorChuva:
-                {
-                    var g = Ground(a);
-                    float w = warn > 0f ? warn : 1.0f;
-                    Warn("fx_aviso_gelo", g, 2.2f, w, null);
-                    StartCoroutine(StalactiteRun(g, w));
-                    break;
-                }
-                case CorGrito:
-                {
-                    float w = (warn > 0f ? warn : 0.8f) + 0.1f; // golpe aos 0,9 s (clipe Grito)
-                    Warn("fx_aviso_gelo", Ground(a), GritoRaio, w, boss ? boss.transform : null);
-                    float secs = b.x > 0f ? b.x : 3.5f, factor = b.z > 0f ? b.z : 0.5f;
-                    StartCoroutine(After(w, () => Scream(boss, a, secs, factor)));
-                    break;
-                }
-                case CorGarras:
-                    Warn("fx_aviso_impacto", Ground(a), 2.5f, warn > 0f ? warn : 1.0f, NearestPlayer(a));
-                    break;
-                case CorFase2:
-                {
-                    Shake(Center(boss), 800f);
-                    Vfx.Flash(Center(boss), Vfx.Ice, 45f, 0.5f, 12f);
-                    // ao fim do giro: nova de gelo em volta dela
-                    StartCoroutine(After(2.5f, () =>
-                    {
-                        var c = Center(boss);
-                        var g = Ground(c);
-                        Vfx.Ring(g, 1f, 20f, 0.8f, 1.2f, 1.0f, Vfx.Ice);
-                        Vfx.Burst(c, Vfx.White, 26, 6f, 16f, 0.6f, 1.3f, 0.2f, 4f, false, 0.1f, 1.5f);
-                        Vfx.Burst(c, Vfx.Ice, 14, 8f, 18f, 0.5f, 1.0f, 0.16f, 6f, true, 0.1f);
-                        Vfx.Flash(c, Vfx.Ice, 50f, 0.35f, 16f);
-                    }));
-                    break;
-                }
+                // ---------------------------------------------------------- Coruja (1.1.5: OwlFx.cs, sem marca no chao)
+                case CorRasante: OwlRasante(boss, a, b, warn); break;
+                case CorChuva: StartCoroutine(IcicleSky(Ground(a), warn > 0f ? warn : 1.3f)); break;
+                case CorGrito: OwlGrito(boss, a, b, warn); break;
+                case CorAlerta: OwlAlert(boss, a, warn > 0f ? warn : 1f); break;
+                case CorGarras: OwlDive(boss); break;
+                case CorPegou: OwlGrab(a); break;
+                case CorNinho: OwlNest(boss, a); break;
+                case CorDor: OwlHurt(boss); break;
+                case CorFase2: OwlPhase2(boss); break;
 
                 // ---------------------------------------------------------- Megalodon
+                case MegHunt:
+                    ModSounds.PlayAt("megalodon_rosnado", a, 1.3f, AudioDistance.Long);
+                    break;
+                case MegCross:
+                    ModSounds.PlayAt("megalodon_investida", a, 1.2f, AudioDistance.Long);
+                    StartCoroutine(CrossFoam(boss, warn));
+                    break;
+                case MegTail:
+                    ModSounds.PlayAt("megalodon_salto_agua", a, 1.1f, AudioDistance.Long);
+                    StartCoroutine(TailWake(boss, warn));
+                    break;
+                case MegInhale:
+                    ModSounds.PlayAt("megalodon_bolhas", a, 1.2f, AudioDistance.Long);
+                    StartCoroutine(ChargeFangs(boss, warn));
+                    break;
+                case MegFangs:
+                    ModSounds.PlayAt("megalodon_impacto", a, .95f, AudioDistance.Long);
+                    Vfx.Flash(a, Vfx.Mint, 9f, .22f, 5f);
+                    int half = Mathf.Clamp(Mathf.RoundToInt(b.magnitude), 2, 3);
+                    for (int i = -half; i <= half; i++)
+                        StartCoroutine(FlyingFang(boss, a, MegalodonBrain.FangDirection(b.normalized, i)));
+                    break;
+                case MegFrozen:
+                    WeaponPowers.Freeze(boss, b.x);
+                    break;
+                case MegSnap:
+                    ModSounds.PlayAt("megalodon_impacto", a, 1.2f, AudioDistance.Long);
+                    Vfx.Flash(a, Vfx.Mint, 9f, .32f, 4f);
+                    Vfx.Burst(a, Vfx.Mint, 34, 3f, 11f, .24f, .8f, .18f, 4f, true);
+                    Shake(a, 1300f);
+                    break;
                 case MegBoteAviso:
                 {
-                    var g = Ground(a);
-                    float w = warn > 0f ? warn : 1.3f;
-                    Warn("fx_aviso_impacto", g, 8f, w, null);
-                    for (int i = 0; i < 4; i++)
+                    StartCoroutine(After(warn, () =>
                     {
-                        var off = new Vector3(UnityEngine.Random.Range(-4f, 4f), 0f, UnityEngine.Random.Range(-4f, 4f));
-                        StartCoroutine(After(0.1f + (w - 0.2f) * i / 4f, () =>
-                        {
-                            Pulse("fx_respingo", g + off, 0.8f, 0.5f);
-                            // bolhas subindo: a agua "ferve" onde ele vai sair
-                            Vfx.Burst(g + off, Vfx.Foam, 6, 0.5f, 2.5f, 0.4f, 0.8f, 0.22f, -2f, false, 1f, 1f);
-                            Vfx.Ring(g + off, 0.2f, 1.8f, 0.5f, 0.2f, 0.12f, Vfx.Foam, false);
-                        }));
-                    }
-                    StartCoroutine(After(w, () =>
-                    {
-                        Pulse("fx_respingo", g, 6f, 0.9f);
-                        try { VFXManager.Play("WaterExplosion", g, Vector3.zero); } catch { }
-                        Vfx.Splash(g, 2.8f);
+                        if (!boss || boss.IsDead || BossManager.IsImmortal) return;
+                        var g = Center(boss);
+                        g.y = MegalodonBody.Floor(g);
+                        Vfx.Splash(g, 2.8f, ring: false);
                         Shake(g, 900f);
                     }));
                     MegFin.Of(boss)?.Sink();
@@ -212,23 +192,16 @@ namespace ArquipelagoPerdido.Content
                 }
                 case MegBoteQueda:
                 {
-                    var p = Ground(a);
-                    Shockwave(p, 13f);
+                    var p = a;
                     Pulse("fx_respingo", p, 6f, 0.8f);
                     try { VFXManager.Play("WaterExplosion", p, Vector3.zero); } catch { }
-                    Vfx.Splash(p, 3.2f);
-                    Vfx.Ring(p, 1f, 13f, 0.55f, 1.3f, 1.0f, Vfx.Foam, false);
+                    Vfx.Splash(p, 3.2f, ring: false);
                     Shake(p, 2000f);
                     break;
                 }
                 case MegMordidaAviso:
                 {
-                    var d = new Vector3(b.x, 0f, b.z);
-                    float len = d.magnitude;
-                    if (len < 1f) break;
-                    d /= len;
                     float w = warn > 0f ? warn : 0.9f;
-                    Strip("fx_faixa_rasante", a, d, 7f, len, w + 0.9f);
                     MegFin.Of(boss)?.Sink();
                     if (boss && boss.Rig)
                     {
@@ -246,7 +219,7 @@ namespace ArquipelagoPerdido.Content
                 case MegMordidaPegou:
                     Shake(a, 700f);
                     Vfx.Burst(a + Vector3.up * 0.8f, Vfx.Red, 12, 3f, 9f, 0.4f, 0.9f, 0.14f, 14f, false, 0.7f);
-                    Vfx.Splash(Ground(a), 1.2f);
+                    Vfx.Splash(Ground(a), 1.2f, ring: false);
                     if (LocalNear(a, 3.5f)) BossForces.Drag(boss, b.x > 0f ? b.x : 1.2f);
                     break;
                 case MegIscas:
@@ -258,8 +231,7 @@ namespace ArquipelagoPerdido.Content
                     var fw = boss && boss.Rig ? boss.Rig.transform.forward : Vector3.forward;
                     StartCoroutine(GritoRun(a, fw, 0.1f, 5f));
                     StartCoroutine(GritoRun(a, fw, 0.25f, 8f));
-                    Vfx.Splash(Ground(a), 1.6f);
-                    Vfx.Ring(Ground(a), 1f, 14f, 0.7f, 0.9f, 0.5f, Vfx.Foam, false);
+                    Vfx.Splash(Ground(a), 1.6f, ring: false);
                     MegFin.Of(boss)?.Sink();
                     break;
                 }
@@ -268,12 +240,28 @@ namespace ArquipelagoPerdido.Content
                     var g = Ground(a);
                     Pulse("fx_respingo", g, 1.1f, 0.5f);
                     try { VFXManager.Play("WaterSplash", g, Vector3.zero); } catch { }
-                    Vfx.Splash(g, 0.6f);
+                    Vfx.Splash(g, 0.6f, ring: false);
                     break;
                 }
+                case MegDespertar:
+                    StartCoroutine(After(.66f, () =>
+                    {
+                        if (!boss || boss.IsDead) return;
+                        var at = Mouth(boss);
+                        var surface = Ground(at);
+                        ModSounds.PlayAt("megalodon_rosnado", at, 1.05f, AudioDistance.Long);
+                        Vfx.Splash(surface, 1.25f, ring: false);
+                        Vfx.Flash(at, Vfx.Mint, 6f, .65f, 3f);
+                    }));
+                    break;
+                case MegRetorno:
+                    Vfx.Burst(a, Vfx.Mint, 32, 2f, 9f, .35f, .95f, .31f, -2f, true);
+                    Vfx.Flash(a, Vfx.Mint, 9f, .48f, 5f);
+                    Vfx.Burst(b, Vfx.Mint, 16, .8f, 5f, .35f, .8f, .21f, 3f, true);
+                    break;
                 case MegFuria:
                     Shake(Center(boss), 1200f);
-                    Vfx.Flash(Center(boss) + Vector3.up * 3f, Vfx.Red, 50f, 0.6f, 12f);
+                    Vfx.Flash(Center(boss) + Vector3.up * 3f, Vfx.Mint, 50f, 0.6f, 12f);
                     // ele se debate girando: a agua espirra em volta ate a onda final
                     for (int i = 0; i < 6; i++)
                     {
@@ -281,15 +269,13 @@ namespace ArquipelagoPerdido.Content
                         StartCoroutine(After(at, () =>
                         {
                             var o = new Vector3(UnityEngine.Random.Range(-6f, 6f), 0f, UnityEngine.Random.Range(-6f, 6f));
-                            Vfx.Splash(Ground(Center(boss) + o), 1.5f);
+                            Vfx.Splash(Ground(Center(boss) + o), 1.5f, ring: false);
                         }));
                     }
                     StartCoroutine(After(2.6f, () =>
                     {
                         var c = Ground(Center(boss));
-                        Shockwave(c, 16f);
-                        Vfx.Ring(c, 1f, 18f, 0.7f, 1.5f, 1.3f, Vfx.Red);
-                        Vfx.Splash(c, 3f);
+                        Vfx.Splash(c, 3f, ring: false);
                         Vfx.Flash(c + Vector3.up * 2f, Vfx.Red, 55f, 0.4f, 16f);
                         Shake(c, 1500f);
                     }));
@@ -302,6 +288,7 @@ namespace ArquipelagoPerdido.Content
         /// <summary>Faixa de aviso no chao (rasante, investida): comeca em 'start' e vai 'len' metros em 'dir'.</summary>
         private void Strip(string model, Vector3 start, Vector3 dir, float width, float len, float dur)
         {
+            Marks++;
             var go = Make(model);
             if (!go) return;
             NoGlow(go);
@@ -320,36 +307,6 @@ namespace ArquipelagoPerdido.Content
                 float hz = t > dur * 0.5f ? 6f : 3f;
                 float s = (Mathf.Repeat(t * hz, 1f) < 0.5f) ? 1f : 1.06f;
                 go.transform.localScale = new Vector3(width * s, 1f, len);
-                t += Time.deltaTime;
-                yield return null;
-            }
-            if (go) Destroy(go);
-        }
-
-        /// <summary>Sombra da coruja no chao, por baixo dela, durante o rasante.</summary>
-        private IEnumerator ShadowRun(Creature boss, float warn, float pass)
-        {
-            var go = Make("fx_sombra_rasante");
-            if (!go) yield break;
-            NoGlow(go);
-            go.transform.localScale = Vector3.one * 7f;
-            float t = 0f, puff = 0f;
-            while (t < warn + pass && go && boss && !boss.IsDead)
-            {
-                var fw = boss.transform.forward; fw.y = 0f;
-                var g = Ground(boss.transform.position);
-                go.transform.position = g + Vector3.up * 0.05f;
-                if (fw.sqrMagnitude > 1e-4f) go.transform.rotation = Quaternion.LookRotation(fw.normalized, Vector3.up);
-                // na passada ela voa rente ao chao e levanta neve por onde passa
-                if (t > warn && boss.transform.position.y - g.y < 6f)
-                {
-                    puff -= Time.deltaTime;
-                    if (puff <= 0f)
-                    {
-                        puff = 0.07f;
-                        Vfx.Burst(g + Vector3.up * 0.2f, Vfx.White, 3, 2f, 6f, 0.35f, 0.7f, 0.2f, 7f, false, 0.8f, 1.4f);
-                    }
-                }
                 t += Time.deltaTime;
                 yield return null;
             }
@@ -381,66 +338,6 @@ namespace ArquipelagoPerdido.Content
                 }
                 t += Time.deltaTime;
                 yield return null;
-            }
-        }
-
-        /// <summary>Estalactite: cai nos ultimos 0,45 s do aviso e fica cravada 6 s (so visual).</summary>
-        private IEnumerator StalactiteRun(Vector3 g, float warn)
-        {
-            const float fall = 0.45f, scale = 1.6f;
-            if (warn > fall) yield return new WaitForSeconds(warn - fall);
-            var go = Make("fx_estalactite");
-            if (!go) yield break;
-            go.transform.rotation = Quaternion.LookRotation(Vector3.down, Vector3.forward); // ponta (+Z) para baixo
-            go.transform.localScale = Vector3.one * scale;
-            var top = g + Vector3.up * 14f;
-            var rest = g + Vector3.up * 1.0f; // 1,7 m x 1,6: a ponta fica enterrada
-            float t = 0f;
-            while (t < fall && go)
-            {
-                float k = t / fall;
-                go.transform.position = Vector3.Lerp(top, rest, k * k);
-                t += Time.deltaTime;
-                yield return null;
-            }
-            if (!go) yield break;
-            go.transform.position = rest;
-            Shake(g, 300f);
-            // crava: lascas de gelo, neve e uma onda de geada no chao
-            Vfx.Burst(g + Vector3.up * 0.3f, Vfx.Ice, 10, 4f, 10f, 0.4f, 0.9f, 0.16f, 15f, true, 0.8f);
-            Vfx.Burst(g + Vector3.up * 0.2f, Vfx.White, 8, 2f, 6f, 0.4f, 0.8f, 0.22f, 8f, false, 0.7f, 1.4f);
-            Vfx.Ring(g, 0.3f, 2.2f, 0.3f, 0.3f, 0.3f, Vfx.Ice);
-            Vfx.Flash(g + Vector3.up, Vfx.Ice, 9f, 0.2f, 5f);
-            yield return new WaitForSeconds(6f);
-            if (go) Vfx.Burst(go.transform.position, Vfx.Ice, 8, 2f, 6f, 0.4f, 0.8f, 0.18f, 14f, false, 0.6f);
-            t = 0f;
-            while (t < 0.4f && go)
-            {
-                go.transform.localScale = Vector3.one * scale * (1f - t / 0.4f);
-                t += Time.deltaTime;
-                yield return null;
-            }
-            if (go) Destroy(go);
-        }
-
-        /// <summary>Golpe do Grito: tres arcos crescendo na direcao do bico, tremor e lentidao em quem foi pego.</summary>
-        private void Scream(Creature boss, Vector3 a, float slowSecs, float factor)
-        {
-            var pos = boss ? Center(boss) : a;
-            var fw = boss ? boss.transform.forward : Vector3.forward;
-            for (int i = 0; i < 3; i++) StartCoroutine(GritoRun(pos, fw, i * 0.12f, 2f + i * 3.5f));
-            Shake(pos, 800f);
-            // onda de geada no chao do tamanho do alcance (16 m), neve soprada e clarao frio
-            var gg = Ground(pos);
-            Vfx.Ring(gg, 1f, GritoRaio, 0.5f, 0.9f, 0.7f, Vfx.Ice);
-            Vfx.Ring(gg, 0.5f, GritoRaio * 0.6f, 0.65f, 0.5f, 0.4f, Vfx.White, false);
-            Vfx.Burst(pos, Vfx.White, 24, 6f, 15f, 0.5f, 1.1f, 0.18f, 3f, false, 0f, 1.5f);
-            Vfx.Flash(pos, Vfx.Ice, 40f, 0.3f, 12f);
-            var p = Player.LocalPlayer;
-            if (p && p.Transform && !(p.Dying && p.Dying.IsDead) && ScreamReaches(pos, p))
-            {
-                BossForces.Slow(slowSecs, factor);
-                try { ModSounds.PlayAt("gelo_congela", p.Transform.position, 0.8f); } catch { }
             }
         }
 
@@ -503,8 +400,7 @@ namespace ArquipelagoPerdido.Content
     }
 
     /// <summary>
-    /// Barbatana do Megalodon (docs/boss_fights.md 5.2, Cerco): cada cliente desenha a barbatana na linha d'agua enquanto
-    /// o corpo esta fundo. Ela afunda 1 s antes de todo ataque (e a telegrafia comum da luta) e volta depois.
+    /// Barbatana do Megalodon (docs/boss_fights.md 5.2, Cerco): a esteira acompanha a dorsal da malha.
     /// Na Furia, duas barbatanas falsas (menores) rodeiam o mesmo jogador a 120 e 240 graus da verdadeira.
     /// </summary>
     internal sealed class MegFin : MonoBehaviour
@@ -512,12 +408,22 @@ namespace ArquipelagoPerdido.Content
         public static int ShownFrames; // teste
 
         private Creature _boss;
-        private GameObject _fin;
+        private SkinnedMeshRenderer _skin;
+        private int _jaw = -1, _pupils = -1, _ribs = -1;
+        private Material _mist;
+        private float _furyAt = float.PositiveInfinity;
+        private float _open, _openAt, _closeAt, _rise, _hold;
         private readonly GameObject[] _fakes = new GameObject[2];
         private float _sinkAt = -99f, _fakeUntil;
         private Transform _fakeTarget;
         private Vector3 _last, _dir = Vector3.forward;
         private GameObject _wake;
+        internal MegalodonWake Veil { get; private set; }
+        private JamantaPose _pose;
+        private Vector2 _flex;
+        private float _swimPhase, _speed, _groundMix;
+        private int _spineL, _spineR, _finL, _finR, _dorsal;
+        internal float Stalk { get; private set; }
 
         public static void Attach(Creature c)
         {
@@ -539,6 +445,136 @@ namespace ArquipelagoPerdido.Content
         {
             _boss = GetComponent<Creature>();
             _last = BossFx.Center(_boss);
+            _pose = GetComponent<JamantaPose>();
+            foreach (var sm in GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            {
+                if (!sm.sharedMesh) continue;
+                int i = sm.sharedMesh.GetBlendShapeIndex("Mandibula");
+                if (i < 0) continue;
+                _skin = sm;
+                _jaw = i;
+                _dorsal = sm.sharedMesh.GetBlendShapeIndex("Espreita");
+                _spineL = sm.sharedMesh.GetBlendShapeIndex("ColunaE");
+                _spineR = sm.sharedMesh.GetBlendShapeIndex("ColunaD");
+                _finL = sm.sharedMesh.GetBlendShapeIndex("CaudalE");
+                _finR = sm.sharedMesh.GetBlendShapeIndex("CaudalD");
+                _ribs = sm.sharedMesh.GetBlendShapeIndex("Guelras");
+                _pupils = sm.sharedMesh.GetBlendShapeIndex("Pupilas");
+                if (sm.enabled) break;
+            }
+            if (_skin)
+            {
+                var mats = _skin.sharedMaterials;
+                int index = Array.IndexOf(mats, MegalodonBody.Shroud());
+                if (index >= 0 && mats[index])
+                {
+                    _mist = new Material(mats[index]) { name = "Megalodon / Mortalha" };
+                    mats[index] = _mist;
+                    _skin.sharedMaterials = mats;
+                }
+            }
+            Veil = MegalodonWake.Create(_skin);
+            WakeFossil();
+        }
+
+        private void WakeFossil()
+        {
+            if (Islands.ModIslands.CurDef?.Key != "cemiterio") return;
+            // Centro do arco fóssil em cemiterio.py, coordenadas locais da ilha.
+            var gate = BossFx.IslandCenter(_last) + new Vector3(.1f, 2.9f, -20.6f);
+            for (int j = 0; j <= 6; j++)
+            {
+                float a = j * Mathf.PI / 12f;
+                var offset = new Vector3(2.49f * Mathf.Cos(a), 1.62f * Mathf.Sin(a) - .48f, 0);
+                int count = j == 6 ? 1 : 2;
+                Vfx.After(j * .09f, () =>
+                {
+                    if (!this || !_boss || _boss.IsDead) return;
+                    for (int i = 0; i < count; i++)
+                    {
+                        var p = gate + new Vector3(i == 0 ? offset.x : -offset.x, offset.y, -.42f);
+                        Vfx.Flash(p, Vfx.Mint, 3.1f, 1.6f, 4f);
+                        Vfx.Burst(p, Vfx.Mint, 4, .3f, 1.25f, .5f, 1.3f, .07f, -.7f, true);
+                    }
+                });
+            }
+        }
+
+        // Os clientes já recebem os avisos com a duração da preparação de cada ataque.
+        public void Cue(int code, float warn)
+        {
+            float delay = 0f;
+            switch (code)
+            {
+                case BossFx.MegCross: _rise = warn * .85f; _hold = 1.05f; break;
+                case BossFx.MegInhale: _rise = warn * .7f; _hold = warn * .3f; break;
+                case BossFx.MegFangs: _closeAt = Time.time; return;
+                case BossFx.MegHunt: delay = Mathf.Max(0f, warn - .5f); _rise = .48f; _hold = .48f; break;
+                case BossFx.MegSnap: _closeAt = Time.time + .09f; return;
+                case BossFx.MegBoteAviso: delay = warn * .55f; _rise = .55f; _hold = 1.8f; break;
+                case BossFx.MegMordidaAviso: _rise = Mathf.Max(.2f, warn * .88f); _hold = 1.7f; break;
+                case BossFx.MegRugido: _rise = .62f; _hold = .91f; break;
+                case BossFx.MegDespertar: delay = .36f; _rise = .53f; _hold = .53f; break;
+                case BossFx.MegFuria: _furyAt = Time.time; WakeFossil(); _rise = .48f; _hold = 2.15f; break;
+                case BossFx.MegMordidaPegou:
+                case BossFx.MegBoteQueda:
+                case BossFx.MegRetorno: _closeAt = Time.time; return;
+                default: return;
+            }
+            _openAt = Time.time + delay;
+            _closeAt = _openAt + _rise + _hold;
+        }
+
+        private void AnimateSkull(float now)
+        {
+            if (_ribs < 0 || _pupils < 0) return;
+            float fury = Mathf.SmoothStep(0f, 1f, (now - _furyAt - .4f) / 1.65f);
+            // Respiração lenta, que acelera junto com a abertura das guelras.
+            if (_mist)
+            {
+                float elapsed = Mathf.Max(0f, now - _furyAt);
+                float breath = .5f + .5f * Mathf.Sin(now * 1.86f + elapsed * 1.42f);
+                var tint = Color.Lerp(new Color(1.04f,1.28f,1.18f), new Color(2.12f,1.36f,1.43f), fury);
+                tint.a = Mathf.Lerp(.90f + .095f * breath, .63f + .16f * breath, fury);
+                _mist.SetColor("_BaseColor", Color.Lerp(tint,new Color(.035f,.12f,.155f,1f),Stalk));
+            }
+            float flex = 6f + Mathf.Sin(now * 3.9f) * 3.5f;
+            _skin.SetBlendShapeWeight(_ribs, Mathf.Lerp(flex + .29f * _open, 93f + flex * .6f, fury));
+            _skin.SetBlendShapeWeight(_pupils, Mathf.Lerp(flex + .66f * _open, 96f, fury));
+        }
+
+        private void AnimateJaw()
+        {
+            if (!_skin || _jaw < 0) return;
+            float now = Time.time;
+            float target = now < _closeAt && now >= _openAt
+                ? Mathf.SmoothStep(0f, 100f, (now - _openAt) / _rise)
+                : 5f + 4f * Mathf.Sin(now * 2.7f);
+            _open = Mathf.MoveTowards(_open, target, Time.deltaTime * (target < _open ? 760f : 340f));
+            AnimateSkull(now);
+            _skin.SetBlendShapeWeight(_jaw, _open);
+        }
+
+        private void Flex(float speed, bool land, float dt)
+        {
+            if (!_skin || _spineL < 0 || _finL < 0) return;
+            _speed = Mathf.Lerp(_speed, Mathf.Min(speed, 38f), 1f - Mathf.Exp(-6f * dt));
+            _groundMix = Mathf.MoveTowards(_groundMix, land ? 1f : 0f, 3.5f * dt);
+            float effort = Mathf.InverseLerp(4f, 30f, _speed);
+            // No host a fase vem da própria junta. Clientes recebem os ossos por
+            // RigidbodySync e interpolam a flexão fina a partir da velocidade.
+            if (_boss.IsServerInitialized && (_pose || TryGetComponent(out _pose)))
+                _swimPhase = _pose.SwimPhase;
+            else
+                _swimPhase += dt * Mathf.PI * 2f * (Mathf.Lerp(.66f, 1.65f, effort) + .12f * _groundMix);
+            float amp = Mathf.Lerp(34f, 90f, effort) + 9f * _groundMix;
+            float bend = Mathf.Sin(_swimPhase) * amp;
+            float tip = Mathf.Sin(_swimPhase - 1.65f) * amp;
+            _flex = new Vector2(bend,tip)*.01f;
+            _skin.SetBlendShapeWeight(_spineL, Mathf.Max(0f, -bend));
+            _skin.SetBlendShapeWeight(_spineR, Mathf.Max(0f, bend));
+            _skin.SetBlendShapeWeight(_finL, Mathf.Max(0f, -tip));
+            _skin.SetBlendShapeWeight(_finR, Mathf.Max(0f, tip));
         }
 
         private static GameObject MakeFin(float scale)
@@ -573,22 +609,28 @@ namespace ArquipelagoPerdido.Content
 
             float water;
             try { water = WaterManager.GetWaterHeight(c); } catch { water = WaterManager.WaterHeight; }
-            bool deep = c.y < water - 2.5f;
-            float sink = SinkOffset(Time.time - _sinkAt, out bool hidden);
-            bool show = deep && !hidden;
-
-            if (!_fin) _fin = MakeFin(1.6f);
-            if (_fin)
+            float floor = MegalodonBody.Floor(c);
+            bool land = floor > WaterManager.WaterHeight + .08f;
+            bool deep = !land && c.y < water - 2.5f;
+            // A barbatana é parte da própria pele. A mesma junta que move o
+            // dorso a conduz nas curvas. Recolhe antes de a mandíbula sair.
+            float stalk = land && _boss.Rig && _boss.Rig.transform.forward.y > -.4f
+                && _boss.Rig.transform.forward.y < .35f && c.y < floor-3f ? 1f : 0f;
+            Stalk = Mathf.MoveTowards(Stalk,stalk,dt*(stalk>0 ? 3.4f : 5.5f));
+            if (_skin && _dorsal >= 0) _skin.SetBlendShapeWeight(_dorsal,Stalk*100f);
+            Flex(vel.magnitude, land, dt);
+            AnimateJaw();
+            // A própria dorsal corta a superfície. Não desenhar uma segunda nadadeira solta.
+            if (_boss.Rig)
             {
-                if (_fin.activeSelf != show) _fin.SetActive(show);
-                if (show)
+                var offset = MegalodonBody.Local(.085f, .55f);
+                var tip = _boss.Rig.transform.TransformPoint(offset);
+                if (deep && tip.y > water)
                 {
                     ShownFrames++;
-                    _fin.transform.position = new Vector3(c.x, water + 1.45f - sink, c.z);
-                    _fin.transform.rotation = Quaternion.LookRotation(_dir, Vector3.up);
-                    // esteira de espuma atras da barbatana
-                    if (!_wake) _wake = Vfx.Trail(_fin.transform, Vector3.zero, 1.5f, 1.3f, 99999f, Vfx.Foam, false, true);
+                    if (!_wake) _wake = Vfx.Trail(_boss.Rig.transform, offset, .62f, .63f, 360f, Vfx.Foam, false, true);
                 }
+                else if (_wake) Destroy(_wake);
             }
 
             // falsas: continuam 1 s depois que a verdadeira afunda, e afundam tambem
@@ -613,9 +655,34 @@ namespace ArquipelagoPerdido.Content
             }
         }
 
+        private void LateUpdate()
+        {
+            if (!_boss || _boss.IsDead || !_boss.Rig || Veil == null) return;
+            var c = BossFx.Center(_boss);
+            Veil.Tick(_boss.Rig,c,BossFx.Mouth(_boss),
+                _flex,Time.time >= _furyAt,Time.deltaTime);
+        }
+
         private void OnDestroy()
         {
-            if (_fin) Destroy(_fin);
+            Veil?.Dispose();
+            // BossDrops deixa o cadáver visível por mais 1,4 s. Devolva o
+            // material compartilhado antes de liberar a instância da Fúria.
+            if (_mist)
+            {
+                if (_skin)
+                {
+                    var mats = _skin.sharedMaterials;
+                    int index = Array.IndexOf(mats,_mist);
+                    if (index >= 0)
+                    {
+                        mats[index] = MegalodonBody.Shroud();
+                        _skin.sharedMaterials = mats;
+                    }
+                }
+                Destroy(_mist);
+            }
+            if (_wake) Destroy(_wake);
             foreach (var f in _fakes) if (f) Destroy(f);
         }
     }

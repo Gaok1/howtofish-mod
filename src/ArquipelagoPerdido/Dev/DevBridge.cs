@@ -410,7 +410,7 @@ namespace ArquipelagoPerdido.Dev
                 }
                 default:
                 {
-                    var qa = Qa(a);
+                    var qa = Qa(a) ?? Ui(a) ?? Apostas(a);
                     if (qa == null) { Log("comando desconhecido"); break; }
                     yield return qa;
                     break;
@@ -500,13 +500,15 @@ namespace ArquipelagoPerdido.Dev
             cam.enabled = true;
             yield return new WaitForEndOfFrame();
             yield return new WaitForEndOfFrame();
+            // Na cópia de QA em segundo plano o Unity pode pular o desenho da câmera auxiliar.
+            cam.enabled = false;
+            cam.Render();
             var prev = RenderTexture.active;
             RenderTexture.active = rt;
             var tex = new Texture2D(w, h, TextureFormat.RGB24, false);
             tex.ReadPixels(new Rect(0, 0, w, h), 0, 0);
             tex.Apply();
             RenderTexture.active = prev;
-            cam.enabled = false;
             cam.targetTexture = null;
             rt.Release();
             Object.Destroy(rt);

@@ -182,6 +182,15 @@ privado `_curMoveSpeed` pelo fator. O movimento do jogador já é do próprio cl
 
 ## 3. Jamanta-Trovão (204)
 
+> **1.1.5 (12/12/2026):** ela foi refeita. Veja `docs/superpowers/specs/2026-12-12-jamanta-rapida-design.md`.
+> - **Corpo e movimento:** `ExtraScale` 1,4 (~7 m). O cérebro move o corpo sozinho (rasantes a 18/22 m/s, saltos,
+>   volta ao mar) e a IA `Manta` não roda mais (`P_JamantaBase`).
+> - **Alcances:** iguais, mas cada ataque é uma onda ou projétil (anel da Descarga, meia-lua do Chicote, onda do
+>   Mergulho).
+> - **Sem marcação no chão:** as pistas são faíscas na água (raio e mergulho), no corpo (Descarga) e na cauda (Chicote).
+>
+> O texto abaixo é o desenho original de 1.0.x e fica como histórico.
+
 Base `Manta`, `ExtraScale` 4,6 (envergadura ~23 m), 8400 de vida, contato 24. Arena: mar aberto do Recife, jogadores no
 barco ou na praia. Identidade: **eletricidade em área**; pune quem fica parado e quem fica colado nela.
 
@@ -271,6 +280,78 @@ Depois: recarga global 3,5 s, Tempestade com 7 pontos, mergulho duplo, raio solt
 ---
 
 ## 4. Coruja-das-Neves (214)
+
+> **1.1.5 (12/12/2026): redesign.** Spec: `docs/superpowers/specs/2026-12-12-coruja-redesign-design.md`.
+> - **Voo:** depois da chegada ao ninho, o `CorujaBrain` voa o corpo o tempo todo. Ela orbita o alvo planando
+>   (22 m de raio a 17 m do chão; na fase 2, 26 m a 20 m). A altura segue o chão à frente, e os ataques entram e saem
+>   em arco. Os prefixos seguram o `UpdateMovement`/`FindTarget` do albatroz sempre que o cérebro controla.
+> - **Pose:** o `Content/CorujaPose.cs`, em todo cliente, desliga o Animator do albatroz e posa os 10 ossos pelos
+>   bindposes. O modo vem de `_animState`:
+>
+>   | Valor | Modo |
+>   |---|---|
+>   | 1 | voo |
+>   | 2 | mergulho |
+>   | 3 | pairar |
+>   | 4 | subir |
+>   | 5 | grito |
+>   | 6 | garras |
+>   | 7 | giro |
+>
+>   A cabeça segue o jogador mais perto e trava no alvo. Os clipes de osso de `boss_214` continuam sem uso.
+> - **Sem marca no chão.** Todo o lado cliente está em `Content/OwlFx.cs`:
+>   - **Rasante:** vento levantando neve na direção da linha.
+>   - **Chuva:** estalactite se formando 14 m acima do ponto, com farelo de neve caindo até o chão.
+>   - **Grito:** vapor puxado para o bico, onda de geada com espinhos e crosta em quem ficou lento.
+>   - **Garras:** a cabeça trava no alvo, o olho brilha e ela solta um grito curto.
+> - **Eventos novos:**
+>
+>   | Código | Evento | Dados |
+>   |---|---|---|
+>   | 2041 | garras pegaram | |
+>   | 2042 | dor | |
+>   | 2060 | alerta das Garras | `a` = alvo; `b.y` = 1 s até o mergulho |
+>
+>   O aviso da Chuva passou a 1,3 s (fase 2: 1,1 s) porque a pista ficou mais sutil. Dano e alcance seguem iguais.
+> - **Fase 2: nevasca com fog alto** (pedido do usuário):
+>   - **Fog:** o `Blizzard` (cliente local) aumenta o `RenderSettings.fogDensity` (~30 m de visão) e clareia as cores
+>     do skybox do jogo para a cor da neblina, senão ela aparece como silhueta contra o céu azul.
+>   - **Neve e som:** neve soprada em volta da câmera e laço `nevasca`.
+>   - **Volta ao normal** quando ela morre ou some, ou quando o jogador se afasta 180 m. Debaixo d'água não mexe no
+>     fog: um posfixo em `ShaderManager.SetFog` guarda o que o jogo quer.
+>   - **Garras:** na fase 2 têm peso 3 e recarga de 10 s.
+> - **Sons:** nenhum som de albatroz toca para a 214:
+>   - prefixos em `Albatross.MakeNoise`/`OnAnimStateChange` deixam o albatroz mudo;
+>   - na morte, a gaivota do jogo vira `coruja_dor`.
+>
+>   Sons novos (`assets/sounds_cand/escolher.html` tem os candidatos):
+>   - `coruja_pio`
+>   - `coruja_alerta`
+>   - `coruja_dor`
+>   - `gelo_forma`
+>   - `gelo_assobio`
+>   - `gelo_onda`
+>   - `gelo_estalos`
+>   - `nevasca`
+> - **Teste:** `qa_luta coruja` confere a pose, o voo, nenhuma marca (`BossFx.Marks`), a nevasca entrando e saindo e o
+>   fog voltando ao do jogo.
+> - **Ajustes depois de ver em jogo** (pedidos do usuário, 12/12):
+>   - **Mais agressiva:**
+>     - **Ritmo:** um ataque a cada 4 s (fase 2: 2,8 s), com recargas menores. As Garras também saem na fase 1.
+>     - **Rasante:** 40 m/s, meia-largura de 4 m, aviso de 0,9 s; dá 2 passadas em 35% das vezes (na fase 2, 2 a 3).
+>     - **Chuva:** 7 estalactites (fase 2: 12), raio de 2,5 m e mira 0,8 s à frente.
+>     - **Garras:** 42 m/s e alcance de 3 m.
+>     - **Órbita:** 18 m de raio a 14 m do chão (fase 2: 22 m a 16 m).
+>     - O dano continua o da 1.1.4.
+>   - **Nevasca mais fechada** (~15 m de visão):
+>     - véu branco na tela pulsando com as rajadas, por baixo do HUD;
+>     - 1000 flocos;
+>     - sol e lua na cor da neblina, com a lua encolhida (com brilho 0 ela virava um disco preto);
+>     - o som `nevasca` mais alto (antes não dava para ouvir).
+>   - **Sem ponto vermelho:** o `CloseItemsUI` do jogo marca toda criatura viva menos o `Bird`. A coruja agora tem
+>     `_ignoredByCloseDots`.
+>   - **Rasante sem salto:** quando ela não chega ao ponto de partida, alcança a linha voando a no máximo 1,6x a velocidade
+>     da passada.
 
 Base `Albatross` (7800 de vida, mergulho de 45). Voa em círculo a `_flyHeight` 24 m em volta do ninho na Geleira.
 Identidade: **controle de espaço em terra**; gelo que cai, lentidão e linhas de rasante.

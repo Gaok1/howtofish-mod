@@ -1,0 +1,16 @@
+COMO INSTALAR (todos os jogadores da sala, na MESMA versao)
+
+1. Feche o How to Fish.
+2. Extraia este zip DIRETO na pasta do jogo, onde fica o "How to Fish.exe".
+   Nao crie uma subpasta nova: se o Windows perguntar, escolha "substituir tudo".
+   Dica: no Explorador, clique com o botao direito no zip > Extrair tudo, apague do
+   caminho de destino o nome da pasta que ele sugere e deixe so a pasta do jogo.
+3. Confira: deve existir BepInEx\plugins\ArquipelagoPerdido\ArquipelagoPerdido.dll
+   e BepInEx\plugins\ArquipelagoPerdido\RadarNautico.dll
+4. Abra o jogo. Em BepInEx\LogOutput.log a linha "Loading [Arquipelago Perdido X.Y.Z]"
+   mostra a versao que carregou. O anfitriao e todos os amigos precisam da mesma.
+   Se alguem estiver com versao diferente, o anfitriao ve um aviso no chat e a arena
+   nao abre.
+
+O Radar Nautico (tecla M) ja vem junto neste zip. Se voce tinha um RadarNautico.dll
+solto em BepInEx\plugins, pode apagar: o novo substitui.

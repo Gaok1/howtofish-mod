@@ -143,20 +143,52 @@ def terrain():
     planar = [V((0,0))]
     colorface = []
     depths = []
-    for j,(r,count) in enumerate([(0,1),(3.9,6),(8,12),(12,19),(15.4,26),(18.4,33),
-                                   (21.5,44),(25.6,48),(30.8,52)]):
-        if j==0:
-            depths.append(2.52)
-            continue
-        for i in range(count):
-            a = 2*pi*(i+(j%2)*.46+source.uniform(-.18,.18))/count
-            shape = 1+.065*sin(3*a+.75)+.038*cos(5*a-.2)+.025*sin(9*a)
-            rr = r*(shape if j<8 else 1+.018*sin(3*a)) + source.uniform(-.38,.38)
-            x,y = rr*cos(a)*1.02,rr*sin(a)*.95
-            base = [2.52,2.3,1.9,1.48,1.01,.55,-.08,-1.85,-4.15][j]
-            hill = 2.1*math.exp(-((x+1)**2/66+(y-7)**2/24))
+    # A vila ocupa as bordas do platô. A praça central fica no mesmo piso das lojas.
+    depths.append(1.35)
+    # The western headland shelters a long strand. The village sits on a
+    # second shelf, with a broad natural ramp up the middle and two side trails.
+    outline=[(40,0),(40,10),(36,18),(37,26),(28,30),(20,29),(13,34),
+             (4,36),(-5,39),(-16,38),(-20,34),(-31,34),(-34,29),(-37,22),
+             (-44,18),(-43,9),(-39,4),(-34,-2),(-32,-10),(-34,-20),
+             (-29,-27),(-24,-29),(-17,-25),(-9,-24),(0,-26),(10,-25),
+             (18,-23),(26,-18),(32,-16),(36,-11),(35,-5)]
+    def smooth(t):
+        t=max(0,min(1,t))
+        return t*t*(3-2*t)
+    for r,n in [(.18,1),(.31,1),(.44,2),(.53,2),(.62,3),(.71,3),(.8,3),
+                (.88,3),(.94,3),(1,3),(1.09,3),(1.16,3)]:
+        for i,(ax,ay) in enumerate(outline):
+            bx,by=outline[(i+1)%len(outline)]
+            for j in range(n):
+                t=j/n
+                x,y=(ax+(bx-ax)*t)*r,(ay+(by-ay)*t)*r
+                if j or r<.8:
+                    x+=source.uniform(-.45,.45)
+                    y+=source.uniform(-.45,.45)
+                # Flat sand in the fighting space, tide line below the quay.
+                if abs(x)<3.1 and 8.4<y<16: continue
+                street=smooth((abs(x)-3)/4)
+                rise=2.35*(street*smooth((y-7+min(4,abs(x)*.22))/8)+(1-street)*max(0,min(1,(y-8.6)/7.2)))
+                hill=0
+                for u,v,w,d,h in [(-34,15,4,9,5.7),(-23,31,10,3,3.6),(2,29,9,6,3),
+                                  (34,4,6,7,3.9),(-26,-18,5,4,1.5),(23,-6,6,4,1.1)]:
+                    hill+=h*math.exp(-((x-u)/w)**2-((y-v)/d)**2)
+                z=1.35+(rise+hill*max(street,smooth((y-16)/5)))*smooth((1-r)/.19)
+                z-=1.45*smooth((r-.79)/.21)
+                if y<0 and abs(x)<15 and y>=-19.5:
+                    z=1.35
+                if r>1: z=-3.4 if r<1.1 else -10
+                planar.append(V((x,y)))
+                depths.append(z)
+    # Walkable lip under the first plank, gently tapering towards the arch.
+    for y,z in [(-25.2,.42),(-24.5,.735),(-23.4,.98),(-21,1.35)]:
+        for x in (-2,-1,0,1,2):
             planar.append(V((x,y)))
-            depths.append(base+hill+source.uniform(-.048,.048))
+            depths.append(z)
+    for i in range(17):
+        for x in [-3,-2,-1,0,1,2,3]:
+            planar.append(V((x,8.6+.45*i)))
+            depths.append(1.35+2.35*i/16)
     xy,_,faces,original,_,_ = delaunay_2d_cdt(planar,[],[],0,.00001)
     verts=[(p.x,p.y,depths[ids[0]]) for p,ids in zip(xy,original)]
     for f in faces:
@@ -165,10 +197,16 @@ def terrain():
             color="#455456"
         elif h<.20:
             color="#616f76"
-        elif h>2.03 and y>-.3:
-            color=source.choice(["#616576","#616576","#636176"])
+        elif h<.58:
+            color="#bca371"
+        elif y<6+1.9*sin(x*.29)+.9*cos(x*.56) and h<1.86:
+            color=source.choice(["#ffdba1"]*18+["#ffdaa8"])
+        elif abs(x-2*sin(y*.4))<3 or (10<y<14 and abs(x)<26):
+            color=source.choice(["#bc9271","#aa8969","#bc9271"])
+        elif h>4.5 or abs(x)>31:
+            color=source.choice(ASH)
         else:
-            color="#787878" if source.random()<.94 else "#766f6d"
+            color=source.choice(["#877961","#928572","#877961","#78785d"])
         colorface.append(color)
     ground.add(verts,faces,colorface)
     ground.finish()
@@ -197,9 +235,11 @@ def crag(x,y,z,rx,ry,h,dx=0,dy=0,n=7, light=False):
 for x,y,rx,ry,h,dx in [(-7,9,4.2,4,6,-1),(5.5,10,4.4,4,6,1),(-2,12,5,4,6,0),
                          (-9,8,3.5,3,4,-1),(8.4,8,3.1,3,3.9,.7),(-5,4,3,3,2.5,-.5),
                          (5.4,4,2.4,2,2.7,1),(-8,13,2,2,4.2,-1),(7,14,2,2,4,1)]:
+    y+=19
     crag(x,y,floor(x,y)-.8,rx,ry,h,dx)
 for x,y,h in [(-25,-3,4.8),(-26,4,6),(-23,8,3.3),(23,3,5.5),(24,7,4),(25,-7,3.2),
-              (-18,17,5.8),(-15,19,3.8),(17,18,5),(12,26,4),(-8,26,4),(-20,-13,2.8)]:
+              (-18,17,5.8),(-15,19,3.8),(17,18,5),(12,26,4),(-8,26,4),(-25,10,2.8)]:
+    x,y=x*1.68,y*1.48
     crag(x,y,-1.7,1.7,1.55,h,.55,.25,n=5)
     crag(x+1.7,y-.7,-1.6,1.15,1,h*.72,.3,n=5)
 
@@ -282,8 +322,9 @@ def skull():
             poly=[surf((x-.07,z)),surf((x+.10,z)),surf((b[0]+.025,b[1])),surf((b[0]-.035,b[1]))]
             poly=[(u,v-.10,w) for u,v,w in poly]
             skullrock.add(poly,[(3,2,1,0)],"#515c69")
-    skullrock.finish()
-    spirits.finish()
+    for part in (skullrock,spirits):
+        for point in part.vertices: point.y+=19; point.z+=2.35
+        part.finish()
 
 
 skull()
@@ -403,14 +444,14 @@ def wreck(name, at, scale=1, enterable=False, colors=None):
     hull.finish()
 
 
-wreck("Santa Bruma • porão aberto",Frame((-18.5,-2.6,.54),(7,-6,50)),enterable=True)
-wreck("Santa Luzia • casco alagado",Frame((11,17.8,.05),(-15,9,-24)),.86)
+wreck("Santa Bruma • porão aberto",Frame((-36,-5,.54),(7,-6,50)),enterable=True)
+wreck("Santa Luzia • casco alagado",Frame((30,31,.05),(-15,9,-24)),.86)
 
 
 def arena():
     sea=Part("Destroços da arena do Megalodon","default","mesh")
     for x,y,h,lean in [(-10,27,6,-1.1),(4.4,29.4,4.9,1.35),(14,25,3.8,-.6)]:
-        at=Frame((x,y,-1),(0,0,rng.uniform(-28,28)))
+        at=Frame((x,y+14,-1),(0,0,rng.uniform(-28,28)))
         rod(sea,(0,0,0),(lean,.4,h),.26,WOOD[0],at,end=.14)
         rod(sea,(lean-1.7,.28,h*.72-.4),(lean+1.4,.4,h*.72+.4),.11,OAK,at)
         sag(rigging,(lean,.4,h-.2),(-1.8,-.25,1),.24,.055,TAR,at)
@@ -425,7 +466,7 @@ arena()
 
 def jaw_gate():
     jaw=Part("Boca do Megalodon • arco fóssil","default","mesh")
-    at=Frame((.1,-13.25,floor(.1,-13.25)),(0,-3,5))
+    at=Frame((.1,-20.5,floor(.1,-20.5)),(0,-3,5))
     for side in (-1,1):
         outline=[(4.25,-.15,-.33),(4.65,-.22,.98),(4.42,-.06,2.12),(3.91,.15,3.59),
                  (2.95,.22,4.86),(1.7,.12,5.62),(.36,.02,5.84),(-.08,.0,5.72)]
@@ -454,6 +495,8 @@ def jaw_gate():
             tooth(p.x,p.y-.26,p.z,inward.x*size,inward.z*size,.39+.045*cos(k),.31)
         for k in range(3):
             tooth(side*(3.95-.49*k),-.66-.36*k,.52,-side*.16,.64-.07*k,.19,.15)
+    # Diâmetro da mandíbula do modelo vivo (0,66 m x 9,5).
+    jaw.vertices = [at.origin + (v-at.origin)*.58 for v in jaw.vertices]
     jaw.finish()
 
 
@@ -464,7 +507,7 @@ joinery=Part("Marcenaria do cais e da taverna","default","mesh")
 cargo=Part("Tonéis, caixotes e tesouro","default","mesh")
 metal=Part("Aros, fechaduras e cavilhas")
 glass=Part("Lampadozes de contrabandista","glow")
-market=Frame((10.1,-5.7,1.46),(0,0,-8))
+market=Frame((14.5,20,3.68),(0,0,-8))
 marks={}
 
 
@@ -593,40 +636,41 @@ def bottle(x,y,z,h,at=world):
 
 
 tavern()
+mark("boss_area",(0,-4.5,floor(0,-4.5)))
 
 
 def dock():
     x=.1
     for i in range(26):
-        y=-16.72-i*.50
+        y=-24.72-i*.50
         top=.63+.13*max(0,1-i/5)
         w=3.05+rng.uniform(-.10,.10)
         timber(joinery,(x-w/2,y,top-.1),(x+w/2,y+rng.uniform(-.045,.045),top-.1),
                .492,.20,rng.choice([WOOD[2],WOOD[4],OAK,WOOD[3]]))
     for side in (-1,1):
         xx=x+side*1.36
-        timber(joinery,(xx,-16.6,.30),(xx,-29.3,.30),.23,.33,TAR)
-        for i,y in enumerate((-17.25,-20.1,-23.55,-26.45,-29.12)):
+        timber(joinery,(xx,-24.6,.30),(xx,-37.3,.30),.23,.33,TAR)
+        for i,y in enumerate((-25.25,-28.1,-31.55,-34.45,-37.12)):
             top=.99+(i%2)*.12
             rod(joinery,(xx,y,-4.35),(xx,y,top),.16,WOOD[0],end=.18)
             for z in (top-.23,top-.15):
                 rod(metal,(xx,y,z),(xx,y,z+.06),.19,SHADOW,sides=8)
             if side==-1 and i in (1,2):
-                sag(rigging,(xx,y,top-.12),(xx,(-23.55 if i==1 else -26.45),.94),.21,.064,OAK)
-    x,y=-1.55,-20.1
+                sag(rigging,(xx,y,top-.12),(xx,(-31.55 if i==1 else -34.45),.94),.21,.064,OAK)
+    x,y=-1.55,-28.1
     rod(joinery,(x,y,-1),(x,y,2.73),.16,WOOD[0],end=.11)
     rod(joinery,(x-.51,y,2.71),(x+.18,y,2.71),.10,OAK)
     lantern(x-.43,y,1.44)
-    mark("player_spawn",(.1,-17.72,.708),0)
-    mark("boat_spawn",(4.0,-27.8,0),180)
-    mark("sign",(2.92,-16.15,floor(2.92,-16.15)),180)
+    mark("player_spawn",(.1,-25.72,.708),0)
+    mark("boat_spawn",(4.0,-35.8,0),180)
+    mark("sign",(2.92,-24.15,floor(2.92,-24.15)),180)
 
 
 dock()
 
 
 def treasure():
-    x,y=-6.4,-7.65
+    x,y=-6.8,17.6
     z=floor(x,y)
     at=Frame((x,y,z),(0,0,11))
     box(cargo,(0,0,.45),(2.18,1.36,.9),WOOD[0],at,bevel=.12)
@@ -645,16 +689,15 @@ def treasure():
 
 
 treasure()
-for x,y,s in [(14,-9,.9),(15,-8.2,1.12),(-12.7,-5.7,1.05),(7.3,-8.65,.87),(-6.1,-15.5,.82)]:
+for x,y,s in [(20,14,.9),(21,15,1.12),(-26,12,1.05),(19,-10,.87),(-9,-21,.82)]:
     crate(0,0,0,s,Frame((x,y,floor(x,y)),(0,0,rng.uniform(-28,28))))
-for x,y,h in [(15.2,-6.5,1.23),(14.3,-7.3,1.35),(-11.8,-5.7,1.35),(-6.4,-14.5,1.05)]:
+for x,y,h in [(22,14,1.23),(21,13,1.35),(-28,12,1.35),(-10,-21,1.05)]:
     barrel(x,y,floor(x,y)-.04,h*.43,h)
-bottle(-6.4,-14.5,floor(-6.4,-14.5)+1.01,.5)
+bottle(-10,-21,floor(-10,-21)+1.01,.5)
 
 
 relics=Part("Âncoras, canhões e sepulturas","default","mesh")
 bones=Part("Espinhas e ossadas na praia")
-
 
 def anchor(x,y,s,angle,tilt):
     at=Frame((x,y,floor(x,y)+.05),(tilt,-14,angle))
@@ -684,14 +727,14 @@ def cannon(x,y,yaw):
     rod(metal,b,b+(b-a).normalized()*.025,.24,"#171b22",at,sides=10)
 
 
-anchor(6,-12.85,1.13,-17,-24)
-anchor(-12.7,-8.7,.99,46,-48)
-cannon(-9.5,-6.6,-119)
-cannon(15.6,-3.3,-49)
+anchor(6,-21,1.13,-17,-24)
+anchor(-17,-13,.99,46,-48)
+cannon(-28,17,-119)
+cannon(31,11,-49)
 
 
 def skeleton():
-    x,y=-10.65,-12.15
+    x,y=-25,-15
     at=Frame((x,y,floor(x,y)+.21),(0,0,-28))
     def spine(x):
         return .23*sin(x*.7),.16+.09*cos(.6*x)
@@ -714,7 +757,7 @@ def skeleton():
         rod(bones,(-3.97,side*.49,.48),(-3.85,0,.70),.16,BONE,at)
         rod(bones,(-3.25,side*.72,.56),(-3.35,0,.72),.18,BONE,at)
     for j in range(7):
-        x,y=rng.choice([(-5.6,-11.6),(7,-10.9),(-13.6,2.2)])
+        x,y=rng.choice([(-18,-11),(19,-10),(-27,13)])
         x+=rng.uniform(-1.6,1.6)
         y+=rng.uniform(-.6,.6)
         z=floor(x,y)+.08
@@ -726,6 +769,7 @@ def skeleton():
 
 skeleton()
 for x,y,tilt in [(-10.1,1.9,-15),(-9,3.2,10),(-10.9,4.6,-6),(9.6,5.8,14),(11.4,5.1,-12),(8.1,4.4,-20)]:
+    y+=19
     at=Frame((x,y,floor(x,y)),(4,tilt,rng.uniform(-25,25)))
     timber(relics,(0,0,-.15),(0,0,1.68),.23,.26,WOOD[0],at)
     timber(relics,(-.65,-.05,1.14),(.62,-.05,1.19),.17,.22,OAK,at)
@@ -737,34 +781,120 @@ wrack=Part("Capim salgado","windy")
 for x,y,rx,ry,h in [(-2.1,4.9,2.85,1.77,1.1),(1.35,4.45,2.5,1.55,1.05),
                       (-4.95,2.94,2.45,1.15,.68),(4.1,2.84,2.1,1.06,.75),
                       (-2,2.52,1.65,.77,.39),(1.1,2.20,1.4,.72,.36)]:
+    y+=19
     crag(x,y,floor(x,y)-.20,rx,ry,h,.36,n=7)
-for j in range(62):
-    a=rng.uniform(0,2*pi)
-    r=rng.uniform(8.2,21.5)
-    x,y=r*cos(a),r*sin(a)
-    for k in range(rng.randint(2,5)):
-        xx,yy=x+rng.uniform(-.85,.85),y+rng.uniform(-.6,.6)
-        z=floor(xx,yy)-.025
-        size=rng.uniform(.13,.41)*(1.45 if j%7==0 else 1)
-        at=Frame((xx,yy,z),(0,0,k*32))
-        base=[(size*cos(i*2*pi/5),size*.74*sin(i*2*pi/5),0) for i in range(5)]
-        shingle.add(base+[(size*.13,-size*.16,.54*size)],[(i,(i+1)%5,5) for i in range(5)],rng.choice(ASH+SLATE),at)
-    if j%4==0 and floor(x,y)>.3:
-        for k in range(6):
-            xx,yy=x+rng.uniform(-.31,.31),y+rng.uniform(-.28,.28)
-            h=rng.uniform(.33,.81)
-            plate(wrack,[(xx-.07,yy,floor(xx,yy)),(xx+.08,yy,floor(xx,yy)),
-                         (xx+.26*cos(k),yy+.23*sin(k),floor(xx,yy)+h)],(0,.035,0),
-                  rng.choice(["#717761","#879b89","#617774"]))
+# Pockets of storm debris, with bare routes between the quay and village.
+weather = random.Random(414)
+pick, rand = weather.choice, weather.uniform
+jetsam = Part("Relíquias da ressaca")
+straw = ["#c4ae86", "#bc9271", "#a88439", "#927445", "#876851"]
+def tuft(x,y,h):
+    z=floor(x,y)-.055
+    for i in range(5):
+        a=i*2.4+rand(-.35,.35)
+        u,v=cos(a),sin(a)
+        w=rand(.065,.14)*h
+        r=rand(.17,.64)*h
+        top=(x+u*r+.19*h,y+v*r,z+h*rand(.6,1.18))
+        a1,b1=x+u*.11*h,y+v*.11*h
+        wrack.add([(a1-v*w,b1+u*w,z),(a1+v*w,b1-u*w,z),top],
+                  [(0,1,2),(2,1,0)],pick(straw))
+
+def pebble(x,y,r):
+    at=Frame((x,y,floor(x,y)-r*.13),(0,0,rand(0,360)))
+    shingle.add([(r*cos(i*1.257),.65*r*sin(i*1.257),0) for i in range(5)]
+                +[(-r*.24,0,r*.55),(r*.47,0,r*.44)],
+                [(0,1,6),(1,2,5),(2,3,5),(3,4,5),(4,0,6),(1,5,6),(5,4,6)],
+                [pick(ASH+SLATE) for _ in range(5)]+[ASH[1],SHADOW],at)
+
+# Group large, medium and fine details in the lee of outcrops.
+banks=[(-33,13,3.4),(-30,21,2.5),(-31,-9,1.7),(-22,-15,1.1),
+       (34,6,2.7),(33,1,1.3),(33,12,1.5),(11,26,1.25),(-16,28,1.7),
+       (-8,-20,1),(10,-20,1.15),(-5,19,.92),(7.8,18,.8)]
+for x,y,s in banks:
+    for dx,dy,k in [(0,0,1),(1.2,-.42,.55),(-.87,-.72,.39)]:
+        u,v=x+dx*s,y+dy*s
+        crag(u,v,floor(u,v)-.6,s*k,s*k*.82,s*k*1.23+.5,.24,.08,n=5,light=k<.6)
+beds=[(x,y-1.2*s) for x,y,s in banks]+[
+    (-14.6,-11),(-16.1,3.5),(-15,11),(-14.7,-4),(14.8,-6),(15.45,5.4),
+    (14.3,10),(-9.7,14.6),(3,15),(-2.5,15),(-5.3,-20.2),(5.1,-19.6),
+    (-7.8,-22),(8.9,-22),(-20,-10.7),(-25,7),(-25,-6),(21,10.3),
+    (23,-15),(31,-5),(33,10),(-27,-12),(-30,3),(-18,-19)]
+for x,y in beds:
+    for i in range(13):
+        u,v=x+rand(-1.65,1.65),y+rand(-1.1,1.1)
+        if floor(u,v)<.22 or (abs(u)<13.35 and abs(v+4.5)<13.35): continue
+        if i<6: tuft(u,v,rand(.28,.86))
+        else: pebble(u,v,rand(.095,.47))
+
+# Wind-bent, bleached snags on the skyline.
+for x,y,s,yaw in [(-31,11,1.1,-27),(30,9,1.3,39),(-23,-13,.86,12),
+                  (9,23,.9,145),(-15,16,.8,20),(28,-4,.71,174)]:
+    at=Frame((x,y,floor(x,y)),(0,0,yaw))
+    for path in [[(0,0,-.48,.48),(.25,0,1.48,.32),(-.21,0,2.8,.23),(.35,.1,4,.11),(.23,0,4.66,.02)],
+                 [(.12,0,1.7,.23),(-1.28,-.12,2.46,.14),(-1.83,-.3,3.46,.025)],
+                 [(-1.2,-.12,2.45,.09),(-2.15,.2,2.71,.025)],
+                 [(-.18,0,2.7,.17),(1.38,.16,3.16,.11),(1.94,.07,3.96,.025)],
+                 [(1.33,.16,3.15,.09),(2.38,.36,3.24,.015)],
+                 [(.15,0,1,.21),(.45,-.9,1.87,.12),(.26,-1.16,2.46,.018)]]:
+        for a,b in zip(path,path[1:]):
+            rod(jetsam,V(a[:3])*s,V(b[:3])*s,a[3]*s,[TAR,WOOD[0],WOOD[4],WOOD[1],TAR],at,end=b[3]*s,sides=5)
+    for k in range(4):
+        rod(jetsam,(0,0,.6*s),(cos(k*1.57)*s,sin(k*1.57)*s,-.25*s),.23*s,WOOD[0],at,end=.06,sides=4)
+
+# Inert silhouettes among the bones and flotsam.
+for x,y,yaw,lean in [(-6.4,-19,17,32),(7.5,-20,-24,-43),(-24,-11,-18,56),
+                     (14.8,9,32,-35),(-14.6,10,20,21),(10,16,-33,48)]:
+    at=Frame((x,y,floor(x,y)),(0,lean,yaw))
+    rod(jetsam,(0,0,-.38),(0,0,1.76),.055,WOOD[2],at,sides=5)
+    plate(jetsam,[(-.06,-.04,1.65),(.075,-.04,1.65),(.07,-.04,1.94),
+                  (.23,-.04,1.79),(0,-.04,2.41),(-.17,-.04,1.98),(-.06,-.04,2.04)],(0,.08,0),ASH[1],at)
+    rod(jetsam,(0,0,1.4),(0,0,1.61),.085,OAK,at,sides=5)
+    plate(jetsam,[(0,0,1.43),(-.43,0,1.39),(-.73,0,1.16),(-.46,0,1.2),(-.56,0,1.07),(0,0,1.29)],
+          (0,.025,0),"#b64b32",at)
+# Match the sloping walk to the terrain collider with no stair edges.
+for j in range(16):
+    y=8.825+.45*j
+    at=Frame((rand(-.08,.08),y,floor(0,y)-.045),(18.08,0,0))
+    box(jetsam,(0,0,0),(rand(4.22,4.56),.45,.15),pick(WOOD),at)
+for side in (-1,1):
+    prev=None
+    for j in range(4):
+        x,y=side*2.23,8.85+j*2.25
+        z=floor(x,y)
+        rod(jetsam,(x,y,z-.3),(x,y,z+1.15),.16,WOOD[0],end=.135,sides=6)
+        rod(jetsam,(x,y,z+.82),(x,y,z+1),.17,OAK,sides=6)
+        if j in (0,3): lantern(x,y,z+1.15)
+        point=(x,y,z+.92)
+        if prev: sag(rigging,prev,point,.23,.048,OAK)
+        prev=point
+    for j in range(6):
+        x,y=side*(3.3+.49*j),10+rand(-.38,.38)
+        crag(x,y,floor(x,y)-1,rand(.57,.88),.82,rand(1.3,2.4),.08,.12,n=5)
+        for k in range(5):
+            tuft(x+rand(-.45,.45),y-rand(.8,1.3),rand(.45,.86))
+    # Salvaged pennants strung along the village street.
+    for j in range(2):
+        x,y=side*(3.5+9*j),11.35
+        rod(jetsam,(x,y,floor(x,y)-.2),(x,y,7.1),.105,WOOD[0],end=.072,sides=5)
+    def pennant(t):
+        return (side*(3.5+9*t),11.35,6.94-3.4*t*(1-t))
+    line(rigging,[pennant(i/12) for i in range(13)],.033,TAR)
+    for j in range(11):
+        t=(j+1)/12
+        x,y,z=pennant(t)
+        canvas.add([pennant(t-.032),pennant(t+.032),(x+.16,y-.1,z-rand(.6,1.1))],
+                   [(0,1,2),(2,1,0)],[TEAL,OCHRE,"#a84331",BONE][j%4])
+jetsam.finish()
 
 for p in [basalt,rigging,canvas,fittings,joinery,cargo,metal,glass,relics,bones,shingle,wrack]:
     p.finish()
 
-for name,x,y,angle in [("npc_main",1.65,-9.5,175),("spawn_beach_1",-9.1,-15.4,0),
-                       ("spawn_beach_2",16.3,-10.4,0)]:
+for name,x,y,angle in [("npc_main",4,16,175),("spawn_beach_1",-13,-22,0),
+                       ("spawn_beach_2",19,-19,0)]:
     mark(name,(x,y,floor(x,y)),angle)
-for name,x,y,z in [("spawn_birds",0,6,20),("boss_area",0,39,0),("mini_1",-29,-8,0),
-                   ("mini_2",27,12,0),("fish_1",-20,-19,0),("fish_2",22,-9,0),("fish_3",12,28,0)]:
+for name,x,y,z in [("spawn_birds",0,6,20),("mini_1",-48,6,0),
+                   ("mini_2",45,12,0),("fish_1",-40,-21,0),("fish_2",44,-9,0),("fish_3",12,48,0)]:
     mark(name,(x,y,z))
 
 
@@ -777,15 +907,14 @@ K = lojas_kit.Kit(floor, lojas_kit.THEMES["cemiterio"])
 if os.environ.get("HTF_PLAN"):
     lojas_kit.ascii_map(floor)
 # pisos planos para os predios vanilla clonados pelo plugin (GunShop 9x9, Shop 11x9)
-K.pad("bld_gunshop",-.6,-3.4,0,9,9,ramps={"F":(0,.55),"L":(0,1)})   # praca central, aos pes da caveira
-K.pad("bld_shop",11.4,-21.8,180,11,9,ramps={"F":(.45,1)},z=.75)     # cais de tabuas a sudeste, frente para a praia
-K.bait_stall(-4.2,-17.6,90)                    # ao pe do pier, lado oeste
-K.armory(-10.2,-1.2,0)                         # lado oeste, entre o naufragio e a caveira
-K.store(14.3,.8,-90)                           # atras da taverna
-K.casino(9.8,-12.9,-90,ramps="FL")             # praia leste, abaixo da taverna
-K.motor_dock(2.83,-21.6,-90,.63)               # doca de motores, lado leste do pier
-K.grill(-7.6,-10.3,0)
-K.stepping([(2.6,-15.6),(3.9,-15.0),(5.2,-14.5),(6.2,-14.0),(.9,-11.4),(1.0,-10.4),(-6.3,-5.6),(-7.2,-4.6)],r=.36)
+K.pad("bld_gunshop",-22,20,10,9,9,ramps="FLR")
+K.pad("bld_shop",26,18,-12,11,9,ramps="FLR")
+K.bait_stall(-8.5,14.5,14)
+K.armory(-13,23,12)
+K.store(9,14.5,-18)
+K.casino(-20,8,26,ramps="FL")
+K.motor_dock(2.83,-29.6,-90,.63)
+K.grill(15,14,0)
 # LOJAS-END
 K.finish()
 
@@ -814,7 +943,7 @@ def preview_sea():
     coast=[]
     for i in range(count):
         a=2*pi*i/count
-        lo,hi=14,28
+        lo,hi=19,48
         for _ in range(12):
             mid=(lo+hi)*.5
             if floor(mid*cos(a),mid*sin(a))>0:
@@ -850,9 +979,18 @@ def main():
     bpy.context.view_layer.update()
     data=H.export_model(str(path))
     tris=sum(len(p["t"])//3 for p in data["parts"])
-    assert tris<=31000 and len(data["parts"])<=120 and len(data["markers"])==23+len(K.markers)
-    assert floor(4,-27.8)<-2
-    assert all(max(math.hypot(x,z) for x,z in zip(p["v"][::3],p["v"][2::3]))<32 for p in data["parts"])
+    assert tris<=40000 and len(data["parts"])<=120 and len(data["markers"])==23+len(K.markers)
+    assert floor(4,-35.8)<-2
+    assert floor(.1,-25.72)<.708 and abs(floor(.1,-24.5)-.76)<.08
+    for part in data["parts"]:
+        if part["collider"]=="none" or part["name"]=="Enseada de cinza": continue
+        coords = part["v"]
+        assert all(abs(x)>13 or abs(z+4.5)>13 for x,z in zip(coords[::3], coords[2::3])), part["name"]
+    assert all(max(math.hypot(x,z) for x,z in zip(p["v"][::3],p["v"][2::3]))<72 for p in data["parts"])
+    for i in range(33):
+        y=8.6+i*.225
+        for x in (-2,-1,0,1,2):
+            assert abs(floor(x,y)-(1.35+2.35*i/32))<.04, (x,y,floor(x,y))
     preview_people()
     preview_sea()
     directory=ROOT/"build/previews"
@@ -861,14 +999,14 @@ def main():
     scene.display.shading.studio_light="paint.sl"
     scene.display.render_aa="16"
     for suffix,target,dist,elev,azim,lens in [
-            ("a",(0,-2.9,2.4),94,30,-78,45),
-            ("b",(2.1,-7.7,3.95),49,17,-104,43)]:
+            ("a",(0,4,1),143,56,-84,43),
+            ("b",(0,13,4),49,19,-103,35)]:
         H.render_preview(str(directory/f"island_cemiterio_{suffix}.png"),target,dist,elev,azim,
                          size=(1600,1000),lens=lens,water=False)
     if os.environ.get("HTF_PLAN"):
         K.plan(str(directory/"plan_cemiterio.png"))
     else:
-        K.preview(str(directory/"lojas_cemiterio.png"),target=(2,-13,1.5),dist=58,elev=44,azim=-80,lens=40)
+        K.preview(str(directory/"lojas_cemiterio.png"),target=(0,12,3),dist=74,elev=33,azim=-75,lens=39)
         if os.environ.get("HTF_CLOSE"):
             K.closeups("D:/tools/tmp","cemiterio")
     print(f"[cemiterio] {tris} triângulos, {len(data['parts'])} objetos, {len(marks)} marcadores. "

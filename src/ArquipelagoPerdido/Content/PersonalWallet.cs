@@ -49,6 +49,10 @@ namespace ArquipelagoPerdido.Content
             private static bool Prefix()
             {
                 Wallets.Clear();
+                VillageMarket.StartWorld(SaveManager.CurServerSave);
+                Jackpot.StartWorld(SaveManager.CurServerSave);
+                Arena.StartWorld();
+                Handshake.StartWorld();
                 _hostId = SteamUser.GetSteamID().m_SteamID;
                 var save = SaveManager.CurServerSave;
                 _saveName = save?.Name;
@@ -79,11 +83,14 @@ namespace ArquipelagoPerdido.Content
             private static void Postfix(List<string> __result)
             {
                 SavedWallets.Clear();
+                VillageMarket.ClearSaves();
                 foreach (var json in __result)
                 {
                     try
                     {
                         var save = JObject.Parse(json);
+                        VillageMarket.ReadSave(save);
+                        Jackpot.ReadSave(save);
                         if (save[SaveField] is JObject entries && save["Name"] != null)
                             SavedWallets[save["Name"].ToString()] = entries;
                     }
@@ -112,6 +119,8 @@ namespace ArquipelagoPerdido.Content
                     entries[wallet.Key.ToString()] = new JArray { wallet.Value.Dollars, wallet.Value.Euros };
 
                 var save = JObject.Parse(saveString);
+                VillageMarket.WriteSave(save, SaveManager.CurServerSave);
+                Jackpot.WriteSave(save);
                 save[SaveField] = entries;
                 save["Money"] = host.Dollars;
                 save["Euro"] = host.Euros;
@@ -141,12 +150,41 @@ namespace ArquipelagoPerdido.Content
             LocalSound(MoneyManager.Instance, delta > 0, player);
         }
 
+        internal static bool TryPay(Player player, int price) => TryTake(player, price, Currency.Dollar);
+
+        /// <summary>Servidor: tira <paramref name="amount"/> do bolso do jogador se ele tiver o valor inteiro.</summary>
+        internal static bool TryTake(Player player, int amount, Currency currency)
+        {
+            if (!ServerReady || !player || amount <= 0 || !IsCurrency(currency) ||
+                GetWallet(player.SteamID).Get(currency) < amount) return false;
+            ChangeBalance(-amount, player, currency);
+            return true;
+        }
+
+        /// <summary>Servidor: põe dinheiro no bolso do jogador (prêmios da arena e do jackpot, devoluções).</summary>
+        internal static void Give(Player player, long amount, Currency currency = Currency.Dollar)
+        {
+            if (!player || amount <= 0) return;
+            ChangeBalance(amount, player, currency);
+        }
+
+        /// <summary>Servidor: credita dólares pelo Steam ID, mesmo que o jogador já tenha saído da partida.</summary>
+        internal static void GiveTo(ulong steamId, long amount)
+        {
+            if (!ServerReady || amount <= 0) return;
+            var player = PlayerManager.Players.FirstOrDefault(p => p && p.SteamID == steamId);
+            if (player) { ChangeBalance(amount, player, Currency.Dollar); return; }
+            var balance = GetWallet(steamId);
+            balance.Dollars = (int)Math.Min(int.MaxValue, balance.Dollars + amount);
+        }
+
         internal static void Sell(Item item, int bonus = 0)
         {
             if (!item) return;
             var seller = item.SyncedHolder;
             if (!seller) seller = item.LastHolder;
             if (!seller) seller = item.LastPlayer;
+            if (ServerReady && item.Creature) VillageMarket.Record(item);
             ChangeBalance((long)item.TotalWorth + bonus, seller, item.Currency);
         }
 

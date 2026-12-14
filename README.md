@@ -10,7 +10,9 @@ novas com poderes e 3 chefes com lutas próprias.
    (Steam → botão direito em How to Fish → Gerenciar → Procurar arquivos locais.)
 3. Abra o jogo pela Steam.
 
-O zip já traz o BepInEx. Para jogar online, **todos os jogadores precisam do mod**, na mesma versão.
+O zip já traz o BepInEx e o **Radar Náutico** (tecla M; veja `LEIA-ME-Radar.md`). Para jogar online, **todos os jogadores
+precisam do mod**, na mesma versão. Extraia direto na pasta do jogo, sem criar uma subpasta nova (o `LEIA-ME-INSTALAR.txt`
+do zip explica como conferir).
 
 ## Bolsos e transferências
 
@@ -18,6 +20,21 @@ Cada jogador tem seu saldo de dólares e euros, salvo junto com a partida. Venda
 
 - Digite `/bolso` no chat para ver seu saldo e o ID dos amigos conectados.
 - Digite `/pagar 2 500` para enviar $500 ao jogador #2, ou `/pagar 2 50 eur` para enviar €50.
+
+## Lojas das vilas na versão 1.1.0
+
+Aproxime-se do balcão e confira a ação na tela. Na **Temperaria**, segure um peixe abatido e aperte **F7** para pagar e aplicar o tempero. Cada peixe aceita um único tempero.
+
+| Ilha | Tempero | Efeito no peixe | Ingrediente do restaurante | Velocidade |
+|---|---|---|---|---|
+| Recife Coral | Sal de Coral ($600) | +50% no valor de venda | Peixe-leão | +15% |
+| Geleira | Cristal Glacial ($1.200) | +25% na venda e o dobro do tempo para cozinhar e queimar | Peixe-gelo | +20% |
+| Cemitério de Navios | Pimenta Amaldiçoada ($3.000) | Multiplicador sorteado de 1,5× a 4× na venda | Piranha-Esqueleto | +25% |
+
+- **Restaurante** — F7 consome o peixe indicado na mão, recupera 40 de saciedade e aumenta a velocidade por dois minutos. Uma nova refeição substitui o efeito da anterior.
+- **Peixaria** — Consulte a encomenda com F7. Entregue a espécie pedida ao comprador local para receber o dobro do valor.
+- **Mercado clandestino** — F7 compra e equipa a isca anunciada com 25% de desconto. A oferta e a encomenda da peixaria mudam a cada cinco minutos.
+- **Museu de troféus** — F7 mostra os três maiores recordes de peso entre as espécies locais vendidas neste mundo.
 
 ## Começar rápido: save "Arquipelago - Pronto v4"
 
@@ -29,11 +46,28 @@ Na lista de partidas aparece **Arquipelago - Pronto v4**. Quem hospeda abre esse
 - **No chão, perto de você**, ficam as armas da loja do Vulcão (com upgrades no máximo), uma vara de reserva e 3 peixes-gelo (a comida que chama a coruja). As armas do mod se compram nas lojas das ilhas novas.
 - As ilhas novas aparecem no **radar do barco**, cada uma com a sua cor. É só pegar o barco e seguir.
 
+## Pinguins da Geleira (1.1.5)
+
+Na praia da Geleira, no lugar dos mariscos, andam dois bandos de pinguins (5 em cada).
+
+- **Domesticar (1.1.7):** segure um peixe abatido da Geleira (Peixe-gelo, Peixe-pinguim, Tubarão-da-Groenlândia ou Narval Bravo), olhe de perto para um pinguim e aperte **F7** para oferecer. Cada tentativa consome o peixe. Quanto maior o valor dele, maior a chance: em média, cerca de **10–15 peixes**, sem garantia de aceitar no 15º.
+- Quando ele aceitar, escreva o nome no menu e confirme. Ele segue quem o domesticou e mostra o nome sobre a cabeça. **F7** permite mudar o nome depois. Nome e dono ficam salvos, inclusive se outra pessoa guardar o pinguim no inventário.
+- Domesticar **não impede ninguém de pegar, guardar, vender ou comer** o pinguim. Enquanto está na mão ou no inventário ele para de seguir; solto no chão, volta a acompanhar o dono.
+- **Pegar e comer:** pegue um pinguim como pegava o marisco e coma com o botão esquerdo (enche mais a barriga).
+- **Vender:** cada pinguim vale uns **$650** (o preço varia com o peso). Entregue a qualquer comerciante.
+- **Cuidado com o bando:** se um pinguim **vir você comendo** outro, o bando inteiro corre para a água, nada para longe
+  e só volta para a praia depois de uns 45–75 s. Coma escondido (atrás de pedra ou casa) ou longe deles.
+- Pinguim solto da mão rola, levanta e sai correndo um pouco antes de voltar para o bando.
+- Pinguins comidos ou levados embora voltam a aparecer na praia aos poucos (um bando por vez, a cada ~45 s).
+
+Os NPCs das ilhas novas também ganharam animação: respiram, olham para quem chega, piscam, gesticulam ao falar e dão
+um pulinho quando recebem peixe.
+
 ## Ordem das ilhas e chefes
 
 1. **Recife Coral**: chefe **Jamanta-Trovão**, chamada com a **Isca Trovão**.
 2. **Geleira**: libera depois de vencer a Jamanta. Chefe **Coruja-das-Neves**: largue um peixe-gelo no ninho.
-3. **Cemitério de Navios**: libera depois de vencer a Coruja. Chefe **Megalodon**, chamado com a **Carcaça de Baleia**.
+3. **Cemitério de Navios**: libera depois de vencer a Coruja. O arco do cais é a mandíbula do **Espectro do Megalodon**. Entregue 5 peixes amaldiçoados ao pescador ou compre a **Carcaça Assombrada** (antiga Carcaça de Baleia). Lance a isca no mar junto ao cais. A Isca Fantasma continua servindo para pescar as espécies locais.
 
 ### Pedidos de pesca
 
@@ -47,26 +81,103 @@ Nas três ilhas, fale com o cozinheiro da churrasqueira para trocar peixes locai
 
 ### Jamanta-Trovão: como lutar
 
-- **Círculos amarelos no chão**: um raio cai ali em ~1 s. Saia do círculo.
-- **Círculo vermelho com setas**: ela vai cair ali (mergulho) ou varrer com a cauda. Saia do círculo, ou pule
-  na hora do giro da cauda.
-- **Círculo grande em volta dela**: descarga elétrica. Afaste-se.
-- Na metade da vida ela fica imortal por 3 s, solta um anel de raios e passa a atacar mais rápido.
+Desde a 1.1.5 ela é menor (uns 7 m) e muito mais rápida. Ela passa raspando, salta por cima do barco e **não marca no
+chão** onde vai atacar. Fique de olho nos detalhes:
+
+- **Faíscas miúdas na água**: um raio vai cair ali.
+- **Faíscas correndo pelo corpo e asas subindo, tremendo**: vem uma descarga em volta dela, que corre pela água até ~11 m.
+- **Estalos na ponta da cauda**: a cauda solta raios para trás. Saia de trás dela ou pule.
+- **Salto alto com o nariz virando para você**: ela vai mergulhar ali e explodir.
+- Na metade da vida ela fica imortal por uns segundos, solta um anel de raios e passa a atacar mais rápido.
+
+### Coruja-das-Neves: como lutar
+
+Na **1.1.6**, a luta dura até **7 minutos**. O rasante causa 80 de dano, cada estalactite 44, o grito da fase 2 causa 50 e as garras 60 (antes dos multiplicadores de dificuldade).
+
+Se o rasante matar alguém, ela leva o corpo até o ninho e o solta lá. Os amigos podem ir ao ninho para reviver o jogador. Se todos morrerem, ela entrega o corpo e vai embora antes de a luta acabar.
+
+Desde a 1.1.5 ela é uma caçadora silenciosa. Ela plana em círculos em cima de você, com a cabeça sempre virada para
+quem vai pegar, e **não marca no chão** onde vai atacar. As pistas são estas:
+
+- **Ela paira de frente, grita, e o vento levanta neve rente ao chão numa direção**: o rasante vem por essa linha. Saia
+  para o lado.
+- **Estalactites se formando no céu, brilhando e soltando farelo de neve** (com um som de cristal lá em cima): olhe para
+  cima, porque elas caem exatamente embaixo de onde estão.
+- **Ela estufa o peito e puxa vapor gelado pelo bico**: vem o Grito. Uma onda de geada corre até ~16 m e deixa lento quem
+  estiver à vista. Fique atrás de pedra ou parede, ou saia de perto enquanto ela inspira.
+- **Grito curto e seco, cabeça virada para alguém**: ela vai mergulhar com as garras em ~1 s. Corra ou desvie para o lado
+  na última hora.
+- **Na metade da vida ela gira e solta uma nevasca com neblina fechada** (uns 15 m de visão, com vento forte). Você não vê
+  mais onde ela está, só ouve os pios, as asas e o grito de alerta. A nevasca acaba quando ela morre.
+- Ela ataca sem parar: um ataque a cada ~4 s (na nevasca, ~3 s), às vezes emendando dois ou três rasantes.
+
+### Espectro do Megalodon (1.1.8)
+
+A névoa verde toma o Cemitério de Navios antes de você lançar a Carcaça Assombrada. Não há alertas no chão. Siga a dorsal e ouça o que vem debaixo da areia.
+
+- **Emboscada** — Ao ouvir o rosnado, mude de direção. Ele calcula onde você vai estar e emerge de boca aberta.
+- **Corte rasante** — Quando o focinho surgir de lado com espuma verde nos dentes, saia da linha da boca. Ele atravessa a praia de uma ponta à outra, inclusive no raso.
+- **Caudada** — Ele vira de lado e a cauda brilha antes de varrer um arco. Recue ou passe para o lado da cabeça.
+- **Dentes espectrais** — A boca acende e dispara cinco dentes em leque. Afaste-se para abrir espaço entre eles e passe por uma brecha.
+- **Bote** — Ele afunda e salta alto. Troque o sentido da corrida depois que ele sair da água. A queda atinge quem estiver a até oito metros.
+- **Mordida e rugido** — Em mar aberto, nade de lado quando ele alinhar o focinho para evitar o arrasto. Se ele levantar a cabeça e rugir, prepare-se para as piranhas.
+
+Com metade da vida, a **Fúria** acelera o combate. O leque passa a ter sete dentes. Ele pode repetir o salto ou emendar uma caudada se errar a queda e você estiver por perto.
+
+O gelo só prende o Espectro nos intervalos entre ataques. Aproveite as brechas depois de uma esquiva. No Cemitério, dá pra melhorar a munição e a afiação mais dois níveis além do limite da Geleira.
+
+## Economia e progressão (1.2.1)
+
+As três ilhas só abrem depois do Vulcão, então tudo nelas vale mais que no Vulcão e sobe de ilha em ilha.
+
+| | Recife Coral | Geleira do Norte | Cemitério de Navios |
+|---|---|---|---|
+| Isca da ilha | Isca de Coral $700 | Isca Congelada $1.400 | Isca Fantasma $2.500 |
+| Peixes comuns | Cirurgião $1.400, Borboleta $1.600, Leão $1.900, Trombeta $2.100, Moreia $2.400, Garoupa $2.800 | Gelo $2.600, Pinguim $3.200, Groenlândia $4.200 | Pirata $3.800, Esqueleto $4.500, Dobrão $7.500 |
+| Média por peixe com a isca da ilha | ~$2.000 | ~$3.400 | ~$5.200 |
+| Minichefes e isca | Barracuda $6.000 (Ouriço-Isca $3.000) | Narval $14.000 (Bola de Krill $6.000) | Orca $16.000 e Tubarão-Fantasma $24.000 (Dobrão Amaldiçoado $12.000) |
+| Chefe e isca | Jamanta $30.000 (Isca Trovão $8.000) | Coruja $50.000 (peixe-gelo no ninho) | Megalodon $90.000 (Carcaça $20.000) |
+
+Para comparar: no Vulcão a Isca Científica ($500) rende uns $1.500 por peixe e o Fuzil de Assalto custa $20.000. Os valores
+acima são a base; o peso do peixe muda o preço de venda.
+
+- **Recife com mais peixes (1.2.1):** Peixe-borboleta, Peixe-trombeta e Garoupa-coral, todos na Isca de Coral. As iscas do
+  mod pescam só peixes da própria ilha (sem os peixes baratos do jogo no meio).
+- **Armarias:** como no jogo, cada armaria vende as armas das ilhas anteriores: todas as do jogo (faca, soco-inglês,
+  pistola, espingarda, submetralhadora, sniper e o Fuzil de Assalto do Vulcão) e as do mod até aquela ilha, numa estante
+  na parede em frente às armas do jogo.
 
 ## Armas novas
 
-| Arma | Poder |
-|---|---|
-| Tridente | A estocada fura até 4 criaturas em fila e solta raio em cadeia. Botão direito arremessa: ele atravessa o que cruzar, crava com uma descarga de raio e volta (botão direito de novo com a mão vazia, ou sozinho em 8 s). Com ele na mão você respira debaixo d'água e nada rápido |
-| Arpão | Marca o alvo: +30% de dano de todos por 6 s. Logo após acertar o chão, o barco ou um chefe, segure o botão direito para se puxar até lá (até 25 m). Puxa peixes; no mar aberto pode fisgar |
-| Espada-Peixe | Investida |
-| Escopeta Glacial | Congela |
-| Garrucha Pirata | Tiro pesado |
-| Canhão de Mão | Bala explosiva. Não explode a menos de 6 m de quem atirou |
+| Arma | Ilha | Preço | Poder |
+|---|---|---|---|
+| Tridente | Recife | $22.000 | A estocada fura até 4 criaturas em fila e solta raio em cadeia. Botão direito arremessa: ele atravessa o que cruzar, crava com uma descarga de raio e volta (botão direito de novo com a mão vazia, ou sozinho em 8 s). Com ele na mão você respira debaixo d'água e nada rápido |
+| Arpão | Recife | $25.000 | Marca o alvo: +30% de dano de todos por 6 s. Logo após acertar o chão, o barco ou um chefe, segure o botão direito para se puxar até lá (até 25 m). Puxa peixes; no mar aberto pode fisgar |
+| Espada-Peixe | Geleira | $32.000 | Investida |
+| Escopeta Glacial | Geleira | $40.000 | Congela |
+| Garrucha Pirata | Cemitério | $50.000 | Tiro pesado |
+| Canhão de Mão | Cemitério | $70.000 | Bala explosiva. Não explode a menos de 6 m de quem atirou |
+
+### Mira do arpão (1.2.1)
+
+O arpão tem alça de mira própria: anel atrás e um túnel com uma conta verde na frente. Segure o botão direito, ponha a
+conta no meio do anel e em cima do alvo: o arpão vai exatamente para lá. Red dot, luneta e laser da armaria também servem
+no arpão. Com o laser, o ponto vermelho mostra onde o tiro bate, mesmo sem mirar.
+
+### Oficina do Arpão (1.2.1)
+
+Na armaria das ilhas do mod há uma bancada de madeira, a **Oficina do Arpão**. Segure o arpão, olhe para a bancada e
+aperte **E**. As melhorias ficam no próprio arpão (como os upgrades do jogo) e são salvas com ele.
+
+| Melhoria | Nível 1 | Nível 2 | Nível 3 |
+|---|---|---|---|
+| Corda reforçada (alcance do puxão) | 30 m, $6.000 | 35 m, $12.000 | 40 m, $20.000 |
+| Farpa serrilhada (dano extra no alvo marcado) | +35%, $8.000 | +40%, $15.000 | +45%, $25.000 |
+| Carretel rápido (recarga) | 2,1 s, $7.000 | 1,9 s, $14.000 | 1,8 s, $22.000 |
 
 ## Desinstalar
 
-**Antes de tirar o mod, largue no chão tudo que for do mod** (armas e peixes novos), no seu inventário e nas mãos.
+**Antes de tirar o mod, largue no chão tudo que for do mod** (armas, peixes novos e pinguins), no seu inventário e nas mãos.
 Sem o mod o jogo não conhece esses itens e **para de carregar o inventário no primeiro que encontrar**: o que estiver
 depois dele na lista some junto. Isso é do jogo, não dá para o mod consertar depois que ele é removido.
 
@@ -79,3 +190,8 @@ Um save feito numa ilha do mod volta para a Ilha 1 ao abrir sem o mod.
 
 Todos precisam da **mesma versão** do mod. Versões diferentes trocam itens entre si (os IDs não batem) e a partida
 dessincroniza. Ao atualizar, atualizem todos de uma vez.
+
+O mod confere isso sozinho: cada jogador diz ao anfitrião a sua versão ao entrar. Se alguém estiver com outra versão (ou com
+um mod muito antigo, que nem responde), o anfitrião vê um aviso no chat e o registro (`BepInEx\LogOutput.log`) diz quem é. A
+**Arena** só abre com todos na mesma versão; se não carregar para alguém, a mensagem de devolução das entradas diz para quem.
+Na luta da arena o fogo amigo vale só entre os lutadores, mesmo com o fogo amigo desligado no servidor.

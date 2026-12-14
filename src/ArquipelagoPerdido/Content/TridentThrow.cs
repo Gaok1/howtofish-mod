@@ -36,11 +36,15 @@ namespace ArquipelagoPerdido.Content
         {
             if (Time.time - _lastFxTime < 0.6f && (at - _lastFxAt).sqrMagnitude < 1f) return;
             _lastFxAt = at; _lastFxTime = Time.time;
+            // mesma fita de raio do golpe em cadeia (LineRenderer), em estrela a partir do ponto
+            var centro = at + Vector3.up * 0.2f;
             for (int i = 0; i < 6; i++)
             {
-                float a = i * Mathf.PI / 3f;
-                WeaponPowers.Beam(at + Vector3.up * 0.2f, at + new Vector3(Mathf.Cos(a), 0.25f, Mathf.Sin(a)) * BurstRadius, UvBolt, 0.06f, 0.25f, true);
+                float a = i * Mathf.PI / 3f + UnityEngine.Random.Range(-0.2f, 0.2f);
+                WeaponPowers.Bolt(centro, at + new Vector3(Mathf.Cos(a), 0.25f, Mathf.Sin(a)) * BurstRadius);
             }
+            // o mesmo peso do golpe na mao: tremor, faiscas e anel. Aqui a descarga sobe do chao, entao o eixo e Y.
+            WeaponPowers.Impact(centro, null, Vector3.up, 1.4f);
             ModSounds.PlayAt("tridente_raio", at, 1f);
         }
 
@@ -143,8 +147,9 @@ namespace ArquipelagoPerdido.Content
                     var d = pos - _prev;
                     if (d.sqrMagnitude > 1e-4f)
                     {
-                        // chao/pedra/barco no caminho: crava ali (as criaturas ate la ainda contam)
-                        int ground = GameInfo.LevelLayer | GameInfo.BoatLayer;
+                        // chao/pedra/barco/NPC no caminho: crava ali (as criaturas ate la ainda contam).
+                        // Sem a camada de NPC o tridente atravessava o vendedor como se ele nao existisse.
+                        int ground = GameInfo.LevelLayer | GameInfo.BoatLayer | GameInfo.NpcLayer;
                         bool hitGround = Physics.Raycast(_prev, d.normalized, out var gh, d.magnitude + 0.2f, ground, QueryTriggerInteraction.Ignore);
                         float len = hitGround ? gh.distance : d.magnitude;
                         HitAlong(_prev, d.normalized, len, Mathf.RoundToInt(_dmg * 1.5f), false);
@@ -220,7 +225,8 @@ namespace ArquipelagoPerdido.Content
             int n = 0;
             foreach (var (c, _, _) in TridentPierce.Sweep(at, Vector3.up, 0f, BurstRadius))
             {
-                WeaponPowers.Beam(at + Vector3.up * 0.3f, TridentPierce.Center(c), UvBolt, 0.07f, 0.3f, true);
+                WeaponPowers.Bolt(at + Vector3.up * 0.3f, TridentPierce.Center(c));
+                WeaponPowers.Envolve(c, 0.45f, 1f);
                 try { TridentPierce.Strike(c, _thrower, _dmg, at, BurstDir); n++; } catch { }
             }
             BurstFx(at);
@@ -250,10 +256,9 @@ namespace ArquipelagoPerdido.Content
                 var f = _thrower.CamObject ? _thrower.CamObject.forward : Vector3.forward;
                 f.y = 0f;
                 rig.position = target + (f.sqrMagnitude > 1e-4f ? f.normalized : Vector3.forward) * 0.8f;
-                ModSounds.PlayAt("tridente_equip", target, 0.7f);
             }
             End(true);
-            if (empty) _item.PickUp(_thrower, true, true); // o som de equipar vem do proprio pegar
+            if (empty) _item.PickUp(_thrower, true, true); // volta pra mao em silencio, como pegar no jogo
         }
 
         /// <summary>Devolve o item ao normal (colisores solidos, gravidade) e encerra.</summary>

@@ -33,10 +33,24 @@ namespace ArquipelagoPerdido.Dev
             Plugin.L.LogInfo("[dev] AutoStart: abrindo partida solo de teste");
             try
             {
+                // Cada porta de teste usa um mundo próprio, sem misturar os
+                // troféus e a progressão de duas sessões simultâneas.
+                bool isolated = ushort.TryParse(Environment.GetEnvironmentVariable("ARQ_QA_PORT"), out var port) && port > 0;
+                if (isolated && saveName == TestSave) saveName += port;
                 SaveManager.SelectServer(saveName);
                 if (SaveManager.CurServerSave == null || SaveManager.CurServerSave.Name != saveName)
                     SaveManager.CreateServer(saveName, false, false, Difficulty.Default);
                 SaveManager.OnServerLoaded();
+                // Permite isolar dois testes solo executados no mesmo PC.
+                if (isolated)
+                {
+                    foreach (var transport in UnityEngine.Object.FindObjectsByType<FishNet.Transporting.Transport>(FindObjectsSortMode.None))
+                        if (transport.GetType().Name == "UnityTransport")
+                        {
+                            transport.SetPort(port);
+                            Plugin.L.LogInfo($"[dev] porta da partida solo: {transport.GetPort()}");
+                        }
+                }
                 ConnectionManager.Instance.CreateOfflineLobby();
             }
             catch (Exception e) { Plugin.L.LogError("[dev] AutoStart: " + e); yield break; }
