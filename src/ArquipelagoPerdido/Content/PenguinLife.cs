@@ -53,12 +53,19 @@ namespace ArquipelagoPerdido.Content
         private int _fidgetKind;
         private float _swimW, _slideW, _heldW;
         private bool _wasRunning, _inSurf;
+        // ---- faro (1.2.4): o anfitriao cria o PenguinSniff no domesticado; o ciscar anima em todos
+        private PenguinSniff _sniff;
+        private float _peckUntil, _peckW;
+        private const float SniffSpeed = 2.6f;
 
         public bool IsHeld => Item && (Item.Holder || Item.SyncedHolder || Item.IsInInventory);
         internal string ModeName => _mode.ToString();
         /// <summary>Ultimo passo da fisica (para os testes): velocidade pedida, no chao, na agua, distancia ao alvo.</summary>
         internal string Debug = "sem passo do servidor";
         internal float Speed => _speed;
+
+        /// <summary>1.2.4: cisca por 'seconds' (0 para). O anfitriao chama pelo faro; o cliente, pelo estado do monte.</summary>
+        internal void Peck(float seconds) => _peckUntil = seconds > 0f ? Time.time + seconds : 0f;
 
         /// <summary>Teste: quem esta fugindo ou no mar volta agora.</summary>
         internal void DevReturnNow()
@@ -178,6 +185,8 @@ namespace ArquipelagoPerdido.Content
                 _mode = Mode.Wander;
                 _fleeAt = -1f;
             }
+            if (companion && companion.Tamed && !_sniff) _sniff = GetComponent<PenguinSniff>() ?? gameObject.AddComponent<PenguinSniff>();
+            Vector3? smell = _sniff && companion && companion.Tamed ? _sniff.Target : null;
             if (_fleeAt >= 0f && Time.time >= _fleeAt && _mode != Mode.Recover)
             {
                 _fleeAt = -1f;
@@ -228,11 +237,16 @@ namespace ArquipelagoPerdido.Content
                     if (companion && companion.Tamed)
                     {
                         var owner = companion.Leader;
-                        if (!owner || !owner.Transform || owner.Dying.IsDead) break;
-                        target = owner.Transform.position - owner.Transform.forward * 1.8f;
+                        if (!smell.HasValue && (!owner || !owner.Transform || owner.Dying.IsDead)) break;
+                        // 1.2.4: farejando, vai ao ponto do faro (passo decidido, para o dono acompanhar) e para ali para ciscar
+                        target = smell ?? owner.Transform.position - owner.Transform.forward * 1.8f;
                         var delta = target - pos; delta.y = 0f;
                         float distance = delta.magnitude;
-                        if (distance > 1.1f) speed = Mathf.Min(inWater ? SwimSpeed : 5.6f, 1.5f + distance * .55f);
+                        if (smell.HasValue)
+                        {
+                            if (distance > PenguinSniff.StopAt && !_sniff.Pecking) speed = Mathf.Min(inWater ? SwimSpeed : SniffSpeed, 1.2f + distance * .35f);
+                        }
+                        else if (distance > 1.1f) speed = Mathf.Min(inWater ? SwimSpeed : 5.6f, 1.5f + distance * .55f);
                         // Contorna pedras e paredes sem atravessar o cenario.
                         var direction = delta.normalized;
                         if (speed > 0f && Blocked(pos, direction, 1.1f))
@@ -401,6 +415,7 @@ namespace ArquipelagoPerdido.Content
 
             // vira para onde anda; parado, para quem estiver olhando
             var face = h.sqrMagnitude > 0.04f ? h : Vector3.zero;
+            if (face == Vector3.zero && smell.HasValue) face = smell.Value - pos; // parado no faro: de frente para o monte
             if (face == Vector3.zero)
             {
                 var near = NearestPlayerPos(pos);
@@ -529,6 +544,7 @@ namespace ArquipelagoPerdido.Content
             _swimW = Mathf.MoveTowards(_swimW, swimming ? 1f : 0f, dt / .28f);
             _slideW = Mathf.MoveTowards(_slideW, slide ? 1f : 0f, dt / (swimming ? .28f : .22f));
             _heldW = Mathf.MoveTowards(_heldW, held ? 1f : 0f, dt / .2f);
+            _peckW = Mathf.MoveTowards(_peckW, !held && t < _peckUntil ? 1f : 0f, dt / .15f);
             if (_eyesX && _eyesX.activeSelf != eaten) _eyesX.SetActive(eaten);
             if (_eyes && _eyes.activeSelf == eaten) _eyes.SetActive(!eaten);
 
@@ -583,7 +599,7 @@ namespace ArquipelagoPerdido.Content
             float breath = Mathf.Sin(t * Tau * .35f + _seed);
             float roll = -s * (6f * walk - 3f * run) + 2f * paddle * swim
                          + N(t * .2f, _seed) * 2f * (land - walk);
-            float lean = walk * 4f + run * 14f + breath * .8f * land - call * 8f;
+            float lean = walk * 4f + run * 14f + breath * .8f * land - call * 8f + 16f * _peckW;
             _body.localRotation = Quaternion.Euler(lean, 0f, roll);
 
             // Pe apoiado recua em relacao ao corpo. O outro avanca em arco.
@@ -633,6 +649,12 @@ namespace ArquipelagoPerdido.Content
             wantPitch = Mathf.Lerp(wantPitch, 40f, preen) - call * 45f;
             wantPitch = Mathf.Lerp(wantPitch - run * 8f, -63f, belly);
             wantYaw *= 1f - .9f * belly;
+            // 1.2.4: ciscando o monte de neve: bico na neve, aos trancos
+            if (_peckW > 0f)
+            {
+                wantYaw *= 1f - _peckW;
+                wantPitch = Mathf.Lerp(wantPitch, 50f + 22f * Mathf.Sin(t * Tau * 3.4f), _peckW);
+            }
             // passaro: a cabeca anda aos trancos
             float k = 1f - Mathf.Exp(-(held ? 14f : 9f + 22f * belly) * dt);
             _headYaw = Mathf.Lerp(_headYaw, wantYaw, k);

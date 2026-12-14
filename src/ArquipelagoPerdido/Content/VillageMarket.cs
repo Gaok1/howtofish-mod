@@ -21,7 +21,6 @@ namespace ArquipelagoPerdido.Content
         private static VillageMarket current;
         private int island;
         private static readonly string[] Spices = { "Sal de Coral", "Cristal Glacial", "Pimenta Amaldiçoada" };
-        private static readonly int[] Prices = { 600, 1200, 3000 }; // 1.2.0: na escala dos peixes das ilhas (antes 60, 90, 180)
         private static readonly string[] Meals = { "Moqueca de coral", "Caldo polar", "Ensopado do capitão" };
         private static readonly string[][] Offers =
         {
@@ -29,7 +28,6 @@ namespace ArquipelagoPerdido.Content
             new[] { "krill", "moeda", "trovao" },
             new[] { "moeda", "carcaca", "krill" }
         };
-        private static readonly float[] Pepper = { 1.5f, 1.75f, 2f, 2.5f, 3f, 3.5f, 4f };
         private int Period => (int)(InstanceFinder.TimeManager.Tick / (300u * InstanceFinder.TimeManager.TickRate));
         private CreatureDef Catch(int index) => ModContent.Creatures.First(c => c.Id == 200 + island * 10 + index);
         internal static VillageMarket Current => current;
@@ -180,7 +178,7 @@ namespace ArquipelagoPerdido.Content
                 Tell(p, "Segure um peixe abatido na mão.", service, true);
                 return;
             }
-            if (service == Stall.Spice) market.Season(p, fish);
+            if (service == Stall.Spice) { Inspect(p, fish); return; }
             if (service == Stall.Kitchen)
             {
                 if (fish.ID != market.Catch(0).Id)
@@ -195,16 +193,21 @@ namespace ArquipelagoPerdido.Content
             }
         }
 
-        private void Season(Player p, Item fish)
+        /// <summary>
+        /// 1.2.4: a Temperaria nao vende mais tempero (ele sai das coletas e pega na grelha, GrillSeasoning). Com um peixe
+        /// abatido na mao, o mestre so diz se ele ja tem tempero: o SeasonedCatch existe so no anfitriao. Nada e cobrado.
+        /// </summary>
+        private static void Inspect(Player p, Item fish)
         {
-            if (fish.GetComponent<SeasonedCatch>()) { Tell(p, "Esse peixe já recebeu tempero.", Stall.Spice, true); return; }
-            if (fish.TotalWorth <= 0 || fish.Cookness >= 2f) { Tell(p, "Traga um peixe em boas condições.", Stall.Spice, true); return; }
-            if (!PersonalWallet.TryPay(p, Prices[island])) { Tell(p, "Saldo insuficiente.", Stall.Spice, true); return; }
-            var seasoning = fish.gameObject.AddComponent<SeasonedCatch>();
-            seasoning.Kind = island;
-            float factor = island == 0 ? 1.5f : island == 1 ? 1.25f : Pepper[UnityEngine.Random.Range(0, Pepper.Length)];
-            fish.AddBetMultiplier(factor);
-            Tell(p, $"{Spices[island]} • valor ×{factor:0.##}" + (island == 1 ? " • congelado, aguenta o dobro do tempo na grelha." : "."), Stall.Spice);
+            if (fish.TryGetComponent<SeasonedCatch>(out var seasoned))
+            {
+                var (pt, en) = GrillSeasoning.Name((SpiceKind)Mathf.Clamp(seasoned.Kind, 0, 2));
+                SpiceNet.Tell(p, $"Esse peixe já leva {pt}. Um tempero por peixe.",
+                    $"This fish already has {en}. One spice per fish.", false, Stall.Spice);
+                return;
+            }
+            SpiceNet.Tell(p, "Esse ainda está sem tempero. Ponha na grelha e use uma dose olhando para ele.",
+                "This one has no spice yet. Put it on the grill and use a dose while looking at it.", false, Stall.Spice);
         }
 
         /// <summary>Entregas com o dobro por turno de 5 min (antes nao tinha limite: dava para estocar peixe morto e vender
@@ -227,16 +230,6 @@ namespace ArquipelagoPerdido.Content
             current.ordersDone++;
             if (item.LastHolder) Tell(item.LastHolder, $"Encomenda entregue ({current.ordersDone} de {OrderLimit}) • {current.Order.Pt} vendido pelo dobro!");
             return NaturalWorth(item);
-        }
-
-        [HarmonyPatch(typeof(Item), nameof(Item.CookItem))]
-        private static class Frozen
-        {
-            private static void Prefix(Item __instance, ref float amount)
-            {
-                if (amount > 0 && __instance.TryGetComponent<SeasonedCatch>(out var spice) && spice.Kind == 1)
-                    amount *= .5f;
-            }
         }
 
         [HarmonyPatch(typeof(PlayerMovement), "UpdateMoveSpeed")]
@@ -265,6 +258,8 @@ namespace ArquipelagoPerdido.Content
         }
     }
 
+    /// <summary>Peixe temperado (1.2.4: com acerto na grelha; antes, comprado na Temperaria). Kind = SpiceKind. Vai no save
+    /// (VillageMarket.Save) e impede um segundo tempero.</summary>
     internal sealed class SeasonedCatch : MonoBehaviour
     {
         public int Kind;

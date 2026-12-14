@@ -1,13 +1,38 @@
 {
- "besta_tiro": {
+ "tempero_chiado": {
   "legal": [
-   "2_CJuGte.wav",
-   "4_ro6GuS.wav",
-   "8_combo_base2.wav"
+   "4_bAHIke.wav"
   ],
-  "usar": "8_combo_base2.wav",
+  "usar": "4_bAHIke.wav",
   "mais": false,
-  "nota": "tente combinar as duas..."
+  "nota": ""
  },
- "_pronto": "14/12/2026, 11:24:08"
+ "cristal_quebra": {
+  "legal": [
+   "3_0cOlVp.wav"
+  ],
+  "usar": "3_0cOlVp.wav",
+  "mais": false,
+  "nota": ""
+ },
+ "gelo_cava": {
+  "legal": [
+   "2_4E4vtf.wav",
+   "3_M3sGhZ.wav",
+   "5_dpBdQn.wav"
+  ],
+  "usar": "2_4E4vtf.wav",
+  "mais": false,
+  "nota": ""
+ },
+ "pimenta_arranca": {
+  "legal": [
+   "1_mzAych.wav",
+   "5_TltZNg.wav"
+  ],
+  "usar": "5_TltZNg.wav",
+  "mais": false,
+  "nota": ""
+ },
+ "_pronto": "14/12/2026, 16:13:16"
 }

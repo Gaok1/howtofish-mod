@@ -131,13 +131,6 @@ def owl_feather(L=0.10, w=0.032, seed=0, curl=-0.015, side=False, qph=0.0, q0=-0
     return vane(L, w, cols, curl, side=side, qph=qph, q0=q0)
 
 
-def fluke(col, s=1.0):
-    """Cauda de baleia (silhueta no plano YZ) para embutir na coronha."""
-    pts = [(-0.040, -0.030), (-0.057, -0.004), (-0.087, 0.012), (-0.075, -0.004), (-0.0615, -0.012), (-0.083, -0.024),
-           (-0.107, -0.022), (-0.093, -0.038), (-0.067, -0.040), (-0.047, -0.038)]
-    return slab([(y * s, z * s) for y, z in pts], 0.003, 0.001, col)
-
-
 def frozen_fish(scale=1.0, seed=3, glow=True):
     """Peixinho congelado (penduricalho): bloco de gelo facetado com um peixe azul dentro + cristal brilhante.
     Devolve (default_geo, glow_geo); eixo do peixe = +Y, centrado na origem."""
@@ -302,13 +295,12 @@ def besta():
     for s in (-1, 1):
         w.put(slab([(-0.030, ZR - 0.002), (-0.030, ZR + 0.010), (0.430, ZR + 0.010), (0.440, ZR - 0.002)], 0.009, 0, IVORY2 if s > 0 else IVORY, x=s * 0.0175), G)
     w.put(box(0.026, 0.470, 0.004, 0.0, IVORY3).mv(0, 0.205, ZR + 0.001), G)        # fundo do sulco
-    # bochecha de marfim na coronha + cauda de baleia embutida (os dois lados) + soleira de latao
+    # bochecha de marfim na coronha + soleira de latao (1.2.4: sem as caudas de baleia, que flutuavam 12,5 cm fora da arma)
     # [z-fighting] a bochecha fica 3 mm para fora dos flancos (antes 1,5) e o chanfro dela e menor (3 mm, antes 6): com
     # 6 mm o chanfro de cima caia no mesmo plano do chanfro de 45 graus da coronha (0,2 mm). A ponta de tras acaba 1 mm
     # antes da soleira (antes entrava nela ate y = -0,325): la dentro o chanfro de tras ficava a 0,5-2 mm do chanfro da
     # quina da coronha, e a bochecha (3 mm para fora) nao cabe dentro da soleira (2,5 mm para fora) sem encostar nela.
     w.put(slab([(-0.317, 0.060), (-0.200, 0.066), (-0.150, 0.048), (-0.150, 0.030), (-0.317, 0.020)], 0.048 + 2 * 0.003, 0.003, IVORY), G)
-    w.put(fluke(DWALNUT).mv(-0.150, 0, 0.048).mv(0.0245).both(), G)
     # soleira: 2,5 mm para fora dos flancos (antes 2) e topo em 0,0675 (antes 0,066, a 1,4-2 mm do topo da coronha)
     w.put(slab([(-0.345, 0.056), (-0.345, -0.030), (-0.332, -0.050), (-0.318, -0.050), (-0.318, 0.0675), (-0.332, 0.0675)], 0.048 + 2 * DECAL, 0.006, BRASS), G)
     # cintas de latao com rebites e amarras de corda

@@ -208,6 +208,9 @@ namespace ArquipelagoPerdido.Islands
             ModSounds.AttachAmbience(b.Root, def.Key);
             try { def.Populate?.Invoke(b); }
             catch (Exception e) { Plugin.L.LogError($"[ilha {def.Key}] conteudo: {e}"); }
+            // 1.2.4: nos de coleta de tempero (corais do Recife, pimenteira do Cemiterio)
+            try { SpiceNode.Build(b); }
+            catch (Exception e) { Plugin.L.LogError($"[ilha {def.Key}] coletas de tempero: {e}"); }
         }
     }
 

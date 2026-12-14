@@ -1,7 +1,19 @@
 ﻿# Arquipélago Perdido — mod para How to Fish
 
-Três ilhas novas (Recife Coral, Geleira e Cemitério de Navios), com peixes, iscas e lojas. Também traz 6 armas
+Três ilhas novas (Recife Coral, Geleira e Cemitério de Navios), com peixes, iscas e lojas. Também traz 5 armas
 novas com poderes e 3 chefes com lutas próprias.
+
+## Novidades da 1.2.4
+
+- **Tempero novo, como desafio.** A Temperaria não vende mais tempero, e a Pimenta não sorteia mais o multiplicador. Cada
+  ilha tem a sua coleta: o coral brilhante no fundo do Recife, o monte de neve que o pinguim domesticado fareja na Geleira
+  e a pimenteira no topo do mastro do Cemitério, que só brota na névoa verde (a cada 8 min, por 2 min). O tempero se
+  aplica na grelha, com uma janela para pôr e outra para tirar. Veja **Temperos**.
+- **Picareta de Gelo** ($2.000, só na armaria da Geleira): a ferramenta que cava o monte de neve.
+- **Radar Náutico:** texto da carta aparece no Linux/Proton.
+- **Besta Baleeira:** sem as duas caudas de baleia que flutuavam fora da arma.
+- Peixes temperados em saves antigos continuam com o bônus que já tinham. O temperado com Cristal Glacial na 1.2.3 não
+  cozinha mais devagar: fica só com o bônus.
 
 ## Instalar (cada jogador)
 
@@ -21,20 +33,79 @@ Cada jogador tem seu saldo de dólares e euros, salvo junto com a partida. Venda
 - Digite `/bolso` no chat para ver seu saldo e o ID dos amigos conectados.
 - Digite `/pagar 2 500` para enviar $500 ao jogador #2, ou `/pagar 2 50 eur` para enviar €50.
 
-## Lojas das vilas na versão 1.1.0
+## Lojas das vilas (1.1.0)
 
-Aproxime-se do balcão e confira a ação na tela. Na **Temperaria**, segure um peixe abatido e aperte **F7** para pagar e aplicar o tempero. Cada peixe aceita um único tempero.
+Aproxime-se do balcão e aperte **E** para abrir o menu da banca.
 
-| Ilha | Tempero | Efeito no peixe | Ingrediente do restaurante | Velocidade |
+| Ilha | Ingrediente do restaurante | Velocidade |
+|---|---|---|
+| Recife Coral | Peixe-leão | +15% |
+| Geleira | Peixe-gelo | +20% |
+| Cemitério de Navios | Piranha-Esqueleto | +25% |
+
+- **Temperaria** — Desde a 1.2.4 não vende tempero. O mestre explica onde nasce o ingrediente da ilha, o que levar e como temperar na grelha (veja **Temperos**). Com uma dose na mão, ele dá a dica da grelha; com um peixe abatido na mão, diz se o peixe já tem tempero.
+- **Restaurante** — Consome o peixe indicado na mão, recupera 40 de saciedade e aumenta a velocidade por dois minutos. Uma nova refeição substitui o efeito da anterior.
+- **Peixaria** — Mostra a encomenda da vez. Entregue a espécie pedida ao comprador local para receber o dobro do valor.
+- **Mercado clandestino** — Compra e equipa a isca anunciada com 25% de desconto. A oferta e a encomenda da peixaria mudam a cada cinco minutos.
+- **Museu de troféus** — Mostra os três maiores recordes de peso entre as espécies locais vendidas neste mundo.
+
+## Temperos (1.2.4)
+
+Tempero **não se compra mais**. Cada ilha tem um ingrediente que nasce num lugar difícil e pede uma ferramenta. Depois
+ele é aplicado na grelha, com hora certa para pôr e para tirar, como quem acerta o ponto do cozimento. O ingrediente vai
+para o inventário, e cada item é uma dose. O mestre da **Temperaria** de cada ilha explica tudo no balcão e na conversa.
+
+### Onde nasce cada ingrediente
+
+- **Sal de Coral (Recife Coral).** Três corais brilhantes no fundo, na beira do recife, onde o chão cai para o mar aberto
+  (uns 3,6 m de fundo). Seis golpes corpo a corpo quebram o cristal (soco serve; tiro de arpão a até 3 m também conta).
+  Saem 3 cristais, que sobem boiando, e 2 moreias guardiãs das tocas. Cada coral volta em 10 min.
+- **Cristal Glacial (Geleira).** Precisa de um pinguim domesticado (veja **Pinguins da Geleira**) e da **Picareta de
+  Gelo** ($2.000, só na armaria da Geleira). Com o pinguim solto no chão, você a até 15 m dele e em terra, a cada 5 min ele
+  fareja, anda até um ponto a até 30 m e cisca. Ali nasce um monte de neve brilhante. Seis golpes de picareta e saem 3
+  cristais; sem ela, "o gelo é duro demais". O monte some em 2 min se ninguém cavar. Se você ficar a mais de 15 m do
+  pinguim e do ponto, ele desiste do faro.
+- **Pimenta Amaldiçoada (Cemitério de Navios).** A cada 8 min a névoa do Cemitério fica verde por 2 min. Só nessa hora
+  brota uma pimenteira no topo do mastro mais alto, com 3 pimentas. Suba pela corda do **Arpão** (acerte o mastro e
+  segure o botão direito). Arranque cada pimenta com **E**: cada uma é 1 dose e faz 2 piranhas guardiãs pularem da água
+  em você. A pimenteira volta cheia na névoa seguinte. O menu da Temperaria do Cemitério mostra quanto falta para a névoa.
+
+As moreias e piranhas guardiãs não deixam corpo para vender ou entregar: morta, a guardiã some (e o corpo não entra no
+inventário), e viva ela vai embora sozinha em 3 min.
+
+O save do mundo guarda as coletas: o coral quebrado continua quebrado (e volta no tempo que faltava) e a pimenteira
+colhida continua colhida até a primeira névoa verde depois de abrir o mundo.
+
+### Temperar na grelha
+
+Com o peixe abatido na grelha (vale para minichefe e carne de chefe), segure a dose, olhe para o peixe a até 3 m e aperte
+o botão esquerdo. Embaixo da mira aparece uma barra com o cozimento, de 0 a 2 (o ponto é 1,0):
+
+- **faixa amarela**: a hora de pôr. Use a dose com a agulha dentro dela (a agulha fica verde). Na Pimenta, logo que ela
+  acender (veja abaixo).
+- **faixa verde**: a hora de tirar. Tire o peixe da grelha com a agulha dentro dela. Quando o peixe chega lá, ele chia e
+  brilha. Na Pimenta a faixa fica laranja até o primeiro estouro de chama.
+
+Temperado, o peixe cozinha mais devagar naquela grelha, para dar tempo de tirar. O bônus multiplica o valor de venda
+**em cima** do ×1,5 do cozimento no ponto.
+
+| Tempero | Use com o cozimento em | Na grelha | Tire com o cozimento em | Bônus |
 |---|---|---|---|---|
-| Recife Coral | Sal de Coral ($600) | +50% no valor de venda | Peixe-leão | +15% |
-| Geleira | Cristal Glacial ($1.200) | +25% na venda e o dobro do tempo para cozinhar e queimar | Peixe-gelo | +20% |
-| Cemitério de Navios | Pimenta Amaldiçoada ($3.000) | Multiplicador sorteado de 1,5× a 4× na venda | Piranha-Esqueleto | +25% |
+| Sal de Coral | 0,0–0,3 (cru) | cozinha na metade da velocidade | 0,9–1,2 | ×1,5 |
+| Cristal Glacial | 0,4–0,7 | cozinha a um quarto da velocidade | 0,85–1,35 (janela larga) | ×1,8 |
+| Pimenta Amaldiçoada | 0,8–1,0 (jogue logo em 0,8) | metade da velocidade, com estouros de chama a cada 0,6–1,2 s (+0,05 a +0,15 de uma vez) | 0,95–1,15, depois de pelo menos 1 estouro | ×2,5 |
 
-- **Restaurante** — F7 consome o peixe indicado na mão, recupera 40 de saciedade e aumenta a velocidade por dois minutos. Uma nova refeição substitui o efeito da anterior.
-- **Peixaria** — Consulte a encomenda com F7. Entregue a espécie pedida ao comprador local para receber o dobro do valor.
-- **Mercado clandestino** — F7 compra e equipa a isca anunciada com 25% de desconto. A oferta e a encomenda da peixaria mudam a cada cinco minutos.
-- **Museu de troféus** — F7 mostra os três maiores recordes de peso entre as espécies locais vendidas neste mundo.
+Exemplo no ponto: um peixe de $2.000 vai a $3.000 só cozido e a $4.500 com Sal; um Tubarão-Fantasma de $24.000 vai a
+$90.000 com Pimenta.
+
+- Usada fora da faixa amarela, ou com o peixe tirado fora da verde, a dose não pega e **se perde**. O peixe fica com o
+  cozimento que tiver.
+- **Pimenta: jogue assim que a faixa amarela acender.** O estouro é obrigatório e chega logo, somando de uma vez. Com a
+  dose posta no fim da faixa (0,95–1,0), o primeiro estouro costuma levar o peixe além de 1,15, e a dose se perde.
+- Vale qualquer jeito de o peixe sair da grelha: pela mão, empurrado, numa explosão ou levado por uma gaivota.
+- Sem peixe na mira, com o peixe fora da grelha, já temperado ou temperando, a dose é recusada e **não** se gasta.
+- Um tempero por peixe. O tempero fica salvo no peixe; um peixe salvo no meio do tempero volta sem o bônus.
+- Os bônus dos compradores (+50% da espécie em destaque e o dobro da encomenda) contam sobre o valor sem tempero.
 
 ## Começar rápido: save "Arquipelago - Pronto v4"
 
@@ -59,6 +130,7 @@ Na praia da Geleira, no lugar dos mariscos, andam dois bandos de pinguins (5 em 
   e só volta para a praia depois de uns 45–75 s. Coma escondido (atrás de pedra ou casa) ou longe deles.
 - Pinguim solto da mão rola, levanta e sai correndo um pouco antes de voltar para o bando.
 - Pinguins comidos ou levados embora voltam a aparecer na praia aos poucos (um bando por vez, a cada ~45 s).
+- **Faro (1.2.4):** o pinguim domesticado acha o Cristal Glacial do tempero (veja **Temperos**).
 
 Os NPCs das ilhas novas também ganharam animação: respiram, olham para quem chega, piscam, gesticulam ao falar e dão
 um pulinho quando recebem peixe.
@@ -164,10 +236,10 @@ acima são a base; o peso do peixe muda o preço de venda.
 |---|---|---|---|
 | Tridente | Recife | $22.000 | A estocada fura até 4 criaturas em fila e solta raio em cadeia. Botão direito arremessa: ele atravessa o que cruzar, crava com uma descarga de raio e volta (botão direito de novo com a mão vazia, ou sozinho em 8 s). Com ele na mão você respira debaixo d'água e nada rápido |
 | Arpão | Recife | $25.000 | Marca o alvo: +30% de dano de todos por 6 s. Logo após acertar o chão, o barco ou um chefe, segure o botão direito para se puxar até lá (até 25 m). Puxa peixes; no mar aberto pode fisgar |
-| Espada-Peixe | Geleira | $32.000 | Investida |
-| Escopeta Glacial | Geleira | $40.000 | Congela |
+| Besta Baleeira | Geleira | $38.000 | Segure o botão esquerdo para girar o sarilho e solte para atirar: quanto mais carga, mais dano. O virote congela a criatura atingida (no chefe, por pouco tempo) |
 | Garrucha Pirata | Cemitério | $50.000 | Tiro pesado |
 | Canhão de Mão | Cemitério | $70.000 | Bala explosiva. Não explode a menos de 6 m de quem atirou |
+| Picareta de Gelo | Geleira | $2.000 | Ferramenta (1.2.4): só ela cava o monte de neve do Cristal Glacial. Quase não fere criaturas e não tem afiação |
 
 ### Mira do arpão (1.2.1)
 
@@ -188,7 +260,8 @@ aperte **E**. As melhorias ficam no próprio arpão (como os upgrades do jogo) e
 
 ## Desinstalar
 
-**Antes de tirar o mod, largue no chão tudo que for do mod** (armas, peixes novos e pinguins), no seu inventário e nas mãos.
+**Antes de tirar o mod, largue no chão tudo que for do mod** (armas, Picareta de Gelo, ingredientes de tempero, peixes
+novos e pinguins), no seu inventário e nas mãos.
 Sem o mod o jogo não conhece esses itens e **para de carregar o inventário no primeiro que encontrar**: o que estiver
 depois dele na lista some junto. Isso é do jogo, não dá para o mod consertar depois que ele é removido.
 

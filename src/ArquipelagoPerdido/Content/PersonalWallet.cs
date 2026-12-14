@@ -50,6 +50,7 @@ namespace ArquipelagoPerdido.Content
             {
                 Wallets.Clear();
                 VillageMarket.StartWorld(SaveManager.CurServerSave);
+                SpiceNode.StartWorld(SaveManager.CurServerSave);
                 Jackpot.StartWorld(SaveManager.CurServerSave);
                 Arena.StartWorld();
                 Handshake.StartWorld();
@@ -84,12 +85,14 @@ namespace ArquipelagoPerdido.Content
             {
                 SavedWallets.Clear();
                 VillageMarket.ClearSaves();
+                SpiceNode.ClearSaves();
                 foreach (var json in __result)
                 {
                     try
                     {
                         var save = JObject.Parse(json);
                         VillageMarket.ReadSave(save);
+                        SpiceNode.ReadSave(save);
                         Jackpot.ReadSave(save);
                         if (save[SaveField] is JObject entries && save["Name"] != null)
                             SavedWallets[save["Name"].ToString()] = entries;
@@ -120,6 +123,7 @@ namespace ArquipelagoPerdido.Content
 
                 var save = JObject.Parse(saveString);
                 VillageMarket.WriteSave(save, SaveManager.CurServerSave);
+                SpiceNode.WriteSave(save, SaveManager.CurServerSave);
                 Jackpot.WriteSave(save);
                 save[SaveField] = entries;
                 save["Money"] = host.Dollars;

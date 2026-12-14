@@ -338,6 +338,8 @@ namespace ArquipelagoPerdido.Content
         private static void AnchorHarpoon(RaycastHit hit)
         {
             if (!hit.collider) return;
+            // 1.2.4: tiro de perto (ate 3 m) num no de tempero (coral, monte) conta como golpe e nao prende a corda
+            if (SpiceNode.HarpoonStrike(hit)) return;
             var cr = hit.collider.GetComponentInParent<Creature>();
             bool pulls = !cr || cr.BossType != BossType.None;
             HarpoonRope.SetAnchor(hit.point, cr ? cr.transform : hit.collider.transform, pulls);

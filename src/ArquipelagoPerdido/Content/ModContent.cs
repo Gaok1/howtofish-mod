@@ -213,13 +213,18 @@ namespace ArquipelagoPerdido.Content
             }
             foreach (var d in Creatures) if (!d.Late) Add(d);
 
-            int armas = ModWeapons.Register(allItems, idTo, nameTo, nob => NetPrefabs.Add(nob));
+            int armas = ModWeapons.Register(allItems, idTo, nameTo, nob => NetPrefabs.Add(nob), false);
             Plugin.L.LogInfo($"[armas] {armas} armas registradas");
             // pinguim de praia (Geleira): depois das armas, para nao mudar a ordem de rede do que ja existia
             try { Penguins.Register(allItems, idTo, nameTo, nob => NetPrefabs.Add(nob)); }
             catch (Exception e) { Plugin.L.LogError("[pinguim] registro: " + e); }
             // 1.2.3: peixes novos das ilhas, pelo mesmo motivo depois do pinguim (antes das iscas, que os pescam)
             foreach (var d in Creatures) if (d.Late) Add(d);
+            // 1.2.4: temperos, pelo mesmo motivo depois dos peixes novos: a Picareta de Gelo e os 3 ingredientes
+            int ferramentas = ModWeapons.Register(allItems, idTo, nameTo, nob => NetPrefabs.Add(nob), true);
+            Plugin.L.LogInfo($"[armas] {ferramentas} ferramentas registradas");
+            try { SpiceItems.Register(allItems, idTo, nameTo, nob => NetPrefabs.Add(nob)); }
+            catch (Exception e) { Plugin.L.LogError("[tempero] registro: " + e); }
 
             // iscas: no FIM da lista (rede e save usam o indice)
             var baits = R.GetStatic<List<BaitInfo>>(typeof(GameInfo), "_allBaits");

@@ -34,6 +34,10 @@ namespace ArquipelagoPerdido.Content
         private Texture2D _cloud;
         private GameObject _mistObject;
         private float _refresh;
+        // 1.2.4: peso da nevoa verde (GreenFog), 0 a 1 em GreenFog.Fade segundos; a cor da Mist e dos vapores puxa para ela
+        private float _green;
+        private Color _mist = Mist;
+        private static readonly Color GreenVapor = new Color(.74f, 1f, .62f);
 
         private void Start()
         {
@@ -109,7 +113,9 @@ namespace ArquipelagoPerdido.Content
         {
             if (!_banks) return;
             _mistObject.SetActive(true);
-            _vapor.SetColor("_BaseColor", new Color(1f,1f,1f,k));
+            var vapor = Color.Lerp(Color.white, GreenVapor, _green);
+            vapor.a = k;
+            _vapor.SetColor("_BaseColor", vapor);
             if (Time.time < _refresh) return;
             _refresh = Time.time + 1f/30f;
             eye = transform.InverseTransformPoint(eye);
@@ -159,6 +165,8 @@ namespace ArquipelagoPerdido.Content
 
         private void LateUpdate()
         {
+            _green = Mathf.MoveTowards(_green, GreenFog.Active ? 1f : 0f, Time.deltaTime / GreenFog.Fade);
+            _mist = Color.Lerp(Mist, GreenFog.Tint, _green);
             var camera = GameInfo.CurCamera;
             if (!camera || Blizzard.Underwater || Blizzard.Inst || Islands.ModIslands.CurBuild?.Root != transform)
             {
@@ -200,14 +208,14 @@ namespace ArquipelagoPerdido.Content
             }
             float density = RenderSettings.fogMode == FogMode.ExponentialSquared ? .031f : .037f;
             RenderSettings.fogDensity = Mathf.Lerp(_density, density, k);
-            RenderSettings.fogColor = Color.Lerp(_color, Mist, k);
+            RenderSettings.fogColor = Color.Lerp(_color, _mist, k);
             if (RenderSettings.fogMode == FogMode.Linear)
             {
                 RenderSettings.fogStartDistance = Mathf.Lerp(_start, 3f, k);
                 RenderSettings.fogEndDistance = Mathf.Lerp(_end, 65f, k);
             }
             for (int i = 0; _sky && i < Horizon.Length; i++)
-                if (_sky.HasProperty(Horizon[i])) _sky.SetColor(Horizon[i], Color.Lerp(_original[i], i < 3 ? Mist : Zenith, k * .94f));
+                if (_sky.HasProperty(Horizon[i])) _sky.SetColor(Horizon[i], Color.Lerp(_original[i], i < 3 ? _mist : Zenith, k * .94f));
         }
 
         private void RestoreSky()

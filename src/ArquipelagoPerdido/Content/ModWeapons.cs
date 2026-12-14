@@ -30,6 +30,8 @@ namespace ArquipelagoPerdido.Content
         /// <summary>Sons proprios (nomes em assets/sounds, sem extensao).</summary>
         public string Fire, Swing, Equip;
         public string[] Reload;
+        /// <summary>1.2.4: registrada depois dos peixes Late (a ordem de rede do que ja existia nao muda).</summary>
+        public bool Late;
     }
 
     /// <summary>
@@ -98,15 +100,24 @@ namespace ArquipelagoPerdido.Content
             // x2,6 = 650..1300 por virote, ciclo ~3,7 s (carga 1 s + tiro 0,45 s + recarga 2,3 s).
             new WeaponDef { Key = "besta", BaseName = "Bow", Id = 236, Pt = "Besta Baleeira", En = "Whaler's Crossbow", Cost = 38000, DmgMul = 2.6f, CostScale = 2.25f, SizeMul = 1.0f,
                 Tweak = it => { Mag(it, 1, 1); Besta.Setup(it); } },
+            // 1.2.4: ferramenta da coleta do Cristal Glacial (monte de neve), nao arma: dano minimo em criatura e sem
+            // afiacao. So na loja da Geleira.
+            new WeaponDef { Key = "picareta", BaseName = "Knife", Id = 245, Pt = "Picareta de Gelo", En = "Ice Pick", Cost = 2000, DmgMul = 0.1f, Late = true,
+                Tweak = NoSharpening },
         };
 
         public static Item Get(string key) => All.FirstOrDefault(w => w.Key == key)?.Prefab;
 
-        public static int Register(Dictionary<byte, Item> allItems, Dictionary<byte, Item> idTo, Dictionary<string, Item> nameTo, Action<NetworkObject> addNet)
+        /// <summary>O item e a Picareta de Gelo (so ela cava o monte de neve).</summary>
+        public static bool IsPickaxe(Item it) => it && ById(it.ID)?.Key == "picareta";
+
+        /// <summary>Registra as armas de uma leva: late = false no lugar de sempre, true depois dos peixes Late.</summary>
+        public static int Register(Dictionary<byte, Item> allItems, Dictionary<byte, Item> idTo, Dictionary<string, Item> nameTo, Action<NetworkObject> addNet, bool late)
         {
             int ok = 0;
             foreach (var d in All)
             {
+                if (d.Late != late) continue;
                 try
                 {
                     if (!nameTo.TryGetValue(d.BaseName.Replace(" ", "").ToLower(), out var baseItem) || !baseItem)
@@ -207,6 +218,17 @@ namespace ArquipelagoPerdido.Content
         {
             var m = it.GetComponentInChildren<Melee>(true);
             if (m) R.Set(typeof(Melee), m, field, R.Get<float>(typeof(Melee), m, field) * mul);
+        }
+
+        /// <summary>
+        /// Sem afiacao: so o primeiro nivel fica. A loja de afiacao nao tem o que vender (GetNextSharpnessUpgrade da null)
+        /// e o Upgrades.Extend pula tabela de um nivel so.
+        /// </summary>
+        private static void NoSharpening(Item it)
+        {
+            var m = it.GetComponentInChildren<Melee>(true);
+            var arr = m ? R.Get<SharpnessUpgrade[]>(typeof(Melee), m, "_sharpnessUpgrades") : null;
+            if (arr != null && arr.Length > 1) R.Set(typeof(Melee), m, "_sharpnessUpgrades", new[] { arr[0] });
         }
 
         private static void SetGun(Item it, string field, int v)

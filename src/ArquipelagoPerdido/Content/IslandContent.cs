@@ -65,7 +65,7 @@ namespace ArquipelagoPerdido.Content
             {
                 VanillaBaits = OnlyCrabBait,
                 ModBaits = new[] { "congelada", "krill", "coral" },
-                Weapons = new[] { "tridente", "arpao", "besta" }, // 1.2.1: armas das ilhas anteriores tambem
+                Weapons = new[] { "tridente", "arpao", "besta", "picareta" }, // 1.2.1: armas das ilhas anteriores tambem; 1.2.4: picareta so aqui
                 SharpExtra = 2, BulletExtra = 2, Roulette = true,
             });
             OwlNest(b);
@@ -109,13 +109,14 @@ namespace ArquipelagoPerdido.Content
             return all.FirstOrDefault(n => n.name == preferred) ?? all.FirstOrDefault();
         }
 
-        internal static void Vendor(IslandBuild b, Transform counter, byte id, string template, string pt, string en)
+        /// <summary>Vendedor atras do balcao de uma banca. Com mais de uma fala, o NPC do jogo passa uma por conversa, em ordem.</summary>
+        internal static void Vendor(IslandBuild b, Transform counter, byte id, string template, params (string pt, string en)[] lines)
         {
             var source = TemplateNpc(template);
-            if (!source) return;
+            if (!source || lines == null || lines.Length == 0) return;
             var quest = ScriptableObject.CreateInstance<NPCQuest>();
             R.Set(quest, "_type", QuestType.Nothing);
-            R.Set(quest, "_linesLocalized", L((pt, en)));
+            R.Set(quest, "_linesLocalized", L(lines));
             var npc = Object.Instantiate(source, counter, false);
             npc.name = "ArqVendedor_" + id;
             npc.transform.localPosition = new Vector3(0, -.8f, -1.04f);

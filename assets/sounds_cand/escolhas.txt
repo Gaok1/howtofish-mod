@@ -1,8 +1,16 @@
-Escolhas de som (formulario) - salvo em 2026-12-14 11:24:08
+Escolhas de som (formulario) - salvo em 2026-12-14 16:13:16
 
-besta_tiro:
-  usar no jogo: 8_combo_base2.wav
-  legais: 2_CJuGte.wav, 4_ro6GuS.wav, 8_combo_base2.wav
-  nota: tente combinar as duas...
+cristal_quebra:
+  usar no jogo: 3_0cOlVp.wav
+  legais: 3_0cOlVp.wav
+gelo_cava:
+  usar no jogo: 2_4E4vtf.wav
+  legais: 2_4E4vtf.wav, 3_M3sGhZ.wav, 5_dpBdQn.wav
+pimenta_arranca:
+  usar no jogo: 5_TltZNg.wav
+  legais: 1_mzAych.wav, 5_TltZNg.wav
+tempero_chiado:
+  usar no jogo: 4_bAHIke.wav
+  legais: 4_bAHIke.wav
 
-PRONTO (o usuario terminou) em 14/12/2026, 11:24:08
+PRONTO (o usuario terminou) em 14/12/2026, 16:13:16

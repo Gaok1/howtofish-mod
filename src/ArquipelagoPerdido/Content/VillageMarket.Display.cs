@@ -11,7 +11,6 @@ namespace ArquipelagoPerdido.Content
     internal sealed partial class VillageMarket
     {
         private static readonly string[] Names = { "Temperaria", "Peixaria", "Mercado clandestino", "Restaurante", "Museu de troféus" };
-        private static readonly string[] Effects = { "+50% na venda", "congela, aguenta o dobro do tempo na grelha e vale +25% na venda", "a venda sai entre 1,5× e 4×" };
         private readonly Dictionary<Stall, Transform> counters = new Dictionary<Stall, Transform>();
         private readonly Dictionary<Stall, List<GameObject>> displays = new Dictionary<Stall, List<GameObject>>();
         private readonly List<Mesh> jars = new List<Mesh>();
@@ -35,20 +34,13 @@ namespace ArquipelagoPerdido.Content
                 var outline = market.displays.TryGetValue(stall, out var shown) ? shown.ToArray() : new GameObject[0];
                 StallInteractable.Create(pair.Value, Names[(int)stall], outline, () => market.OpenMenu(stall));
             }
+            // 1.2.4: o vendedor da Temperaria ensina (as mesmas 3 falas do menu, uma por conversa)
             if (market.counters.TryGetValue(Stall.Spice, out var spice))
-            {
-                string line = new[] {
-                    "Meu sal vem das poças de maré. Segure o peixe e dá uma olhada no balcão: +50% na venda!",
-                    "O cristal segura o calor. Tempera aqui no balcão e seu peixe leva o dobro do tempo para queimar!",
-                    "Uma pitada, uma aposta. Tempera aqui no balcão e o peixe pode valer até quatro vezes mais!"
-                }[market.island];
-                IslandContent.Vendor(b, spice, (byte)(212 + 2*market.island), "Slots NPC", line,
-                    "Hold a dead fish and check the counter to season it. One spice per catch!");
-            }
+                IslandContent.Vendor(b, spice, (byte)(212 + 2*market.island), "Slots NPC", SpiceTalk[market.island]);
             if (market.counters.TryGetValue(Stall.Dealer, out var dealer))
                 IslandContent.Vendor(b, dealer, (byte)(213 + 2*market.island), "StoreClerc NPC",
-                    "Tem isca rara por aqui. Dá uma olhada no balcão. A oferta muda a cada cinco minutos.",
-                    "Rare bait, fresh off the boat. Check the counter. The deal changes every five minutes.");
+                    ("Tem isca rara por aqui. Dá uma olhada no balcão. A oferta muda a cada cinco minutos.",
+                     "Rare bait, fresh off the boat. Check the counter. The deal changes every five minutes."));
         }
 
         private void OnEnable() => current = this;
@@ -182,8 +174,11 @@ namespace ArquipelagoPerdido.Content
             switch (stall)
             {
                 case Stall.Spice:
-                    body = () => $"<b>{Spices[island]}</b>: {Effects[island]}.\nSegure um peixe abatido. Um tempero por peixe.";
-                    options.Add((() => $"Temperar peixe em mãos • ${Prices[island]}", () => Send(stall)));
+                    // 1.2.4: nao vende mais; ensina. A fala muda a cada vez que o menu abre.
+                    int talk = spiceTalk++ % SpiceTalk[island].Length;
+                    body = () => SpiceBody(talk);
+                    if (HoldsCatch())
+                        options.Add((() => ModText.Pick("Mostrar o peixe em mãos", "Show the fish in hand"), () => Send(stall)));
                     break;
                 case Stall.Fish:
                     body = () => $"Encomenda da vez: <b>{Order.Pt}</b>\nEntregue ao comprador da ilha e receba o dobro.\nNova encomenda em {Left()}.";
@@ -215,6 +210,174 @@ namespace ArquipelagoPerdido.Content
             {
                 Island = island, Service = (int)stall, Period = Period, ItemId = held ? held.ObjectId : -1
             });
+        }
+
+        // ------------------------------------------------------------------ Temperaria (1.2.4: o mestre do tempero ensina)
+
+        /// <summary>
+        /// Falas do mestre do tempero, 3 por ilha (Recife, Geleira, Cemiterio). No menu, uma por vez, trocando a cada vez
+        /// que ele abre; na conversa com o vendedor, o NPC do jogo passa uma por conversa. O da Geleira conta do faro do
+        /// pinguim e o do Cemiterio, do mastro na nevoa verde.
+        /// </summary>
+        private static readonly (string pt, string en)[][] SpiceTalk =
+        {
+            new[]
+            {
+                ("Sal eu não vendo mais: quem quer, busca. Ele nasce no coral brilhante lá no fundo, na beira do recife.",
+                 "I don't sell salt anymore: if you want it, go get it. It grows on the glowing coral down deep, at the edge of the reef."),
+                ("Seis pancadas no cristal e ele se solta e sobe boiando. Soco serve! Só que as moreias da toca não gostam nada.",
+                 "Six hits on the crystal and it breaks loose and floats up. Fists work! The morays living there won't like it, though."),
+                ("O sal vai com o peixe ainda cru, logo que ele cai na grelha. Aí espera a barrinha ficar verde e tira.",
+                 "Salt goes on while the fish is still raw, right as it hits the grill. Then wait for the bar to turn green and take it off."),
+            },
+            new[]
+            {
+                ("Quem acha o Cristal Glacial é pinguim domesticado. Anda com o seu pela geleira: de tempos em tempos ele fareja e sai andando.",
+                 "Tamed penguins are the ones who find Glacial Crystals. Walk the glacier with yours: every so often it sniffs and waddles off."),
+                ("Onde o pinguim ciscar, nasce um monte de neve brilhando. Sem Picareta de Gelo nem tenta: o gelo é duro demais.",
+                 "Wherever the penguin pecks, a glowing snow mound appears. Don't even try without an Ice Pick: the ice is too hard."),
+                ("O cristal entra com o peixe já dourando e segura o fogo. Calma, dá tempo: tira quando a barrinha ficar verde.",
+                 "The crystal goes on once the fish starts browning, and it holds back the fire. Easy, there's time: take it off when the bar turns green."),
+            },
+            new[]
+            {
+                ("Quando a névoa fica verde, brota uma pimenteira lá no topo do mastro mais alto. A névoa passou, a pimenteira some.",
+                 "When the fog turns green, a pepper bush sprouts atop the tallest mast. Once the fog lifts, the bush is gone."),
+                ("Lá em cima só se chega com a corda do arpão. E cada pimenta que você arranca, duas piranhas pulam da água atrás.",
+                 "Only a harpoon rope gets you up there. And for every pepper you pull, two piranhas leap out of the water after you."),
+                ("Pimenta vai assim que a faixa amarela acender, sem enrolar: ela cospe fogo e o peixe passa do ponto num instante. Espera um estouro e tira quando a barrinha ficar verde.",
+                 "Pepper goes on as soon as the yellow strip lights up, no dawdling: it spits fire and the fish overcooks in a flash. Wait for a flare, then take it off when the bar turns green."),
+            },
+        };
+
+        /// <summary>Dica da grelha com a dose na mao, por SpiceKind (vale a dose de qualquer ilha).</summary>
+        private static readonly (string pt, string en)[] SpiceTips =
+        {
+            ("Joga o sal com o peixe ainda cru, assim que ele cair na grelha!",
+             "Throw the salt on while the fish is still raw, as soon as it hits the grill!"),
+            ("Espera o peixe começar a dourar e joga o cristal. Ele segura o fogo: tira sem pressa, no verde.",
+             "Wait for the fish to start browning, then add the crystal. It holds back the fire: take it off on green, no rush."),
+            ("Joga a pimenta assim que a faixa amarela acender, sem esperar: ela cospe fogo e passa do ponto rapidinho. Deixa estourar uma vez e tira no verde!",
+             "Throw the pepper on as soon as the yellow strip lights up, no waiting: it spits fire and overcooks fast. Let it flare once and take it off on green!"),
+        };
+
+        private int spiceTalk;
+
+        /// <summary>Peixe abatido na mao do jogador local (o mestre pode olhar se ele ja tem tempero).</summary>
+        private static bool HoldsCatch()
+        {
+            var held = Player.LocalPlayer ? Player.LocalPlayer.Holding.HeldItem : null;
+            return held && held.Creature && held.Creature.IsDead && !held.DeadPlayer;
+        }
+
+        /// <summary>
+        /// Texto do menu da Temperaria (cliente, refeito a cada meio segundo). Com uma dose na mao: a dica da grelha
+        /// daquele tempero. Sem dose: a fala da vez e o cartao da ilha (onde nasce, o que levar e a janela da grelha). Os
+        /// numeros vem das constantes da coleta (SpiceNode, PenguinSniff, GreenFog) e da tabela do GrillSeasoning.
+        /// </summary>
+        private string SpiceBody(int talk)
+        {
+            bool pt = ModText.IsPortuguese;
+            var p = Player.LocalPlayer;
+            var dose = SpiceItems.KindOf(p ? p.Holding.HeldItem : null);
+            if (dose.HasValue) return SpiceTip(dose.Value, pt);
+
+            var kind = (SpiceKind)island;
+            var w = GrillSeasoning.Windows(kind);
+            var (namePt, nameEn) = GrillSeasoning.Name(kind);
+            var (linePt, lineEn) = SpiceTalk[island][talk];
+            string head = pt
+                ? $"<b>{namePt}</b> • ×{GrillSeasoning.N(w.bonus, true)} na venda • não se compra"
+                : $"<b>{nameEn}</b> • ×{GrillSeasoning.N(w.bonus, false)} sale value • not for sale";
+            string where, bring;
+            switch (kind)
+            {
+                case SpiceKind.Sal:
+                    where = pt
+                        ? $"Onde: 3 corais brilhantes no fundo, na beira do recife. Voltam em {Minutes(SpiceNode.CoralRespawn)} min."
+                        : $"Where: 3 glowing corals on the bottom, at the edge of the reef. They grow back in {Minutes(SpiceNode.CoralRespawn)} min.";
+                    bring = pt
+                        ? $"Leve: qualquer arma corpo a corpo (ou só o soco) ou o arpão, atirando a até {SpiceNode.HarpoonReach:0} m. " +
+                          $"{SpiceNode.MaxHits} golpes: {SpiceNode.Yield} doses e 2 moreias."
+                        : $"Bring: any melee weapon (or just your fists) or the harpoon, shooting within {SpiceNode.HarpoonReach:0} m. " +
+                          $"{SpiceNode.MaxHits} hits: {SpiceNode.Yield} doses and 2 morays.";
+                    break;
+                case SpiceKind.Glacial:
+                    where = pt
+                        ? $"Onde: ande pela geleira com o pinguim solto, a até {PenguinSniff.OwnerRange:0} m dele e em terra. " +
+                          $"A cada {Minutes(PenguinSniff.Interval)} min ele fareja e cisca um monte de neve brilhante, que some em {Minutes(SpiceNode.MoundLife)} min."
+                        : $"Where: walk the glacier with the penguin loose, within {PenguinSniff.OwnerRange:0} m of it and on land. " +
+                          $"Every {Minutes(PenguinSniff.Interval)} min it sniffs and pecks out a glowing snow mound, which vanishes after {Minutes(SpiceNode.MoundLife)} min.";
+                    bring = pt
+                        ? $"Leve: um pinguim domesticado (F7 com peixe da Geleira, na praia) e a Picareta de Gelo, da armaria daqui. " +
+                          $"{SpiceNode.MaxHits} golpes: {SpiceNode.Yield} doses."
+                        : $"Bring: a tamed penguin (F7 with a Glacier fish, on the beach) and an Ice Pick, from this island's armory. " +
+                          $"{SpiceNode.MaxHits} hits: {SpiceNode.Yield} doses.";
+                    break;
+                default:
+                    where = pt
+                        ? $"Onde: topo do mastro mais alto, só na névoa verde (a cada {Minutes(GreenFog.Cycle)} min, dura {Minutes(GreenFog.Cycle - GreenFog.Start)}). " +
+                          $"3 pimentas, 1 dose cada.\n{FogClock(true)}"
+                        : $"Where: atop the tallest mast, only in the green fog (every {Minutes(GreenFog.Cycle)} min, lasts {Minutes(GreenFog.Cycle - GreenFog.Start)}). " +
+                          $"3 peppers, 1 dose each.\n{FogClock(false)}";
+                    bring = pt
+                        ? "Leve: Arpão, para subir pela corda. Cada pimenta solta 2 piranhas."
+                        : "Bring: a Harpoon, to climb up on its rope. Each pepper sets off 2 piranhas.";
+                    break;
+            }
+            return $"<i>{(pt ? linePt : lineEn)}</i>\n\n{head}\n<size=24>{where}\n{bring}\n{GrillLine(kind, pt)}</size>";
+        }
+
+        /// <summary>Com a dose na mao: como usar na grelha, falando da barra (SpiceBar).</summary>
+        private static string SpiceTip(SpiceKind kind, bool pt)
+        {
+            var w = GrillSeasoning.Windows(kind);
+            var (namePt, nameEn) = GrillSeasoning.Name(kind);
+            var (tipPt, tipEn) = SpiceTips[(int)kind];
+            bool flare = kind == SpiceKind.Pimenta;
+            return pt
+                ? $"<i>{tipPt}</i>\n\n<b>{namePt}</b> na mão • ×{GrillSeasoning.N(w.bonus, true)} na venda\n<size=24>" +
+                  $"Com o peixe abatido na grelha, olhe para ele e aperte o botão esquerdo com o cozimento em {Span(w.enter, true)}: " +
+                  "a agulha fica verde na faixa amarela" + (flare ? " (jogue assim que ela acender: no fim da faixa, o estouro passa do ponto)" : "") +
+                  $". Tire o peixe quando a barra ficar verde ({Span(w.exit, true)})" +
+                  (flare ? ", depois de pelo menos 1 estouro de chama" : "") + ". Fora da janela, a dose se perde. Um tempero por peixe.</size>"
+                : $"<i>{tipEn}</i>\n\n<b>{nameEn}</b> in hand • ×{GrillSeasoning.N(w.bonus, false)} sale value\n<size=24>" +
+                  $"With the dead fish on the grill, look at it and press the left button while cooking is at {Span(w.enter, false)}: " +
+                  "the needle turns green on the yellow strip" + (flare ? " (add it as soon as it lights up: late in the strip, the flare overcooks it)" : "") +
+                  $". Take the fish off when the bar turns green ({Span(w.exit, false)})" +
+                  (flare ? ", after at least 1 flare" : "") + ". Outside the window the dose is lost. One spice per fish.</size>";
+        }
+
+        /// <summary>A janela da grelha do tempero da ilha, em uma linha.</summary>
+        private static string GrillLine(SpiceKind kind, bool pt)
+        {
+            var w = GrillSeasoning.Windows(kind);
+            // a Pimenta vai no comeco da faixa: dose posta no fim dela quase sempre passa do ponto no 1o estouro
+            if (kind == SpiceKind.Pimenta)
+                return pt
+                    ? $"Na grelha: use a dose logo no começo da faixa amarela ({GrillSeasoning.N(w.enter.x, true)}), espere 1 estouro de chama e tire quando a barra ficar verde ({Span(w.exit, true)})."
+                    : $"On the grill: use the dose right at the start of the yellow strip ({GrillSeasoning.N(w.enter.x, false)}), wait for 1 flare and take it off when the bar turns green ({Span(w.exit, false)}).";
+            return pt
+                ? $"Na grelha: use a dose com o cozimento em {Span(w.enter, true)} e tire quando a barra ficar verde ({Span(w.exit, true)})."
+                : $"On the grill: use the dose with cooking at {Span(w.enter, false)} and take it off when the bar turns green ({Span(w.exit, false)}).";
+        }
+
+        /// <summary>Quanto falta para a nevoa verde (ou para ela acabar), no relogio de rede que todo mundo ve igual.</summary>
+        private static string FogClock(bool pt)
+        {
+            if (GreenFog.Active)
+                return pt ? $"<b>Névoa verde agora!</b> Faltam {Clock(GreenFog.Remaining)}." : $"<b>Green fog now!</b> {Clock(GreenFog.Remaining)} left.";
+            return pt ? $"Próxima névoa verde em {Clock(GreenFog.UntilNext)}." : $"Next green fog in {Clock(GreenFog.UntilNext)}.";
+        }
+
+        private static string Span(Vector2 w, bool pt) => $"{GrillSeasoning.N(w.x, pt)}–{GrillSeasoning.N(w.y, pt)}";
+
+        private static int Minutes(float seconds) => Mathf.RoundToInt(seconds / 60f);
+
+        private static string Clock(float seconds)
+        {
+            int s = Mathf.Max(0, Mathf.CeilToInt(seconds));
+            return $"{s / 60}:{s % 60:00}";
         }
 
         // ------------------------------------------------------------------ plaquinhas com o nome das bancas

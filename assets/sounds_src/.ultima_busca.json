@@ -1,85 +1,125 @@
 {
- "termos": "crossbow shot string release twang",
+ "termos": "picking fruit from branch snap",
  "itens": [
   {
    "n": 1,
-   "id": "hsGbWbUVLAA4eXGG3TO8",
-   "dur": 0.8,
-   "downloads": 0,
+   "id": "OCdzBSrJfgxm9Xu7gJ6W",
+   "dur": 2.0,
+   "downloads": 6,
    "loop": false,
-   "cat": "WEAPBow",
-   "desc": "Handheld crossbow string release: a short springy twang thwack of the bowstring snapping forward, followed by a crisp quick arrow whoosh. Dry, close mic, no reverb, no echo, no room tail, no impact, no explosion. Single shot, game sound effect.",
-   "preview": "https://storage.googleapis.com/eleven-public-prod/user_8401m97jej6sf3sa17wjgw1ffqh8/sfx/hsGbWbUVLAA4eXGG3TO8/preview.mp3"
+   "cat": "VEGEMisc",
+   "desc": "small fruit stem snapping from a branch, soft organic break sound, subtle twig crack, natural fruit picking sound, ASMR close microphone, clean isolated sound",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/HTBUGO8aXDYs0Tjf5c1iwmxSvAD3/sfx/OCdzBSrJfgxm9Xu7gJ6W/preview.mp3"
   },
   {
    "n": 2,
-   "id": "TzT9bGP9ef1GkWg47Hi5",
-   "dur": 0.8,
+   "id": "4BDJT8xLLeYpmNxckOsP",
+   "dur": 1.48,
    "downloads": 0,
    "loop": false,
-   "cat": "WEAPBow",
-   "desc": "Handheld crossbow string release: a short springy twang thwack of the bowstring snapping forward, followed by a crisp quick arrow whoosh. Dry, close mic, no reverb, no echo, no room tail, no impact, no explosion. Single shot, game sound effect.",
-   "preview": "https://storage.googleapis.com/eleven-public-prod/user_8401m97jej6sf3sa17wjgw1ffqh8/sfx/TzT9bGP9ef1GkWg47Hi5/preview.mp3"
+   "cat": "VEGETree",
+   "desc": "Twig snap as someone picks a fruit from a branch, no music, no speech",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/user_8501m8kqae23ed59h8yq3kma0jrh/sfx/4BDJT8xLLeYpmNxckOsP/preview.mp3"
   },
   {
    "n": 3,
-   "id": "FxWONHJeZuu0g00uOEyu",
-   "dur": 0.8,
+   "id": "BUQl2vlClc11kC3BIH3T",
+   "dur": 1.48,
    "downloads": 0,
    "loop": false,
-   "cat": "WEAPBow",
-   "desc": "Handheld crossbow string release: a short springy twang thwack of the bowstring snapping forward, followed by a crisp quick arrow whoosh. Dry, close mic, no reverb, no echo, no room tail, no impact, no explosion. Single shot, game sound effect.",
-   "preview": "https://storage.googleapis.com/eleven-public-prod/user_8401m97jej6sf3sa17wjgw1ffqh8/sfx/FxWONHJeZuu0g00uOEyu/preview.mp3"
+   "cat": "VEGETree",
+   "desc": "Twig snap as someone picks a fruit from a branch, no music, no speech",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/user_8501m8kqae23ed59h8yq3kma0jrh/sfx/BUQl2vlClc11kC3BIH3T/preview.mp3"
   },
   {
    "n": 4,
-   "id": "33ud3gMeNkUZeW6Hnp06",
-   "dur": 0.8,
-   "downloads": 0,
-   "loop": false,
-   "cat": "WEAPBow",
-   "desc": "Handheld crossbow string release: a short springy twang thwack of the bowstring snapping forward, followed by a crisp quick arrow whoosh. Dry, close mic, no reverb, no echo, no room tail, no impact, no explosion. Single shot, game sound effect.",
-   "preview": "https://storage.googleapis.com/eleven-public-prod/user_8401m97jej6sf3sa17wjgw1ffqh8/sfx/33ud3gMeNkUZeW6Hnp06/preview.mp3"
-  },
-  {
-   "n": 5,
-   "id": "RYjLjyrQrHGY0lhCaCBb",
-   "dur": 1.28,
-   "downloads": 1,
-   "loop": false,
-   "cat": "WEAPBow",
-   "desc": "crossbow reload, string pulled back with a tight creak and locking click, new bolt placed with a light wooden tap, cartoony stylized reload sound for a low-poly arcade game, clean crisp clicks, simplified and satisfying, close-mic, completely dry, no reverb, no echo, no shot, no twang release, no music, no voices, no background noise, 1.3 seconds",
-   "preview": "https://storage.googleapis.com/eleven-public-prod/7cJtUWRj0JXa9zJMw2RaglyeLsJ2/sfx/RYjLjyrQrHGY0lhCaCBb/preview.mp3"
-  },
-  {
-   "n": 6,
-   "id": "CJuGteCHVRRmaaxx1TzG",
-   "dur": 0.68,
-   "downloads": 2,
-   "loop": false,
-   "cat": "WEAPBow",
-   "desc": "Bow or crossbow shot: string tension creak, sharp twang release and a fast whistling arrow whoosh, short, no impact, no voice, no music",
-   "preview": "https://storage.googleapis.com/eleven-public-prod/user_0601m6amv3befp8rrkn6qy040vsd/sfx/CJuGteCHVRRmaaxx1TzG/preview.mp3"
-  },
-  {
-   "n": 7,
-   "id": "ro6GuSz5i4NTCO5p9GgG",
-   "dur": 1.0,
-   "downloads": 0,
-   "loop": false,
-   "cat": "WEAPBow",
-   "desc": "Create a fantasy-style Minecraft crossbow firing sound. Combine a powerful mechanical release, a sharp metallic snap, an enchanted string twang, and a fast projectile whoosh. Add a brief magical resonance to make the shot feel powerful. No explosion, no laser, no music, no voice. Duration: 0.5–1 second.",
-   "preview": "https://storage.googleapis.com/eleven-public-prod/user_8501m93em3aafxt84rch1ee4z9kv/sfx/ro6GuSz5i4NTCO5p9GgG/preview.mp3"
-  },
-  {
-   "n": 8,
-   "id": "i5Mj5P1r4kMxYNJcHlQ2",
+   "id": "GlwpFOxf7q6UG7pV9IL2",
    "dur": 1.3,
    "downloads": 0,
    "loop": false,
-   "cat": "WEAPBow",
-   "desc": "sharp crossbow release, tight string twang and a quick bolt whoosh, one-shot, clean, dry",
-   "preview": "https://storage.googleapis.com/eleven-public-prod/1aGVAuW322ZV4LtqPDfUNNe1X8M2/sfx/i5Mj5P1r4kMxYNJcHlQ2/preview.mp3"
+   "cat": "FOODIngr",
+   "desc": "Fruit pluck / snap from branch [Pick] — short, dry snap, ~0.3s",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/user_5301m660t6xsf5dt6fd71v28enh1/sfx/GlwpFOxf7q6UG7pV9IL2/preview.mp3"
+  },
+  {
+   "n": 5,
+   "id": "IB7D9sVxb0a1avyRmCRc",
+   "dur": 1.08,
+   "downloads": 0,
+   "loop": false,
+   "cat": "VEGETree",
+   "desc": "fruit being picked from a branch, soft snap",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/user_0901m65q1fyjee3b0exk70z2p5ne/sfx/IB7D9sVxb0a1avyRmCRc/preview.mp3"
+  },
+  {
+   "n": 6,
+   "id": "IwD7SNi8ao4mLaVpZzX0",
+   "dur": 1.3,
+   "downloads": 0,
+   "loop": false,
+   "cat": "GAMEVideo",
+   "desc": "A single short cozy video game sound of picking a fruit from a branch: a light leaf rustle, a crisp small snap of the stem, then a soft glockenspiel sparkle. Natural, warm, no voice, no electronic beep.",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/Bvz2OQMOSmMS2nQMu3Kg9YLlcH12/sfx/IwD7SNi8ao4mLaVpZzX0/preview.mp3"
+  },
+  {
+   "n": 7,
+   "id": "TjhEklwVMttTh0q6llvA",
+   "dur": 1.08,
+   "downloads": 0,
+   "loop": false,
+   "cat": "FOODIngr",
+   "desc": "fruit being picked from a branch, soft snap",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/user_0901m65q1fyjee3b0exk70z2p5ne/sfx/TjhEklwVMttTh0q6llvA/preview.mp3"
+  },
+  {
+   "n": 8,
+   "id": "TltZNgjSifpiiP7U3NuT",
+   "dur": 0.68,
+   "downloads": 0,
+   "loop": false,
+   "cat": "VEGETree",
+   "desc": "A ripe fruit picked from a tree branch: a soft snap of the stem and a brief rustle of leaves as the branch springs back. Cozy fantasy farming game, gentle and warm, close and dry, no tail, no voice, no music",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/user_9401m3d6pjgmecc8skp5yq4pqked/sfx/TltZNgjSifpiiP7U3NuT/preview.mp3"
+  },
+  {
+   "n": 9,
+   "id": "egKiv8AFiWzhh6TK65ni",
+   "dur": 1.08,
+   "downloads": 0,
+   "loop": false,
+   "cat": "FOODIngr",
+   "desc": "fruit being picked from a branch, soft snap",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/user_0901m65q1fyjee3b0exk70z2p5ne/sfx/egKiv8AFiWzhh6TK65ni/preview.mp3"
+  },
+  {
+   "n": 10,
+   "id": "gMCszJlDAaJEju7v9nSu",
+   "dur": 1.08,
+   "downloads": 0,
+   "loop": false,
+   "cat": "FOODIngr",
+   "desc": "fruit being picked from a branch, soft snap",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/user_0901m65q1fyjee3b0exk70z2p5ne/sfx/gMCszJlDAaJEju7v9nSu/preview.mp3"
+  },
+  {
+   "n": 11,
+   "id": "t0SIUnY9jnsrjmIg8ISa",
+   "dur": 0.48,
+   "downloads": 0,
+   "loop": false,
+   "cat": "FOODIngr",
+   "desc": "Short, satisfying apple picking sound effect for a cozy 3D farming incremental video game. A soft, crisp organic pluck as a ripe apple detaches from a tree branch, followed by a tiny cheerful wooden pop and a delicate bright pentatonic musical chime. Natural, tactile, juicy, pleasant and slightly playful, with a subtle fresh fruit snap. Very short, 0.3 to 0.5 seconds, clean isolated sound effect, no background ambience, no music, no voice, no rev",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/RTa7sJbjlFUfehD2EERxSvfSZXf2/sfx/t0SIUnY9jnsrjmIg8ISa/preview.mp3"
+  },
+  {
+   "n": 12,
+   "id": "vyca25UHPDv0C16m69Cs",
+   "dur": 1.28,
+   "downloads": 3,
+   "loop": true,
+   "cat": "VEGETree",
+   "desc": "Picking a round fruit off a tree branch, short snap of the stem and quick leaf rustle, no music, no voices",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/user_5401kxksnmzdeffb7etj9d30ed60/sfx/vyca25UHPDv0C16m69Cs/preview.mp3"
   }
  ]
 }

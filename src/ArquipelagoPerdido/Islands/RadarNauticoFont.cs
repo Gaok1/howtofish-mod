@@ -29,9 +29,14 @@ namespace ArquipelagoPerdido.Islands
             if (!font) { Plugin.L.LogWarning("[radar] sem Consolas e sem fonte substituta: a carta fica sem texto"); return; }
             font.hideFlags = HideFlags.HideAndDontSave;
             var chart = Traverse.Create(info.Instance);
-            chart.Field("mono").SetValue(font);
-            chart.Field("type").SetValue(null); // o OnGUI remonta o estilo com a fonte nova
-            Plugin.L.LogInfo($"[radar] sem Consolas: carta nautica usando {name ?? "LegacyRuntime (embutida)"}");
+            var mono = chart.Field("mono");
+            var type = chart.Field("type");
+            mono.SetValue(font);
+            type.SetValue(null); // o OnGUI remonta o estilo com a fonte nova
+            if (mono.FieldExists() && type.FieldExists())
+                Plugin.L.LogInfo($"[radar] sem Consolas: carta nautica usando {name ?? "LegacyRuntime (embutida)"}");
+            else
+                Plugin.L.LogWarning("[radar] sem Consolas, mas o Radar Nautico nao tem os campos 'mono'/'type' (outra versao?): a carta pode ficar sem texto");
         }
     }
 }

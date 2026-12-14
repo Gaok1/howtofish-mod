@@ -1185,5 +1185,233 @@
    "link": "",
    "novo": true
   }
+ ],
+ "tempero_chiado": [
+  {
+   "file": "1_YPbazE.wav",
+   "id": "YPbazEv4DiJVoEZaHyno",
+   "title": "Short burst of food hitting a hot frying pan, intense sizzle and pop, 2 seconds duration, appetizing cooking foley, dry acoustic.",
+   "duration": 1.0,
+   "dur_bruto": 1.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=sizzle+burst+hot+pan+short#YPbazEv4DiJVoEZaHyno",
+   "novo": true
+  },
+  {
+   "file": "2_fkVsWg.wav",
+   "id": "fkVsWggPUzXBNECWf1vZ",
+   "title": "Food hitting a hot oiled frying pan, one short burst of sizzle that quickly fades out, close and dry, no music, no voices",
+   "duration": 1.46,
+   "dur_bruto": 1.5,
+   "link": "https://elevenlabs.io/app/sound-effects?q=sizzle+burst+hot+pan+short#fkVsWggPUzXBNECWf1vZ",
+   "novo": true
+  },
+  {
+   "file": "3_1mtT98.wav",
+   "id": "1mtT98vcd7Yh72xhLnPo",
+   "title": "Hot pan sizzle, short burst of steam hiss",
+   "duration": 1.0,
+   "dur_bruto": 1.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=sizzle+burst+hot+pan+short#1mtT98vcd7Yh72xhLnPo",
+   "novo": true,
+   "escolhido": true
+  },
+  {
+   "file": "4_bAHIke.wav",
+   "id": "bAHIke3aX73Anl2h442s",
+   "title": "Bacon sizzling in a hot pan, a short burst, about 1 second",
+   "duration": 1.0,
+   "dur_bruto": 1.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=sizzle+burst+hot+pan+short#bAHIke3aX73Anl2h442s",
+   "novo": true
+  },
+  {
+   "file": "5_n6uyCL.wav",
+   "id": "n6uyCLsPA4bKxYIOD0yp",
+   "title": "Quick intense meat sear sizzle with a sharp grill hiss",
+   "duration": 1.0,
+   "dur_bruto": 1.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=meat+sizzle+sear+hiss#n6uyCLsPA4bKxYIOD0yp",
+   "novo": true
+  },
+  {
+   "file": "6_cMhcAi.wav",
+   "id": "cMhcAiYMOGB7uXsnhYk2",
+   "title": "Meat searing on red hot metal: a sudden loud sizzle and hiss of burning flesh, fat spitting and crackling, short, close and dry, no voice",
+   "duration": 0.82,
+   "dur_bruto": 0.9,
+   "link": "https://elevenlabs.io/app/sound-effects?q=meat+sizzle+sear+hiss#cMhcAiYMOGB7uXsnhYk2",
+   "novo": true
+  }
+ ],
+ "cristal_quebra": [
+  {
+   "file": "1_ZhMgJ1.wav",
+   "id": "ZhMgJ1fTh1YF0AuOqWx7",
+   "title": "Prompt: High-quality foley, aesthetic crystal shattering, quartz gemstone breaking, cinematic shimmering debris, magical crystalline explosion, musical glass shards falling, ethereal high-pitched tinkling, resonant mineral crunch, satisfying ASMR crystal break, clean transients, no background noise, 4k audio.",
+   "duration": 1.22,
+   "dur_bruto": 2.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=crystal+shatter+break#ZhMgJ1fTh1YF0AuOqWx7",
+   "novo": true,
+   "escolhido": true
+  },
+  {
+   "file": "2_0E4ZEr.wav",
+   "id": "0E4ZEr69cPisZ7JBuuIQ",
+   "title": "Crystal shatter, sharp break, faint metallic ring, single hit.",
+   "duration": 1.2,
+   "dur_bruto": 1.2,
+   "link": "https://elevenlabs.io/app/sound-effects?q=crystal+shatter+break#0E4ZEr69cPisZ7JBuuIQ",
+   "novo": true
+  },
+  {
+   "file": "3_0cOlVp.wav",
+   "id": "0cOlVpMGK1RWglehYqw9",
+   "title": "single heavy hit shattering crystal, glass break, dry, no reverb, no music, no voice, close-up",
+   "duration": 0.52,
+   "dur_bruto": 0.6,
+   "link": "https://elevenlabs.io/app/sound-effects?q=crystal+shatter+break#0cOlVpMGK1RWglehYqw9",
+   "novo": true
+  },
+  {
+   "file": "4_zbJnq0.wav",
+   "id": "zbJnq0Hw7ZQYStkILptb",
+   "title": "dry crunchy crack of a salt crystal chunk breaking under a pick, short, no reverb",
+   "duration": 1.0,
+   "dur_bruto": 1.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=salt+crystal+crunch+crack#zbJnq0Hw7ZQYStkILptb",
+   "novo": true
+  },
+  {
+   "file": "5_DeP78i.wav",
+   "id": "DeP78ihaFyAIpnWkpLq1",
+   "title": "Thick brittle rock-salt crystal armor shell cracking and shattering off an enemy in one decisive punchy fracture, chunky mineral crunch with coarse salt granules scattering briefly on stone, close dry combat foley, warm 200Hz body, no thin window glass, no chime.",
+   "duration": 0.51,
+   "dur_bruto": 0.7,
+   "link": "https://elevenlabs.io/app/sound-effects?q=salt+crystal+crunch+crack#DeP78ihaFyAIpnWkpLq1",
+   "novo": true
+  },
+  {
+   "file": "6_47gjaW.wav",
+   "id": "47gjaWLyX0PRX3i7Xgf9",
+   "title": "magical crystal block breaking in a video game, crunchy crystalline crack followed by small glassy gem fragments and sparkling chime, satisfying tactile mining sound, fantasy arcade game, not realistic glass breaking",
+   "duration": 0.48,
+   "dur_bruto": 0.5,
+   "link": "https://elevenlabs.io/app/sound-effects?q=glass+crystal+breaking+magic+chime#47gjaWLyX0PRX3i7Xgf9",
+   "novo": true
+  }
+ ],
+ "gelo_cava": [
+  {
+   "file": "1_H7mB4x.wav",
+   "id": "H7mB4xpL33m4vBOjp1kV",
+   "title": "One mountaineering ice axe pick planted firmly in hard alpine ice: a sharp short metal-on-ice strike followed by a few small real ice chips scattering. Single isolated close microphone hit, restrained and tactile. One second, no voices or music.",
+   "duration": 0.84,
+   "dur_bruto": 1.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=ice+axe+hitting+ice#H7mB4xpL33m4vBOjp1kV",
+   "novo": true
+  },
+  {
+   "file": "2_4E4vtf.wav",
+   "id": "4E4vtfWplPdMAN0wz2TA",
+   "title": "Pickaxe hitting Everest snow/ice (soft crisp crunch) single hit",
+   "duration": 0.61,
+   "dur_bruto": 0.8,
+   "link": "https://elevenlabs.io/app/sound-effects?q=pickaxe+chop+ice+crunch#4E4vtfWplPdMAN0wz2TA",
+   "novo": true,
+   "escolhido": true
+  },
+  {
+   "file": "3_M3sGhZ.wav",
+   "id": "M3sGhZaPLzb8AZIrv3wY",
+   "title": "Single close-up pickaxe impact on dense, solid ice for a satisfying arcade mining game. The sound starts instantly with a firm, dry tok and a bright brittle ice snap fused into one clean transient. A tiny spray of crystalline chips follows with a soft crunchy tickle, then the sound cuts naturally to silence within about a quarter second. Crisp and tactile, with a rounded body and smooth highs so rapid repeats stay pleasant. One isolated hit, no s",
+   "duration": 0.39,
+   "dur_bruto": 0.5,
+   "link": "https://elevenlabs.io/app/sound-effects?q=pickaxe+chop+ice+crunch#M3sGhZaPLzb8AZIrv3wY",
+   "novo": true
+  },
+  {
+   "file": "4_9wrumy.wav",
+   "id": "9wrumyH2OAVWPQArlbhE",
+   "title": "Axe smashing hard into solid ice, sharp punchy crack and crunch, chips flying, close-up, no music, 1 second long, axe heavy hitting it",
+   "duration": 0.67,
+   "dur_bruto": 1.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=ice+axe+hitting+ice#9wrumyH2OAVWPQArlbhE",
+   "novo": true
+  },
+  {
+   "file": "5_dpBdQn.wav",
+   "id": "dpBdQnCd3ueF3QZZwGuP",
+   "title": "A single metal shovel digging into packed snow: a crisp scrape, a dense satisfying crunch as the snow breaks and lifts, then a soft scatter of loose powder. Close-up, dry recording with a punchy attack and short decay. Realistic, slightly exaggerated for game feedback. About 1 second. No music, voices, footsteps, wind, ambience, reverb, or loud metallic clangs.",
+   "duration": 0.93,
+   "dur_bruto": 1.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=shovel+digging+snow+crunch#dpBdQnCd3ueF3QZZwGuP",
+   "novo": true
+  },
+  {
+   "file": "6_BR1JCo.wav",
+   "id": "BR1JCovJnZ83v405rgrK",
+   "title": "Pickaxe striking crystalline glass ice wall, sharp shimmering crystal chime crunch, dry game foley, no music, 0.4s",
+   "duration": 0.49,
+   "dur_bruto": 0.5,
+   "link": "https://elevenlabs.io/app/sound-effects?q=pickaxe+chop+ice+crunch#BR1JCovJnZ83v405rgrK",
+   "novo": true
+  }
+ ],
+ "pimenta_arranca": [
+  {
+   "file": "1_mzAych.wav",
+   "id": "mzAychjpWjmqqgD5xzul",
+   "title": "A ripe tomato being plucked from its vine by hand. A single crisp, fibrous snap, like breaking a fresh green plant stem between two fingers.",
+   "duration": 0.17,
+   "dur_bruto": 0.7,
+   "link": "https://elevenlabs.io/app/sound-effects?q=plant+stem+snap+pluck#mzAychjpWjmqqgD5xzul",
+   "novo": true
+  },
+  {
+   "file": "2_TZw2G2.wav",
+   "id": "TZw2G26LuqlvMjCFUKcY",
+   "title": "plucking a ripe plant, crisp stem snap with leaf rustle, satisfying, small",
+   "duration": 0.48,
+   "dur_bruto": 0.5,
+   "link": "https://elevenlabs.io/app/sound-effects?q=plant+stem+snap+pluck#TZw2G26LuqlvMjCFUKcY",
+   "novo": true
+  },
+  {
+   "file": "3_Mvy8zH.wav",
+   "id": "Mvy8zHoCgnHL5c8kv5E8",
+   "title": "Plucking ripe vegetables and fresh leaves cleanly from a garden plant, crisp leafy foliage rustle and stem snap, dry foley, no music, -1 dB",
+   "duration": 0.77,
+   "dur_bruto": 0.8,
+   "link": "https://elevenlabs.io/app/sound-effects?q=plant+stem+snap+pluck#Mvy8zHoCgnHL5c8kv5E8",
+   "novo": true
+  },
+  {
+   "file": "4_OCdzBS.wav",
+   "id": "OCdzBSrJfgxm9Xu7gJ6W",
+   "title": "small fruit stem snapping from a branch, soft organic break sound, subtle twig crack, natural fruit picking sound, ASMR close microphone, clean isolated sound",
+   "duration": 1.88,
+   "dur_bruto": 2.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=picking+fruit+from+branch+snap#OCdzBSrJfgxm9Xu7gJ6W",
+   "novo": true
+  },
+  {
+   "file": "5_TltZNg.wav",
+   "id": "TltZNgjSifpiiP7U3NuT",
+   "title": "A ripe fruit picked from a tree branch: a soft snap of the stem and a brief rustle of leaves as the branch springs back. Cozy fantasy farming game, gentle and warm, close and dry, no tail, no voice, no music",
+   "duration": 0.66,
+   "dur_bruto": 0.7,
+   "link": "https://elevenlabs.io/app/sound-effects?q=picking+fruit+from+branch+snap#TltZNgjSifpiiP7U3NuT",
+   "novo": true,
+   "escolhido": true
+  },
+  {
+   "file": "6_IwD7SN.wav",
+   "id": "IwD7SNi8ao4mLaVpZzX0",
+   "title": "A single short cozy video game sound of picking a fruit from a branch: a light leaf rustle, a crisp small snap of the stem, then a soft glockenspiel sparkle. Natural, warm, no voice, no electronic beep.",
+   "duration": 0.86,
+   "dur_bruto": 0.9,
+   "link": "https://elevenlabs.io/app/sound-effects?q=picking+fruit+from+branch+snap#IwD7SNi8ao4mLaVpZzX0",
+   "novo": true
+  }
  ]
 }
