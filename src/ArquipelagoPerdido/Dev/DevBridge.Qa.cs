@@ -94,7 +94,7 @@ namespace ArquipelagoPerdido.Dev
         }
 
         private static string NameOf(Fishable f) => f && f.ItemToSpawn ? f.ItemToSpawn.name : "(nada)";
-        private static bool IsMod(Item it) => it && it.ID >= 200 && it.ID < 240;
+        private static bool IsMod(Item it) => it && ModContent.ById(it.ID) != null;
 
         // ------------------------------------------------------------------ isca
 

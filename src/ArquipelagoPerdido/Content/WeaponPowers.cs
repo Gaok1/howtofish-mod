@@ -19,8 +19,7 @@ namespace ArquipelagoPerdido.Content
     /// Poderes proprios das armas do mod (nao sao so reskin):
     ///  - Tridente de Coral: raio em cadeia, ate 3 criaturas perto do alvo levam metade do dano.
     ///  - Arpao: puxa a criatura atingida ate o atirador; tiro na agua tem chance de fisgar um peixe.
-    ///  - Peixe-Espada Congelado: investida pra frente a cada golpe e congela o alvo por pouco tempo.
-    ///  - Escopeta Glacial: congela as criaturas atingidas (param de nadar/se debater).
+    ///  - Besta Baleeira: o virote congela a criatura atingida (para de nadar/se debater).
     ///  - Garrucha Pirata: coice que joga o atirador pra tras e tiro que arremessa o alvo (atributos em ModWeapons).
     ///  - Canhao de Mao: bala unica que explode no impacto.
     /// Tudo roda por eventos que o jogo ja sincroniza (ObserverHit das criaturas, projeteis replicados em todos os
@@ -29,7 +28,7 @@ namespace ArquipelagoPerdido.Content
     /// </summary>
     internal static class WeaponPowers
     {
-        public const byte Tridente = 230, Arpao = 231, Espada = 232, Escopeta = 233, Garrucha = 234, Canhao = 235;
+        public const byte Tridente = 230, Arpao = 231, Garrucha = 234, Canhao = 235, Besta = 236;
 
         // dir minusculo marca acerto "derivado" (corrente do tridente) para nao encadear de novo
         /// <summary>Direcao minuscula: marca um acerto "silencioso" (OnCreatureHit ignora; nao dispara outra cadeia).</summary>
@@ -76,7 +75,8 @@ namespace ArquipelagoPerdido.Content
         public static void TrackSource(Projectile projectile, WeaponInfo info)
         {
             var weapon = info?.Weapon;
-            if (weapon && weapon.ID >= Tridente && weapon.ID <= Canhao)
+            // qualquer arma do mod (antes era a faixa 230..235 fixa: a Besta, 236, ficava de fora em silencio)
+            if (weapon && ModWeapons.ById(weapon.ID) != null)
                 Sources.Add(projectile, new ProjectileSource { WeaponId = weapon.ID });
         }
 
@@ -113,8 +113,7 @@ namespace ArquipelagoPerdido.Content
                     // nao puxa nem marca de novo (antes virava um laco de puxoes)
                     if (ShotRecently(who, Arpao, 0.6f)) { Pull(c, who, pos); HarpoonMark.Apply(c, who); }
                     break;
-                case Escopeta: IceHit(c, c.BossType == BossType.None ? 3.5f : 1.2f); break;
-                case Espada: ModSounds.PlayAt("espada_hit", pos, 0.9f); IceHit(c, c.BossType == BossType.None ? 1.5f : 0.5f); break;
+                case Besta: IceHit(c, c.BossType == BossType.None ? 3.5f : 1.2f); break;
             }
         }
 
@@ -165,8 +164,8 @@ namespace ArquipelagoPerdido.Content
         // ------------------------------------------------------------------ congelamento
 
         /// <summary>
-        /// Carencia do gelo em chefes. A Escopeta atira a cada 0,22 s (varios chumbos por tiro) e Hold estende o gelo,
-        /// entao sem carencia o minichefe e o Megalodon ficavam presos para sempre.
+        /// Carencia do gelo em chefes: Hold estende o gelo, entao sem carencia um grupo atirando deixava o minichefe e o
+        /// Megalodon presos para sempre (era o caso da Escopeta Glacial, que saiu na 1.2.3).
         /// </summary>
         public const float BossFreezeCooldown = 6f;
 
@@ -295,17 +294,44 @@ namespace ArquipelagoPerdido.Content
             if (!Sources.TryGetValue(projectile, out var source) || source.CannonImpact) return;
             source.CannonImpact = true;
 
+            // 1.2.3: sem espoleta de seguranca (pedido do dono): explode onde bater, ate colado no atirador
             if (water && pm.IsClientInitialized) ModSounds.PlayAt("canhao_agua", point, 1f);
-            if ((point - OwnerPos(projectile.Owner)).sqrMagnitude < SafeDist * SafeDist)
-            {
-                if (!water && pm.IsClientInitialized)
-                    ProjectileVisuals.Smoke(point, -projectile.Velocity.normalized, 0.65f);
-                return;
-            }
-
             if (!pm.IsServerInitialized) return;
             Plugin.L.LogInfo($"[poderes] canhao: impacto {(water ? "na agua" : "em terra")} em {point}");
-            Blast(water ? point + Vector3.down * 0.6f : point, projectile.Owner);
+            Blast(water ? point + Vector3.down * 0.6f : point, projectile.Owner, damage: Mathf.RoundToInt(projectile.Damage * CannonBlastMul));
+        }
+
+        /// <summary>
+        /// 1.2.3: a explosao do canhao vale CannonBlastMul vezes o chumbo (entao sobe com a municao, que antes so mexia no
+        /// chumbo direto) e nao leva o bonus de 5% da vida maxima que o jogo da as explosoes em criatura
+        /// (ExplosionManager.GetDamageOnCreature): com ele, ~19 tiros matavam qualquer chefe com qualquer vida.
+        /// A dinamite jogada na mao continua como no jogo.
+        /// </summary>
+        internal const float CannonBlastMul = 9f;
+        private static readonly HashSet<Explosive> CannonBlasts = new HashSet<Explosive>();
+        [ThreadStatic] private static bool _cannonExploding;
+
+        [HarmonyPatch(typeof(ExplosionManager), nameof(ExplosionManager.ServerExplode))]
+        private static class P_CannonExplosion
+        {
+            private static void Prefix(Item item) => _cannonExploding = item && item.Explosive && CannonBlasts.Contains(item.Explosive);
+
+            private static void Finalizer(Item item)
+            {
+                if (_cannonExploding && item && item.Explosive) CannonBlasts.Remove(item.Explosive);
+                _cannonExploding = false;
+            }
+        }
+
+        [HarmonyPatch(typeof(ExplosionManager), "GetDamageOnCreature")]
+        private static class P_CannonNoPercent
+        {
+            private static bool Prefix(int baseDamage, ref int __result)
+            {
+                if (!_cannonExploding) return true;
+                __result = baseDamage;
+                return false;
+            }
         }
 
         /// <summary>Ancora da corda (so o tiro local): chao/pedra/barco/chefe puxam o jogador; criatura comum, nao.</summary>
@@ -378,27 +404,6 @@ namespace ArquipelagoPerdido.Content
         internal static Vector3 OwnerPos(Player p) => p ? (p.Transform ? p.Transform.position : p.transform.position) : Vector3.zero;
 
         private static Item _dynamite;
-        private static float _safe = -1f;
-
-        /// <summary>Espoleta de seguranca: raio mortal da dinamite do jogo + folga (o atirador nunca se explode).</summary>
-        private static float SafeDist
-        {
-            get
-            {
-                if (_safe > 0f) return _safe;
-                float r = 3.5f;
-                try
-                {
-                    var d = Dynamite;
-                    var info = d ? d.GetExplosionInfo() : null;
-                    if (info != null) r = Mathf.Max(info.DamageRadius, info.ForceRadius);
-                }
-                catch { }
-                _safe = Mathf.Max(6f, r + 2.5f);
-                Plugin.L.LogInfo($"[poderes] canhao: raio da dinamite {r:0.0} m, espoleta de seguranca {_safe:0.0} m");
-                return _safe;
-            }
-        }
 
         private static Item Dynamite
         {
@@ -415,7 +420,7 @@ namespace ArquipelagoPerdido.Content
         /// Explosao de verdade do jogo: dinamite criada no servidor e detonada na hora.
         /// scale multiplica raio, forca e dano (o /explode usa 2); 1 = a dinamite normal do jogo.
         /// </summary>
-        internal static void Blast(Vector3 pos, Player owner, float scale = 1f)
+        internal static void Blast(Vector3 pos, Player owner, float scale = 1f, int damage = -1)
         {
             var prefab = Dynamite;
             var em = ExplosionManager.Instance;
@@ -423,7 +428,20 @@ namespace ArquipelagoPerdido.Content
             var it = Object.Instantiate(prefab, pos, Quaternion.identity);
             em.Spawn(it.gameObject);
             if (!it.Explosive) return;
-            if (Math.Abs(scale - 1f) > 0.01f)
+            if (damage >= 0)
+            {
+                // canhao: dano proprio, sem os 5% e sem os 5 peixes mortos que a dinamite na agua cria (nunca sumiam)
+                var baseInfo = R.Get<ExplosionInfo>(typeof(Explosive), it.Explosive, "_explosionInfo");
+                var own = CopyInfo(baseInfo);
+                if (own != null)
+                {
+                    AccessTools.Field(typeof(ExplosionInfo), "_damage")?.SetValue(own, damage);
+                    AccessTools.Field(typeof(ExplosionInfo), "_underwaterFishMinMax")?.SetValue(own, Vector2Int.zero);
+                    R.Set(typeof(Explosive), it.Explosive, "_explosionInfo", own);
+                }
+                CannonBlasts.Add(it.Explosive);
+            }
+            else if (Math.Abs(scale - 1f) > 0.01f)
             {
                 // copia propria: o ExplosionInfo e um objeto compartilhado com o prefab, e mexer nele estragaria
                 // todas as dinamites seguintes
@@ -447,15 +465,10 @@ namespace ArquipelagoPerdido.Content
         /// <summary>Copia de um ExplosionInfo com raio, forca e dano multiplicados.</summary>
         internal static ExplosionInfo ScaleExplosion(ExplosionInfo src, float scale)
         {
-            if (src == null) return null;
+            var copy = CopyInfo(src);
+            if (copy == null) return null;
             try
             {
-                var copy = new ExplosionInfo();
-                foreach (var f in AccessTools.GetDeclaredFields(typeof(ExplosionInfo)))
-                {
-                    if (f.IsStatic) continue;
-                    f.SetValue(copy, f.GetValue(src));
-                }
                 foreach (var name in new[] { "damageRadius", "_forceRadius", "_itemForce", "_boatForce", "_playerForce", "_screenShakeAmount" })
                 {
                     var f = AccessTools.Field(typeof(ExplosionInfo), name);
@@ -469,6 +482,20 @@ namespace ArquipelagoPerdido.Content
                 return copy;
             }
             catch (Exception e) { Plugin.L.LogWarning("[poderes] escala da explosao: " + e.Message); return null; }
+        }
+
+        /// <summary>Copia rasa de um ExplosionInfo (para mexer sem afetar as outras dinamites).</summary>
+        private static ExplosionInfo CopyInfo(ExplosionInfo src)
+        {
+            if (src == null) return null;
+            try
+            {
+                var copy = new ExplosionInfo();
+                foreach (var f in AccessTools.GetDeclaredFields(typeof(ExplosionInfo)))
+                    if (!f.IsStatic) f.SetValue(copy, f.GetValue(src));
+                return copy;
+            }
+            catch (Exception e) { Plugin.L.LogWarning("[poderes] copia da explosao: " + e.Message); return null; }
         }
 
         private static readonly MethodInfo ActivateLogic =
@@ -495,25 +522,6 @@ namespace ArquipelagoPerdido.Content
             var v = new Vector3(to.x / T, to.y / T + 0.5f * -Physics.gravity.y * T, to.z / T);
             it.RigidbodySync.StartSimulateLocal();
             it.Rig.linearVelocity = v;
-        }
-
-        // ------------------------------------------------------------------ investida da espada
-
-        private static float _lastLunge = -10f;
-
-        public static void OnMeleeAttack(Melee m, bool fromLocal, Transform target = null)
-        {
-            if (!fromLocal || !m || m.ID != Espada) return;
-            if (Time.time - _lastLunge < 0.8f) return;
-            _lastLunge = Time.time;
-            var p = m.Holder;
-            if (!p || !p.CamObject || !p.Movement) return;
-            var f = p.CamObject.forward;
-            f.y = 0f;
-            p.Movement.Knockback(f.normalized * 11f + Vector3.up * 1.5f);
-            // na posicao do jogador: em Vector3.zero o som caia a ~1 km das ilhas do mod e ninguem ouvia
-            ModSounds.PlayAt("espada_investida", OwnerPos(p), 0.9f);
-            Plugin.L.LogInfo("[poderes] espada: investida");
         }
 
         // ------------------------------------------------------------------ visuais
@@ -1098,16 +1106,6 @@ namespace ArquipelagoPerdido.Content
                 Plugin.L.LogInfo($"[poderes] tridente acertou '{alvo.name}' (tag {alvo.tag}) em {at}");
             }
             catch (Exception e) { Plugin.L.LogWarning("[poderes] acerto solido: " + e.Message); }
-        }
-    }
-
-    [HarmonyPatch(typeof(Melee), "StartAttacking")]
-    internal static class P_MeleeStart
-    {
-        static void Prefix(Melee __instance, Transform target, bool calledFromLocal)
-        {
-            try { WeaponPowers.OnMeleeAttack(__instance, calledFromLocal, target); }
-            catch (Exception e) { Plugin.L.LogWarning("[poderes] golpe: " + e.Message); }
         }
     }
 

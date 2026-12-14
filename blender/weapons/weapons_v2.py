@@ -28,7 +28,7 @@ import htflib as H
 OUT_MODELS = os.path.join(ROOT, "assets", "models")
 PREV = os.path.join(ROOT, "build", "previews")
 TMP = os.path.join(PREV, "wv2")
-VENV_PY = r"D:\tools\htf-venv\Scripts\python.exe"
+VENV_PY = os.environ.get("HTF_SHEET_PY", "python3")
 
 # ------------------------------------------------------------------ cores (hex -> pixel mais proximo da paleta)
 BRASS, GOLD, BRONZE, DBRONZE = '#e8b84a', '#ffe08a', '#b07a3c', '#7a5428'
@@ -347,7 +347,8 @@ def export_weapon(w, objs):
     data["parts"] = [merged[k] for k in sorted(merged)]
     data["skeleton"] = w.base                       # malha/arma base do jogo (ref blender/ref/<base>.json)
     data["bones"] = w.bones                         # nomes de osso do jogo; bw indexa ESTA lista
-    data["bindposes"] = {b: ref["bindposes"][ref["bones"].index(b)] for b in w.bones}   # copia da ref (16 floats, linha a linha)
+    alias = getattr(w, "bind_alias", {})            # osso novo filho de Gun com local identidade usa a bindpose do pai
+    data["bindposes"] = {b: ref["bindposes"][ref["bones"].index(alias.get(b, b))] for b in w.bones}   # copia da ref (16 floats, linha a linha)
     data["tris_per_bone"] = pieces
     with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f, separators=(",", ":"))
@@ -359,7 +360,8 @@ def export_weapon(w, objs):
         assert max(p["t"]) < nv
         assert all(0 <= p["bw"][8 * i] < len(w.bones) and p["bw"][8 * i + 4] == 1.0 for i in range(nv))
     print(f"[wv2] weapon_{w.id}: {tris} tris | partes {[p['name'] for p in data['parts']]} | por osso {pieces} | marcadores {list(data['markers'])}")
-    assert tris <= 2500, f"{w.id}: {tris} triangulos (> 2500)"
+    limit = 3500 if w.id == "arpao" else 2500      # arpao: o arquivo leva as 4 variantes do seguidor, o cano fechado e o aberto (so um de cada ligado)
+    assert tris <= limit, f"{w.id}: {tris} triangulos (> {limit})"
     return tris
 
 

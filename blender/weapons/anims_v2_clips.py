@@ -50,12 +50,14 @@ def gun_xf(v, piv):
 
 
 class Ctx:
-    def __init__(self, wid, base, rigname, title, wbones, gun="Gun", extra_bones=()):
+    def __init__(self, wid, base, rigname, title, wbones, gun="Gun", extra_bones=(), gun_bindpose=None):
         self.wid, self.base, self.title, self.gun = wid, base, title, gun
         self.rig = A.Rig(os.path.join(RIGS, f"rig_{rigname}.json"))
         self.B = self.rig.clip_pose("Idle", 0.0)
-        m = json.load(open(os.path.join(ROOT, "assets", "models", f"weapon_{wid}.htfm"), encoding="utf-8"))
-        bp = np.array(m["bindposes"][gun], float).reshape(4, 4)
+        if gun_bindpose is None:
+            with open(os.path.join(ROOT, "assets", "models", f"weapon_{wid}.htfm"), encoding="utf-8") as f:
+                gun_bindpose = json.load(f)["bindposes"][gun]
+        bp = np.array(gun_bindpose, float).reshape(4, 4)
         self.PH = self.B.world(gun) @ bp @ np.diag([1.0, -1.0, 1.0, 1.0]) @ M_PROJ[base]
         self.iPH = inv(self.PH)
         self.s = float(decomp(self.PH)[2][1])                 # escala projeto -> holder
@@ -476,22 +478,16 @@ def make_arpao():
     c.clip("Idle", 3.4, idle, loop=True, skip={"Bolt": ("ls",), "Mag": ("lp", "lr")},
            desc="Baixo e de lado, como arma pesada de convés. O arpão (osso Bolt) não tem escala no Idle; o carretel não tem chave.")
 
-    def fire(last):
-        def f(t):
-            kick = K(t, [(0, [0] * 6), (0.06, [0.004, -0.070, 0.014, 10, -1.5, -4], "o"), (0.20, [0.003, -0.045, 0.012, 7, -1, -3]), (0.55, [0, 0.004, -0.004, -1, 0, 0.5]),
-                         (0.75, [0] * 6)])
-            e = c.env(gun_xf(IDLE + kick, piv))
-            reel(e, -4.0 * (1 - (1 - min(1.0, t / 0.85)) ** 2.5))
-            e.part("MagRelease", Rpiv("x", 22.0 * float(K(t, [(0, 0), (0.05, 1), (0.85, 1), (0.95, 0)])), (0, -0.102, -0.040)))
-            s = 0.0 if last else float(K(t, [(0.80, 0), (0.98, 1.0, "o")]))
-            e.P.scale("Bolt", s)          # escala 0 ja na chave t=0: o arpao some no instante do tiro
-            return e.P
-        return f
-    c.clip("Fire", 1.15, fire(False), sounds=[{"t": 0.0, "name": "arpao_tiro2", "vol": 1.0}, {"t": 0.04, "name": "arpao_carretel", "vol": 0.55}, {"t": 0.86, "name": "arpao_recarga_b", "vol": 0.8}],
-           shots=[0, 0.034, 0.07, 0.2, 0.5, 0.85, 1.15],
-           desc="O arpão SOME da boca no quadro do tiro (vira o projétil), coice curto, o carretel desenrola 4 voltas; no fim um arpão novo sobe do cano (se houver munição).")
-    c.clip("FireLast", 1.0, fire(True), sounds=[{"t": 0.0, "name": "arpao_tiro2", "vol": 1.0}, {"t": 0.04, "name": "arpao_carretel", "vol": 0.55}],
-           desc="Igual, mas a boca fica vazia até a recarga.")
+    def fire_last(t):
+        kick = K(t, [(0, [0] * 6), (0.06, [0.004, -0.070, 0.014, 10, -1.5, -4], "o"), (0.20, [0.003, -0.045, 0.012, 7, -1, -3]), (0.55, [0, 0.004, -0.004, -1, 0, 0.5]),
+                 (0.75, [0] * 6)])
+        e = c.env(gun_xf(IDLE + kick, piv))
+        reel(e, -4.0 * (1 - (1 - min(1.0, t / 0.85)) ** 2.5))
+        e.part("MagRelease", Rpiv("x", 22.0 * float(K(t, [(0, 0), (0.05, 1), (0.85, 1), (0.95, 0)])), (0, -0.102, -0.040)))
+        e.P.scale("Bolt", 0.0)          # escala 0 ja na chave t=0: o arpao some no instante do tiro
+        return e.P
+    c.clip("FireLast", 1.0, fire_last, sounds=[{"t": 0.0, "name": "arpao_tiro2", "vol": 1.0}],
+           desc="A boca fica vazia até a recarga.")
 
     def reload(t):
         j = K(t, [(0, [0] * 6), (1.44, [0] * 6), (1.52, [0, -0.014, 0, 0, 0, 0], "o"), (1.64, [0] * 6)])
@@ -518,7 +514,7 @@ def make_arpao():
             e.part("Bolt", T(0, sh, 0))
         return e.P
     rv = [c.view_out((1.0, 0.45, -0.45), (-0.05, 0.05, 0.45), 44), c.views[1]]
-    snd = [{"t": 1.24, "name": "arpao_recarga_a", "vol": 1.0}, {"t": 1.50, "name": "arpao_recarga_b", "vol": 0.9}, {"t": 2.12, "name": "arpao_carretel", "vol": 0.9}]
+    snd = [{"t": 1.085, "name": "arpao_recarga_a", "vol": 1.0}, {"t": 1.49, "name": "arpao_recarga_b", "vol": 0.9}, {"t": 2.04, "name": "arpao_manivela", "vol": 0.9}]
     c.clip("Reload", 3.7, reload, sounds=snd, views=rv, shots=[0.0, 0.45, 0.85, 1.08, 1.30, 1.52, 2.08, 2.35, 2.60, 2.85, 3.05, 3.30, 3.5, 3.7],
            desc="Cano atravessado na tela, boca perto → a mão esquerda traz o ARPÃO de comprido, alinha e ele desliza pelo eixo do cano até travar → gira a manivela 3 voltas → volta.")
     c.clip("ReloadLast", 3.7, reload, sounds=snd, desc="Mesmo clipe do Reload.")
@@ -535,11 +531,14 @@ def make_arpao():
         e.lhand(lh)
         e.fingers(float(K(t, [(0, 1), (0.5, 0.2), (1.3, 0.3), (2.1, 1)])))
         return e.P
-    c.clip("Inspect", 3.3, inspect, sounds=[{"t": 0.76, "name": "arpao_carretel", "vol": 0.6}],
+    c.clip("Inspect", 3.3, inspect, sounds=[{"t": 0.7, "name": "arpao_manivela", "vol": 0.55}],
            desc="Deita a arma, dá um tapa no carretel (gira livre 5 voltas e para), depois puxa a arma para conferir a ponta do arpão.")
     c.notes = ("Ossos: Bolt = ARPAO (some no tiro com escala 0; volta na recarga), Mag = CARRETEL com manivela (gira no eixo X do projeto em torno do centro), "
                "MagRelease = trava do carretel; o ferrolho de rifle virou peca fixa (ninguem mais puxa ferrolho). ATENCAO C#: a parte do arpao nao se chama mais *_harpoon "
                "(tirar o forceGun) e o tiro deve criar o projetil proj_arpao no quadro 0 do Fire.")
+    c.notes += ' | sons 1.1.5: o carretel (arpao_carretel) so toca quando o jogador se puxa; a recarga usa arpao_manivela; tempos casados com Bolt/MagRelease/Mag (recarga a 0,65x).'
+    import arpao_mag
+    arpao_mag.clips(c, IDLEM, piv)
     return c
 
 

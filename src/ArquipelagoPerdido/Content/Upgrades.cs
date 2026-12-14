@@ -19,6 +19,41 @@ namespace ArquipelagoPerdido.Content
         public const int Extra = 4;
         /// <summary>Ultimo indice do jogo base (o maior entre os itens).</summary>
         public static int SharpLast = 15, BulletLast = 5;
+
+        /// <summary>
+        /// 1.2.3: custo fixo de cada nivel extra, ~12 peixes da ilha onde ele abre (Recife, Geleira, Cemiterio x2), e dano
+        /// x1,2 por nivel (antes x1,3^i, que compunha x2,86 em 4 niveis, e custo x1,75^i sobre o ultimo nivel do jogo, que
+        /// herdava a disparidade das tabelas: faca terminava em $28.750, fuzil em $5.800).
+        /// </summary>
+        private static readonly int[] ExtraCost = { 24000, 42000, 64000, 85000 };
+        private const double ExtraDmg = 1.2;
+
+        /// <summary>Tabela achatada do Fuzil de Assalto (o jeito do jogo para arma de ilha tardia), base das armas de fogo do mod.</summary>
+        private static readonly int[] GunCurve = { 300, 480, 700, 920, 1360, 1890, 2480, 3100, 3875, 4520, 5125, 5800 };
+        /// <summary>Mesma forma com 15 niveis, para as armas de corpo a corpo do mod.</summary>
+        private static readonly int[] MeleeCurve = { 300, 450, 600, 800, 1000, 1300, 1700, 2200, 2800, 3500, 4300, 5200, 6200, 7400, 8700 };
+
+        /// <summary>Troca os custos herdados da arma base pela curva achatada x escala da ilha (o dano continua o da base).</summary>
+        public static void ModCosts(Item it, float scale)
+        {
+            var m = it.GetComponentInChildren<Melee>(true);
+            var sharp = m ? R.Get<SharpnessUpgrade[]>(typeof(Melee), m, "_sharpnessUpgrades") : null;
+            if (sharp != null)
+                for (int i = 1; i < sharp.Length; i++)
+                    R.Set(sharp[i], "_cost", RoundCost(MeleeCurve[Math.Min(i, MeleeCurve.Length) - 1] * scale));
+            var a = it.GetComponentInChildren<Attachments>(true);
+            var bullets = a ? R.Get<BulletUpgrade[]>(typeof(Attachments), a, "_bulletUpgrades") : null;
+            if (bullets != null)
+                for (int i = 1; i < bullets.Length; i++)
+                {
+                    R.Set(bullets[i], "_cost", RoundCost(GunCurve[Math.Min(i, GunCurve.Length) - 1] * scale));
+                    R.Set(bullets[i], "_currency", Currency.Dollar);
+                }
+        }
+
+        /// <summary>Custo do nivel extra i (1..Extra). Em euro (arco) fica a regra antiga, na escala das flechas.</summary>
+        private static int ExtraLevelCost(int lastCost, int i, bool dollar) =>
+            dollar ? Math.Max(ExtraCost[i - 1], RoundCost(lastCost * Math.Pow(1.1, i))) : RoundCost(lastCost * Math.Pow(1.75, i));
         public const byte PirateMotor = 3;
         public const int PirateMotorCost = 30000;
         public const float PirateForceMul = 1.35f;
@@ -42,8 +77,8 @@ namespace ArquipelagoPerdido.Content
                             R.Set(typeof(Melee), m, "_sharpnessUpgrades", Grow(arr, (last, i) =>
                             {
                                 var u = new SharpnessUpgrade();
-                                R.Set(u, "_damage", (int)Math.Round(last.Damage * Math.Pow(1.3, i)));
-                                R.Set(u, "_cost", RoundCost(last.Cost * Math.Pow(1.75, i)));
+                                R.Set(u, "_damage", (int)Math.Round(last.Damage * Math.Pow(ExtraDmg, i)));
+                                R.Set(u, "_cost", ExtraLevelCost(last.Cost, i, true));
                                 return u;
                             }));
                             melee++;
@@ -59,9 +94,10 @@ namespace ArquipelagoPerdido.Content
                             R.Set(typeof(Attachments), a, "_bulletUpgrades", Grow(arr, (last, i) =>
                             {
                                 var u = new BulletUpgrade();
-                                R.Set(u, "_damage", (int)Math.Round(last.Damage * Math.Pow(1.3, i)));
+                                bool dollar = last.Currency == Currency.Dollar;
+                                R.Set(u, "_damage", (int)Math.Round(last.Damage * (dollar ? Math.Pow(ExtraDmg, i) : Math.Pow(1.3, i))));
                                 R.Set(u, "_currency", last.Currency);
-                                R.Set(u, "_cost", RoundCost(last.Cost * Math.Pow(1.75, i)));
+                                R.Set(u, "_cost", ExtraLevelCost(last.Cost, i, dollar));
                                 return u;
                             }));
                             guns++;

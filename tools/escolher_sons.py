@@ -1,6 +1,6 @@
 """Formulario local para escolher os sons do mod (Arquipelago Perdido).
 
-uso:  python tools/escolher_sons.py [porta]        (padrao 8765)  ->  abra http://127.0.0.1:8765/
+uso:  python tools/escolher_sons.py [porta] [som ...]   (padrao 8765; com sons, a pagina mostra so eles)  ->  abra http://127.0.0.1:8765/
 
 Le assets/sounds_cand/candidatos.json (candidatos de cada som, em assets/sounds_cand/<som>/<arquivo>.wav).
 Cada clique ja salva sozinho em assets/sounds_cand/escolhas.json e escolhas.txt (o Claude le o txt):
@@ -11,6 +11,7 @@ import datetime as dt
 import html
 import json
 import pathlib
+import re
 import sys
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -38,14 +39,18 @@ PAPEL = {
     "espada_swing": "golpe no ar", "espada_hit": "acerto gelado", "espada_investida": "investida (dash)", "espada_equip": "equipar",
     "arpao_tiro2": "disparo", "arpao_corda": "corda disparando e puxando o peixe (NOVO: antes tocava o som do carretel)",
     "arpao_carretel": "carretel te puxando (botao direito)", "arpao_manivela": "manivela do carretel na recarga e ao inspecionar", "arpao_recarga_a": "recarga: arpao deslizando", "arpao_recarga_b": "recarga: trava",
-    "arpao_fisgou": "peixe arrancado da agua", "escopeta_tiro2": "disparo (dois canos, gelado)", "escopeta_abre": "abrir a arma",
+    "arpao_fisgou": "peixe arrancado da agua",
+    "arpao_ferrolho_abre": "CARREGADOR (novo): puxar o ferrolho para tras, abre a culatra (clique) [previa publica; o arquivo final baixa depois]",
+    "besta_manivela": "BESTA (nova): sarilho/catraca enquanto carrega a corda (~1 s) [previa publica]",
+    "besta_tiro": "BESTA (nova): corda estala e lanca o peixe-espada [previa publica]",
+    "arpao_ferrolho_fecha": "CARREGADOR (novo): empurrar o ferrolho, fecha o cano e trava (clique) [previa publica; o arquivo final baixa depois]", "escopeta_tiro2": "disparo (dois canos, gelado)", "escopeta_abre": "abrir a arma",
     "escopeta_cartucho": "cartuchos entrando", "escopeta_fecha": "fechar (snap)", "gelo_congela": "congelar (estalos de gelo)",
     "gelo_quebra": "gelo quebrando", "garrucha_tiro2": "disparo (pederneira + tiro); os COMPOSTOS juntam clique + chiado + tiro",
     "garrucha_cao": "engatilhar o cao", "garrucha_vareta": "vareta socando", "canhao_tiro2": "disparo", "canhao_pavio": "pavio chiando",
     "canhao_recarga": "bala entrando na boca", "canhao_agua": "explosao debaixo d'agua", "jamanta_raio": "jamanta: trovao",
     "coruja_grito": "coruja: grito (entrada da luta, rasante, grito gelido)", "megalodon_rugido": "megalodon: rugido",
 }
-GRUPOS = [("tridente", "Tridente"), ("espada", "Espada de gelo"), ("arpao", "Arpao"), ("escopeta", "Escopeta de gelo"),
+GRUPOS = [("besta", "Besta Baleeira"), ("tridente", "Tridente"), ("espada", "Espada de gelo"), ("arpao", "Arpao"), ("escopeta", "Escopeta de gelo"),
           ("gelo", "Gelo"), ("garrucha", "Garrucha"), ("canhao", "Canhao"), ("jamanta", "Chefes"), ("coruja", "Chefes"),
           ("megalodon", "Chefes")]
 
@@ -81,9 +86,23 @@ def card(name, role, entries):
     return "".join(out)
 
 
+# sons passados na linha de comando: a pagina mostra SO eles (o resto nao aparece)
+SO = []
+
+
 def page():
     cands = load_json(CAND / "candidatos.json", {})
     papel = dict(CORUJA); papel.update(PAPEL)
+    if SO:
+        pend = [n for n in SO if n in cands]
+        top = "".join(card(n, papel.get(n, ""), cands[n]) for n in pend)
+        p = PAGE.replace("{{PEND}}", top).replace("{{N}}", str(len(pend)))
+        p = p.replace('<details><summary>Já decididos na rodada 1 (para revisar, se quiser)</summary>{{RESTO}}</details>', "")
+        p = p.replace("escolher sons (rodada 2)", "escolher sons")
+        return re.sub(r'<p class="sub">.*?</p>', '<p class="sub">Só os sons que faltam decidir. Ouça, marque <b>👍 legal</b> nos que prestam e <b>★ usar</b> no '
+                      'que vai para o jogo; se nenhum servir, <b>🔎 quero mais amostras</b>. Cada clique já é salvo sozinho; '
+                      'no fim clique em <b>Terminei</b>.</p>',
+                      p, count=1, flags=re.S)
     order = [n for n, _ in CORUJA] + [n for n in cands if n not in dict(CORUJA)]
     pend = [n for n in order if n in cands and any(e.get("novo") for e in cands[n])]
     top = "".join(card(n, papel.get(n, ""), cands[n]) for n in pend)
@@ -263,6 +282,7 @@ carregar();
 
 if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
+    SO[:] = sys.argv[2:]
     srv = ThreadingHTTPServer(("127.0.0.1", port), H)
     print(f"formulario de sons em http://127.0.0.1:{port}/  (salva em {CAND / 'escolhas.txt'})", flush=True)
     srv.serve_forever()

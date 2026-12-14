@@ -22,14 +22,22 @@ namespace ArquipelagoPerdido.Content
     /// Os niveis moram NO ARPAO, como os upgrades do jogo: no SyncVar da aljava (Attachments._syncedQuiverIndex), que o
     /// jogo sincroniza e salva com o item e so le em arcos (o arpao nao usa aljava). Dois bits por melhoria.
     /// A compra vai ao anfitriao (broadcast), que confere o arpao na mao, cobra do bolso e grava o novo nivel.
+    /// 1.2.3: quarta melhoria, o Carregador de mola (um nivel so, nos dois bits que sobravam): pente de 4 arpoes, culatra
+    /// aberta e ferrolho (HarpoonMag). O tiro com municao ja alimenta o proximo; encher o carregador vazio demora.
     /// </summary>
     internal static class HarpoonWorkshop
     {
-        internal enum Up { Corda = 0, Farpa = 1, Carretel = 2 }
+        internal enum Up { Corda = 0, Farpa = 1, Carretel = 2, Carregador = 3 }
         internal const int Max = 3;
+        internal const int MagSize = 4;
 
-        internal static readonly string[] Names = { "Corda reforçada", "Farpa serrilhada", "Carretel rápido" };
-        internal static readonly int[][] Costs = { new[] { 6000, 12000, 20000 }, new[] { 8000, 15000, 25000 }, new[] { 7000, 14000, 22000 } };
+        internal static readonly string[] Names = { "Corda reforçada", "Farpa serrilhada", "Carretel rápido", "Carregador de mola" };
+        internal static readonly int[][] Costs = { new[] { 6000, 12000, 20000 }, new[] { 8000, 15000, 25000 }, new[] { 7000, 14000, 22000 }, new[] { 30000 } };
+
+        internal static int MaxOf(Up u) => Costs[(int)u].Length;
+
+        /// <summary>Arpao com o carregador de mola comprado.</summary>
+        internal static bool HasMag(Item it) => Level(it, Up.Carregador) > 0;
 
         // ------------------------------------------------------------------ niveis e efeitos
 
@@ -44,7 +52,7 @@ namespace ArquipelagoPerdido.Content
         {
             var a = it.GetComponentInChildren<Attachments>(true);
             int v = a.QuiverIndex & ~(3 << (2 * (int)u));
-            a._syncedQuiverIndex.Value = (byte)(v | (Mathf.Clamp(lvl, 0, Max) << (2 * (int)u)));
+            a._syncedQuiverIndex.Value = (byte)(v | (Mathf.Clamp(lvl, 0, MaxOf(u)) << (2 * (int)u)));
         }
 
         /// <summary>Alcance do puxao da corda: 25 m, +5 m por nivel.</summary>
@@ -62,6 +70,7 @@ namespace ArquipelagoPerdido.Content
             {
                 case Up.Corda: return $"puxão até {HarpoonRope.MaxDist + 5f * lvl:0} m";
                 case Up.Farpa: return $"marca +{(HarpoonMark.Bonus - 1f + 0.05f * lvl) * 100f:0}% de dano";
+                case Up.Carregador: return lvl > 0 ? $"{MagSize} arpões, o tiro já arma o próximo" : "1 arpão por vez";
                 default: return $"recarga {2.4f / (1f + 0.12f * lvl):0.0} s";
             }
         }
@@ -96,12 +105,12 @@ namespace ArquipelagoPerdido.Content
             string Body()
             {
                 var h = Held();
-                if (!h) return "Segure o Arpão na mão para melhorar.\n\nCorda reforçada: puxão mais longo.\nFarpa serrilhada: o alvo marcado toma mais dano.\nCarretel rápido: recarrega mais rápido.";
+                if (!h) return "Segure o Arpão na mão para melhorar.\n\nCorda reforçada: puxão mais longo.\nFarpa serrilhada: o alvo marcado toma mais dano.\nCarretel rápido: recarrega mais rápido.\nCarregador de mola: 4 arpões no pente; encher vazio demora.";
                 var lines = new List<string> { "Melhorias deste arpão:" };
                 foreach (Up u in Enum.GetValues(typeof(Up)))
                 {
                     int l = Level(h, u);
-                    lines.Add($"{Names[(int)u]}: nível {l}/{Max} ({Effect(u, l)})");
+                    lines.Add($"{Names[(int)u]}: nível {l}/{MaxOf(u)} ({Effect(u, l)})");
                 }
                 return string.Join("\n", lines);
             }
@@ -113,8 +122,9 @@ namespace ArquipelagoPerdido.Content
                 {
                     var h = Held();
                     int l = h ? Level(h, up) : 0;
-                    if (h && l >= Max) return $"{Names[(int)up]}: máximo";
-                    return $"{Names[(int)up]} {l + 1}: {Effect(up, l + 1)} (${Costs[(int)up][Mathf.Min(l, Max - 1)]:N0})".Replace(',', '.');
+                    if (h && l >= MaxOf(up)) return $"{Names[(int)up]}: {(MaxOf(up) == 1 ? "instalado" : "máximo")}";
+                    var nome = MaxOf(up) == 1 ? Names[(int)up] : $"{Names[(int)up]} {l + 1}";
+                    return $"{nome}: {Effect(up, l + 1)} (${Costs[(int)up][Mathf.Min(l, MaxOf(up) - 1)]:N0})".Replace(',', '.');
                 }, () => Send(up)));
             }
             StallMenu.Show(counter, Service, "Oficina do Arpão", Body, options);
@@ -168,17 +178,29 @@ namespace ArquipelagoPerdido.Content
         {
             var p = PlayerManager.Players.FirstOrDefault(x => x && x.Owner == sender);
             if (!p || p.Dying.IsDead || p.IsDeinitializing) return;
-            if (m.Upgrade < 0 || m.Upgrade > 2) return;
+            if (m.Upgrade < 0 || m.Upgrade >= Names.Length) return;
             var h = p.Holding.HeldItem;
             if (!h || h.ID != WeaponPowers.Arpao || h.ObjectId != m.ItemId) { Tell(p, "Segure o Arpão na mão.", true); return; }
             var u = (Up)m.Upgrade;
             int l = Level(h, u);
-            if (l >= Max) { Tell(p, $"{Names[m.Upgrade]} já está no máximo.", true); return; }
+            if (l >= MaxOf(u)) { Tell(p, $"{Names[m.Upgrade]} já está no máximo.", true); return; }
             int cost = Costs[m.Upgrade][l];
             if (!PersonalWallet.TryPay(p, cost)) { Tell(p, "Saldo insuficiente.", true); return; }
             SetLevel(h, u, l + 1);
             Plugin.L.LogInfo($"[oficina] {p.name}: {Names[m.Upgrade]} nivel {l + 1} por ${cost}");
-            Tell(p, $"{Names[m.Upgrade]} nível {l + 1}: {Effect(u, l + 1)}.", false);
+            Tell(p, MaxOf(u) == 1 ? $"{Names[m.Upgrade]} instalado: {Effect(u, l + 1)}." : $"{Names[m.Upgrade]} nível {l + 1}: {Effect(u, l + 1)}.", false);
+        }
+
+        // ------------------------------------------------------------------ carregador: pente de 4
+
+        [HarmonyPatch(typeof(Attachments), nameof(Attachments.AmmoPerMag), MethodType.Getter)]
+        private static class P_MagSize
+        {
+            private static void Postfix(Attachments __instance, ref int __result)
+            {
+                var it = __instance ? __instance.GetComponentInParent<Item>() : null;
+                if (it && it.ID == WeaponPowers.Arpao && HasMag(it)) __result = MagSize;
+            }
         }
 
         // ------------------------------------------------------------------ carretel: recarga mais rapida

@@ -13,7 +13,7 @@ namespace ArquipelagoPerdido
     {
         public const string Guid = "gaok1.howtofish.arquipelagoperdido";
         public const string Name = "Arquipelago Perdido";
-        public const string Version = "1.2.2";
+        public const string Version = "1.2.3";
 
         internal static Plugin Instance;
         internal static ManualLogSource L;
@@ -59,6 +59,9 @@ namespace ArquipelagoPerdido
                 L.LogError("Falha ao aplicar os patches: " + e);
             }
         }
+
+        // depois do Awake de todos os plugins (o Radar Nautico carrega depois deste)
+        private void Start() => Islands.RadarNauticoFont.Fix();
     }
 }
 

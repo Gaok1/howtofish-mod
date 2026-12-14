@@ -101,14 +101,14 @@ namespace ArquipelagoPerdido.Content
 
         internal static void Record(Item fish)
         {
-            if (fish.ID < 200 || fish.ID > 225) return;
+            if (ModContent.ById(fish.ID) == null) return; // 1.2.3: os peixes novos vao de 237 a 244
             float weight = R.Get<float>(typeof(Item), fish, "_weight") * fish.RandomizedWeight;
             if (!records.TryGetValue(fish.ID, out float best) || weight > best) records[fish.ID] = weight;
         }
 
         private string Exhibit()
         {
-            var lines = ModContent.Creatures.Where(c => (c.Id - 200) / 10 == island && records.ContainsKey(c.Id))
+            var lines = ModContent.Creatures.Where(c => c.IslandIndex == island && records.ContainsKey(c.Id))
                 .OrderByDescending(c => records[c.Id]).Take(3).Select(c => $"{c.Pt}  {records[c.Id]:0.##} kg").ToArray();
             return lines.Length == 0 ? "Venda uma captura desta ilha para inaugurar a coleção!" :
                 "<b>Maiores capturas vendidas da ilha</b>\n" + string.Join("\n", lines);

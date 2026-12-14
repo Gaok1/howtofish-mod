@@ -18,6 +18,11 @@ namespace ArquipelagoPerdido.Content
     {
         public static string Dir => Path.Combine(Plugin.Dir, "anims");
 
+        /// <summary>Sequencias de audio dos clipes que o jogo nao toca pelo nome (ex.: ReloadMag do arpao), por arma.</summary>
+        internal static readonly Dictionary<(string weapon, string clip), AudioSequence> ExtraSeqs = new Dictionary<(string, string), AudioSequence>();
+        /// <summary>Eventos dos clipes (feed, chamber, take, mag_add...), em segundos do clipe ja escalado, por arma.</summary>
+        internal static readonly Dictionary<(string weapon, string clip), List<(float t, string name)>> Events = new Dictionary<(string, string), List<(float, string)>>();
+
         public static void Apply(Item it, WeaponDef d)
         {
             var file = Path.Combine(Dir, d.Key + ".anim.json");
@@ -30,9 +35,11 @@ namespace ArquipelagoPerdido.Content
             var log = new List<string>();
             if (an && j["clips"] is JObject clips)
             {
+                // nome repetido (o Arco tem "Bow" e "Arrow" como suporte de renderer E como osso em Rig/): vale o osso
+                var boneSet = new HashSet<Transform>(it.GetComponentsInChildren<SkinnedMeshRenderer>(true).SelectMany(r => r.bones).Where(b => b));
                 var byName = new Dictionary<string, Transform>();
                 foreach (var t in an.GetComponentsInChildren<Transform>(true))
-                    if (!byName.ContainsKey(t.name)) byName[t.name] = t;
+                    if (!byName.TryGetValue(t.name, out var had) || (!boneSet.Contains(had) && boneSet.Contains(t))) byName[t.name] = t;
 
                 foreach (var kv in clips)
                 {
@@ -44,7 +51,9 @@ namespace ArquipelagoPerdido.Content
                         float oldLen = an[kv.Key] ? an[kv.Key].length : -1f;
                         an.AddClip(c, kv.Key);
                         log.Add($"{kv.Key} {c.length:0.00}s ({curves} curvas{(oldLen > 0 ? $", antes {oldLen:0.00}s" : "")}{(missing.Count > 0 ? ", sem osso: " + string.Join("/", missing.Take(4)) : "")})");
-                        Sounds(it, kv.Key, (JObject)kv.Value, ts);
+                        Sounds(it, d.Key, kv.Key, (JObject)kv.Value, ts);
+                        if (kv.Value["events"] is JArray ev && ev.Count > 0)
+                            Events[(d.Key, kv.Key)] = ev.OfType<JObject>().Select(e => ((float)e["t"] * ts, (string)e["name"])).OrderBy(e => e.Item1).ToList();
                     }
                     catch (Exception e) { Plugin.L.LogWarning($"[anim] {d.Key}.{kv.Key}: {e.Message}"); }
                 }
@@ -149,24 +158,43 @@ namespace ArquipelagoPerdido.Content
         }
 
         /// <summary>Sons do clipe -> sequencia de audio do jogo (Timer de cada passo = atraso desde o passo anterior).</summary>
-        private static void Sounds(Item it, string clipName, JObject jc, float ts)
+        internal static string SeqField(string clipName)
         {
-            if (!(jc["sounds"] is JArray snd) || snd.Count == 0) return;
-            string field;
             switch (clipName)
             {
-                case "Reload": field = "_reloadAudioSeq"; break;
-                case "ReloadLast": field = "_reloadLastAudioSeq"; break;
-                case "Fire": field = "_fireAudioSeq"; break;
-                case "FireLast": field = "_fireLastAudioSeq"; break;
-                case "Inspect": field = "_inspectAudioSeq"; break;
-                default: return;
+                case "Reload": return "_reloadAudioSeq";
+                case "ReloadLast": return "_reloadLastAudioSeq";
+                case "Fire": return "_fireAudioSeq";
+                case "FireLast": return "_fireLastAudioSeq";
+                case "Inspect": return "_inspectAudioSeq";
+                default: return null;
+            }
+        }
+
+        private static void Sounds(Item it, string weapon, string clipName, JObject jc, float ts)
+        {
+            if (!(jc["sounds"] is JArray snd) || snd.Count == 0) return;
+            string field = SeqField(clipName);
+            if (field == null)
+            {
+                // clipe extra: a sequencia fica guardada e quem troca o clipe (HarpoonMag) troca o som junto
+                var w = it.GetComponentInChildren<Weapon>(true);
+                var model = w ? R.Get<AudioSequence>(typeof(Weapon), w, "_reloadAudioSeq") : null;
+                var extra = new AudioSequence { Distance = model != null ? model.Distance : default, Volume = model != null ? model.Volume : 1f };
+                Fill(extra, snd, ts);
+                ExtraSeqs[(weapon, clipName)] = extra;
+                return;
             }
             Type owner = field == "_inspectAudioSeq" ? typeof(Tool) : typeof(Weapon);
             Component comp = field == "_inspectAudioSeq" ? (Component)it.GetComponentInChildren<Tool>(true) : it.GetComponentInChildren<Weapon>(true);
             if (!comp) return;
             var seq = R.Get<AudioSequence>(owner, comp, field);
             if (seq == null) return;
+            Fill(seq, snd, ts);
+        }
+
+        private static void Fill(AudioSequence seq, JArray snd, float ts)
+        {
             var steps = new List<AudioSequenceStep>();
             float last = 0f;
             foreach (JObject s in snd.OrderBy(x => (float)x["t"]))

@@ -50,11 +50,11 @@ Na lista de partidas aparece **Arquipelago - Pronto v4**. Quem hospeda abre esse
 
 Na praia da Geleira, no lugar dos mariscos, andam dois bandos de pinguins (5 em cada).
 
-- **Domesticar (1.1.7):** segure um peixe abatido da Geleira (Peixe-gelo, Peixe-pinguim, Tubarão-da-Groenlândia ou Narval Bravo), olhe de perto para um pinguim e aperte **F7** para oferecer. Cada tentativa consome o peixe. Quanto maior o valor dele, maior a chance: em média, cerca de **10–15 peixes**, sem garantia de aceitar no 15º.
+- **Domesticar (1.1.7):** segure um peixe abatido da Geleira (qualquer espécie da ilha, inclusive o Narval Bravo; a Coruja não), olhe de perto para um pinguim e aperte **F7** para oferecer. Cada tentativa consome o peixe. Quanto maior o valor dele, maior a chance: em média, cerca de **10–15 peixes**, sem garantia de aceitar no 15º.
 - Quando ele aceitar, escreva o nome no menu e confirme. Ele segue quem o domesticou e mostra o nome sobre a cabeça. **F7** permite mudar o nome depois. Nome e dono ficam salvos, inclusive se outra pessoa guardar o pinguim no inventário.
 - Domesticar **não impede ninguém de pegar, guardar, vender ou comer** o pinguim. Enquanto está na mão ou no inventário ele para de seguir; solto no chão, volta a acompanhar o dono.
 - **Pegar e comer:** pegue um pinguim como pegava o marisco e coma com o botão esquerdo (enche mais a barriga).
-- **Vender:** cada pinguim vale uns **$650** (o preço varia com o peso). Entregue a qualquer comerciante.
+- **Vender:** desde a 1.2.3 o pinguim **não vale nada** no comerciante (o bando nasce sozinho na praia).
 - **Cuidado com o bando:** se um pinguim **vir você comendo** outro, o bando inteiro corre para a água, nada para longe
   e só volta para a praia depois de uns 45–75 s. Coma escondido (atrás de pedra ou casa) ou longe deles.
 - Pinguim solto da mão rola, levanta e sai correndo um pouco antes de voltar para o bando.
@@ -133,8 +133,9 @@ As três ilhas só abrem depois do Vulcão, então tudo nelas vale mais que no V
 | | Recife Coral | Geleira do Norte | Cemitério de Navios |
 |---|---|---|---|
 | Isca da ilha | Isca de Coral $700 | Isca Congelada $1.400 | Isca Fantasma $2.500 |
-| Peixes comuns | Cirurgião $1.400, Borboleta $1.600, Leão $1.900, Trombeta $2.100, Moreia $2.400, Garoupa $2.800 | Gelo $2.600, Pinguim $3.200, Groenlândia $4.200 | Pirata $3.800, Esqueleto $4.500, Dobrão $7.500 |
-| Média por peixe com a isca da ilha | ~$2.000 | ~$3.400 | ~$5.200 |
+| Peixes comuns | Peixe-coral Deformado $1.300, Cirurgião $1.400, Borboleta $1.600, Leão $1.900, Trombeta $2.100, Peixe-pedra-de-coral $2.100, Moreia $2.400, **Estrela-do-mar Giratória** $2.500, Garoupa $2.800 | Bacalhau-do-Ártico $2.400, Gelo $2.600, Barriga-de-Brasa $2.800, Linguado-polar $3.000, Pinguim $3.200, Peixe-lanterna-ártico $3.600, **Peixe-Patinador** $3.800, Peixe-lobo $4.000, Groenlândia $4.200 | Bacalhau-Zumbi $3.600, Pirata $3.800, Peixe-na-Garrafa $4.000, Linguado-Remendado $4.400, Esqueleto $4.500, Peixe-Fantasma $5.000, Enguia-Corrente $5.200, Lanterna-Abissal $5.600, **Baiacu-Mina** $6.000, Dobrão $7.500 |
+| Peixe raro | Dragão-marinho-folhado $4.200 | Truta-de-cristal $6.500 | — |
+| Média por peixe com a isca da ilha | ~$2.000 | ~$3.400 | ~$5.300 |
 | Minichefes e isca | Barracuda $6.000 (Ouriço-Isca $3.000) | Narval $14.000 (Bola de Krill $6.000) | Orca $16.000 e Tubarão-Fantasma $24.000 (Dobrão Amaldiçoado $12.000) |
 | Chefe e isca | Jamanta $30.000 (Isca Trovão $8.000) | Coruja $50.000 (peixe-gelo no ninho) | Megalodon $90.000 (Carcaça $20.000) |
 
@@ -143,6 +144,16 @@ acima são a base; o peso do peixe muda o preço de venda.
 
 - **Recife com mais peixes (1.2.1):** Peixe-borboleta, Peixe-trombeta e Garoupa-coral, todos na Isca de Coral. As iscas do
   mod pescam só peixes da própria ilha (sem os peixes baratos do jogo no meio).
+- **Peixes novos nas três ilhas (1.2.3):** 4 no Recife, 7 na Geleira e 7 no Cemitério, todos na isca comum da ilha
+  (Coral, Congelada e Fantasma), que continua rendendo o mesmo por peixe. Cada ilha tem um peixe que faz algo próprio:
+  - **Estrela-do-mar Giratória** (Recife): pula no jogador girando como uma estrela ninja, e o acerto dói mais que o
+    dos outros peixes do recife.
+  - **Peixe-Patinador** (Geleira): solto em terra ou no gelo, sai deslizando até a água mais próxima. Se chegar, foge.
+  - **Baiacu-Mina** (Cemitério): solto do anzol, incha por uns 4 segundos até virar uma mina espetada. Se não morrer
+    antes, explode (60 de dano em quem estiver a até 4,5 m) e some. Morto antes, fica o corpo normal.
+- **Lojas das ilhas novas (1.2.3):** não vendem mais iscas do jogo, que pescavam peixe de fora da ilha. Fica só o
+  Cachorro-quente, da vara de caranguejo.
+- **Missões (1.2.3):** os peixes novos também contam nas missões do NPC principal de cada ilha.
 - **Armarias:** como no jogo, cada armaria vende as armas das ilhas anteriores: todas as do jogo (faca, soco-inglês,
   pistola, espingarda, submetralhadora, sniper e o Fuzil de Assalto do Vulcão) e as do mod até aquela ilha, numa estante
   na parede em frente às armas do jogo.

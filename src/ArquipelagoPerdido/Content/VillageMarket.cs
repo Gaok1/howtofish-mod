@@ -153,7 +153,11 @@ namespace ArquipelagoPerdido.Content
             if (service == Stall.Museum) { Tell(p, market.Exhibit(), service); return; }
             if (service == Stall.Fish)
             {
-                Tell(p, $"Encomenda de {market.Order.Pt}! Entregue ao comprador da ilha e receba o dobro.", service);
+                if (market.orderPeriod != market.Period) { market.orderPeriod = market.Period; market.ordersDone = 0; }
+                int left = OrderLimit - market.ordersDone;
+                Tell(p, left > 0
+                    ? $"Encomenda de {market.Order.Pt}! Entregue ao comprador da ilha e receba o dobro (faltam {left} de {OrderLimit} neste turno)."
+                    : $"A encomenda de {market.Order.Pt} já foi atendida. Volte no próximo turno.", service);
                 return;
             }
             if (service == Stall.Dealer)
@@ -203,11 +207,26 @@ namespace ArquipelagoPerdido.Content
             Tell(p, $"{Spices[island]} • valor ×{factor:0.##}" + (island == 1 ? " • congelado, aguenta o dobro do tempo na grelha." : "."), Stall.Spice);
         }
 
+        /// <summary>Entregas com o dobro por turno de 5 min (antes nao tinha limite: dava para estocar peixe morto e vender
+        /// tudo a x2 quando a encomenda chegava).</summary>
+        private const int OrderLimit = 3;
+        private int orderPeriod = -1, ordersDone;
+
+        /// <summary>Valor do peixe sem multiplicadores de aposta/tempero (os bonus dos compradores valem sobre ele).</summary>
+        internal static int NaturalWorth(Item item) => Mathf.RoundToInt(item.TotalWorth / Mathf.Max(1f, item.BettingMultiplier));
+
         internal static int OrderBonus(Item item, byte buyer)
         {
             if (!current || buyer != 201 + current.island * 2 || item.ID != current.Order.Id) return 0;
-            if (item.LastHolder) Tell(item.LastHolder, $"Encomenda entregue • {current.Order.Pt} vendido pelo dobro!");
-            return item.TotalWorth;
+            if (current.orderPeriod != current.Period) { current.orderPeriod = current.Period; current.ordersDone = 0; }
+            if (current.ordersDone >= OrderLimit)
+            {
+                if (item.LastHolder) Tell(item.LastHolder, $"A encomenda de {current.Order.Pt} deste turno já foi atendida.");
+                return 0;
+            }
+            current.ordersDone++;
+            if (item.LastHolder) Tell(item.LastHolder, $"Encomenda entregue ({current.ordersDone} de {OrderLimit}) • {current.Order.Pt} vendido pelo dobro!");
+            return NaturalWorth(item);
         }
 
         [HarmonyPatch(typeof(Item), nameof(Item.CookItem))]

@@ -27,6 +27,30 @@ namespace ArquipelagoPerdido.Assets
             }
         }
 
+        private static readonly Dictionary<int, Material> FishGlasses = new Dictionary<int, Material>();
+
+        /// <summary>
+        /// 1.2.3: vidro dos peixes. O jogo usa o CookableGlass nos vidros de item (aquario do Peixe no Aquario, Dinheiro na
+        /// garrafa, drip da Polaca-do-alasca): CookableGlassShader, fila Transparent, cor pela UV na mesma paleta 32x32
+        /// (_Colors = "Colors") e cozinha junto. A transparencia tem teto em _AlphaMax (0,9 no jogo, quase opaco); o shader
+        /// tambem varia com a distancia (_Distance_Min_Max 3..15 m, _Smooth_Step 0..0,8). alphaMax > 0 cria uma copia com
+        /// teto proprio (Peixe-Fantasma: o esqueleto aceso tem de aparecer pelo vidro).
+        /// Fica carregado desde o menu (prefabs de Resources/Items), ao contrario do vidro das vitrines (molde da ilha 4).
+        /// </summary>
+        public static Material FishGlass(float alphaMax = 0f)
+        {
+            var src = Find("CookableGlass") ?? Glass;
+            if (!src) return Default;
+            if (alphaMax <= 0f) return src;
+            int key = Mathf.RoundToInt(alphaMax * 1000f);
+            if (FishGlasses.TryGetValue(key, out var m) && m) return m;
+            m = new Material(src) { name = src.name + "_Arq" + key };
+            if (m.HasProperty("_AlphaMax")) m.SetFloat("_AlphaMax", alphaMax);
+            else Plugin.L.LogWarning($"[materiais] {src.name} sem _AlphaMax: vidro do peixe fica com a opacidade do jogo");
+            FishGlasses[key] = m;
+            return m;
+        }
+
         private static Material Find(string name)
         {
             if (Found.TryGetValue(name, out var m) && m) return m;

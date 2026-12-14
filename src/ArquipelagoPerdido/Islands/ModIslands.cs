@@ -162,6 +162,9 @@ namespace ArquipelagoPerdido.Islands
             var level = LayerMask.NameToLayer("Level");
             var mesh = Htfm.Spawn(b.Model, b.Root, level);
             mesh.name = "Meshes";
+            // 1.2.3: cenario com a tag do jogo ("Level"), como nas ilhas dele. Sem ela o ProjectileManager nao pousava
+            // nada no chao (flecha/virote cravado, marca de bala) e o projetil sumia em silencio
+            foreach (var col in mesh.GetComponentsInChildren<Collider>(true)) col.gameObject.tag = "Level";
 
             // Island (tamanho/posicao para o jogo) + superficie de passos
             var mgr = new GameObject("IslandManager");

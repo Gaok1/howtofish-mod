@@ -1,124 +1,142 @@
 {
- "LeftHand": {
-  "owner": "LeftHand",
-  "verts": 1089,
+ "AlaskaPollock": {
+  "owner": "AlaskaPollock",
+  "verts": 1302,
   "tris": 558,
   "bones": [
-   "l_IK",
-   "l_thumb_low",
-   "l_thumb_mid",
-   "l_thumb_tip",
-   "l_middle_low",
-   "l_middle_mid",
-   "l_middle_tip",
-   "l_ring_low",
-   "l_ring_mid",
-   "l_ring_tip",
-   "l_index_low",
-   "l_index_mid",
-   "l_index_tip",
-   "l_pinky_low",
-   "l_pinky_mid",
-   "l_pinky_tip"
+   "Bone",
+   "Bone.001"
   ],
   "size": [
-   3.815,
-   8.044,
-   4.978
+   0.648,
+   0.089,
+   0.195
   ]
  },
- "RightHand": {
-  "owner": "RightHand",
-  "verts": 1089,
+ "AlaskaPollockDrip": {
+  "owner": "AlaskaPollockDrip",
+  "verts": 1292,
   "tris": 558,
   "bones": [
-   "r_IK",
-   "r_thumb_low",
-   "r_thumb_mid",
-   "r_thumb_tip",
-   "r_middle_low",
-   "r_middle_mid",
-   "r_middle_tip",
-   "r_ring_low",
-   "r_ring_mid",
-   "r_ring_tip",
-   "r_index_low",
-   "r_index_mid",
-   "r_index_tip",
-   "r_pinky_low",
-   "r_pinky_mid",
-   "r_pinky_tip"
+   "Bone",
+   "Bone.001"
   ],
   "size": [
-   3.815,
-   8.044,
-   4.978
+   0.648,
+   0.089,
+   0.195
   ]
  },
- "CharacterHead": {
-  "owner": "CharacterHead",
-  "verts": 1634,
-  "tris": 570,
+ "Albatross": {
+  "owner": "Albatross",
+  "verts": 2922,
+  "tris": 1146,
   "bones": [
-   "Body",
-   "Head",
-   "Eye_L",
-   "Eye_R",
-   "MouthUpper",
-   "MouthLower",
-   "ArmUpper_L",
-   "ArmLower_L",
-   "Hand_L",
-   "ArmUpper_R",
-   "ArmLower_R",
-   "Hand_R",
-   "LegUpper_L",
-   "LegLower_L",
-   "Foot_L",
-   "LegUpper_R",
-   "LegLower_R",
-   "Foot_R"
+   "body",
+   "tail",
+   "wing_r",
+   "wing2_r",
+   "foot_r",
+   "wing_l",
+   "wing2_l",
+   "foot_l",
+   "head",
+   "beak"
   ],
   "size": [
-   0.182,
-   0.199,
-   0.265
+   4.037,
+   1.204,
+   0.455
   ]
  },
- "LifeVest": {
-  "owner": "Outfit",
-  "verts": 4148,
-  "tris": 1848,
+ "Amberjack": {
+  "owner": "Amberjack",
+  "verts": 1818,
+  "tris": 812,
   "bones": [
-   "Body",
-   "Head",
-   "Eye_L",
-   "Eye_R",
-   "MouthUpper",
-   "MouthLower",
-   "ArmUpper_L",
-   "ArmLower_L",
-   "Hand_L",
-   "ArmUpper_R",
-   "ArmLower_R",
-   "Hand_R",
-   "LegUpper_L",
-   "LegLower_L",
-   "Foot_L",
-   "LegUpper_R",
-   "LegLower_R",
-   "Foot_R"
+   "Bone",
+   "Bone.001"
   ],
   "size": [
-   1.212,
+   1.292,
+   0.215,
+   0.48
+  ]
+ },
+ "AmberjackDrip": {
+  "owner": "AmberjackDrip",
+  "verts": 1822,
+  "tris": 812,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   1.293,
+   0.15,
+   0.48
+  ]
+ },
+ "Angelfish": {
+  "owner": "Angelfish",
+  "verts": 1476,
+  "tris": 595,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
    0.303,
-   1.109
+   0.05,
+   0.199
   ]
  },
- "FishingClothes1": {
+ "AngelfishDrip": {
+  "owner": "AngelfishDrip",
+  "verts": 1492,
+  "tris": 635,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   0.305,
+   0.05,
+   0.199
+  ]
+ },
+ "Anglerfish": {
+  "owner": "Anglerfish",
+  "verts": 3790,
+  "tris": 1502,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   0.745,
+   0.346,
+   0.445
+  ]
+ },
+ "AnglerfishDrip": {
+  "owner": "AnglerfishDrip",
+  "verts": 3296,
+  "tris": 1328,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   0.659,
+   0.346,
+   0.445
+  ]
+ },
+ "Archer": {
   "owner": "Outfit",
-  "verts": 2774,
-  "tris": 1100,
+  "verts": 3366,
+  "tris": 1399,
   "bones": [
    "Body",
    "Head",
@@ -141,607 +159,7 @@
   ],
   "size": [
    1.212,
-   0.271,
-   1.109
-  ]
- },
- "CasinoHair2": {
-  "owner": "Hat",
-  "verts": 1435,
-  "tris": 560,
-  "bones": [
-   "Body",
-   "Head",
-   "Eye_L",
-   "Eye_R",
-   "MouthUpper",
-   "MouthLower",
-   "ArmUpper_L",
-   "ArmLower_L",
-   "Hand_L",
-   "ArmUpper_R",
-   "ArmLower_R",
-   "Hand_R",
-   "LegUpper_L",
-   "LegLower_L",
-   "Foot_L",
-   "LegUpper_R",
-   "LegLower_R",
-   "Foot_R"
-  ],
-  "size": [
-   0.209,
-   0.233,
-   0.167
-  ]
- },
- "Bikini": {
-  "owner": "Outfit",
-  "verts": 2971,
-  "tris": 1177,
-  "bones": [
-   "Body",
-   "Head",
-   "Eye_L",
-   "Eye_R",
-   "MouthUpper",
-   "MouthLower",
-   "ArmUpper_L",
-   "ArmLower_L",
-   "Hand_L",
-   "ArmUpper_R",
-   "ArmLower_R",
-   "Hand_R",
-   "LegUpper_L",
-   "LegLower_L",
-   "Foot_L",
-   "LegUpper_R",
-   "LegLower_R",
-   "Foot_R"
-  ],
-  "size": [
-   1.212,
-   0.275,
-   1.109
-  ]
- },
- "WomanHat.001": {
-  "owner": "Hat3",
-  "verts": 929,
-  "tris": 352,
-  "bones": [
-   "Body",
-   "Head",
-   "Eye_L",
-   "Eye_R",
-   "MouthUpper",
-   "MouthLower",
-   "ArmUpper_L",
-   "ArmLower_L",
-   "Hand_L",
-   "ArmUpper_R",
-   "ArmLower_R",
-   "Hand_R",
-   "LegUpper_L",
-   "LegLower_L",
-   "Foot_L",
-   "LegUpper_R",
-   "LegLower_R",
-   "Foot_R"
-  ],
-  "size": [
-   0.239,
-   0.213,
-   0.339
-  ]
- },
- "FastGlasses": {
-  "owner": "Accessory",
-  "verts": 356,
-  "tris": 172,
-  "bones": [
-   "Body",
-   "Head",
-   "Eye_L",
-   "Eye_R",
-   "MouthUpper",
-   "MouthLower",
-   "ArmUpper_L",
-   "ArmLower_L",
-   "Hand_L",
-   "ArmUpper_R",
-   "ArmLower_R",
-   "Hand_R",
-   "LegUpper_L",
-   "LegLower_L",
-   "Foot_L",
-   "LegUpper_R",
-   "LegLower_R",
-   "Foot_R"
-  ],
-  "size": [
-   0.184,
-   0.154,
-   0.037
-  ]
- },
- "BadGlasses": {
-  "owner": "Accessory",
-  "verts": 842,
-  "tris": 390,
-  "bones": [
-   "Body",
-   "Head",
-   "Eye_L",
-   "Eye_R",
-   "MouthUpper",
-   "MouthLower",
-   "ArmUpper_L",
-   "ArmLower_L",
-   "Hand_L",
-   "ArmUpper_R",
-   "ArmLower_R",
-   "Hand_R",
-   "LegUpper_L",
-   "LegLower_L",
-   "Foot_L",
-   "LegUpper_R",
-   "LegLower_R",
-   "Foot_R"
-  ],
-  "size": [
-   0.188,
-   0.189,
-   0.048
-  ]
- },
- "BucketHat": {
-  "owner": "Hat4",
-  "verts": 539,
-  "tris": 224,
-  "bones": [
-   "Body",
-   "Head",
-   "Eye_L",
-   "Eye_R",
-   "MouthUpper",
-   "MouthLower",
-   "ArmUpper_L",
-   "ArmLower_L",
-   "Hand_L",
-   "ArmUpper_R",
-   "ArmLower_R",
-   "Hand_R",
-   "LegUpper_L",
-   "LegLower_L",
-   "Foot_L",
-   "LegUpper_R",
-   "LegLower_R",
-   "Foot_R"
-  ],
-  "size": [
-   0.254,
-   0.266,
-   0.11
-  ]
- },
- "BadHat": {
-  "owner": "Hat",
-  "verts": 378,
-  "tris": 146,
-  "bones": [
-   "Body",
-   "Head",
-   "Eye_L",
-   "Eye_R",
-   "MouthUpper",
-   "MouthLower",
-   "ArmUpper_L",
-   "ArmLower_L",
-   "Hand_L",
-   "ArmUpper_R",
-   "ArmLower_R",
-   "Hand_R",
-   "LegUpper_L",
-   "LegLower_L",
-   "Foot_L",
-   "LegUpper_R",
-   "LegLower_R",
-   "Foot_R"
-  ],
-  "size": [
-   0.191,
-   0.214,
-   0.17
-  ]
- },
- "Sailor": {
-  "owner": "Outfit",
-  "verts": 3222,
-  "tris": 1330,
-  "bones": [
-   "Body",
-   "Head",
-   "Eye_L",
-   "Eye_R",
-   "MouthUpper",
-   "MouthLower",
-   "ArmUpper_L",
-   "ArmLower_L",
-   "Hand_L",
-   "ArmUpper_R",
-   "ArmLower_R",
-   "Hand_R",
-   "LegUpper_L",
-   "LegLower_L",
-   "Foot_L",
-   "LegUpper_R",
-   "LegLower_R",
-   "Foot_R"
-  ],
-  "size": [
-   1.212,
-   0.274,
-   1.109
-  ]
- },
- "Shopkeeper": {
-  "owner": "Outfit",
-  "verts": 3310,
-  "tris": 1398,
-  "bones": [
-   "Body",
-   "Head",
-   "Eye_L",
-   "Eye_R",
-   "MouthUpper",
-   "MouthLower",
-   "ArmUpper_L",
-   "ArmLower_L",
-   "Hand_L",
-   "ArmUpper_R",
-   "ArmLower_R",
-   "Hand_R",
-   "LegUpper_L",
-   "LegLower_L",
-   "Foot_L",
-   "LegUpper_R",
-   "LegLower_R",
-   "Foot_R"
-  ],
-  "size": [
-   1.212,
-   0.331,
-   1.108
-  ]
- },
- "ShopkeeperHat": {
-  "owner": "Hat",
-  "verts": 773,
-  "tris": 324,
-  "bones": [
-   "Body",
-   "Head",
-   "Eye_L",
-   "Eye_R",
-   "MouthUpper",
-   "MouthLower",
-   "ArmUpper_L",
-   "ArmLower_L",
-   "Hand_L",
-   "ArmUpper_R",
-   "ArmLower_R",
-   "Hand_R",
-   "LegUpper_L",
-   "LegLower_L",
-   "Foot_L",
-   "LegUpper_R",
-   "LegLower_R",
-   "Foot_R"
-  ],
-  "size": [
-   0.239,
-   0.188,
-   0.328
-  ]
- },
- "LighthouseKeeper": {
-  "owner": "Outfit1",
-  "verts": 3104,
-  "tris": 1309,
-  "bones": [
-   "Body",
-   "Head",
-   "Eye_L",
-   "Eye_R",
-   "MouthUpper",
-   "MouthLower",
-   "ArmUpper_L",
-   "ArmLower_L",
-   "Hand_L",
-   "ArmUpper_R",
-   "ArmLower_R",
-   "Hand_R",
-   "LegUpper_L",
-   "LegLower_L",
-   "Foot_L",
-   "LegUpper_R",
-   "LegLower_R",
-   "Foot_R"
-  ],
-  "size": [
-   1.212,
-   0.276,
-   1.11
-  ]
- },
- "SailorHat": {
-  "owner": "Hat1",
-  "verts": 406,
-  "tris": 216,
-  "bones": [
-   "Body",
-   "Head",
-   "Eye_L",
-   "Eye_R",
-   "MouthUpper",
-   "MouthLower",
-   "ArmUpper_L",
-   "ArmLower_L",
-   "Hand_L",
-   "ArmUpper_R",
-   "ArmLower_R",
-   "Hand_R",
-   "LegUpper_L",
-   "LegLower_L",
-   "Foot_L",
-   "LegUpper_R",
-   "LegLower_R",
-   "Foot_R"
-  ],
-  "size": [
-   0.232,
-   0.272,
-   0.124
-  ]
- },
- "LighthouseHat": {
-  "owner": "Hat",
-  "verts": 466,
-  "tris": 248,
-  "bones": [
-   "Body",
-   "Head",
-   "Eye_L",
-   "Eye_R",
-   "MouthUpper",
-   "MouthLower",
-   "ArmUpper_L",
-   "ArmLower_L",
-   "Hand_L",
-   "ArmUpper_R",
-   "ArmLower_R",
-   "Hand_R",
-   "LegUpper_L",
-   "LegLower_L",
-   "Foot_L",
-   "LegUpper_R",
-   "LegLower_R",
-   "Foot_R"
-  ],
-  "size": [
-   0.211,
-   0.265,
-   0.131
-  ]
- },
- "Beard": {
-  "owner": "Accessory",
-  "verts": 654,
-  "tris": 314,
-  "bones": [
-   "Body",
-   "Head",
-   "Eye_L",
-   "Eye_R",
-   "MouthUpper",
-   "MouthLower",
-   "ArmUpper_L",
-   "ArmLower_L",
-   "Hand_L",
-   "ArmUpper_R",
-   "ArmLower_R",
-   "Hand_R",
-   "LegUpper_L",
-   "LegLower_L",
-   "Foot_L",
-   "LegUpper_R",
-   "LegLower_R",
-   "Foot_R"
-  ],
-  "size": [
-   0.177,
-   0.187,
-   0.146
-  ]
- },
- "Strawhat": {
-  "owner": "Hat",
-  "verts": 625,
-  "tris": 278,
-  "bones": [
-   "Body",
-   "Head",
-   "Eye_L",
-   "Eye_R",
-   "MouthUpper",
-   "MouthLower",
-   "ArmUpper_L",
-   "ArmLower_L",
-   "Hand_L",
-   "ArmUpper_R",
-   "ArmLower_R",
-   "Hand_R",
-   "LegUpper_L",
-   "LegLower_L",
-   "Foot_L",
-   "LegUpper_R",
-   "LegLower_R",
-   "Foot_R"
-  ],
-  "size": [
-   0.295,
-   0.306,
-   0.313
-  ]
- },
- "OldVest": {
-  "owner": "Outfit",
-  "verts": 2841,
-  "tris": 1187,
-  "bones": [
-   "Body",
-   "Head",
-   "Eye_L",
-   "Eye_R",
-   "MouthUpper",
-   "MouthLower",
-   "ArmUpper_L",
-   "ArmLower_L",
-   "Hand_L",
-   "ArmUpper_R",
-   "ArmLower_R",
-   "Hand_R",
-   "LegUpper_L",
-   "LegLower_L",
-   "Foot_L",
-   "LegUpper_R",
-   "LegLower_R",
-   "Foot_R"
-  ],
-  "size": [
-   1.212,
-   0.277,
-   1.109
-  ]
- },
- "Suspenders": {
-  "owner": "Outfit",
-  "verts": 3114,
-  "tris": 1294,
-  "bones": [
-   "Body",
-   "Head",
-   "Eye_L",
-   "Eye_R",
-   "MouthUpper",
-   "MouthLower",
-   "ArmUpper_L",
-   "ArmLower_L",
-   "Hand_L",
-   "ArmUpper_R",
-   "ArmLower_R",
-   "Hand_R",
-   "LegUpper_L",
-   "LegLower_L",
-   "Foot_L",
-   "LegUpper_R",
-   "LegLower_R",
-   "Foot_R"
-  ],
-  "size": [
-   1.212,
-   0.275,
-   1.109
-  ]
- },
- "MuttonBeard": {
-  "owner": "Accessory",
-  "verts": 236,
-  "tris": 96,
-  "bones": [
-   "Body",
-   "Head",
-   "Eye_L",
-   "Eye_R",
-   "MouthUpper",
-   "MouthLower",
-   "ArmUpper_L",
-   "ArmLower_L",
-   "Hand_L",
-   "ArmUpper_R",
-   "ArmLower_R",
-   "Hand_R",
-   "LegUpper_L",
-   "LegLower_L",
-   "Foot_L",
-   "LegUpper_R",
-   "LegLower_R",
-   "Foot_R"
-  ],
-  "size": [
-   0.186,
-   0.134,
-   0.122
-  ]
- },
- "GrillmasterHat": {
-  "owner": "Hat",
-  "verts": 263,
-  "tris": 104,
-  "bones": [
-   "Body",
-   "Head",
-   "Eye_L",
-   "Eye_R",
-   "MouthUpper",
-   "MouthLower",
-   "ArmUpper_L",
-   "ArmLower_L",
-   "Hand_L",
-   "ArmUpper_R",
-   "ArmLower_R",
-   "Hand_R",
-   "LegUpper_L",
-   "LegLower_L",
-   "Foot_L",
-   "LegUpper_R",
-   "LegLower_R",
-   "Foot_R"
-  ],
-  "size": [
-   0.186,
-   0.165,
-   0.101
-  ]
- },
- "Grillmaster": {
-  "owner": "Outfit",
-  "verts": 4469,
-  "tris": 1816,
-  "bones": [
-   "Body",
-   "Head",
-   "Eye_L",
-   "Eye_R",
-   "MouthUpper",
-   "MouthLower",
-   "ArmUpper_L",
-   "ArmLower_L",
-   "Hand_L",
-   "ArmUpper_R",
-   "ArmLower_R",
-   "Hand_R",
-   "LegUpper_L",
-   "LegLower_L",
-   "Foot_L",
-   "LegUpper_R",
-   "LegLower_R",
-   "Foot_R"
-  ],
-  "size": [
-   1.212,
-   0.285,
+   0.286,
    1.109
   ]
  },
@@ -775,340 +193,57 @@
    0.151
   ]
  },
- "StoreClercHair": {
-  "owner": "Hat",
-  "verts": 2186,
-  "tris": 779,
+ "AssaultRifle": {
+  "owner": "AssaultRifle",
+  "verts": 10535,
+  "tris": 5919,
   "bones": [
-   "Body",
-   "Head",
-   "Eye_L",
-   "Eye_R",
-   "MouthUpper",
-   "MouthLower",
-   "ArmUpper_L",
-   "ArmLower_L",
-   "Hand_L",
-   "ArmUpper_R",
-   "ArmLower_R",
-   "Hand_R",
-   "LegUpper_L",
-   "LegLower_L",
-   "Foot_L",
-   "LegUpper_R",
-   "LegLower_R",
-   "Foot_R"
+   "Gun",
+   "r_IK",
+   "r_middle_low",
+   "r_middle_mid",
+   "r_middle_tip",
+   "r_ring_low",
+   "r_ring_mid",
+   "r_ring_tip",
+   "r_thumb_low",
+   "r_thumb_mid",
+   "r_thumb_tip",
+   "r_index_low",
+   "r_index_mid",
+   "r_index_tip",
+   "r_pinky_low",
+   "r_pinky_mid",
+   "r_pinky_tip",
+   "l_IK",
+   "l_middle_low",
+   "l_middle_mid",
+   "l_middle_tip",
+   "l_ring_low",
+   "l_ring_mid",
+   "l_ring_tip",
+   "l_index_low",
+   "l_index_mid",
+   "l_index_tip",
+   "l_pinky_low",
+   "l_pinky_mid",
+   "l_pinky_tip",
+   "l_thumb_low",
+   "l_thumb_mid",
+   "l_thumb_tip",
+   "Slide",
+   "Mag"
   ],
   "size": [
-   0.265,
-   0.23,
-   0.254
+   7.371,
+   0.709,
+   2.061
   ]
  },
- "HunterBeret": {
-  "owner": "Hat",
-  "verts": 446,
-  "tris": 164,
-  "bones": [
-   "Body",
-   "Head",
-   "Eye_L",
-   "Eye_R",
-   "MouthUpper",
-   "MouthLower",
-   "ArmUpper_L",
-   "ArmLower_L",
-   "Hand_L",
-   "ArmUpper_R",
-   "ArmLower_R",
-   "Hand_R",
-   "LegUpper_L",
-   "LegLower_L",
-   "Foot_L",
-   "LegUpper_R",
-   "LegLower_R",
-   "Foot_R"
-  ],
-  "size": [
-   0.195,
-   0.222,
-   0.09
-  ]
- },
- "CasinoHair1": {
-  "owner": "Hat",
-  "verts": 348,
-  "tris": 128,
-  "bones": [
-   "Body",
-   "Head",
-   "Eye_L",
-   "Eye_R",
-   "MouthUpper",
-   "MouthLower",
-   "ArmUpper_L",
-   "ArmLower_L",
-   "Hand_L",
-   "ArmUpper_R",
-   "ArmLower_R",
-   "Hand_R",
-   "LegUpper_L",
-   "LegLower_L",
-   "Foot_L",
-   "LegUpper_R",
-   "LegLower_R",
-   "Foot_R"
-  ],
-  "size": [
-   0.194,
-   0.175,
-   0.129
-  ]
- },
- "HunterClothes": {
-  "owner": "Outfit",
-  "verts": 2918,
-  "tris": 1176,
-  "bones": [
-   "Body",
-   "Head",
-   "Eye_L",
-   "Eye_R",
-   "MouthUpper",
-   "MouthLower",
-   "ArmUpper_L",
-   "ArmLower_L",
-   "Hand_L",
-   "ArmUpper_R",
-   "ArmLower_R",
-   "Hand_R",
-   "LegUpper_L",
-   "LegLower_L",
-   "Foot_L",
-   "LegUpper_R",
-   "LegLower_R",
-   "Foot_R"
-  ],
-  "size": [
-   1.212,
-   0.284,
-   1.109
-  ]
- },
- "StoreClercClothes": {
-  "owner": "Outfit",
-  "verts": 3008,
-  "tris": 1246,
-  "bones": [
-   "Body",
-   "Head",
-   "Eye_L",
-   "Eye_R",
-   "MouthUpper",
-   "MouthLower",
-   "ArmUpper_L",
-   "ArmLower_L",
-   "Hand_L",
-   "ArmUpper_R",
-   "ArmLower_R",
-   "Hand_R",
-   "LegUpper_L",
-   "LegLower_L",
-   "Foot_L",
-   "LegUpper_R",
-   "LegLower_R",
-   "Foot_R"
-  ],
-  "size": [
-   1.212,
-   0.276,
-   1.109
-  ]
- },
- "CasinoClothes": {
-  "owner": "Outfit",
-  "verts": 3196,
-  "tris": 1352,
-  "bones": [
-   "Body",
-   "Head",
-   "Eye_L",
-   "Eye_R",
-   "MouthUpper",
-   "MouthLower",
-   "ArmUpper_L",
-   "ArmLower_L",
-   "Hand_L",
-   "ArmUpper_R",
-   "ArmLower_R",
-   "Hand_R",
-   "LegUpper_L",
-   "LegLower_L",
-   "Foot_L",
-   "LegUpper_R",
-   "LegLower_R",
-   "Foot_R"
-  ],
-  "size": [
-   1.212,
-   0.274,
-   1.109
-  ]
- },
- "SummerClothes": {
-  "owner": "Outfit",
-  "verts": 2889,
-  "tris": 1128,
-  "bones": [
-   "Body",
-   "Head",
-   "Eye_L",
-   "Eye_R",
-   "MouthUpper",
-   "MouthLower",
-   "ArmUpper_L",
-   "ArmLower_L",
-   "Hand_L",
-   "ArmUpper_R",
-   "ArmLower_R",
-   "Hand_R",
-   "LegUpper_L",
-   "LegLower_L",
-   "Foot_L",
-   "LegUpper_R",
-   "LegLower_R",
-   "Foot_R"
-  ],
-  "size": [
-   1.212,
-   0.276,
-   1.109
-  ]
- },
- "ScientistHair": {
-  "owner": "Hat",
-  "verts": 1354,
-  "tris": 511,
-  "bones": [
-   "Body",
-   "Head",
-   "Eye_L",
-   "Eye_R",
-   "MouthUpper",
-   "MouthLower",
-   "ArmUpper_L",
-   "ArmLower_L",
-   "Hand_L",
-   "ArmUpper_R",
-   "ArmLower_R",
-   "Hand_R",
-   "LegUpper_L",
-   "LegLower_L",
-   "Foot_L",
-   "LegUpper_R",
-   "LegLower_R",
-   "Foot_R"
-  ],
-  "size": [
-   0.207,
-   0.203,
-   0.28
-  ]
- },
- "MilitaryHelmet": {
-  "owner": "Hat",
-  "verts": 1327,
-  "tris": 598,
-  "bones": [
-   "Body",
-   "Head",
-   "Eye_L",
-   "Eye_R",
-   "MouthUpper",
-   "MouthLower",
-   "ArmUpper_L",
-   "ArmLower_L",
-   "Hand_L",
-   "ArmUpper_R",
-   "ArmLower_R",
-   "Hand_R",
-   "LegUpper_L",
-   "LegLower_L",
-   "Foot_L",
-   "LegUpper_R",
-   "LegLower_R",
-   "Foot_R"
-  ],
-  "size": [
-   0.226,
-   0.226,
-   0.158
-  ]
- },
- "MilitaryClothes": {
-  "owner": "Outfit",
-  "verts": 3145,
-  "tris": 1306,
-  "bones": [
-   "Body",
-   "Head",
-   "Eye_L",
-   "Eye_R",
-   "MouthUpper",
-   "MouthLower",
-   "ArmUpper_L",
-   "ArmLower_L",
-   "Hand_L",
-   "ArmUpper_R",
-   "ArmLower_R",
-   "Hand_R",
-   "LegUpper_L",
-   "LegLower_L",
-   "Foot_L",
-   "LegUpper_R",
-   "LegLower_R",
-   "Foot_R"
-  ],
-  "size": [
-   1.212,
-   0.282,
-   1.109
-  ]
- },
- "ScientistClothes": {
-  "owner": "Outfit",
-  "verts": 3204,
-  "tris": 1352,
-  "bones": [
-   "Body",
-   "Head",
-   "Eye_L",
-   "Eye_R",
-   "MouthUpper",
-   "MouthLower",
-   "ArmUpper_L",
-   "ArmLower_L",
-   "Hand_L",
-   "ArmUpper_R",
-   "ArmLower_R",
-   "Hand_R",
-   "LegUpper_L",
-   "LegLower_L",
-   "Foot_L",
-   "LegUpper_R",
-   "LegLower_R",
-   "Foot_R"
-  ],
-  "size": [
-   1.212,
-   0.288,
-   1.109
-  ]
- },
- "FaceMask": {
+ "BadGlasses": {
   "owner": "Accessory",
-  "verts": 398,
-  "tris": 166,
+  "verts": 842,
+  "tris": 390,
   "bones": [
    "Body",
    "Head",
@@ -1130,15 +265,15 @@
    "Foot_R"
   ],
   "size": [
-   0.176,
-   0.185,
-   0.096
+   0.188,
+   0.189,
+   0.048
   ]
  },
- "Hood": {
+ "BadHat": {
   "owner": "Hat",
-  "verts": 522,
-  "tris": 196,
+  "verts": 378,
+  "tris": 146,
   "bones": [
    "Body",
    "Head",
@@ -1160,15 +295,84 @@
    "Foot_R"
   ],
   "size": [
-   0.206,
+   0.191,
    0.214,
-   0.345
+   0.17
   ]
  },
- "Archer": {
+ "Bass": {
+  "owner": "Bass",
+  "verts": 1663,
+  "tris": 674,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   0.923,
+   0.169,
+   0.412
+  ]
+ },
+ "BassDrip": {
+  "owner": "BassDrip",
+  "verts": 2152,
+  "tris": 898,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   0.923,
+   0.169,
+   0.412
+  ]
+ },
+ "Beard": {
+  "owner": "Accessory",
+  "verts": 654,
+  "tris": 314,
+  "bones": [
+   "Body",
+   "Head",
+   "Eye_L",
+   "Eye_R",
+   "MouthUpper",
+   "MouthLower",
+   "ArmUpper_L",
+   "ArmLower_L",
+   "Hand_L",
+   "ArmUpper_R",
+   "ArmLower_R",
+   "Hand_R",
+   "LegUpper_L",
+   "LegLower_L",
+   "Foot_L",
+   "LegUpper_R",
+   "LegLower_R",
+   "Foot_R"
+  ],
+  "size": [
+   0.177,
+   0.187,
+   0.146
+  ]
+ },
+ "BigMotor": {
+  "owner": "BigMotor",
+  "verts": 1179,
+  "tris": 590,
+  "bones": [],
+  "size": [
+   1.03,
+   0.62,
+   1.892
+  ]
+ },
+ "Bikini": {
   "owner": "Outfit",
-  "verts": 3366,
-  "tris": 1399,
+  "verts": 2971,
+  "tris": 1177,
   "bones": [
    "Body",
    "Head",
@@ -1191,53 +395,8 @@
   ],
   "size": [
    1.212,
-   0.286,
+   0.275,
    1.109
-  ]
- },
- "Character": {
-  "owner": "Outfit",
-  "verts": 4104,
-  "tris": 1506,
-  "bones": [
-   "Body",
-   "Head",
-   "Eye_L",
-   "Eye_R",
-   "MouthUpper",
-   "MouthLower",
-   "ArmUpper_L",
-   "ArmLower_L",
-   "Hand_L",
-   "ArmUpper_R",
-   "ArmLower_R",
-   "Hand_R",
-   "LegUpper_L",
-   "LegLower_L",
-   "Foot_L",
-   "LegUpper_R",
-   "LegLower_R",
-   "Foot_R"
-  ],
-  "size": [
-   1.212,
-   0.271,
-   1.368
-  ]
- },
- "Pufferfish": {
-  "owner": "Pufferfish",
-  "verts": 2334,
-  "tris": 932,
-  "bones": [
-   "Bone.001",
-   "Bone.002",
-   "Bone.003"
-  ],
-  "size": [
-   0.867,
-   0.633,
-   0.576
   ]
  },
  "BingBong": {
@@ -1254,493 +413,74 @@
    0.911
   ]
  },
- "ClownfishDrip": {
-  "owner": "ClownfishDrip",
-  "verts": 1360,
-  "tris": 607,
+ "BingBongDrip": {
+  "owner": "BingBongDrip",
+  "verts": 8422,
+  "tris": 3640,
   "bones": [
    "Bone",
    "Bone.001"
   ],
   "size": [
-   0.222,
-   0.067,
-   0.115
+   0.886,
+   0.344,
+   0.911
   ]
  },
- "Stonefish": {
-  "owner": "Stonefish",
-  "verts": 2058,
-  "tris": 809,
+ "Blobfish": {
+  "owner": "Blobfish",
+  "verts": 1961,
+  "tris": 788,
   "bones": [
    "Bone",
    "Bone.001"
   ],
   "size": [
-   0.795,
-   0.414,
-   0.338
+   0.982,
+   0.635,
+   0.314
   ]
  },
- "BrownCrabDrip": {
-  "owner": "BrownCrabDrip",
-  "verts": 4084,
-  "tris": 1812,
-  "bones": [
-   "Bone",
-   "leg1_r",
-   "leg2_r",
-   "leg1_l",
-   "leg2_l"
-  ],
-  "size": [
-   0.305,
-   0.193,
-   0.07
-  ]
- },
- "RockCrabDrip": {
-  "owner": "RockCrabDrip",
-  "verts": 4099,
-  "tris": 1812,
-  "bones": [
-   "Bone",
-   "leg1_r",
-   "leg2_r",
-   "leg1_l",
-   "leg2_l"
-  ],
-  "size": [
-   0.305,
-   0.193,
-   0.07
-  ]
- },
- "SquidDrip": {
-  "owner": "SquidDrip",
-  "verts": 1879,
-  "tris": 800,
+ "BlobfishDrip": {
+  "owner": "BlobfishDrip",
+  "verts": 2990,
+  "tris": 1316,
   "bones": [
    "Bone",
    "Bone.001"
   ],
   "size": [
-   0.661,
-   0.228,
-   0.103
+   0.982,
+   0.635,
+   0.314
   ]
  },
- "SniperrifleCompensator": {
-  "owner": "SniperrifleCompensator",
-  "verts": 282,
-  "tris": 170,
-  "bones": [
-   "Gun",
-   "r_IK",
-   "r_middle_low",
-   "r_middle_mid",
-   "r_middle_tip",
-   "r_ring_low",
-   "r_ring_mid",
-   "r_ring_tip",
-   "r_index_low",
-   "r_index_mid",
-   "r_index_tip",
-   "r_pinky_low",
-   "r_pinky_mid",
-   "r_pinky_tip",
-   "r_thumb_low",
-   "r_thumb_mid",
-   "r_thumb_tip",
-   "l_IK",
-   "l_middle_low",
-   "l_middle_mid",
-   "l_middle_tip",
-   "l_ring_low",
-   "l_ring_mid",
-   "l_ring_tip",
-   "l_index_low",
-   "l_index_mid",
-   "l_index_tip",
-   "l_pinky_low",
-   "l_pinky_mid",
-   "l_pinky_tip",
-   "l_thumb_low",
-   "l_thumb_mid",
-   "l_thumb_tip",
-   "MagRelease",
-   "Trigger",
-   "Bolt",
-   "Mag"
-  ],
-  "size": [
-   0.034,
-   0.063,
-   0.034
-  ]
- },
- "Albatross": {
-  "owner": "Albatross",
-  "verts": 2922,
-  "tris": 1146,
-  "bones": [
-   "body",
-   "tail",
-   "wing_r",
-   "wing2_r",
-   "foot_r",
-   "wing_l",
-   "wing2_l",
-   "foot_l",
-   "head",
-   "beak"
-  ],
-  "size": [
-   4.037,
-   1.204,
-   0.455
-  ]
- },
- "Tigerfish": {
-  "owner": "Tigerfish",
-  "verts": 2431,
-  "tris": 1114,
+ "BlueShark": {
+  "owner": "BlueShark",
+  "verts": 968,
+  "tris": 539,
   "bones": [
    "Bone",
    "Bone.001"
   ],
   "size": [
-   1.04,
-   0.207,
-   0.419
+   2.411,
+   0.82,
+   0.848
   ]
  },
- "SMG": {
-  "owner": "SMG",
-  "verts": 3232,
-  "tris": 1882,
-  "bones": [
-   "Gun",
-   "r_IK",
-   "r_middle_low",
-   "r_middle_mid",
-   "r_middle_tip",
-   "r_ring_low",
-   "r_ring_mid",
-   "r_ring_tip",
-   "r_index_low",
-   "r_index_mid",
-   "r_index_tip",
-   "r_pinky_low",
-   "r_pinky_mid",
-   "r_pinky_tip",
-   "r_thumb_low",
-   "r_thumb_mid",
-   "r_thumb_tip",
-   "l_IK",
-   "l_middle_low",
-   "l_middle_mid",
-   "l_middle_tip",
-   "l_ring_low",
-   "l_ring_mid",
-   "l_ring_tip",
-   "l_index_low",
-   "l_index_mid",
-   "l_index_tip",
-   "l_pinky_low",
-   "l_pinky_mid",
-   "l_pinky_tip",
-   "l_thumb_low",
-   "l_thumb_mid",
-   "l_thumb_tip",
-   "Mag",
-   "Bolt",
-   "Cover",
-   "Extender",
-   "ArmRest"
-  ],
-  "size": [
-   0.315,
-   0.052,
-   0.241
-  ]
- },
- "Angelfish": {
-  "owner": "Angelfish",
-  "verts": 1476,
-  "tris": 595,
+ "Bluegill": {
+  "owner": "Bluegill",
+  "verts": 1081,
+  "tris": 406,
   "bones": [
    "Bone",
    "Bone.001"
   ],
   "size": [
-   0.303,
-   0.05,
-   0.199
-  ]
- },
- "MahiMahi": {
-  "owner": "MahiMahi",
-  "verts": 1988,
-  "tris": 856,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   1.195,
-   0.237,
-   0.53
-  ]
- },
- "FishingRod": {
-  "owner": "FishingRod",
-  "verts": 2460,
-  "tris": 1452,
-  "bones": [
-   "RodBase",
-   "RodPart1",
-   "RodPart2",
-   "RodPart3",
-   "RodPart4",
-   "RodPart5",
-   "RodPart6",
-   "Reel",
-   "Guard",
-   "Crank",
-   "CrankHandle",
-   "l_IK",
-   "l_thumb_low",
-   "l_thumb_mid",
-   "l_thumb_tip",
-   "l_middle_low",
-   "l_middle_mid",
-   "l_middle_tip",
-   "l_ring_low",
-   "l_ring_mid",
-   "l_ring_tip",
-   "l_index_low",
-   "l_index_mid",
-   "l_index_tip",
-   "l_pinky_low",
-   "l_pinky_mid",
-   "l_pinky_tip",
-   "r_IK",
-   "r_thumb_low",
-   "r_thumb_mid",
-   "r_thumb_tip",
-   "r_middle_low",
-   "r_middle_mid",
-   "r_middle_tip",
-   "r_ring_low",
-   "r_ring_mid",
-   "r_ring_tip",
-   "r_index_low",
-   "r_index_mid",
-   "r_index_tip",
-   "r_pinky_low",
-   "r_pinky_mid",
-   "r_pinky_tip"
-  ],
-  "size": [
-   0.181,
-   0.289,
-   3.303
-  ]
- },
- "Gar": {
-  "owner": "Gar",
-  "verts": 1217,
-  "tris": 640,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   0.902,
-   0.209,
-   0.168
-  ]
- },
- "TigerfishDrip": {
-  "owner": "TigerfishDrip",
-  "verts": 2409,
-  "tris": 1062,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   1.04,
-   0.207,
-   0.419
-  ]
- },
- "HorseDrip": {
-  "owner": "HorseDrip",
-  "verts": 1919,
-  "tris": 958,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   2.552,
-   0.57,
-   1.871
-  ]
- },
- "Knife": {
-  "owner": "Knife",
-  "verts": 2225,
-  "tris": 1280,
-  "bones": [
-   "r_IK",
-   "r_thumb_low",
-   "r_thumb_mid",
-   "r_thumb_tip",
-   "r_middle_low",
-   "r_middle_mid",
-   "r_middle_tip",
-   "r_ring_low",
-   "r_ring_mid",
-   "r_ring_tip",
-   "r_index_low",
-   "r_index_mid",
-   "r_index_tip",
-   "r_pinky_low",
-   "r_pinky_mid",
-   "r_pinky_tip",
-   "Knife",
-   "l_IK",
-   "l_thumb_low",
-   "l_thumb_mid",
-   "l_thumb_tip",
-   "l_middle_low",
-   "l_middle_mid",
-   "l_middle_tip",
-   "l_ring_low",
-   "l_ring_mid",
-   "l_ring_tip",
-   "l_index_low",
-   "l_index_mid",
-   "l_index_tip",
-   "l_pinky_low",
-   "l_pinky_mid",
-   "l_pinky_tip"
-  ],
-  "size": [
-   0.032,
-   0.08,
-   0.354
-  ]
- },
- "FlyingFishDrip": {
-  "owner": "FlyingFishDrip",
-  "verts": 1285,
-  "tris": 702,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   0.793,
-   0.457,
-   0.234
-  ]
- },
- "Hands.001": {
-  "owner": "Hands.001",
-  "verts": 2178,
-  "tris": 1116,
-  "bones": [
-   "r_IK",
-   "r_thumb_low",
-   "r_thumb_mid",
-   "r_thumb_tip",
-   "r_middle_low",
-   "r_middle_mid",
-   "r_middle_tip",
-   "r_ring_low",
-   "r_ring_mid",
-   "r_ring_tip",
-   "r_index_low",
-   "r_index_mid",
-   "r_index_tip",
-   "r_pinky_low",
-   "r_pinky_mid",
-   "r_pinky_tip",
-   "Knife",
-   "l_IK",
-   "l_thumb_low",
-   "l_thumb_mid",
-   "l_thumb_tip",
-   "l_middle_low",
-   "l_middle_mid",
-   "l_middle_tip",
-   "l_ring_low",
-   "l_ring_mid",
-   "l_ring_tip",
-   "l_index_low",
-   "l_index_mid",
-   "l_index_tip",
-   "l_pinky_low",
-   "l_pinky_mid",
-   "l_pinky_tip"
-  ],
-  "size": [
-   5.35,
-   8.044,
-   4.978
-  ]
- },
- "Hands": {
-  "owner": "Hands",
-  "verts": 2178,
-  "tris": 1116,
-  "bones": [
-   "Gun",
-   "Barrels",
-   "Latch",
-   "r_IK",
-   "r_middle_low",
-   "r_middle_mid",
-   "r_middle_tip",
-   "r_ring_low",
-   "r_ring_mid",
-   "r_ring_tip",
-   "r_index_low",
-   "r_index_mid",
-   "r_index_tip",
-   "r_pinky_low",
-   "r_pinky_mid",
-   "r_pinky_tip",
-   "r_thumb_low",
-   "r_thumb_mid",
-   "r_thumb_tip",
-   "l_IK",
-   "l_middle_low",
-   "l_middle_mid",
-   "l_middle_tip",
-   "l_ring_low",
-   "l_ring_mid",
-   "l_ring_tip",
-   "l_index_low",
-   "l_index_mid",
-   "l_index_tip",
-   "l_pinky_low",
-   "l_pinky_mid",
-   "l_pinky_tip",
-   "l_thumb_low",
-   "l_thumb_mid",
-   "l_thumb_tip",
-   "ShellL",
-   "ShellR"
-  ],
-  "size": [
-   14.893,
-   8.187,
-   4.984
+   0.388,
+   0.077,
+   0.216
   ]
  },
  "BluegillDrip": {
@@ -1757,35 +497,26 @@
    0.216
   ]
  },
- "Salmon": {
-  "owner": "Salmon",
-  "verts": 1088,
-  "tris": 566,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
+ "Boat2": {
+  "owner": "Boat2",
+  "verts": 7750,
+  "tris": 4418,
+  "bones": [],
   "size": [
-   0.759,
-   0.121,
-   0.203
+   8.154,
+   3.169,
+   1.217
   ]
  },
- "LobsterDrip": {
-  "owner": "LobsterDrip",
-  "verts": 3992,
-  "tris": 1614,
-  "bones": [
-   "Bone",
-   "leg1_r",
-   "leg2_r",
-   "leg1_l",
-   "leg2_l"
-  ],
+ "BoatShop": {
+  "owner": "BoatShop",
+  "verts": 4189,
+  "tris": 2139,
+  "bones": [],
   "size": [
-   0.218,
-   0.371,
-   0.084
+   4.528,
+   4.047,
+   4.084
   ]
  },
  "Bow": {
@@ -1837,208 +568,10 @@
    1.7
   ]
  },
- "SpiderCrab_v4": {
-  "owner": "SpiderCrab_v4",
-  "verts": 7363,
-  "tris": 3034,
-  "bones": [
-   "Body",
-   "claw_upper_r",
-   "claw_r",
-   "finger_r",
-   "thumb_r",
-   "leg1_upper_r",
-   "leg1_r",
-   "leg2_upper_r",
-   "leg2_r",
-   "leg3_upper_r",
-   "leg3_r",
-   "leg4_upper_r",
-   "leg4_r",
-   "claw_upper_l",
-   "claw_l",
-   "finger_l",
-   "thumb_l",
-   "leg1_upper_l",
-   "leg1_l",
-   "leg2_upper_l",
-   "leg2_l",
-   "leg3_upper_l",
-   "leg3_l",
-   "leg4_upper_l",
-   "leg4_l"
-  ],
-  "size": [
-   2.937,
-   2.605,
-   1.098
-  ]
- },
- "CharDrip": {
-  "owner": "CharDrip",
-  "verts": 1195,
-  "tris": 544,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   0.471,
-   0.083,
-   0.113
-  ]
- },
- "TitanTriggerFish": {
-  "owner": "TitanTriggerFish",
-  "verts": 1229,
-  "tris": 590,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   0.726,
-   0.226,
-   0.354
-  ]
- },
- "Sniperrifle": {
-  "owner": "Sniperrifle",
-  "verts": 6634,
-  "tris": 4034,
-  "bones": [
-   "Gun",
-   "r_IK",
-   "r_middle_low",
-   "r_middle_mid",
-   "r_middle_tip",
-   "r_ring_low",
-   "r_ring_mid",
-   "r_ring_tip",
-   "r_index_low",
-   "r_index_mid",
-   "r_index_tip",
-   "r_pinky_low",
-   "r_pinky_mid",
-   "r_pinky_tip",
-   "r_thumb_low",
-   "r_thumb_mid",
-   "r_thumb_tip",
-   "l_IK",
-   "l_middle_low",
-   "l_middle_mid",
-   "l_middle_tip",
-   "l_ring_low",
-   "l_ring_mid",
-   "l_ring_tip",
-   "l_index_low",
-   "l_index_mid",
-   "l_index_tip",
-   "l_pinky_low",
-   "l_pinky_mid",
-   "l_pinky_tip",
-   "l_thumb_low",
-   "l_thumb_mid",
-   "l_thumb_tip",
-   "MagRelease",
-   "Trigger",
-   "Bolt",
-   "Mag"
-  ],
-  "size": [
-   0.103,
-   1.15,
-   0.179
-  ]
- },
- "TenchDrip": {
-  "owner": "TenchDrip",
-  "verts": 1806,
-  "tris": 788,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   0.976,
-   0.256,
-   0.443
-  ]
- },
- "CarpDrip": {
-  "owner": "CarpDrip",
-  "verts": 1370,
-  "tris": 614,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   0.775,
-   0.099,
-   0.288
-  ]
- },
- "Cod": {
-  "owner": "Cod",
-  "verts": 1163,
-  "tris": 618,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   0.77,
-   0.205,
-   0.314
-  ]
- },
- "Bass": {
-  "owner": "Bass",
-  "verts": 1663,
-  "tris": 674,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   0.923,
-   0.169,
-   0.412
-  ]
- },
- "RedSnapper": {
-  "owner": "RedSnapper",
-  "verts": 1395,
-  "tris": 576,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   0.643,
-   0.141,
-   0.322
-  ]
- },
- "BlobfishDrip": {
-  "owner": "BlobfishDrip",
-  "verts": 2990,
-  "tris": 1316,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   0.982,
-   0.635,
-   0.314
-  ]
- },
- "MutatedBowheadWhale": {
-  "owner": "MutatedBowheadWhale",
-  "verts": 8420,
-  "tris": 3323,
+ "BowheadWhale": {
+  "owner": "BowheadWhale",
+  "verts": 6195,
+  "tris": 2435,
   "bones": [
    "Back",
    "Tail",
@@ -2049,198 +582,6 @@
    13.957,
    5.175,
    3.909
-  ]
- },
- "TitanTriggerFishDrip": {
-  "owner": "TitanTriggerFishDrip",
-  "verts": 2125,
-  "tris": 1034,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   0.726,
-   0.226,
-   0.354
-  ]
- },
- "SalmonDrip": {
-  "owner": "SalmonDrip",
-  "verts": 1987,
-  "tris": 1127,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   0.759,
-   0.121,
-   0.203
-  ]
- },
- "PerchDrip": {
-  "owner": "PerchDrip",
-  "verts": 1710,
-  "tris": 710,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   0.842,
-   0.151,
-   0.414
-  ]
- },
- "Eel": {
-  "owner": "Eel",
-  "verts": 800,
-  "tris": 484,
-  "bones": [
-   "Bone",
-   "Bone.001",
-   "Bone.002"
-  ],
-  "size": [
-   0.992,
-   0.065,
-   0.104
-  ]
- },
- "PiranhaDrip": {
-  "owner": "PiranhaDrip",
-  "verts": 2130,
-  "tris": 1062,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   0.599,
-   0.185,
-   0.314
-  ]
- },
- "Catfish": {
-  "owner": "Catfish",
-  "verts": 1668,
-  "tris": 842,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   0.884,
-   0.269,
-   0.319
-  ]
- },
- "Bluegill": {
-  "owner": "Bluegill",
-  "verts": 1081,
-  "tris": 406,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   0.388,
-   0.077,
-   0.216
-  ]
- },
- "Seagull": {
-  "owner": "Seagull",
-  "verts": 736,
-  "tris": 388,
-  "bones": [
-   "Head",
-   "Tail",
-   "LegR",
-   "LegL",
-   "WingR",
-   "Wing2R",
-   "WingL",
-   "Wing2L"
-  ],
-  "size": [
-   0.349,
-   0.762,
-   0.1
-  ]
- },
- "Lobster": {
-  "owner": "Lobster",
-  "verts": 3959,
-  "tris": 1556,
-  "bones": [
-   "Bone",
-   "leg1_r",
-   "leg2_r",
-   "leg1_l",
-   "leg2_l"
-  ],
-  "size": [
-   0.218,
-   0.371,
-   0.084
-  ]
- },
- "Pike": {
-  "owner": "Pike",
-  "verts": 1004,
-  "tris": 540,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   1.317,
-   0.298,
-   0.339
-  ]
- },
- "StonefishDrip": {
-  "owner": "StonefishDrip",
-  "verts": 927,
-  "tris": 334,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   0.66,
-   0.333,
-   0.274
-  ]
- },
- "MackerelShiny": {
-  "owner": "MackerelDrip",
-  "verts": 918,
-  "tris": 482,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   0.759,
-   0.097,
-   0.228
-  ]
- },
- "Amberjack": {
-  "owner": "Amberjack",
-  "verts": 1818,
-  "tris": 812,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   1.292,
-   0.215,
-   0.48
   ]
  },
  "BrassKnuckles": {
@@ -2306,9 +647,9 @@
    0.07
   ]
  },
- "RockCrab": {
-  "owner": "RockCrab",
-  "verts": 4327,
+ "BrownCrabDrip": {
+  "owner": "BrownCrabDrip",
+  "verts": 4084,
   "tris": 1812,
   "bones": [
    "Bone",
@@ -2323,130 +664,324 @@
    0.07
   ]
  },
- "Piranha": {
-  "owner": "Piranha",
-  "verts": 2130,
-  "tris": 1062,
+ "BucketHat": {
+  "owner": "Hat4",
+  "verts": 539,
+  "tris": 224,
+  "bones": [
+   "Body",
+   "Head",
+   "Eye_L",
+   "Eye_R",
+   "MouthUpper",
+   "MouthLower",
+   "ArmUpper_L",
+   "ArmLower_L",
+   "Hand_L",
+   "ArmUpper_R",
+   "ArmLower_R",
+   "Hand_R",
+   "LegUpper_L",
+   "LegLower_L",
+   "Foot_L",
+   "LegUpper_R",
+   "LegLower_R",
+   "Foot_R"
+  ],
+  "size": [
+   0.254,
+   0.266,
+   0.11
+  ]
+ },
+ "Carp": {
+  "owner": "Carp",
+  "verts": 1476,
+  "tris": 658,
   "bones": [
    "Bone",
    "Bone.001"
   ],
   "size": [
-   0.599,
-   0.185,
+   0.703,
+   0.16,
+   0.288
+  ]
+ },
+ "CarpDrip": {
+  "owner": "CarpDrip",
+  "verts": 1370,
+  "tris": 614,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   0.775,
+   0.099,
+   0.288
+  ]
+ },
+ "CasinoClothes": {
+  "owner": "Outfit",
+  "verts": 3196,
+  "tris": 1352,
+  "bones": [
+   "Body",
+   "Head",
+   "Eye_L",
+   "Eye_R",
+   "MouthUpper",
+   "MouthLower",
+   "ArmUpper_L",
+   "ArmLower_L",
+   "Hand_L",
+   "ArmUpper_R",
+   "ArmLower_R",
+   "Hand_R",
+   "LegUpper_L",
+   "LegLower_L",
+   "Foot_L",
+   "LegUpper_R",
+   "LegLower_R",
+   "Foot_R"
+  ],
+  "size": [
+   1.212,
+   0.274,
+   1.109
+  ]
+ },
+ "CasinoHair1": {
+  "owner": "Hat",
+  "verts": 348,
+  "tris": 128,
+  "bones": [
+   "Body",
+   "Head",
+   "Eye_L",
+   "Eye_R",
+   "MouthUpper",
+   "MouthLower",
+   "ArmUpper_L",
+   "ArmLower_L",
+   "Hand_L",
+   "ArmUpper_R",
+   "ArmLower_R",
+   "Hand_R",
+   "LegUpper_L",
+   "LegLower_L",
+   "Foot_L",
+   "LegUpper_R",
+   "LegLower_R",
+   "Foot_R"
+  ],
+  "size": [
+   0.194,
+   0.175,
+   0.129
+  ]
+ },
+ "CasinoHair2": {
+  "owner": "Hat",
+  "verts": 1435,
+  "tris": 560,
+  "bones": [
+   "Body",
+   "Head",
+   "Eye_L",
+   "Eye_R",
+   "MouthUpper",
+   "MouthLower",
+   "ArmUpper_L",
+   "ArmLower_L",
+   "Hand_L",
+   "ArmUpper_R",
+   "ArmLower_R",
+   "Hand_R",
+   "LegUpper_L",
+   "LegLower_L",
+   "Foot_L",
+   "LegUpper_R",
+   "LegLower_R",
+   "Foot_R"
+  ],
+  "size": [
+   0.209,
+   0.233,
+   0.167
+  ]
+ },
+ "Catfish": {
+  "owner": "Catfish",
+  "verts": 1668,
+  "tris": 842,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   0.884,
+   0.269,
+   0.319
+  ]
+ },
+ "CatfishDrip": {
+  "owner": "CatfishDrip",
+  "verts": 1791,
+  "tris": 918,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   0.884,
+   0.269,
+   0.351
+  ]
+ },
+ "Char": {
+  "owner": "Char",
+  "verts": 1213,
+  "tris": 544,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   0.471,
+   0.083,
+   0.113
+  ]
+ },
+ "CharDrip": {
+  "owner": "CharDrip",
+  "verts": 1195,
+  "tris": 544,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   0.471,
+   0.083,
+   0.113
+  ]
+ },
+ "Character": {
+  "owner": "Outfit",
+  "verts": 4104,
+  "tris": 1506,
+  "bones": [
+   "Body",
+   "Head",
+   "Eye_L",
+   "Eye_R",
+   "MouthUpper",
+   "MouthLower",
+   "ArmUpper_L",
+   "ArmLower_L",
+   "Hand_L",
+   "ArmUpper_R",
+   "ArmLower_R",
+   "Hand_R",
+   "LegUpper_L",
+   "LegLower_L",
+   "Foot_L",
+   "LegUpper_R",
+   "LegLower_R",
+   "Foot_R"
+  ],
+  "size": [
+   1.212,
+   0.271,
+   1.368
+  ]
+ },
+ "CharacterHead": {
+  "owner": "CharacterHead",
+  "verts": 1634,
+  "tris": 570,
+  "bones": [
+   "Body",
+   "Head",
+   "Eye_L",
+   "Eye_R",
+   "MouthUpper",
+   "MouthLower",
+   "ArmUpper_L",
+   "ArmLower_L",
+   "Hand_L",
+   "ArmUpper_R",
+   "ArmLower_R",
+   "Hand_R",
+   "LegUpper_L",
+   "LegLower_L",
+   "Foot_L",
+   "LegUpper_R",
+   "LegLower_R",
+   "Foot_R"
+  ],
+  "size": [
+   0.182,
+   0.199,
+   0.265
+  ]
+ },
+ "Clownfish": {
+  "owner": "Clownfish",
+  "verts": 1055,
+  "tris": 501,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   0.221,
+   0.053,
+   0.109
+  ]
+ },
+ "ClownfishDrip": {
+  "owner": "ClownfishDrip",
+  "verts": 1360,
+  "tris": 607,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   0.222,
+   0.067,
+   0.115
+  ]
+ },
+ "Cod": {
+  "owner": "Cod",
+  "verts": 1163,
+  "tris": 618,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   0.77,
+   0.205,
    0.314
   ]
  },
- "BlueShark": {
-  "owner": "BlueShark",
-  "verts": 968,
-  "tris": 539,
+ "CodDrip": {
+  "owner": "CodDrip",
+  "verts": 1739,
+  "tris": 837,
   "bones": [
    "Bone",
    "Bone.001"
   ],
   "size": [
-   2.411,
-   0.82,
-   0.848
-  ]
- },
- "GoldfishDrip": {
-  "owner": "GoldfishDrip",
-  "verts": 1040,
-  "tris": 408,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   0.232,
-   0.052,
-   0.112
-  ]
- },
- "Sengarat": {
-  "owner": "Sengarat",
-  "verts": 985,
-  "tris": 414,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   1.056,
-   0.223,
-   0.309
-  ]
- },
- "FlyingFish": {
-  "owner": "FlyingFish",
-  "verts": 882,
-  "tris": 462,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   0.799,
-   0.383,
-   0.368
-  ]
- },
- "AnglerfishDrip": {
-  "owner": "AnglerfishDrip",
-  "verts": 3296,
-  "tris": 1328,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   0.659,
-   0.346,
-   0.445
-  ]
- },
- "SengaratDrip": {
-  "owner": "SengaratDrip",
-  "verts": 2351,
-  "tris": 944,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   1.286,
-   0.223,
-   0.439
-  ]
- },
- "Horse": {
-  "owner": "Horse",
-  "verts": 1516,
-  "tris": 780,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   2.522,
-   0.57,
-   1.921
-  ]
- },
- "GarDrip": {
-  "owner": "GarDrip",
-  "verts": 3541,
-  "tris": 2106,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   0.902,
-   0.209,
-   0.168
+   0.77,
+   0.205,
+   0.314
   ]
  },
  "CrabFishingRod": {
@@ -2499,6 +1034,912 @@
    16.725
   ]
  },
+ "Dogfish": {
+  "owner": "Dogfish",
+  "verts": 1727,
+  "tris": 816,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   1.303,
+   0.398,
+   0.257
+  ]
+ },
+ "DogfishDrip": {
+  "owner": "DogfishDrip",
+  "verts": 1727,
+  "tris": 816,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   1.303,
+   0.398,
+   0.257
+  ]
+ },
+ "DripFish": {
+  "owner": "DripFish",
+  "verts": 653,
+  "tris": 342,
+  "bones": [],
+  "rigid": true,
+  "size": [
+   0.911,
+   0.098,
+   0.405
+  ]
+ },
+ "DripFishDrip": {
+  "owner": "DripFishDrip",
+  "verts": 966,
+  "tris": 481,
+  "bones": [],
+  "rigid": true,
+  "size": [
+   1.037,
+   0.383,
+   0.567
+  ]
+ },
+ "Eel": {
+  "owner": "Eel",
+  "verts": 800,
+  "tris": 484,
+  "bones": [
+   "Bone",
+   "Bone.001",
+   "Bone.002"
+  ],
+  "size": [
+   0.992,
+   0.065,
+   0.104
+  ]
+ },
+ "EelDrip": {
+  "owner": "EelDrip",
+  "verts": 800,
+  "tris": 484,
+  "bones": [
+   "Bone",
+   "Bone.001",
+   "Bone.002"
+  ],
+  "size": [
+   0.992,
+   0.065,
+   0.104
+  ]
+ },
+ "FaceMask": {
+  "owner": "Accessory",
+  "verts": 398,
+  "tris": 166,
+  "bones": [
+   "Body",
+   "Head",
+   "Eye_L",
+   "Eye_R",
+   "MouthUpper",
+   "MouthLower",
+   "ArmUpper_L",
+   "ArmLower_L",
+   "Hand_L",
+   "ArmUpper_R",
+   "ArmLower_R",
+   "Hand_R",
+   "LegUpper_L",
+   "LegLower_L",
+   "Foot_L",
+   "LegUpper_R",
+   "LegLower_R",
+   "Foot_R"
+  ],
+  "size": [
+   0.176,
+   0.185,
+   0.096
+  ]
+ },
+ "FastGlasses": {
+  "owner": "Accessory",
+  "verts": 356,
+  "tris": 172,
+  "bones": [
+   "Body",
+   "Head",
+   "Eye_L",
+   "Eye_R",
+   "MouthUpper",
+   "MouthLower",
+   "ArmUpper_L",
+   "ArmLower_L",
+   "Hand_L",
+   "ArmUpper_R",
+   "ArmLower_R",
+   "Hand_R",
+   "LegUpper_L",
+   "LegLower_L",
+   "Foot_L",
+   "LegUpper_R",
+   "LegLower_R",
+   "Foot_R"
+  ],
+  "size": [
+   0.184,
+   0.154,
+   0.037
+  ]
+ },
+ "FishingClothes1": {
+  "owner": "Outfit",
+  "verts": 2774,
+  "tris": 1100,
+  "bones": [
+   "Body",
+   "Head",
+   "Eye_L",
+   "Eye_R",
+   "MouthUpper",
+   "MouthLower",
+   "ArmUpper_L",
+   "ArmLower_L",
+   "Hand_L",
+   "ArmUpper_R",
+   "ArmLower_R",
+   "Hand_R",
+   "LegUpper_L",
+   "LegLower_L",
+   "Foot_L",
+   "LegUpper_R",
+   "LegLower_R",
+   "Foot_R"
+  ],
+  "size": [
+   1.212,
+   0.271,
+   1.109
+  ]
+ },
+ "FishingRod": {
+  "owner": "FishingRod",
+  "verts": 2460,
+  "tris": 1452,
+  "bones": [
+   "RodBase",
+   "RodPart1",
+   "RodPart2",
+   "RodPart3",
+   "RodPart4",
+   "RodPart5",
+   "RodPart6",
+   "Reel",
+   "Guard",
+   "Crank",
+   "CrankHandle",
+   "l_IK",
+   "l_thumb_low",
+   "l_thumb_mid",
+   "l_thumb_tip",
+   "l_middle_low",
+   "l_middle_mid",
+   "l_middle_tip",
+   "l_ring_low",
+   "l_ring_mid",
+   "l_ring_tip",
+   "l_index_low",
+   "l_index_mid",
+   "l_index_tip",
+   "l_pinky_low",
+   "l_pinky_mid",
+   "l_pinky_tip",
+   "r_IK",
+   "r_thumb_low",
+   "r_thumb_mid",
+   "r_thumb_tip",
+   "r_middle_low",
+   "r_middle_mid",
+   "r_middle_tip",
+   "r_ring_low",
+   "r_ring_mid",
+   "r_ring_tip",
+   "r_index_low",
+   "r_index_mid",
+   "r_index_tip",
+   "r_pinky_low",
+   "r_pinky_mid",
+   "r_pinky_tip"
+  ],
+  "size": [
+   0.181,
+   0.289,
+   3.303
+  ]
+ },
+ "FlyingFish": {
+  "owner": "FlyingFish",
+  "verts": 882,
+  "tris": 462,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   0.799,
+   0.383,
+   0.368
+  ]
+ },
+ "FlyingFishDrip": {
+  "owner": "FlyingFishDrip",
+  "verts": 1285,
+  "tris": 702,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   0.793,
+   0.457,
+   0.234
+  ]
+ },
+ "Gammelg\u00e4ddan": {
+  "owner": "Gammelg\u00e4ddan",
+  "verts": 1643,
+  "tris": 716,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   1.842,
+   0.419,
+   0.51
+  ]
+ },
+ "Gar": {
+  "owner": "Gar",
+  "verts": 1217,
+  "tris": 640,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   0.902,
+   0.209,
+   0.168
+  ]
+ },
+ "GarDrip": {
+  "owner": "GarDrip",
+  "verts": 3541,
+  "tris": 2106,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   0.902,
+   0.209,
+   0.168
+  ]
+ },
+ "GiantPiranha": {
+  "owner": "GiantPiranha",
+  "verts": 2131,
+  "tris": 1062,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   1.496,
+   0.461,
+   0.785
+  ]
+ },
+ "GoblinShark": {
+  "owner": "GoblinShark",
+  "verts": 4375,
+  "tris": 1681,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   3.332,
+   0.85,
+   0.5
+  ]
+ },
+ "Goby": {
+  "owner": "Goby",
+  "verts": 783,
+  "tris": 312,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   0.151,
+   0.067,
+   0.056
+  ]
+ },
+ "GobyDrip": {
+  "owner": "GobyDrip",
+  "verts": 783,
+  "tris": 312,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   0.151,
+   0.067,
+   0.056
+  ]
+ },
+ "Goldfish": {
+  "owner": "Goldfish",
+  "verts": 1056,
+  "tris": 408,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   0.232,
+   0.052,
+   0.112
+  ]
+ },
+ "GoldfishDrip": {
+  "owner": "GoldfishDrip",
+  "verts": 1040,
+  "tris": 408,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   0.232,
+   0.052,
+   0.112
+  ]
+ },
+ "Grillmaster": {
+  "owner": "Outfit",
+  "verts": 4469,
+  "tris": 1816,
+  "bones": [
+   "Body",
+   "Head",
+   "Eye_L",
+   "Eye_R",
+   "MouthUpper",
+   "MouthLower",
+   "ArmUpper_L",
+   "ArmLower_L",
+   "Hand_L",
+   "ArmUpper_R",
+   "ArmLower_R",
+   "Hand_R",
+   "LegUpper_L",
+   "LegLower_L",
+   "Foot_L",
+   "LegUpper_R",
+   "LegLower_R",
+   "Foot_R"
+  ],
+  "size": [
+   1.212,
+   0.285,
+   1.109
+  ]
+ },
+ "GrillmasterHat": {
+  "owner": "Hat",
+  "verts": 263,
+  "tris": 104,
+  "bones": [
+   "Body",
+   "Head",
+   "Eye_L",
+   "Eye_R",
+   "MouthUpper",
+   "MouthLower",
+   "ArmUpper_L",
+   "ArmLower_L",
+   "Hand_L",
+   "ArmUpper_R",
+   "ArmLower_R",
+   "Hand_R",
+   "LegUpper_L",
+   "LegLower_L",
+   "Foot_L",
+   "LegUpper_R",
+   "LegLower_R",
+   "Foot_R"
+  ],
+  "size": [
+   0.186,
+   0.165,
+   0.101
+  ]
+ },
+ "Halibut": {
+  "owner": "Halibut",
+  "verts": 670,
+  "tris": 376,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   1.435,
+   0.923,
+   0.094
+  ]
+ },
+ "HalibutDrip": {
+  "owner": "HalibutDrip",
+  "verts": 2110,
+  "tris": 856,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   1.435,
+   0.923,
+   0.113
+  ]
+ },
+ "Hands": {
+  "owner": "Hands",
+  "verts": 2178,
+  "tris": 1116,
+  "bones": [
+   "Gun",
+   "Barrels",
+   "Latch",
+   "r_IK",
+   "r_middle_low",
+   "r_middle_mid",
+   "r_middle_tip",
+   "r_ring_low",
+   "r_ring_mid",
+   "r_ring_tip",
+   "r_index_low",
+   "r_index_mid",
+   "r_index_tip",
+   "r_pinky_low",
+   "r_pinky_mid",
+   "r_pinky_tip",
+   "r_thumb_low",
+   "r_thumb_mid",
+   "r_thumb_tip",
+   "l_IK",
+   "l_middle_low",
+   "l_middle_mid",
+   "l_middle_tip",
+   "l_ring_low",
+   "l_ring_mid",
+   "l_ring_tip",
+   "l_index_low",
+   "l_index_mid",
+   "l_index_tip",
+   "l_pinky_low",
+   "l_pinky_mid",
+   "l_pinky_tip",
+   "l_thumb_low",
+   "l_thumb_mid",
+   "l_thumb_tip",
+   "ShellL",
+   "ShellR"
+  ],
+  "size": [
+   14.893,
+   8.187,
+   4.984
+  ]
+ },
+ "Hands.001": {
+  "owner": "Hands.001",
+  "verts": 2178,
+  "tris": 1116,
+  "bones": [
+   "r_IK",
+   "r_thumb_low",
+   "r_thumb_mid",
+   "r_thumb_tip",
+   "r_middle_low",
+   "r_middle_mid",
+   "r_middle_tip",
+   "r_ring_low",
+   "r_ring_mid",
+   "r_ring_tip",
+   "r_index_low",
+   "r_index_mid",
+   "r_index_tip",
+   "r_pinky_low",
+   "r_pinky_mid",
+   "r_pinky_tip",
+   "Knife",
+   "l_IK",
+   "l_thumb_low",
+   "l_thumb_mid",
+   "l_thumb_tip",
+   "l_middle_low",
+   "l_middle_mid",
+   "l_middle_tip",
+   "l_ring_low",
+   "l_ring_mid",
+   "l_ring_tip",
+   "l_index_low",
+   "l_index_mid",
+   "l_index_tip",
+   "l_pinky_low",
+   "l_pinky_mid",
+   "l_pinky_tip"
+  ],
+  "size": [
+   5.35,
+   8.044,
+   4.978
+  ]
+ },
+ "Hood": {
+  "owner": "Hat",
+  "verts": 522,
+  "tris": 196,
+  "bones": [
+   "Body",
+   "Head",
+   "Eye_L",
+   "Eye_R",
+   "MouthUpper",
+   "MouthLower",
+   "ArmUpper_L",
+   "ArmLower_L",
+   "Hand_L",
+   "ArmUpper_R",
+   "ArmLower_R",
+   "Hand_R",
+   "LegUpper_L",
+   "LegLower_L",
+   "Foot_L",
+   "LegUpper_R",
+   "LegLower_R",
+   "Foot_R"
+  ],
+  "size": [
+   0.206,
+   0.214,
+   0.345
+  ]
+ },
+ "Horse": {
+  "owner": "Horse",
+  "verts": 1516,
+  "tris": 780,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   2.522,
+   0.57,
+   1.921
+  ]
+ },
+ "HorseDrip": {
+  "owner": "HorseDrip",
+  "verts": 1919,
+  "tris": 958,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   2.552,
+   0.57,
+   1.871
+  ]
+ },
+ "HunterBeret": {
+  "owner": "Hat",
+  "verts": 446,
+  "tris": 164,
+  "bones": [
+   "Body",
+   "Head",
+   "Eye_L",
+   "Eye_R",
+   "MouthUpper",
+   "MouthLower",
+   "ArmUpper_L",
+   "ArmLower_L",
+   "Hand_L",
+   "ArmUpper_R",
+   "ArmLower_R",
+   "Hand_R",
+   "LegUpper_L",
+   "LegLower_L",
+   "Foot_L",
+   "LegUpper_R",
+   "LegLower_R",
+   "Foot_R"
+  ],
+  "size": [
+   0.195,
+   0.222,
+   0.09
+  ]
+ },
+ "HunterClothes": {
+  "owner": "Outfit",
+  "verts": 2918,
+  "tris": 1176,
+  "bones": [
+   "Body",
+   "Head",
+   "Eye_L",
+   "Eye_R",
+   "MouthUpper",
+   "MouthLower",
+   "ArmUpper_L",
+   "ArmLower_L",
+   "Hand_L",
+   "ArmUpper_R",
+   "ArmLower_R",
+   "Hand_R",
+   "LegUpper_L",
+   "LegLower_L",
+   "Foot_L",
+   "LegUpper_R",
+   "LegLower_R",
+   "Foot_R"
+  ],
+  "size": [
+   1.212,
+   0.284,
+   1.109
+  ]
+ },
+ "Knife": {
+  "owner": "Knife",
+  "verts": 2225,
+  "tris": 1280,
+  "bones": [
+   "r_IK",
+   "r_thumb_low",
+   "r_thumb_mid",
+   "r_thumb_tip",
+   "r_middle_low",
+   "r_middle_mid",
+   "r_middle_tip",
+   "r_ring_low",
+   "r_ring_mid",
+   "r_ring_tip",
+   "r_index_low",
+   "r_index_mid",
+   "r_index_tip",
+   "r_pinky_low",
+   "r_pinky_mid",
+   "r_pinky_tip",
+   "Knife",
+   "l_IK",
+   "l_thumb_low",
+   "l_thumb_mid",
+   "l_thumb_tip",
+   "l_middle_low",
+   "l_middle_mid",
+   "l_middle_tip",
+   "l_ring_low",
+   "l_ring_mid",
+   "l_ring_tip",
+   "l_index_low",
+   "l_index_mid",
+   "l_index_tip",
+   "l_pinky_low",
+   "l_pinky_mid",
+   "l_pinky_tip"
+  ],
+  "size": [
+   0.032,
+   0.08,
+   0.354
+  ]
+ },
+ "Koifish": {
+  "owner": "Koifish",
+  "verts": 1530,
+  "tris": 638,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   0.67,
+   0.303,
+   0.273
+  ]
+ },
+ "KoifishDrip": {
+  "owner": "KoifishDrip",
+  "verts": 1474,
+  "tris": 638,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   0.67,
+   0.303,
+   0.273
+  ]
+ },
+ "LeftHand": {
+  "owner": "LeftHand",
+  "verts": 1089,
+  "tris": 558,
+  "bones": [
+   "l_IK",
+   "l_thumb_low",
+   "l_thumb_mid",
+   "l_thumb_tip",
+   "l_middle_low",
+   "l_middle_mid",
+   "l_middle_tip",
+   "l_ring_low",
+   "l_ring_mid",
+   "l_ring_tip",
+   "l_index_low",
+   "l_index_mid",
+   "l_index_tip",
+   "l_pinky_low",
+   "l_pinky_mid",
+   "l_pinky_tip"
+  ],
+  "size": [
+   3.815,
+   8.044,
+   4.978
+  ]
+ },
+ "LifeVest": {
+  "owner": "Outfit",
+  "verts": 4148,
+  "tris": 1848,
+  "bones": [
+   "Body",
+   "Head",
+   "Eye_L",
+   "Eye_R",
+   "MouthUpper",
+   "MouthLower",
+   "ArmUpper_L",
+   "ArmLower_L",
+   "Hand_L",
+   "ArmUpper_R",
+   "ArmLower_R",
+   "Hand_R",
+   "LegUpper_L",
+   "LegLower_L",
+   "Foot_L",
+   "LegUpper_R",
+   "LegLower_R",
+   "Foot_R"
+  ],
+  "size": [
+   1.212,
+   0.303,
+   1.109
+  ]
+ },
+ "LighthouseHat": {
+  "owner": "Hat",
+  "verts": 466,
+  "tris": 248,
+  "bones": [
+   "Body",
+   "Head",
+   "Eye_L",
+   "Eye_R",
+   "MouthUpper",
+   "MouthLower",
+   "ArmUpper_L",
+   "ArmLower_L",
+   "Hand_L",
+   "ArmUpper_R",
+   "ArmLower_R",
+   "Hand_R",
+   "LegUpper_L",
+   "LegLower_L",
+   "Foot_L",
+   "LegUpper_R",
+   "LegLower_R",
+   "Foot_R"
+  ],
+  "size": [
+   0.211,
+   0.265,
+   0.131
+  ]
+ },
+ "LighthouseKeeper": {
+  "owner": "Outfit1",
+  "verts": 3104,
+  "tris": 1309,
+  "bones": [
+   "Body",
+   "Head",
+   "Eye_L",
+   "Eye_R",
+   "MouthUpper",
+   "MouthLower",
+   "ArmUpper_L",
+   "ArmLower_L",
+   "Hand_L",
+   "ArmUpper_R",
+   "ArmLower_R",
+   "Hand_R",
+   "LegUpper_L",
+   "LegLower_L",
+   "Foot_L",
+   "LegUpper_R",
+   "LegLower_R",
+   "Foot_R"
+  ],
+  "size": [
+   1.212,
+   0.276,
+   1.11
+  ]
+ },
+ "Lobster": {
+  "owner": "Lobster",
+  "verts": 3959,
+  "tris": 1556,
+  "bones": [
+   "Bone",
+   "leg1_r",
+   "leg2_r",
+   "leg1_l",
+   "leg2_l"
+  ],
+  "size": [
+   0.218,
+   0.371,
+   0.084
+  ]
+ },
+ "LobsterDrip": {
+  "owner": "LobsterDrip",
+  "verts": 3992,
+  "tris": 1614,
+  "bones": [
+   "Bone",
+   "leg1_r",
+   "leg2_r",
+   "leg1_l",
+   "leg2_l"
+  ],
+  "size": [
+   0.218,
+   0.371,
+   0.084
+  ]
+ },
  "Mackerel": {
   "owner": "Mackerel",
   "verts": 774,
@@ -2513,18 +1954,60 @@
    0.228
   ]
  },
- "Blobfish": {
-  "owner": "Blobfish",
-  "verts": 1961,
-  "tris": 788,
+ "MackerelShiny": {
+  "owner": "MackerelDrip",
+  "verts": 918,
+  "tris": 482,
   "bones": [
    "Bone",
    "Bone.001"
   ],
   "size": [
-   0.982,
-   0.635,
-   0.314
+   0.759,
+   0.097,
+   0.228
+  ]
+ },
+ "MahiMahi": {
+  "owner": "MahiMahi",
+  "verts": 1988,
+  "tris": 856,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   1.195,
+   0.237,
+   0.53
+  ]
+ },
+ "MahiMahiDrip": {
+  "owner": "MahiMahiDrip",
+  "verts": 3636,
+  "tris": 1512,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   1.055,
+   0.222,
+   0.399
+  ]
+ },
+ "MahiMahiDrip_backup": {
+  "owner": "MahiMahiDrip_backup",
+  "verts": 3859,
+  "tris": 1654,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   1.055,
+   0.222,
+   0.399
   ]
  },
  "Manta": {
@@ -2540,6 +2023,123 @@
    3.018,
    4.744,
    0.271
+  ]
+ },
+ "MilitaryBoat": {
+  "owner": "MilitaryBoat",
+  "verts": 14873,
+  "tris": 7622,
+  "bones": [],
+  "size": [
+   11.068,
+   3.72,
+   3.11
+  ]
+ },
+ "MilitaryClothes": {
+  "owner": "Outfit",
+  "verts": 3145,
+  "tris": 1306,
+  "bones": [
+   "Body",
+   "Head",
+   "Eye_L",
+   "Eye_R",
+   "MouthUpper",
+   "MouthLower",
+   "ArmUpper_L",
+   "ArmLower_L",
+   "Hand_L",
+   "ArmUpper_R",
+   "ArmLower_R",
+   "Hand_R",
+   "LegUpper_L",
+   "LegLower_L",
+   "Foot_L",
+   "LegUpper_R",
+   "LegLower_R",
+   "Foot_R"
+  ],
+  "size": [
+   1.212,
+   0.282,
+   1.109
+  ]
+ },
+ "MilitaryHelmet": {
+  "owner": "Hat",
+  "verts": 1327,
+  "tris": 598,
+  "bones": [
+   "Body",
+   "Head",
+   "Eye_L",
+   "Eye_R",
+   "MouthUpper",
+   "MouthLower",
+   "ArmUpper_L",
+   "ArmLower_L",
+   "Hand_L",
+   "ArmUpper_R",
+   "ArmLower_R",
+   "Hand_R",
+   "LegUpper_L",
+   "LegLower_L",
+   "Foot_L",
+   "LegUpper_R",
+   "LegLower_R",
+   "Foot_R"
+  ],
+  "size": [
+   0.226,
+   0.226,
+   0.158
+  ]
+ },
+ "MutatedBowheadWhale": {
+  "owner": "MutatedBowheadWhale",
+  "verts": 8420,
+  "tris": 3323,
+  "bones": [
+   "Back",
+   "Tail",
+   "Body",
+   "Mouth"
+  ],
+  "size": [
+   13.957,
+   5.175,
+   3.909
+  ]
+ },
+ "MuttonBeard": {
+  "owner": "Accessory",
+  "verts": 236,
+  "tris": 96,
+  "bones": [
+   "Body",
+   "Head",
+   "Eye_L",
+   "Eye_R",
+   "MouthUpper",
+   "MouthLower",
+   "ArmUpper_L",
+   "ArmLower_L",
+   "Hand_L",
+   "ArmUpper_R",
+   "ArmLower_R",
+   "Hand_R",
+   "LegUpper_L",
+   "LegLower_L",
+   "Foot_L",
+   "LegUpper_R",
+   "LegLower_R",
+   "Foot_R"
+  ],
+  "size": [
+   0.186,
+   0.134,
+   0.122
   ]
  },
  "Oarfish": {
@@ -2572,74 +2172,104 @@
    0.291
   ]
  },
- "VoxelFishDrip": {
-  "owner": "VoxelFishDrip",
-  "verts": 1217,
-  "tris": 888,
+ "OldVest": {
+  "owner": "Outfit",
+  "verts": 2841,
+  "tris": 1187,
   "bones": [
-   "Bone",
-   "Bone.001"
+   "Body",
+   "Head",
+   "Eye_L",
+   "Eye_R",
+   "MouthUpper",
+   "MouthLower",
+   "ArmUpper_L",
+   "ArmLower_L",
+   "Hand_L",
+   "ArmUpper_R",
+   "ArmLower_R",
+   "Hand_R",
+   "LegUpper_L",
+   "LegLower_L",
+   "Foot_L",
+   "LegUpper_R",
+   "LegLower_R",
+   "Foot_R"
   ],
   "size": [
-   0.707,
-   0.2,
-   0.368
+   1.212,
+   0.277,
+   1.109
   ]
  },
- "AmberjackDrip": {
-  "owner": "AmberjackDrip",
-  "verts": 1822,
-  "tris": 812,
+ "Parrotfish": {
+  "owner": "Parrotfish",
+  "verts": 2058,
+  "tris": 781,
   "bones": [
    "Bone",
    "Bone.001"
   ],
   "size": [
-   1.293,
-   0.15,
-   0.48
+   1.589,
+   0.781,
+   1.002
   ]
  },
- "Tuna": {
-  "owner": "Tuna",
-  "verts": 2619,
-  "tris": 1070,
+ "ParrotfishDrip": {
+  "owner": "ParrotfishDrip",
+  "verts": 1920,
+  "tris": 732,
   "bones": [
    "Bone",
    "Bone.001"
   ],
   "size": [
-   2.747,
-   0.631,
-   1.252
+   1.686,
+   0.618,
+   0.888
   ]
  },
- "GiantPiranha": {
-  "owner": "GiantPiranha",
-  "verts": 2131,
-  "tris": 1062,
+ "Perch": {
+  "owner": "Perch",
+  "verts": 1671,
+  "tris": 710,
   "bones": [
    "Bone",
    "Bone.001"
   ],
   "size": [
-   1.496,
-   0.461,
-   0.785
+   0.842,
+   0.151,
+   0.414
   ]
  },
- "CatfishDrip": {
-  "owner": "CatfishDrip",
-  "verts": 1791,
-  "tris": 918,
+ "PerchDrip": {
+  "owner": "PerchDrip",
+  "verts": 1710,
+  "tris": 710,
   "bones": [
    "Bone",
    "Bone.001"
   ],
   "size": [
-   0.884,
-   0.269,
-   0.351
+   0.842,
+   0.151,
+   0.414
+  ]
+ },
+ "Pike": {
+  "owner": "Pike",
+  "verts": 1004,
+  "tris": 540,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   1.317,
+   0.298,
+   0.339
   ]
  },
  "PikeDrip": {
@@ -2656,362 +2286,32 @@
    0.402
   ]
  },
- "Char": {
-  "owner": "Char",
-  "verts": 1213,
-  "tris": 544,
+ "Piranha": {
+  "owner": "Piranha",
+  "verts": 2130,
+  "tris": 1062,
   "bones": [
    "Bone",
    "Bone.001"
   ],
   "size": [
-   0.471,
-   0.083,
-   0.113
-  ]
- },
- "MahiMahiDrip_backup": {
-  "owner": "MahiMahiDrip_backup",
-  "verts": 3859,
-  "tris": 1654,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   1.055,
-   0.222,
-   0.399
-  ]
- },
- "GoblinShark": {
-  "owner": "GoblinShark",
-  "verts": 4375,
-  "tris": 1681,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   3.332,
-   0.85,
-   0.5
-  ]
- },
- "BingBongDrip": {
-  "owner": "BingBongDrip",
-  "verts": 8422,
-  "tris": 3640,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   0.886,
-   0.344,
-   0.911
-  ]
- },
- "CodDrip": {
-  "owner": "CodDrip",
-  "verts": 1739,
-  "tris": 837,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   0.77,
-   0.205,
+   0.599,
+   0.185,
    0.314
   ]
  },
- "BowheadWhale": {
-  "owner": "BowheadWhale",
-  "verts": 6195,
-  "tris": 2435,
-  "bones": [
-   "Back",
-   "Tail",
-   "Body",
-   "Mouth"
-  ],
-  "size": [
-   13.957,
-   5.175,
-   3.909
-  ]
- },
- "KoifishDrip": {
-  "owner": "KoifishDrip",
-  "verts": 1474,
-  "tris": 638,
+ "PiranhaDrip": {
+  "owner": "PiranhaDrip",
+  "verts": 2130,
+  "tris": 1062,
   "bones": [
    "Bone",
    "Bone.001"
   ],
   "size": [
-   0.67,
-   0.303,
-   0.273
-  ]
- },
- "Halibut": {
-  "owner": "Halibut",
-  "verts": 670,
-  "tris": 376,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   1.435,
-   0.923,
-   0.094
-  ]
- },
- "Goby": {
-  "owner": "Goby",
-  "verts": 783,
-  "tris": 312,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   0.151,
-   0.067,
-   0.056
-  ]
- },
- "AssaultRifle": {
-  "owner": "AssaultRifle",
-  "verts": 10535,
-  "tris": 5919,
-  "bones": [
-   "Gun",
-   "r_IK",
-   "r_middle_low",
-   "r_middle_mid",
-   "r_middle_tip",
-   "r_ring_low",
-   "r_ring_mid",
-   "r_ring_tip",
-   "r_thumb_low",
-   "r_thumb_mid",
-   "r_thumb_tip",
-   "r_index_low",
-   "r_index_mid",
-   "r_index_tip",
-   "r_pinky_low",
-   "r_pinky_mid",
-   "r_pinky_tip",
-   "l_IK",
-   "l_middle_low",
-   "l_middle_mid",
-   "l_middle_tip",
-   "l_ring_low",
-   "l_ring_mid",
-   "l_ring_tip",
-   "l_index_low",
-   "l_index_mid",
-   "l_index_tip",
-   "l_pinky_low",
-   "l_pinky_mid",
-   "l_pinky_tip",
-   "l_thumb_low",
-   "l_thumb_mid",
-   "l_thumb_tip",
-   "Slide",
-   "Mag"
-  ],
-  "size": [
-   7.371,
-   0.709,
-   2.061
-  ]
- },
- "AngelfishDrip": {
-  "owner": "AngelfishDrip",
-  "verts": 1492,
-  "tris": 635,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   0.305,
-   0.05,
-   0.199
-  ]
- },
- "YellowBoxfish": {
-  "owner": "YellowBoxfish",
-  "verts": 1040,
-  "tris": 558,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   0.451,
-   0.184,
-   0.175
-  ]
- },
- "BassDrip": {
-  "owner": "BassDrip",
-  "verts": 2152,
-  "tris": 898,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   0.923,
-   0.169,
-   0.412
-  ]
- },
- "Sunfish": {
-  "owner": "Sunfish",
-  "verts": 2583,
-  "tris": 1069,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   1.52,
-   0.498,
-   1.976
-  ]
- },
- "Dogfish": {
-  "owner": "Dogfish",
-  "verts": 1727,
-  "tris": 816,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   1.303,
-   0.398,
-   0.257
-  ]
- },
- "VoxelFish": {
-  "owner": "VoxelFish",
-  "verts": 1217,
-  "tris": 888,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   0.707,
-   0.2,
-   0.368
-  ]
- },
- "HalibutDrip": {
-  "owner": "HalibutDrip",
-  "verts": 2110,
-  "tris": 856,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   1.435,
-   0.923,
-   0.113
-  ]
- },
- "Anglerfish": {
-  "owner": "Anglerfish",
-  "verts": 3790,
-  "tris": 1502,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   0.745,
-   0.346,
-   0.445
-  ]
- },
- "Tench": {
-  "owner": "Tench",
-  "verts": 1688,
-  "tris": 748,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   0.975,
-   0.256,
-   0.443
-  ]
- },
- "Koifish": {
-  "owner": "Koifish",
-  "verts": 1530,
-  "tris": 638,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   0.67,
-   0.303,
-   0.273
-  ]
- },
- "DogfishDrip": {
-  "owner": "DogfishDrip",
-  "verts": 1727,
-  "tris": 816,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   1.303,
-   0.398,
-   0.257
-  ]
- },
- "Gammelg\u00e4ddan": {
-  "owner": "Gammelg\u00e4ddan",
-  "verts": 1643,
-  "tris": 716,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   1.842,
-   0.419,
-   0.51
-  ]
- },
- "EelDrip": {
-  "owner": "EelDrip",
-  "verts": 800,
-  "tris": 484,
-  "bones": [
-   "Bone",
-   "Bone.001",
-   "Bone.002"
-  ],
-  "size": [
-   0.992,
-   0.065,
-   0.104
+   0.599,
+   0.185,
+   0.314
   ]
  },
  "Pistol": {
@@ -3063,52 +2363,115 @@
    4.436
   ]
  },
- "Goldfish": {
-  "owner": "Goldfish",
-  "verts": 1056,
-  "tris": 408,
+ "Pufferfish": {
+  "owner": "Pufferfish",
+  "verts": 2334,
+  "tris": 932,
+  "bones": [
+   "Bone.001",
+   "Bone.002",
+   "Bone.003"
+  ],
+  "size": [
+   0.867,
+   0.633,
+   0.576
+  ]
+ },
+ "RedSnapper": {
+  "owner": "RedSnapper",
+  "verts": 1395,
+  "tris": 576,
   "bones": [
    "Bone",
    "Bone.001"
   ],
   "size": [
-   0.232,
-   0.052,
-   0.112
+   0.643,
+   0.141,
+   0.322
   ]
  },
- "Squid": {
-  "owner": "Squid",
-  "verts": 1834,
-  "tris": 780,
+ "RedSnapperDrip": {
+  "owner": "RedSnapperDrip",
+  "verts": 1397,
+  "tris": 576,
   "bones": [
    "Bone",
    "Bone.001"
   ],
   "size": [
-   0.661,
-   0.228,
-   0.101
+   0.643,
+   0.141,
+   0.322
   ]
  },
- "MahiMahiDrip": {
-  "owner": "MahiMahiDrip",
-  "verts": 3636,
-  "tris": 1512,
+ "RightHand": {
+  "owner": "RightHand",
+  "verts": 1089,
+  "tris": 558,
   "bones": [
-   "Bone",
-   "Bone.001"
+   "r_IK",
+   "r_thumb_low",
+   "r_thumb_mid",
+   "r_thumb_tip",
+   "r_middle_low",
+   "r_middle_mid",
+   "r_middle_tip",
+   "r_ring_low",
+   "r_ring_mid",
+   "r_ring_tip",
+   "r_index_low",
+   "r_index_mid",
+   "r_index_tip",
+   "r_pinky_low",
+   "r_pinky_mid",
+   "r_pinky_tip"
   ],
   "size": [
-   1.055,
-   0.222,
-   0.399
+   3.815,
+   8.044,
+   4.978
   ]
  },
- "SniperrifleDefaultBarrel": {
-  "owner": "SniperrifleDefaultBarrel",
-  "verts": 128,
-  "tris": 80,
+ "RockCrab": {
+  "owner": "RockCrab",
+  "verts": 4327,
+  "tris": 1812,
+  "bones": [
+   "Bone",
+   "leg1_r",
+   "leg2_r",
+   "leg1_l",
+   "leg2_l"
+  ],
+  "size": [
+   0.305,
+   0.193,
+   0.07
+  ]
+ },
+ "RockCrabDrip": {
+  "owner": "RockCrabDrip",
+  "verts": 4099,
+  "tris": 1812,
+  "bones": [
+   "Bone",
+   "leg1_r",
+   "leg2_r",
+   "leg1_l",
+   "leg2_l"
+  ],
+  "size": [
+   0.305,
+   0.193,
+   0.07
+  ]
+ },
+ "SMG": {
+  "owner": "SMG",
+  "verts": 3232,
+  "tris": 1882,
   "bones": [
    "Gun",
    "r_IK",
@@ -3143,15 +2506,320 @@
    "l_thumb_low",
    "l_thumb_mid",
    "l_thumb_tip",
-   "MagRelease",
-   "Trigger",
+   "Mag",
    "Bolt",
-   "Mag"
+   "Cover",
+   "Extender",
+   "ArmRest"
   ],
   "size": [
-   0.027,
-   0.04,
-   0.027
+   0.315,
+   0.052,
+   0.241
+  ]
+ },
+ "Sailor": {
+  "owner": "Outfit",
+  "verts": 3222,
+  "tris": 1330,
+  "bones": [
+   "Body",
+   "Head",
+   "Eye_L",
+   "Eye_R",
+   "MouthUpper",
+   "MouthLower",
+   "ArmUpper_L",
+   "ArmLower_L",
+   "Hand_L",
+   "ArmUpper_R",
+   "ArmLower_R",
+   "Hand_R",
+   "LegUpper_L",
+   "LegLower_L",
+   "Foot_L",
+   "LegUpper_R",
+   "LegLower_R",
+   "Foot_R"
+  ],
+  "size": [
+   1.212,
+   0.274,
+   1.109
+  ]
+ },
+ "SailorHat": {
+  "owner": "Hat1",
+  "verts": 406,
+  "tris": 216,
+  "bones": [
+   "Body",
+   "Head",
+   "Eye_L",
+   "Eye_R",
+   "MouthUpper",
+   "MouthLower",
+   "ArmUpper_L",
+   "ArmLower_L",
+   "Hand_L",
+   "ArmUpper_R",
+   "ArmLower_R",
+   "Hand_R",
+   "LegUpper_L",
+   "LegLower_L",
+   "Foot_L",
+   "LegUpper_R",
+   "LegLower_R",
+   "Foot_R"
+  ],
+  "size": [
+   0.232,
+   0.272,
+   0.124
+  ]
+ },
+ "Salmon": {
+  "owner": "Salmon",
+  "verts": 1088,
+  "tris": 566,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   0.759,
+   0.121,
+   0.203
+  ]
+ },
+ "SalmonDrip": {
+  "owner": "SalmonDrip",
+  "verts": 1987,
+  "tris": 1127,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   0.759,
+   0.121,
+   0.203
+  ]
+ },
+ "ScientistClothes": {
+  "owner": "Outfit",
+  "verts": 3204,
+  "tris": 1352,
+  "bones": [
+   "Body",
+   "Head",
+   "Eye_L",
+   "Eye_R",
+   "MouthUpper",
+   "MouthLower",
+   "ArmUpper_L",
+   "ArmLower_L",
+   "Hand_L",
+   "ArmUpper_R",
+   "ArmLower_R",
+   "Hand_R",
+   "LegUpper_L",
+   "LegLower_L",
+   "Foot_L",
+   "LegUpper_R",
+   "LegLower_R",
+   "Foot_R"
+  ],
+  "size": [
+   1.212,
+   0.288,
+   1.109
+  ]
+ },
+ "ScientistHair": {
+  "owner": "Hat",
+  "verts": 1354,
+  "tris": 511,
+  "bones": [
+   "Body",
+   "Head",
+   "Eye_L",
+   "Eye_R",
+   "MouthUpper",
+   "MouthLower",
+   "ArmUpper_L",
+   "ArmLower_L",
+   "Hand_L",
+   "ArmUpper_R",
+   "ArmLower_R",
+   "Hand_R",
+   "LegUpper_L",
+   "LegLower_L",
+   "Foot_L",
+   "LegUpper_R",
+   "LegLower_R",
+   "Foot_R"
+  ],
+  "size": [
+   0.207,
+   0.203,
+   0.28
+  ]
+ },
+ "SeaUrchin": {
+  "owner": "SeaUrchin",
+  "verts": 1379,
+  "tris": 722,
+  "bones": [],
+  "rigid": true,
+  "size": [
+   0.256,
+   0.244,
+   0.24
+  ]
+ },
+ "SeaUrchinDrip": {
+  "owner": "SeaUrchinDrip",
+  "verts": 1380,
+  "tris": 722,
+  "bones": [],
+  "rigid": true,
+  "size": [
+   0.256,
+   0.244,
+   0.24
+  ]
+ },
+ "Seagull": {
+  "owner": "Seagull",
+  "verts": 736,
+  "tris": 388,
+  "bones": [
+   "Head",
+   "Tail",
+   "LegR",
+   "LegL",
+   "WingR",
+   "Wing2R",
+   "WingL",
+   "Wing2L"
+  ],
+  "size": [
+   0.349,
+   0.762,
+   0.1
+  ]
+ },
+ "Sengarat": {
+  "owner": "Sengarat",
+  "verts": 985,
+  "tris": 414,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   1.056,
+   0.223,
+   0.309
+  ]
+ },
+ "SengaratDrip": {
+  "owner": "SengaratDrip",
+  "verts": 2351,
+  "tris": 944,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   1.286,
+   0.223,
+   0.439
+  ]
+ },
+ "ShoeL": {
+  "owner": "ShoeL",
+  "verts": 1499,
+  "tris": 870,
+  "bones": [],
+  "rigid": true,
+  "size": [
+   0.745,
+   0.397,
+   0.374
+  ]
+ },
+ "ShoeR": {
+  "owner": "ShoeR",
+  "verts": 1499,
+  "tris": 870,
+  "bones": [],
+  "rigid": true,
+  "size": [
+   0.745,
+   0.397,
+   0.374
+  ]
+ },
+ "Shopkeeper": {
+  "owner": "Outfit",
+  "verts": 3310,
+  "tris": 1398,
+  "bones": [
+   "Body",
+   "Head",
+   "Eye_L",
+   "Eye_R",
+   "MouthUpper",
+   "MouthLower",
+   "ArmUpper_L",
+   "ArmLower_L",
+   "Hand_L",
+   "ArmUpper_R",
+   "ArmLower_R",
+   "Hand_R",
+   "LegUpper_L",
+   "LegLower_L",
+   "Foot_L",
+   "LegUpper_R",
+   "LegLower_R",
+   "Foot_R"
+  ],
+  "size": [
+   1.212,
+   0.331,
+   1.108
+  ]
+ },
+ "ShopkeeperHat": {
+  "owner": "Hat",
+  "verts": 773,
+  "tris": 324,
+  "bones": [
+   "Body",
+   "Head",
+   "Eye_L",
+   "Eye_R",
+   "MouthUpper",
+   "MouthLower",
+   "ArmUpper_L",
+   "ArmLower_L",
+   "Hand_L",
+   "ArmUpper_R",
+   "ArmLower_R",
+   "Hand_R",
+   "LegUpper_L",
+   "LegLower_L",
+   "Foot_L",
+   "LegUpper_R",
+   "LegLower_R",
+   "Foot_R"
+  ],
+  "size": [
+   0.239,
+   0.188,
+   0.328
   ]
  },
  "Shotgun": {
@@ -3203,88 +2871,492 @@
    0.112
   ]
  },
- "YellowBoxfishDrip": {
-  "owner": "YellowBoxfishDrip",
-  "verts": 422,
-  "tris": 216,
+ "Sniperrifle": {
+  "owner": "Sniperrifle",
+  "verts": 6634,
+  "tris": 4034,
+  "bones": [
+   "Gun",
+   "r_IK",
+   "r_middle_low",
+   "r_middle_mid",
+   "r_middle_tip",
+   "r_ring_low",
+   "r_ring_mid",
+   "r_ring_tip",
+   "r_index_low",
+   "r_index_mid",
+   "r_index_tip",
+   "r_pinky_low",
+   "r_pinky_mid",
+   "r_pinky_tip",
+   "r_thumb_low",
+   "r_thumb_mid",
+   "r_thumb_tip",
+   "l_IK",
+   "l_middle_low",
+   "l_middle_mid",
+   "l_middle_tip",
+   "l_ring_low",
+   "l_ring_mid",
+   "l_ring_tip",
+   "l_index_low",
+   "l_index_mid",
+   "l_index_tip",
+   "l_pinky_low",
+   "l_pinky_mid",
+   "l_pinky_tip",
+   "l_thumb_low",
+   "l_thumb_mid",
+   "l_thumb_tip",
+   "MagRelease",
+   "Trigger",
+   "Bolt",
+   "Mag"
+  ],
+  "size": [
+   0.103,
+   1.15,
+   0.179
+  ]
+ },
+ "SniperrifleCompensator": {
+  "owner": "SniperrifleCompensator",
+  "verts": 282,
+  "tris": 170,
+  "bones": [
+   "Gun",
+   "r_IK",
+   "r_middle_low",
+   "r_middle_mid",
+   "r_middle_tip",
+   "r_ring_low",
+   "r_ring_mid",
+   "r_ring_tip",
+   "r_index_low",
+   "r_index_mid",
+   "r_index_tip",
+   "r_pinky_low",
+   "r_pinky_mid",
+   "r_pinky_tip",
+   "r_thumb_low",
+   "r_thumb_mid",
+   "r_thumb_tip",
+   "l_IK",
+   "l_middle_low",
+   "l_middle_mid",
+   "l_middle_tip",
+   "l_ring_low",
+   "l_ring_mid",
+   "l_ring_tip",
+   "l_index_low",
+   "l_index_mid",
+   "l_index_tip",
+   "l_pinky_low",
+   "l_pinky_mid",
+   "l_pinky_tip",
+   "l_thumb_low",
+   "l_thumb_mid",
+   "l_thumb_tip",
+   "MagRelease",
+   "Trigger",
+   "Bolt",
+   "Mag"
+  ],
+  "size": [
+   0.034,
+   0.063,
+   0.034
+  ]
+ },
+ "SniperrifleDefaultBarrel": {
+  "owner": "SniperrifleDefaultBarrel",
+  "verts": 128,
+  "tris": 80,
+  "bones": [
+   "Gun",
+   "r_IK",
+   "r_middle_low",
+   "r_middle_mid",
+   "r_middle_tip",
+   "r_ring_low",
+   "r_ring_mid",
+   "r_ring_tip",
+   "r_index_low",
+   "r_index_mid",
+   "r_index_tip",
+   "r_pinky_low",
+   "r_pinky_mid",
+   "r_pinky_tip",
+   "r_thumb_low",
+   "r_thumb_mid",
+   "r_thumb_tip",
+   "l_IK",
+   "l_middle_low",
+   "l_middle_mid",
+   "l_middle_tip",
+   "l_ring_low",
+   "l_ring_mid",
+   "l_ring_tip",
+   "l_index_low",
+   "l_index_mid",
+   "l_index_tip",
+   "l_pinky_low",
+   "l_pinky_mid",
+   "l_pinky_tip",
+   "l_thumb_low",
+   "l_thumb_mid",
+   "l_thumb_tip",
+   "MagRelease",
+   "Trigger",
+   "Bolt",
+   "Mag"
+  ],
+  "size": [
+   0.027,
+   0.04,
+   0.027
+  ]
+ },
+ "SpiderCrab_v4": {
+  "owner": "SpiderCrab_v4",
+  "verts": 7363,
+  "tris": 3034,
+  "bones": [
+   "Body",
+   "claw_upper_r",
+   "claw_r",
+   "finger_r",
+   "thumb_r",
+   "leg1_upper_r",
+   "leg1_r",
+   "leg2_upper_r",
+   "leg2_r",
+   "leg3_upper_r",
+   "leg3_r",
+   "leg4_upper_r",
+   "leg4_r",
+   "claw_upper_l",
+   "claw_l",
+   "finger_l",
+   "thumb_l",
+   "leg1_upper_l",
+   "leg1_l",
+   "leg2_upper_l",
+   "leg2_l",
+   "leg3_upper_l",
+   "leg3_l",
+   "leg4_upper_l",
+   "leg4_l"
+  ],
+  "size": [
+   2.937,
+   2.605,
+   1.098
+  ]
+ },
+ "Squid": {
+  "owner": "Squid",
+  "verts": 1834,
+  "tris": 780,
   "bones": [
    "Bone",
    "Bone.001"
   ],
   "size": [
-   0.244,
-   0.186,
-   0.165
+   0.661,
+   0.228,
+   0.101
   ]
  },
- "Clownfish": {
-  "owner": "Clownfish",
-  "verts": 1055,
-  "tris": 501,
+ "SquidDrip": {
+  "owner": "SquidDrip",
+  "verts": 1879,
+  "tris": 800,
   "bones": [
    "Bone",
    "Bone.001"
   ],
   "size": [
-   0.221,
-   0.053,
-   0.109
+   0.661,
+   0.228,
+   0.103
   ]
  },
- "Parrotfish": {
-  "owner": "Parrotfish",
+ "Stonefish": {
+  "owner": "Stonefish",
   "verts": 2058,
-  "tris": 781,
+  "tris": 809,
   "bones": [
    "Bone",
    "Bone.001"
   ],
   "size": [
-   1.589,
-   0.781,
-   1.002
+   0.795,
+   0.414,
+   0.338
   ]
  },
- "ParrotfishDrip": {
-  "owner": "ParrotfishDrip",
-  "verts": 1920,
-  "tris": 732,
+ "StonefishDrip": {
+  "owner": "StonefishDrip",
+  "verts": 927,
+  "tris": 334,
   "bones": [
    "Bone",
    "Bone.001"
   ],
   "size": [
-   1.686,
-   0.618,
-   0.888
+   0.66,
+   0.333,
+   0.274
   ]
  },
- "AlaskaPollockDrip": {
-  "owner": "AlaskaPollockDrip",
-  "verts": 1292,
-  "tris": 558,
+ "StoreClercClothes": {
+  "owner": "Outfit",
+  "verts": 3008,
+  "tris": 1246,
   "bones": [
-   "Bone",
-   "Bone.001"
+   "Body",
+   "Head",
+   "Eye_L",
+   "Eye_R",
+   "MouthUpper",
+   "MouthLower",
+   "ArmUpper_L",
+   "ArmLower_L",
+   "Hand_L",
+   "ArmUpper_R",
+   "ArmLower_R",
+   "Hand_R",
+   "LegUpper_L",
+   "LegLower_L",
+   "Foot_L",
+   "LegUpper_R",
+   "LegLower_R",
+   "Foot_R"
   ],
   "size": [
-   0.648,
-   0.089,
-   0.195
+   1.212,
+   0.276,
+   1.109
   ]
  },
- "Perch": {
-  "owner": "Perch",
-  "verts": 1671,
-  "tris": 710,
+ "StoreClercHair": {
+  "owner": "Hat",
+  "verts": 2186,
+  "tris": 779,
+  "bones": [
+   "Body",
+   "Head",
+   "Eye_L",
+   "Eye_R",
+   "MouthUpper",
+   "MouthLower",
+   "ArmUpper_L",
+   "ArmLower_L",
+   "Hand_L",
+   "ArmUpper_R",
+   "ArmLower_R",
+   "Hand_R",
+   "LegUpper_L",
+   "LegLower_L",
+   "Foot_L",
+   "LegUpper_R",
+   "LegLower_R",
+   "Foot_R"
+  ],
+  "size": [
+   0.265,
+   0.23,
+   0.254
+  ]
+ },
+ "Strawhat": {
+  "owner": "Hat",
+  "verts": 625,
+  "tris": 278,
+  "bones": [
+   "Body",
+   "Head",
+   "Eye_L",
+   "Eye_R",
+   "MouthUpper",
+   "MouthLower",
+   "ArmUpper_L",
+   "ArmLower_L",
+   "Hand_L",
+   "ArmUpper_R",
+   "ArmLower_R",
+   "Hand_R",
+   "LegUpper_L",
+   "LegLower_L",
+   "Foot_L",
+   "LegUpper_R",
+   "LegLower_R",
+   "Foot_R"
+  ],
+  "size": [
+   0.295,
+   0.306,
+   0.313
+  ]
+ },
+ "SummerClothes": {
+  "owner": "Outfit",
+  "verts": 2889,
+  "tris": 1128,
+  "bones": [
+   "Body",
+   "Head",
+   "Eye_L",
+   "Eye_R",
+   "MouthUpper",
+   "MouthLower",
+   "ArmUpper_L",
+   "ArmLower_L",
+   "Hand_L",
+   "ArmUpper_R",
+   "ArmLower_R",
+   "Hand_R",
+   "LegUpper_L",
+   "LegLower_L",
+   "Foot_L",
+   "LegUpper_R",
+   "LegLower_R",
+   "Foot_R"
+  ],
+  "size": [
+   1.212,
+   0.276,
+   1.109
+  ]
+ },
+ "Sunfish": {
+  "owner": "Sunfish",
+  "verts": 2583,
+  "tris": 1069,
   "bones": [
    "Bone",
    "Bone.001"
   ],
   "size": [
-   0.842,
-   0.151,
-   0.414
+   1.52,
+   0.498,
+   1.976
+  ]
+ },
+ "Suspenders": {
+  "owner": "Outfit",
+  "verts": 3114,
+  "tris": 1294,
+  "bones": [
+   "Body",
+   "Head",
+   "Eye_L",
+   "Eye_R",
+   "MouthUpper",
+   "MouthLower",
+   "ArmUpper_L",
+   "ArmLower_L",
+   "Hand_L",
+   "ArmUpper_R",
+   "ArmLower_R",
+   "Hand_R",
+   "LegUpper_L",
+   "LegLower_L",
+   "Foot_L",
+   "LegUpper_R",
+   "LegLower_R",
+   "Foot_R"
+  ],
+  "size": [
+   1.212,
+   0.275,
+   1.109
+  ]
+ },
+ "Tench": {
+  "owner": "Tench",
+  "verts": 1688,
+  "tris": 748,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   0.975,
+   0.256,
+   0.443
+  ]
+ },
+ "TenchDrip": {
+  "owner": "TenchDrip",
+  "verts": 1806,
+  "tris": 788,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   0.976,
+   0.256,
+   0.443
+  ]
+ },
+ "Tigerfish": {
+  "owner": "Tigerfish",
+  "verts": 2431,
+  "tris": 1114,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   1.04,
+   0.207,
+   0.419
+  ]
+ },
+ "TigerfishDrip": {
+  "owner": "TigerfishDrip",
+  "verts": 2409,
+  "tris": 1062,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   1.04,
+   0.207,
+   0.419
+  ]
+ },
+ "TitanTriggerFish": {
+  "owner": "TitanTriggerFish",
+  "verts": 1229,
+  "tris": 590,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   0.726,
+   0.226,
+   0.354
+  ]
+ },
+ "TitanTriggerFishDrip": {
+  "owner": "TitanTriggerFishDrip",
+  "verts": 2125,
+  "tris": 1034,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   0.726,
+   0.226,
+   0.354
   ]
  },
  "TripodFish": {
@@ -3301,48 +3373,6 @@
    0.256
   ]
  },
- "Carp": {
-  "owner": "Carp",
-  "verts": 1476,
-  "tris": 658,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   0.703,
-   0.16,
-   0.288
-  ]
- },
- "RedSnapperDrip": {
-  "owner": "RedSnapperDrip",
-  "verts": 1397,
-  "tris": 576,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   0.643,
-   0.141,
-   0.322
-  ]
- },
- "GobyDrip": {
-  "owner": "GobyDrip",
-  "verts": 783,
-  "tris": 312,
-  "bones": [
-   "Bone",
-   "Bone.001"
-  ],
-  "size": [
-   0.151,
-   0.067,
-   0.056
-  ]
- },
  "TripodFishDrip": {
   "owner": "TripodFishDrip",
   "verts": 1817,
@@ -3357,18 +3387,104 @@
    0.257
   ]
  },
- "AlaskaPollock": {
-  "owner": "AlaskaPollock",
-  "verts": 1302,
+ "Tuna": {
+  "owner": "Tuna",
+  "verts": 2619,
+  "tris": 1070,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   2.747,
+   0.631,
+   1.252
+  ]
+ },
+ "VoxelFish": {
+  "owner": "VoxelFish",
+  "verts": 1217,
+  "tris": 888,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   0.707,
+   0.2,
+   0.368
+  ]
+ },
+ "VoxelFishDrip": {
+  "owner": "VoxelFishDrip",
+  "verts": 1217,
+  "tris": 888,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   0.707,
+   0.2,
+   0.368
+  ]
+ },
+ "WomanHat.001": {
+  "owner": "Hat3",
+  "verts": 929,
+  "tris": 352,
+  "bones": [
+   "Body",
+   "Head",
+   "Eye_L",
+   "Eye_R",
+   "MouthUpper",
+   "MouthLower",
+   "ArmUpper_L",
+   "ArmLower_L",
+   "Hand_L",
+   "ArmUpper_R",
+   "ArmLower_R",
+   "Hand_R",
+   "LegUpper_L",
+   "LegLower_L",
+   "Foot_L",
+   "LegUpper_R",
+   "LegLower_R",
+   "Foot_R"
+  ],
+  "size": [
+   0.239,
+   0.213,
+   0.339
+  ]
+ },
+ "YellowBoxfish": {
+  "owner": "YellowBoxfish",
+  "verts": 1040,
   "tris": 558,
   "bones": [
    "Bone",
    "Bone.001"
   ],
   "size": [
-   0.648,
-   0.089,
-   0.195
+   0.451,
+   0.184,
+   0.175
+  ]
+ },
+ "YellowBoxfishDrip": {
+  "owner": "YellowBoxfishDrip",
+  "verts": 422,
+  "tris": 216,
+  "bones": [
+   "Bone",
+   "Bone.001"
+  ],
+  "size": [
+   0.244,
+   0.186,
+   0.165
   ]
  }
 }

@@ -14,6 +14,10 @@ namespace ArquipelagoPerdido.Content
         public byte Id;
         public int Cost;
         public float DmgMul = 1f;
+        /// <summary>1.2.3: escala da tabela propria de custos de upgrade (Upgrades.ModCosts): peixe medio da ilha / peixe medio
+        /// do Vulcao (~1,3 Recife, ~2,25 Geleira, ~3,5 Cemiterio). Antes a arma herdava a tabela da arma base (faca, pistola):
+        /// levar a Garrucha de 0 a 12 custava ~5 peixes do Cemiterio.</summary>
+        public float CostScale = 1f;
         public float ReloadScale = 1f; // tempos dos clipes Reload/ReloadLast e dos sons deles (WeaponAnims)
         /// <summary>Tamanho do modelo novo em relacao a arma base (comprimento).</summary>
         public float SizeMul = 1f;
@@ -36,6 +40,8 @@ namespace ArquipelagoPerdido.Content
     internal sealed class HideBaseParts : MonoBehaviour
     {
         public Renderer Keep;
+        /// <summary>Renderers extras do modelo novo (pecas que aparecem e somem, ex.: carregador do arpao).</summary>
+        public const string PartPrefix = "ArqPart_";
         /// <summary>1.2.0 (arpao): miras e laser da arma base ficam visiveis. O jogo nao tem reticula na tela, entao sem
         /// a alca de mira nao da pra saber pra onde o tiro vai. A mira de ferro da sniper continua escondida: o arpao tem
         /// a alca propria (HarpoonSight); red dot, luneta e laser comprados sao os do jogo.</summary>
@@ -58,6 +64,7 @@ namespace ArquipelagoPerdido.Content
             foreach (var r in it.GetComponentsInChildren<Renderer>(true))
             {
                 if (r == Keep || r is ParticleSystemRenderer || r is LineRenderer) continue;
+                if (r.name.StartsWith(PartPrefix, StringComparison.Ordinal)) continue;
                 if (KeepSights && IsSight(r.transform)) continue;
                 if (r.name.IndexOf("Hand", StringComparison.OrdinalIgnoreCase) >= 0) continue;
                 if (r is SkinnedMeshRenderer sk && sk.sharedMesh && sk.sharedMesh.name.IndexOf("Hand", StringComparison.OrdinalIgnoreCase) >= 0) continue;
@@ -78,17 +85,19 @@ namespace ArquipelagoPerdido.Content
     {
         public static readonly List<WeaponDef> All = new List<WeaponDef>
         {
-            new WeaponDef { Key = "tridente", BaseName = "Knife", Id = 230, Pt = "Tridente de Coral", En = "Coral Trident", Cost = 22000, DmgMul = 1.7f, SizeMul = 2.6f, Swing = "tridente_swing", // sem som de equipar: o jogo nao tem um (1.1.7)
+            new WeaponDef { Key = "tridente", BaseName = "Knife", Id = 230, Pt = "Tridente de Coral", En = "Coral Trident", Cost = 22000, DmgMul = 1.7f, CostScale = 1.2f, SizeMul = 2.6f, Swing = "tridente_swing", // sem som de equipar: o jogo nao tem um (1.1.7)
                 Tweak = it => MulMelee(it, "_range", 1.8f) },
-            new WeaponDef { Key = "arpao", BaseName = "Sniperrifle", Id = 231, Pt = "Arpão", En = "Harpoon Gun", Cost = 25000, DmgMul = 1.8f, ReloadScale = 0.65f, SizeMul = 1.0f, Fire = "arpao_tiro2", Reload = new[] { "arpao_recarga_a", "arpao_recarga_b" },
+            new WeaponDef { Key = "arpao", BaseName = "Sniperrifle", Id = 231, Pt = "Arpão", En = "Harpoon Gun", Cost = 25000, DmgMul = 1.8f, CostScale = 1.3f, ReloadScale = 0.65f, SizeMul = 1.0f, Fire = "arpao_tiro2", Reload = new[] { "arpao_recarga_a", "arpao_recarga_b" },
                 Tweak = it => Mag(it, 1, 2) },
-            new WeaponDef { Key = "espada_peixe", BaseName = "Knife", Id = 232, Pt = "Peixe-Espada Congelado", En = "Frozen Swordfish", Cost = 32000, DmgMul = 2.3f, SizeMul = 2.2f, Swing = "espada_swing", Equip = "espada_equip",
-                Tweak = it => MulMelee(it, "_range", 1.4f) },
-            new WeaponDef { Key = "escopeta_glacial", BaseName = "Shotgun", Id = 233, Pt = "Escopeta Glacial", En = "Glacial Shotgun", Cost = 40000, DmgMul = 1.6f, SizeMul = 1.0f, Fire = "escopeta_tiro2", Reload = new[] { "escopeta_abre", "escopeta_cartucho", "escopeta_fecha" } },
-            new WeaponDef { Key = "garrucha", BaseName = "Pistol", Id = 234, Pt = "Garrucha Pirata", En = "Pirate Flintlock", Cost = 50000, DmgMul = 2.6f, SizeMul = 1.15f, Fire = "garrucha_tiro2", Reload = new[] { "garrucha_vareta", "garrucha_cao" },
-                Tweak = it => { SetGun(it, "_recoilKnockback", 9); MulInfo(it, 5f); } },
-            new WeaponDef { Key = "canhao_mao", BaseName = "Shotgun", Id = 235, Pt = "Canhão de Mão", En = "Hand Cannon", Cost = 70000, DmgMul = 2.8f, SizeMul = 1.15f, Fire = "canhao_tiro2", Reload = new[] { "canhao_recarga", "escopeta_fecha" },
+            new WeaponDef { Key = "garrucha", BaseName = "Pistol", Id = 234, Pt = "Garrucha Pirata", En = "Pirate Flintlock", Cost = 50000, DmgMul = 11f, CostScale = 3.5f, SizeMul = 1.15f, Fire = "garrucha_tiro2", Reload = new[] { "garrucha_vareta", "garrucha_cao" },
+                Tweak = it => { SetGun(it, "_recoilKnockback", 9); MulInfo(it, 5f); Mag(it, 2, 2); } }, // 1.2.3: garrucha de dois canos (herdava o pente 10/17 da pistola: ~2.800 de DPS, o dobro do Fuzil)
+            new WeaponDef { Key = "canhao_mao", BaseName = "Shotgun", Id = 235, Pt = "Canhão de Mão", En = "Hand Cannon", Cost = 70000, DmgMul = 2.8f, CostScale = 3.5f, SizeMul = 1.15f, Fire = "canhao_tiro2", Reload = new[] { "canhao_recarga", "escopeta_fecha" },
                 Tweak = it => { SetGun(it, "_recoilKnockback", 12); SetGun(it, "_projectileCountPerShot", 1); Mag(it, 1, 2); MulGun(it, "_spread", 0.2f); MulGun(it, "_timeBetweenShots", 1.6f); } },
+            // 1.2.3: no lugar do Peixe-Espada Congelado (232) e da Escopeta Glacial (233). Clone do Arco: segurar = girar o
+            // sarilho (carga), soltar = tiro. O virote congela o alvo (WeaponPowers). Dano a calibrar em jogo: Arco 250..500
+            // x2,6 = 650..1300 por virote, ciclo ~3,7 s (carga 1 s + tiro 0,45 s + recarga 2,3 s).
+            new WeaponDef { Key = "besta", BaseName = "Bow", Id = 236, Pt = "Besta Baleeira", En = "Whaler's Crossbow", Cost = 38000, DmgMul = 2.6f, CostScale = 2.25f, SizeMul = 1.0f,
+                Tweak = it => { Mag(it, 1, 1); Besta.Setup(it); } },
         };
 
         public static Item Get(string key) => All.FirstOrDefault(w => w.Key == key)?.Prefab;
@@ -109,12 +118,16 @@ namespace ArquipelagoPerdido.Content
                     R.Set(typeof(Item), it, "_id", d.Id);
                     R.Set(typeof(Item), it, "_cost", d.Cost);
                     R.Set(typeof(Item), it, "_worth", d.Cost / 4);
+                    R.Set(typeof(Item), it, "_currency", Currency.Dollar); // o Arco do jogo (base da besta) e vendido em euro
                     R.Set(typeof(Item), it, "_nameLocalized", ModText.Make(d.Pt, d.En));
                     ModText.ItemNames[d.Id] = (d.Pt, d.En);
                     Buff(it, d.DmgMul);
+                    Upgrades.ModCosts(it, d.CostScale);
                     d.Tweak?.Invoke(it);
                     try { ApplySounds(it, d); } catch (Exception e) { Plugin.L.LogWarning($"[armas] sons {d.Key}: {e.Message}"); }
                     if (it.GetComponentInChildren<Melee>(true)) Plugin.L.LogInfo($"[anim] {d.Key} golpe atual: {WeaponAnims.DumpMelee(it)}");
+                    // osso novo do ferrolho (carregador do arpao): tem de existir antes dos clipes, que resolvem ossos por nome
+                    if (d.Key == "arpao") HarpoonMag.AddBone(it);
                     try { WeaponAnims.Apply(it, d); } catch (Exception e) { Plugin.L.LogWarning($"[anim] {d.Key}: {e}"); }
                     var file = "weapon_" + d.Key;
                     if (Htfm.Exists(file) && IsRigged(file)) ApplyRigged(it, d, Htfm.Load(file), file);
@@ -362,24 +375,98 @@ namespace ArquipelagoPerdido.Content
                        ?? it.GetComponentsInChildren<SkinnedMeshRenderer>(true).FirstOrDefault(s => s.sharedMesh == baseMesh);
             if (!main || !baseMesh) { Plugin.L.LogWarning($"[armas] {d.Key}: malha principal nao achada"); return; }
             var fileBones = NpcSkins.ReadBones(file);
-            var bones = main.bones;
+            var boneList = main.bones.ToList();
+            var bindList = baseMesh.bindposes.ToList();
             var map = new int[fileBones.Length];
             var faltam = new List<string>();
-            int gun = Array.FindIndex(bones, b => b && (b.name == "Gun" || b.name == "Knife"));
+            int gun = boneList.FindIndex(b => b && (b.name == "Gun" || b.name == "Knife" || b.name == "Bow"));
             for (int i = 0; i < fileBones.Length; i++)
             {
-                map[i] = Array.FindIndex(bones, b => b && b.name == fileBones[i]);
-                if (map[i] < 0) { faltam.Add(fileBones[i]); map[i] = Mathf.Max(0, gun); }
+                map[i] = boneList.FindIndex(b => b && b.name == fileBones[i]);
+                if (map[i] >= 0) continue;
+                // osso criado pelo mod como filho de um osso da arma, com local identidade (ex.: Ferrolho sob Gun):
+                // entra no fim da lista com a bindpose do pai
+                var extra = it.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == fileBones[i] && t.parent && boneList.Contains(t.parent));
+                if (extra)
+                {
+                    boneList.Add(extra);
+                    bindList.Add(bindList[boneList.IndexOf(extra.parent)]);
+                    map[i] = boneList.Count - 1;
+                    continue;
+                }
+                faltam.Add(fileBones[i]); map[i] = Mathf.Max(0, gun);
             }
             int gunFile = Array.IndexOf(fileBones, "Gun");
+            if (gunFile < 0) gunFile = Array.IndexOf(fileBones, "Bow");
+            var bindposes = bindList.ToArray();
+            var allBones = boneList.ToArray();
+            main.bones = allBones;
 
+            // pecas opcionais (carregador do arpao) viram renderers proprios, ligados e desligados por instancia
+            bool Optional(string name) => d.Key == "arpao" && (name == "weapon_arpao_cano" || name.StartsWith("weapon_arpao_mag_", StringComparison.Ordinal));
+            var extras = new List<SkinnedMeshRenderer>();
+            foreach (var (p, _) in model.Parts.Where(x => Optional(x.part.name)))
+            {
+                var pm = SkinnedPart(new[] { p }, d, map, gunFile, bindposes, out _);
+                var go = new GameObject(HideBaseParts.PartPrefix + p.name);
+                go.layer = main.gameObject.layer;
+                go.transform.SetParent(main.transform.parent, false);
+                go.transform.localPosition = main.transform.localPosition;
+                go.transform.localRotation = main.transform.localRotation;
+                go.transform.localScale = main.transform.localScale;
+                var smr = go.AddComponent<SkinnedMeshRenderer>();
+                smr.sharedMesh = pm;
+                smr.bones = allBones;
+                smr.rootBone = main.rootBone;
+                smr.sharedMaterials = new[] { ModMaterials.For("default") };
+                smr.updateWhenOffscreen = true;
+                smr.shadowCastingMode = main.shadowCastingMode;
+                extras.Add(smr);
+            }
+            var mesh = SkinnedPart(model.Parts.Select(x => x.part).Where(p => !Optional(p.name)), d, map, gunFile, bindposes, out int nVerts);
+
+            main.sharedMesh = mesh;
+            main.sharedMaterials = new[] { ModMaterials.For("default") };
+            main.updateWhenOffscreen = true;
+            R.Set(typeof(Item), it, "_mesh", mesh);
+            R.Set(typeof(Item), it, "_skinRenderers", new List<Renderer>());
+            if (extras.Count > 0)
+            {
+                var rs = R.Get<List<Renderer>>(typeof(Item), it, "_renderers");
+                if (rs != null) rs.AddRange(extras);
+            }
+
+            // acessorios da arma base (cano/mira de fabrica, miras compradas) ficariam soltos no modelo novo: o jogo
+            // religa esses objetos ao trocar acessorio, entao um componente os mantem escondidos o tempo todo
+            var hide = it.gameObject.GetComponent<HideBaseParts>() ?? it.gameObject.AddComponent<HideBaseParts>();
+            hide.Keep = main;
+            hide.KeepSights = d.Key == "arpao";
+            int hidden = hide.Collect(it);
+            if (d.Key == "arpao")
+            {
+                try { HarpoonSight.Setup(it, main, mesh); }
+                catch (Exception e) { Plugin.L.LogWarning("[mira] arpao: " + e); }
+                HarpoonMag.Setup(it, extras);
+            }
+            if (d.SizeMul > 1.05f)
+            {
+                var pick = R.Get<Collider>(typeof(Item), it, "_pickUpCollider") as BoxCollider;
+                if (pick) pick.size = Vector3.Scale(pick.size, new Vector3(1.3f, 1.3f, d.SizeMul));
+            }
+            if (d.Key == "canhao_mao") FuseFx.Attach(it, main, baseMesh, model);
+            Plugin.L.LogInfo($"[armas] {d.Key}: modelo v2 com ossos [{string.Join(",", fileBones)}] -> renderer; {nVerts} vert, {mesh.triangles.Length / 3} tri, {extras.Count} pecas opcionais, {hidden} renderers extras escondidos{(faltam.Count > 0 ? ", ossos faltando: " + string.Join(",", faltam) : "")}");
+        }
+
+        /// <summary>Malha skinada das partes dadas, com os pesos do arquivo remapeados para os ossos do renderer.</summary>
+        private static Mesh SkinnedPart(IEnumerable<HtfmPart> parts, WeaponDef d, int[] map, int gunFile, Matrix4x4[] bindposes, out int nVerts)
+        {
             var verts = new List<Vector3>();
             var norms = new List<Vector3>();
             var uvs = new List<Vector2>();
             var bws = new List<BoneWeight>();
             var tris = new List<int>();
             var glow = new List<bool>();
-            foreach (var (p, _) in model.Parts)
+            foreach (var p in parts)
             {
                 bool forceGun = false; // v2 animado: o arpao e o osso Bolt e some/volta pelos clipes proprios
                 int b0 = verts.Count;
@@ -409,32 +496,11 @@ namespace ArquipelagoPerdido.Content
             mesh.SetUVs(0, uvs);
             mesh.SetTriangles(tris, 0);
             mesh.boneWeights = bws.ToArray();
-            mesh.bindposes = baseMesh.bindposes;
+            mesh.bindposes = bindposes;
             MeshFix.Finish(mesh, glow);
             mesh.RecalculateBounds();
-
-            main.sharedMesh = mesh;
-            main.sharedMaterials = new[] { ModMaterials.For("default") };
-            main.updateWhenOffscreen = true;
-            R.Set(typeof(Item), it, "_mesh", mesh);
-            R.Set(typeof(Item), it, "_skinRenderers", new List<Renderer>());
-
-            // acessorios da arma base (cano/mira de fabrica, miras compradas) ficariam soltos no modelo novo: o jogo
-            // religa esses objetos ao trocar acessorio, entao um componente os mantem escondidos o tempo todo
-            var hide = it.gameObject.GetComponent<HideBaseParts>() ?? it.gameObject.AddComponent<HideBaseParts>();
-            hide.Keep = main;
-            hide.KeepSights = d.Key == "arpao";
-            int hidden = hide.Collect(it);
-            if (d.Key == "arpao")
-                try { HarpoonSight.Setup(it, main, mesh); }
-                catch (Exception e) { Plugin.L.LogWarning("[mira] arpao: " + e); }
-            if (d.SizeMul > 1.05f)
-            {
-                var pick = R.Get<Collider>(typeof(Item), it, "_pickUpCollider") as BoxCollider;
-                if (pick) pick.size = Vector3.Scale(pick.size, new Vector3(1.3f, 1.3f, d.SizeMul));
-            }
-            if (d.Key == "canhao_mao") FuseFx.Attach(it, main, baseMesh, model);
-            Plugin.L.LogInfo($"[armas] {d.Key}: modelo v2 com ossos [{string.Join(",", fileBones)}] -> renderer; {verts.Count} vert, {tris.Count / 3} tri, {hidden} renderers extras escondidos{(faltam.Count > 0 ? ", ossos faltando: " + string.Join(",", faltam) : "")}");
+            nVerts = verts.Count;
+            return mesh;
         }
 
         private static Vector3 Snap(Vector3 v)

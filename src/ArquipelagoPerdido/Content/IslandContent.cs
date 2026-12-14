@@ -28,10 +28,10 @@ namespace ArquipelagoPerdido.Content
         private static void Recife(IslandBuild b)
         {
             QuestNpc(b, 200, "Grillmaster NPC", new Vector3(0.55f, 0.36f, 0.25f),
-                Quest(new[] { "leao", "cirurgiao", "moreia", "borboleta", "trombeta", "garoupa" }, 3, QuestType.GiveBait, ModContent.Bait("trovao"),
+                Quest(ModContent.CommonKeys(0), 3, QuestType.GiveBait, ModContent.Bait("trovao"), // 1.2.3: os peixes novos tambem
                     L(("Quer a Isca Trovão? Me traz 3 peixes daqui do recife, qualquer espécie.", "Want the Thunder Bait? Bring me 3 fish from this reef, any species."),
                       ("Todos mordem a Isca de Coral, que vende ali na loja. Mate o peixe e largue aqui nos meus pés.", "They all bite the Coral Lure from the shop over there. Kill the fish and drop it here at my feet."),
-                      ("Leão, cirurgião, moreia, borboleta, trombeta ou garoupa: mate e largue aqui nos meus pés. São 3.", "Lionfish, tang, moray, butterflyfish, trumpetfish or grouper: kill it and drop it at my feet. I need 3.")),
+                      ("Qualquer peixe daqui do recife serve: mate e largue aqui nos meus pés. São 3.", "Any fish from this reef will do: kill it and drop it at my feet. I need 3.")),
                     L(("Isso! Que peixe bonito.", "Yes! What a pretty fish."), ("Mais um pro aquário.", "Another one for the aquarium.")),
                     L(("Toma! A Isca Trovão. Joga ali no círculo de pedras e reza.", "Here! The Thunder Bait. Throw it near the stone circle and pray."),
                       ("Fechado! Joga a isca no círculo de pedras e cuidado com o choque.", "Deal! Throw the bait at the stone circle and mind the shock.")),
@@ -41,7 +41,7 @@ namespace ArquipelagoPerdido.Content
                   ("Pago 50% a mais por Barracuda-Rei. Tenta fisgar uma com a Ouriço-Isca.", "I'll pay 50% extra for King Barracuda. Try using Urchin Bait.")));
             Shops(b, new ShopPlan
             {
-                VanillaBaits = new[] { "Hot Dog", "Homemade Lure", "Soap", "Standard Lure", "Quality Lure", "Coconut", "Professional Lure" },
+                VanillaBaits = OnlyCrabBait,
                 ModBaits = new[] { "coral", "ourico", "trovao" },
                 Weapons = new[] { "tridente", "arpao" },
                 SharpExtra = 1, BulletExtra = 1, Roulette = true,
@@ -51,7 +51,7 @@ namespace ArquipelagoPerdido.Content
         private static void Geleira(IslandBuild b)
         {
             QuestNpc(b, 202, "Slots NPC", new Vector3(0.95f, 0.85f, 0.8f),
-                Quest(new[] { "gelo", "pinguim", "groenlandia" }, 4, QuestType.Money, null,
+                Quest(ModContent.CommonKeys(1), 4, QuestType.Money, null, // 1.2.3: os peixes novos tambem
                     L(("Brrr... bem-vindo à Geleira do Norte.", "Brrr... welcome to the Northern Glacier."),
                       ("Lá no alto do passo mora a Coruja-das-Neves. Ela adora peixe-gelo...", "Up the pass lives the Snow Owl. She loves icefish..."),
                       ("Deixa um peixe-gelo no ninho e espera. Mas leva arma, ela não é boazinha.", "Leave an icefish in the nest and wait. Bring a weapon, she's not nice.")),
@@ -63,9 +63,9 @@ namespace ArquipelagoPerdido.Content
                   ("Narval Bravo vale 50% a mais aqui. Usa uma Bola de Krill.", "An Angry Narwhal is worth 50% more here. Use a Krill Ball.")));
             Shops(b, new ShopPlan
             {
-                VanillaBaits = new[] { "Hot Dog", "Homemade Lure", "Soap", "Quality Lure", "Professional Lure", "Scientific Lure" },
+                VanillaBaits = OnlyCrabBait,
                 ModBaits = new[] { "congelada", "krill", "coral" },
-                Weapons = new[] { "tridente", "arpao", "espada_peixe", "escopeta_glacial" }, // 1.2.1: armas das ilhas anteriores tambem
+                Weapons = new[] { "tridente", "arpao", "besta" }, // 1.2.1: armas das ilhas anteriores tambem
                 SharpExtra = 2, BulletExtra = 2, Roulette = true,
             });
             OwlNest(b);
@@ -75,7 +75,7 @@ namespace ArquipelagoPerdido.Content
         {
             b.Root.gameObject.AddComponent<GraveyardFog>();
             QuestNpc(b, 204, "WeaponSeller NPC", new Vector3(0.45f, 0.3f, 0.2f),
-                Quest(new[] { "esqueleto", "pirata", "dobrao" }, 5, QuestType.GiveBait, ModContent.Bait("carcaca"),
+                Quest(ModContent.CommonKeys(2), 5, QuestType.GiveBait, ModContent.Bait("carcaca"), // 1.2.3: os peixes novos tambem
                     L(("Conhece o arco do cais? É a mandíbula do último Megalodon.", "See the arch by the pier? Those jaws belonged to the last Megalodon."),
                       ("Traz 5 peixes amaldiçoados. Vou usar as almas deles pra preparar uma Carcaça Assombrada.", "Bring me 5 cursed fish. I can bind their souls to a Haunted Carcass."),
                       ("A gente enterrou o bicho. A fome dele ficou por aqui.", "We buried the beast. Its hunger stayed behind.")),
@@ -87,9 +87,9 @@ namespace ArquipelagoPerdido.Content
                   ("Pago 50% a mais por Orca-Mirim ou Tubarão-Fantasma. O Dobrão Amaldiçoado atrai os dois.", "I pay 50% extra for Little Orca or Ghost Shark. Cursed Doubloons attract both.")));
             Shops(b, new ShopPlan
             {
-                VanillaBaits = new[] { "Hot Dog", "Soap", "Professional Lure", "Scientific Lure", "Rotten Shrimp Lure" },
+                VanillaBaits = OnlyCrabBait,
                 ModBaits = new[] { "fantasma", "moeda", "carcaca", "congelada", "coral" }, // 1.2.1: iscas das ilhas anteriores
-                Weapons = new[] { "tridente", "arpao", "espada_peixe", "escopeta_glacial", "garrucha", "canhao_mao" },
+                Weapons = new[] { "tridente", "arpao", "besta", "garrucha", "canhao_mao" },
                 SharpExtra = Upgrades.Extra, BulletExtra = Upgrades.Extra, PirateMotor = true, Roulette = true,
             });
         }
@@ -168,7 +168,11 @@ namespace ArquipelagoPerdido.Content
             catch (Exception e) { Plugin.L.LogError($"[npc {id}] {e}"); }
         }
 
-        /// <summary>Comprador: missao do tipo Money que aceita qualquer peixe/criatura (vende ao entregar).</summary>
+        /// <summary>
+        /// Comprador: missao do tipo Money que aceita qualquer peixe/criatura (vende ao entregar).
+        /// 1.2.3: lista de itens VAZIA. Com lista, NPC.CanEat so aceita o que esta nela, e o diario (que era a lista) nao
+        /// tem carne de chefe, marisco nem pinguim: o premio dos chefes so vendia levando a carne a uma ilha do jogo.
+        /// </summary>
         private static void BuyerNpc(IslandBuild b, byte id, string tmpl, Vector3 skin, LocalizedString[] lines)
         {
             try
@@ -176,8 +180,7 @@ namespace ArquipelagoPerdido.Content
                 var q = ScriptableObject.CreateInstance<NPCQuest>();
                 q.name = "ArqBuyer_" + id;
                 Object.DontDestroyOnLoad(q);
-                var journal = R.GetStatic<List<Creature>>(typeof(GameInfo), "_allCreatures");
-                R.Set(q, "_questItems", journal.Where(c => c).Cast<Item>().ToList());
+                R.Set(q, "_questItems", new List<Item>());
                 R.Set(q, "_onlyCreatures", true);
                 R.Set(q, "_totalItems", (byte)1);
                 R.Set(q, "_type", QuestType.Money);
@@ -202,7 +205,9 @@ namespace ArquipelagoPerdido.Content
                 205 => item.ID == ModContent.C("orca")?.Id || item.ID == ModContent.C("fantasma")?.Id,
                 _ => false,
             };
-            int bonus = featured ? item.TotalWorth / 2 : 0;
+            // 1.2.3: os bonus valem sobre o valor natural do peixe, sem o tempero (antes o +50% e o dobro da encomenda
+            // multiplicavam o tempero: um Tubarao-Fantasma apimentado chegava a $252 mil)
+            int bonus = featured ? VillageMarket.NaturalWorth(item) / 2 : 0;
             if (buyer.ID == 201 || buyer.ID == 203 || buyer.ID == 205)
                 bonus += VillageMarket.OrderBonus(item, buyer.ID);
             PersonalWallet.Sell(item, bonus);
@@ -279,6 +284,12 @@ namespace ArquipelagoPerdido.Content
             public int SharpExtra = 1, BulletExtra = 1;
             public bool PirateMotor, Roulette;
         }
+
+        /// <summary>
+        /// 1.2.3: as lojas das ilhas do mod nao vendem mais isca do jogo (pescavam peixe de fora da ilha), so o
+        /// Cachorro-quente da vara de caranguejo. Vale para o balcao de iscas copiado da ilha 4 e para a fileira antiga.
+        /// </summary>
+        private static readonly string[] OnlyCrabBait = { "Hot Dog" };
 
         private static readonly string[] VanillaGuns =
             { "Knife", "BrassKnuckles", "Pistol", "Shotgun", "Smg", "Sniperrifle", "AssaultRifle" };
@@ -491,7 +502,10 @@ namespace ArquipelagoPerdido.Content
                 var d = ModWeapons.All.FirstOrDefault(w => w.Key == k);
                 if (d == null || !d.Prefab) continue;
                 var key = Norm(d.BaseName);
-                if (!clones.TryGetValue(key, out var src)) { Plugin.L.LogWarning($"[loja] estante: sem molde {d.BaseName} para {k}"); continue; }
+                // arma base fora da armaria copiada (o Arco e da ilha do euro): a vitrine da sniper serve de molde,
+                // MakeWeaponShop troca o item e a malha e LayOnShelf deita a malha nova na tabua
+                if (!clones.TryGetValue(key, out var src) && !(src = VanillaTemplate(d.BaseName)) && !(src = rifleShelf))
+                { Plugin.L.LogWarning($"[loja] estante: sem molde {d.BaseName} para {k}"); continue; }
                 items.Add((src, src, d));
             }
             if (items.Count == 0) return;
@@ -557,14 +571,26 @@ namespace ArquipelagoPerdido.Content
                              .OrderByDescending(x => { var bi = R.Get<BaitInfo>(typeof(BaitPurchasable), x, "_bait"); return bi ? bi.Cost : 0; })
                              .Take(toSwap))
                     swap.Add(bp.name);
+            var keep = new HashSet<string>(plan.VanillaBaits.Select(Norm));
             return Building(b, "bld_shop", StoreMeshes, 6.5f, (p, t) =>
             {
                 var bp = p as BaitPurchasable;
-                if (!bp || !swap.Contains(t.name) || mods.Count == 0) return;
+                if (!bp) return;
+                void Remove()
+                {
+                    p.gameObject.SetActive(false);
+                    Object.Destroy(p.gameObject);
+                }
+                if (!swap.Contains(t.name) || mods.Count == 0)
+                {
+                    // isca do jogo que sobrou no balcao: so fica a da vara de caranguejo
+                    if (!keep.Contains(Norm(t.name))) Remove();
+                    return;
+                }
                 var key = mods[0];
                 mods.RemoveAt(0);
                 var info = ModContent.Bait(key);
-                if (!info) return;
+                if (!info) { Remove(); return; }
                 bp.name = "ArqBait_" + key;
                 R.Set(bp, "_bait", info);
                 var mf = bp.GetComponentsInChildren<MeshFilter>(true);

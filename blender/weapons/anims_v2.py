@@ -23,11 +23,12 @@ import weapons_v2 as WV
 import animlib as A
 import anims_v2_render as V
 import anims_v2_clips as C
+import arpao_mag as AM
 
 PREV = os.path.join(ROOT, "build", "previews")
 TMP = os.path.join(PREV, "av2")
 ANIMS = os.path.join(ROOT, "assets", "anims")
-VENV_PY = r"D:\tools\htf-venv\Scripts\python.exe"
+VENV_PY = os.environ.get("HTF_SHEET_PY", "python3")
 
 
 # ================================================================== 1. modelos: pecas trocadas de osso / pecas novas
@@ -100,7 +101,7 @@ def rule_arpao(geo, bone, mat, group):
     return geo, bone, mat, group
 
 
-RULES = {"canhao_mao": (rule_canhao, extra_canhao), "garrucha": (rule_garrucha, extra_garrucha), "arpao": (rule_arpao, None)}
+RULES = {"canhao_mao": (rule_canhao, extra_canhao), "garrucha": (rule_garrucha, extra_garrucha), "arpao": (rule_arpao, AM.extra_model)}
 
 
 def build_models(ids):
@@ -125,6 +126,9 @@ def build_models(ids):
             extra(w)
         objs = WV.build_objects(w)
         WV.export_weapon(w, objs)
+        if wid == "arpao":
+            AM.split_closed_barrel(os.path.join(WV.OUT_MODELS, "weapon_arpao.htfm"))
+            AM.export_workshop_prop(w)
 
 
 # ================================================================== 2/3. assar + previas
@@ -141,12 +145,25 @@ def export_anims(wid):
                 del bones[b]
         out["clips"][name] = {"length": round(cl["length"], 4), "loop": bool(cl.get("loop", False)), "bones": bones,
                               "sounds": cl.get("sounds", [])}
+        if "events" in cl:
+            out["clips"][name]["events"] = cl["events"]
     if ctx.melee:
         out["melee"] = ctx.melee
     if ctx.hands:
         out["hands"] = ctx.hands
     os.makedirs(ANIMS, exist_ok=True)
     p = os.path.join(ANIMS, wid + ".anim.json")
+    if wid == "arpao" and os.path.isfile(p):
+        # NumPy/BLAS pode trocar o sinal de um zero. Conserve a serialização publicada
+        # se o bake já provou igualdade de todas as curvas e sons do clipe original.
+        try:
+            with open(p, encoding="utf-8") as f:
+                published = json.load(f)["clips"]
+        except (ValueError, KeyError, TypeError):
+            published = {}
+        for name in ("Idle", "Inspect", "Reload", "ReloadLast", "FireLast"):
+            if published.get(name) == out["clips"][name]:
+                out["clips"][name] = published[name]
     with open(p, "w", encoding="utf-8") as f:
         json.dump(out, f, separators=(",", ":"), ensure_ascii=False)
     print(f"[anims] {wid}: " + "; ".join(f"{n} {c['length']}s {len(c['bones'])} ossos {sum(len(b.get('lp', [])) + len(b.get('lr', [])) for b in c['bones'].values())} chaves" for n, c in out["clips"].items())
@@ -167,16 +184,21 @@ def render_clip(ctx, wid, name, n=7, cell=(400, 330)):
     for k, t in enumerate(ts):
         if k % per == 0:
             rows += [dict({"label": v["label"], "cells": []}, **({"h": int(cell[0] * 9 / 16)} if v.get("game") else {})) for v in views]
-        st.pose(cl["pose"](t))
+        pose = cl["pose"](t)
+        st.pose(pose)
+        if wid == "arpao":
+            enabled = AM.visible_groups(cl["events"], t, 3 if name in ("Fire", "InspectMag") else 0) if "events" in cl else set()
+            mag_visibility(st, enabled)
         for r, v in enumerate(views):
-            eye, tgt = A.pt(ctx.PH, v["eye"]), A.pt(ctx.PH, v["tgt"])
+            frame = pose.world(ctx.gun) @ A.inv(ctx.B.world(ctx.gun)) @ ctx.PH if v.get("gun") else ctx.PH
+            eye, tgt = A.pt(frame, v["eye"]), A.pt(frame, v["tgt"])
             if v.get("game"):        # camera real: 16:9, eixo +Z da raiz, sem inclinacao
                 V.setup_render((cell[0], int(cell[0] * 9 / 16)))
                 V.camera(eye, tgt, v["fov"], up=(0, 1, 0))
                 bpy.context.scene.camera.data.clip_start = 0.005
             else:
                 V.setup_render(cell)
-                V.camera(eye, tgt, v.get("fov", 40), up=(0, 1, 0) if ctx.base == "Knife" else A.vec(ctx.PH, (0, 0, 1)))
+                V.camera(eye, tgt, v.get("fov", 40), ortho=v["ortho"]*ctx.s if "ortho" in v else None, up=(0, 1, 0) if ctx.base == "Knife" else A.vec(frame, (0, 0, 1)))
             p = os.path.join(TMP, f"{wid}_{name}_{r}_{k}.png")
             V.render(p)
             snd = [s["name"] for s in cl.get("sounds", []) if (ts[k - 1] if k else -1) < s["t"] <= t]
@@ -185,7 +207,40 @@ def render_clip(ctx, wid, name, n=7, cell=(400, 330)):
     man = os.path.join(TMP, f"man_{wid}_{name}.json")
     json.dump({"out": os.path.join(PREV, f"anim_{wid}_{tag}.png"), "title": f"{ctx.title} — {name} ({L:.2f}s)",
                "subtitle": cl.get("desc", ""), "rows": rows, "cell": list(cell)}, open(man, "w", encoding="utf-8"))
-    subprocess.run([VENV_PY, os.path.join(HERE, "anims_v2_sheet.py"), man], check=False)
+    subprocess.run([VENV_PY, os.path.join(HERE, "anims_v2_sheet.py"), man], check=True)
+
+
+def mag_visibility(stage, enabled):
+    prefix = "weapon_arpao_"
+    for skin, obj in stage.items:
+        if skin.name.startswith(prefix + "mag_"):
+            obj.hide_render = skin.name[len(prefix):] not in enabled
+        elif skin.name == prefix + "cano":              # cano fechado do arpao comum: some com a culatra aberta
+            obj.hide_render = "mag_cano" in enabled
+
+
+def render_arpao_models(ctx):
+    skins, _ = A.load_weapon_skins(os.path.join(ROOT, "assets", "models", "weapon_arpao.htfm"))
+    st = V.Stage(skins)
+    pose = ctx.clips["Idle"]["pose"](0)
+    st.pose(pose)
+    frame = pose.world(ctx.gun) @ A.inv(ctx.B.world(ctx.gun)) @ ctx.PH
+    for upgraded, tag in [(False, "base"), (True, "mag")]:
+        mag_visibility(st, AM.visible_groups() if upgraded else set())
+        for side in (True, False):
+            V.setup_render((1280, 640) if side else (1280, 720))
+            for sk, o in st.items:
+                if sk not in skins:
+                    o.hide_render = side
+            if side:
+                V.camera(A.pt(frame, (-2,-.08,.18)), A.pt(frame,(0,.206,-.04)),
+                         ortho=.73*ctx.s, up=A.vec(frame,(0,0,1)))
+            else:
+                game = ctx.views[1]
+                V.camera(A.pt(ctx.PH, game["eye"]), A.pt(ctx.PH, game["tgt"]), game["fov"])
+                bpy.context.scene.camera.data.clip_start = .005
+            view = "perfil" if side else "fp"
+            V.render(os.path.join(PREV, f"model_arpao_{tag}_{view}.png"))
 
 
 def main():
@@ -202,10 +257,15 @@ def main():
                 continue
             ctx = export_anims(wid)
             if "render" in steps:
+                if wid == "arpao":
+                    render_arpao_models(ctx)
                 for name in ctx.clips:
                     if (only and name not in only) or (not only and name not in ctx.preview):
                         continue
-                    render_clip(ctx, wid, name)
+                    if wid == "arpao" and "events" in ctx.clips[name]:
+                        render_clip(ctx, wid, name, cell=(560, 280))
+                    else:
+                        render_clip(ctx, wid, name)
     if "props" in steps:
         import anims_v2_props as PR
         PR.main()

@@ -1020,5 +1020,170 @@
    "duration": 0.7,
    "escolhido": true
   }
+ ],
+ "arpao_ferrolho_abre": [
+  {
+   "file": "1_LDTKSL.wav",
+   "id": "LDTKSLbtkYes1Sxrs0oz",
+   "title": "Foley: opening the bolt of a bolt-action rifle. First a short metallic clack as the bolt handle is lifted up, then one smooth, quick steel-on-steel sliding scrape as the bolt is pulled straight back, stopping at the rear. Only two sounds: lift, then slide back. The bolt stays open: it is not pushed forward again. No gunshot, no second slide, no click at the end. Close-up, clear, dry.",
+   "duration": 1.48,
+   "link": "https://elevenlabs.io/app/sound-effects?q=bolt+action+rifle+bolt+pull+back+open#LDTKSLbtkYes1Sxrs0oz"
+  },
+  {
+   "file": "2_6xC3uP.wav",
+   "id": "6xC3uPGAzsbQ88doP1oZ",
+   "title": "Close-up heavy .308 bolt-action sniper rifle steel bolt handle lifted and pulled backward once, crisp oiled precision steel unlock and smooth metallic slide back, dry first-person weapon foley, opening half-stroke ONLY, no gunshot",
+   "duration": 0.49,
+   "link": "https://elevenlabs.io/app/sound-effects?q=bolt+action+rifle+bolt+pull+back+open#6xC3uPGAzsbQ88doP1oZ"
+  },
+  {
+   "file": "3_O64Pwr.wav",
+   "id": "O64Pwr7bLFStMijYw0eI",
+   "title": "Bolt-action rifle bolt being opened: the bolt handle is lifted up with a crisp metallic click, then the bolt is pulled sharply back with a smooth steel slide, close-up foley, dry, no gunshot",
+   "duration": 0.81,
+   "link": "https://elevenlabs.io/app/sound-effects?q=bolt+action+rifle+bolt+pull+back+open#O64Pwr7bLFStMijYw0eI"
+  },
+  {
+   "file": "4_u3xmZI.wav",
+   "id": "u3xmZIF2oXczcSM62yBy",
+   "title": "Close-up heavy .308 bolt-action sniper rifle steel bolt handle lifted and pulled backward once, crisp oiled precision steel unlock and smooth metallic slide back, dry first-person weapon foley, opening half-stroke ONLY, no gunshot",
+   "duration": 0.49,
+   "link": "https://elevenlabs.io/app/sound-effects?q=bolt+action+rifle+bolt+pull+back+open#u3xmZIF2oXczcSM62yBy"
+  },
+  {
+   "file": "5_1AxK7R.wav",
+   "id": "1AxK7RCxCE4qlZny0RKr",
+   "title": "Foley: opening the hinged steel top cover of a belt-fed machine gun. First one sharp metallic click of the two cover latches being squeezed, then a short hollow sheet-steel creak and clank as the heavy lid swings up and open on its hinge and stops. Only two sounds: latch click, then the lid swinging open. Nothing closes, nothing slams shut. No gunshot, no bolt, no cocking. Close-up, clear, dry.",
+   "duration": 1.48,
+   "link": "https://elevenlabs.io/app/sound-effects?q=metal+latch+slam+shut+click+heavy#1AxK7RCxCE4qlZny0RKr"
+  }
+ ],
+ "arpao_ferrolho_fecha": [
+  {
+   "file": "1_69bwgI.wav",
+   "id": "69bwgIYv135a7q45g9tO",
+   "title": "Foley: the bolt of a rifle snapping shut. One single hard, sharp, loud metal-on-metal clack, like a heavy steel latch slamming closed, very short, then silence. Only that one impact. No scrape before it, no ring after it, no spring, no second click, no gunshot. Close-up, clear, dry.",
+   "duration": 1.48,
+   "link": "https://elevenlabs.io/app/sound-effects?q=metal+latch+slam+shut+click+heavy#69bwgIYv135a7q45g9tO"
+  },
+  {
+   "file": "2_9WvLJe.wav",
+   "id": "9WvLJePEQGI9Mps2dMKL",
+   "title": "Foley: the bolt of an old steel battle rifle snapping shut. One single hard, sharp, loud, deep metal-on-metal clack, like a heavy steel latch slamming closed, very short, then silence. Exactly one impact, one transient, happening once. No scrape before it, no ring after it, no spring, no echo, no bounce, no double hit, no second click, no gunshot. Close-up, clear, dry.",
+   "duration": 1.48,
+   "link": "https://elevenlabs.io/app/sound-effects?q=metal+latch+slam+shut+click+heavy#9WvLJePEQGI9Mps2dMKL"
+  },
+  {
+   "file": "3_YqlEWw.wav",
+   "id": "YqlEWwxzF2i4UBCZpWiE",
+   "title": "Foley: the bolt of a rifle snapping shut. One single hard, sharp, loud, slightly deep metal-on-metal clack, like a heavy steel latch slamming closed, very short, then silence. Exactly one impact, one transient, happening once. No scrape before it, no ring after it, no spring, no echo, no bounce, no double hit, no second click, no gunshot. Close-up, clear, dry.",
+   "duration": 1.48,
+   "link": "https://elevenlabs.io/app/sound-effects?q=metal+latch+slam+shut+click+heavy#YqlEWwxzF2i4UBCZpWiE"
+  },
+  {
+   "file": "4_MGzOfn.wav",
+   "id": "MGzOfnxfjfmEpP0t58ED",
+   "title": "Heavy iron gate slamming shut, massive metallic gate latch clicking loudly, iron fence collision, cold industrial metal impact, solid steel door bang, cinematic foley, dry recording, no echo, no background wind.",
+   "duration": 1.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=metal+latch+slam+shut+click+heavy#MGzOfnxfjfmEpP0t58ED"
+  },
+  {
+   "file": "5_Clx52C.wav",
+   "id": "Clx52CTvnkSs0shlvCG3",
+   "title": "Foley: closing the bolt of a bolt-action rifle. First one smooth, quick steel-on-steel sliding scrape as the bolt is pushed straight forward, then one firm, solid metallic clack as the bolt handle is turned down and locks. Only two sounds: slide forward, then lock down. The bolt is not opened again. No gunshot, no second slide, no extra click. Close-up, clear, dry.",
+   "duration": 1.48,
+   "link": "https://elevenlabs.io/app/sound-effects?q=rifle+bolt+open+metal+click#Clx52CTvnkSs0shlvCG3"
+  }
+ ],
+ "besta_manivela": [
+  {
+   "file": "1_IdmTcr.wav",
+   "id": "IdmTcrwALL3M57TQVDR5",
+   "title": "Heavy crossbow winding crank, ratchet clicking, metal gears, close-up, no music, high quality cinematic sound effect",
+   "duration": 1.48,
+   "link": "https://elevenlabs.io/app/sound-effects?q=crossbow+windlass+ratchet+crank+winding#IdmTcrwALL3M57TQVDR5"
+  },
+  {
+   "file": "2_MAdg3i.wav",
+   "id": "MAdg3ij9Ic24BaaRoGnB",
+   "title": "Heavy crossbow winding crank, ratchet clicking, metal gears, close-up, no music, high quality cinematic sound effect",
+   "duration": 1.48,
+   "link": "https://elevenlabs.io/app/sound-effects?q=crossbow+windlass+ratchet+crank+winding#MAdg3ij9Ic24BaaRoGnB"
+  },
+  {
+   "file": "3_rgpDoz.wav",
+   "id": "rgpDoz0LLHeniYTMqnwt",
+   "title": "Heavy iron and hardwood repeating crossbow mechanical crank ratchet winding tight and locking a heavy iron bolt into the steel catch with a crisp dry mechanical latch snap, close studio physical weapon foley, tactile wooden stock resonance and dull iron click, zero reverb, clean decay. No voices, no bells, no electronic beep, no music.",
+   "duration": 0.61,
+   "link": "https://elevenlabs.io/app/sound-effects?q=crossbow+windlass+ratchet+crank+winding#rgpDoz0LLHeniYTMqnwt"
+  },
+  {
+   "file": "4_7sSSWd.wav",
+   "id": "7sSSWdszoBmREvlM9HiV",
+   "title": "Close-up loud recording of a medieval crossbow being loaded, a metal stirrup scrape, the string being cranked back with a ratcheting wooden windlass, a heavy click as the string locks into the nut, then a bolt dropped into the groove with a small wooden knock, clear and prominent, studio quality sound effect",
+   "duration": 1.48,
+   "link": "https://elevenlabs.io/app/sound-effects?q=crossbow+windlass+ratchet+crank+winding#7sSSWdszoBmREvlM9HiV"
+  }
+ ],
+ "besta_tiro": [
+  {
+   "file": "1_hsGbWb.wav",
+   "id": "hsGbWbUVLAA4eXGG3TO8",
+   "title": "Handheld crossbow string release: a short springy twang thwack of the bowstring snapping forward, followed by a crisp quick arrow whoosh. Dry, close mic, no reverb, no echo, no room tail, no impact, no explosion. Single shot, game sound effect.",
+   "duration": 0.81,
+   "link": "https://elevenlabs.io/app/sound-effects?q=crossbow+shot+string+release+twang#hsGbWbUVLAA4eXGG3TO8"
+  },
+  {
+   "file": "2_CJuGte.wav",
+   "id": "CJuGteCHVRRmaaxx1TzG",
+   "title": "Bow or crossbow shot: string tension creak, sharp twang release and a fast whistling arrow whoosh, short, no impact, no voice, no music",
+   "duration": 0.69,
+   "link": "https://elevenlabs.io/app/sound-effects?q=crossbow+shot+string+release+twang#CJuGteCHVRRmaaxx1TzG"
+  },
+  {
+   "file": "3_i5Mj5P.wav",
+   "id": "i5Mj5P1r4kMxYNJcHlQ2",
+   "title": "sharp crossbow release, tight string twang and a quick bolt whoosh, one-shot, clean, dry",
+   "duration": 0.49,
+   "link": "https://elevenlabs.io/app/sound-effects?q=crossbow+shot+string+release+twang#i5Mj5P1r4kMxYNJcHlQ2"
+  },
+  {
+   "file": "4_ro6GuS.wav",
+   "id": "ro6GuSz5i4NTCO5p9GgG",
+   "title": "Create a fantasy-style Minecraft crossbow firing sound. Combine a powerful mechanical release, a sharp metallic snap, an enchanted string twang, and a fast projectile whoosh. Add a brief magical resonance to make the shot feel powerful. No explosion, no laser, no music, no voice. Duration: 0.5–1 second.",
+   "duration": 1.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=crossbow+shot+string+release+twang#ro6GuSz5i4NTCO5p9GgG"
+  },
+  {
+   "file": "5_TzT9bG.wav",
+   "id": "TzT9bGP9ef1GkWg47Hi5",
+   "title": "Handheld crossbow string release: a short springy twang thwack of the bowstring snapping forward, followed by a crisp quick arrow whoosh. Dry, close mic, no reverb, no echo, no room tail, no impact, no explosion. Single shot, game sound effect.",
+   "duration": 0.81,
+   "link": "https://elevenlabs.io/app/sound-effects?q=crossbow+shot+string+release+twang#TzT9bGP9ef1GkWg47Hi5"
+  },
+  {
+   "file": "6_combo_iguais.wav",
+   "id": "combo",
+   "title": "COMBINADO: disparo mecânico do 4 + estalo e assobio do 2, os dois juntos e no mesmo volume",
+   "duration": 0.74,
+   "link": "",
+   "novo": true
+  },
+  {
+   "file": "7_combo_base4.wav",
+   "id": "combo",
+   "title": "COMBINADO: o 4 manda; o estalo e o assobio do 2 entram por baixo, mais baixos, 15 ms depois",
+   "duration": 0.74,
+   "link": "",
+   "novo": true
+  },
+  {
+   "file": "8_combo_base2.wav",
+   "id": "combo",
+   "title": "COMBINADO: o 2 manda (corda estalando + assobio); o metal do 4 por baixo",
+   "duration": 0.71,
+   "link": "",
+   "novo": true
+  }
  ]
 }

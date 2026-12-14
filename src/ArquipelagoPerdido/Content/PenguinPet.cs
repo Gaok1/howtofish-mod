@@ -66,7 +66,9 @@ namespace ArquipelagoPerdido.Content
         // Geometric expectation: 1 / p, from 15 fish at the low end to 10 at the high end.
         // 1.2.0: peixes da Geleira valem ~5x mais; a meia-chance foi de 700 para 3500 para manter os mesmos 10-15 peixes em media
         internal static float Chance(int worth) => 1f / 15f + (1f / 10f - 1f / 15f) * (Math.Max(0, worth) / (Math.Max(0, worth) + 3500f));
-        internal static bool IceFish(Item fish) => fish && fish.ID >= 210 && fish.ID <= 213 && fish.Creature && fish.Creature.IsDead && !fish.DeadPlayer;
+        // 1.2.3: qualquer peixe da Geleira (os novos tambem), menos a Coruja
+        internal static bool IceFish(Item fish) => fish && ModContent.ById(fish.ID) is CreatureDef d && d.IslandIndex == 1 && d.Boss != BossType.Boss &&
+                                                   fish.Creature && fish.Creature.IsDead && !fish.DeadPlayer;
         internal static PenguinLife Find(int id) => PenguinLife.All.FirstOrDefault(p => p && p.Item && p.Item.ObjectId == id);
         internal static PenguinPet Pet(PenguinLife life) => life.GetComponent<PenguinPet>() ?? life.gameObject.AddComponent<PenguinPet>();
 

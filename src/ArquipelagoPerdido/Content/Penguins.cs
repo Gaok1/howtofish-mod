@@ -20,7 +20,7 @@ namespace ArquipelagoPerdido.Content
     {
         public const byte Id = 215;
         public const string Model = "critter_pinguim";
-        public const int Worth = 650;
+        public const int Worth = 0;   // 1.2.3: sem valor (nasce sozinho no bando; vender virava dinheiro de graca)
         public const int PerFlock = 5;
         public const float RespawnDelay = 45f;
 
