@@ -67,7 +67,8 @@ namespace ArquipelagoPerdido.Dev
                 case "qa_tempero_riscos": return QaTemperoRiscos();
                 case "qa_tempero_itens": return QaTemperoItens();
                 case "qa_tempero_rede": return QaTemperoRede();
-                case "qa_tempero_grelha": return QaTemperoGrelha();
+                case "qa_tempero_dose": return QaTemperoDose();
+                case "qa_tempero_vitrine": return QaTemperoVitrine();
                 case "qa_tempero_coral": return QaTemperoCoral();
                 case "qa_tempero_faro": return QaTemperoFaro(a.Length > 1 ? F(a[1]) : 20f);
                 case "qa_tempero_pimenta": return QaTemperoPimenta();

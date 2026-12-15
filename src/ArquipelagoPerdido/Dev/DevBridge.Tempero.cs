@@ -14,17 +14,21 @@ namespace ArquipelagoPerdido.Dev
 {
     /// <summary>
     /// Testes dos temperos (1.2.4), com veredito PASSOU/FALHOU como os outros qa_*. Rodar com tools/qa.sh.
-    ///  qa_tempero_riscos  os 3 riscos do spec: (a) Faca do jogo a 7 m debaixo d'agua chega ao Melee.HitTarget num
-    ///                     colisor Level; (b) a corda do arpao prende no mastro do naufragio grande a ate 25 m; (c) a grelha
-    ///                     da 0,25 +- 0,03 de cozimento em 1 s. (a) e (c) na ilha atual (Recife se nao for ilha do mod),
-    ///                     (b) no Cemiterio.
+    ///  qa_tempero_riscos  os riscos do spec: (a) Faca do jogo a 7 m debaixo d'agua chega ao Melee.HitTarget num colisor
+    ///                     Level; (b) a corda do arpao prende no mastro do naufragio grande a ate 25 m. (a) na ilha atual
+    ///                     (Recife se nao for ilha do mod), (b) no Cemiterio. O ritmo da grelha saiu daqui: o tempero nao
+    ///                     depende mais dela.
     ///  qa_tempero_itens   /spawn de cada ID novo (245-248): nome certo, ingrediente sem valor; o comprador da vila recusa
     ///                     os ingredientes; a picareta na estante da armaria da Geleira a $2.000. Roda na Geleira.
     ///  qa_tempero_rede    ida e volta local de cada mensagem do SpiceNet, com os campos iguais nos dois lados.
-    ///  qa_tempero_grelha  temperar na grelha da ilha atual (Recife se nao for ilha do mod): o clique com a dose, as
-    ///                     janelas de entrada e de saida de cada tempero, as recusas que gastam ou nao a dose, a dose no
-    ///                     tick em que o colisor pisca, a saida por empurrao e o save com o tempero em curso. Salva o
-    ///                     mundo (antes e depois, sem as sobras).
+    ///  qa_tempero_dose    temperar o peixe na ilha atual (Recife se nao for ilha do mod): o clique com a dose num peixe
+    ///                     cru no chao, fora da grelha; o peixe na grelha; o bonus em cima do
+    ///                     ponto; as recusas sem gastar a dose (ja temperado, vivo, longe, sem peixe na mira); o aviso do
+    ///                     chiado para todos; a marca do tempero no peixe (inclusive para quem entra depois e no peixe
+    ///                     que volta do save); salvar e carregar o peixe temperado. Salva o mundo (antes e depois, sem as
+    ///                     sobras).
+    ///  qa_tempero_vitrine tres peixes abatidos lado a lado, um de cada tempero, e fotos de perto em dev/out
+    ///                     (tempero_vitrine, tempero_sal, tempero_glacial, tempero_pimenta).
     ///  qa_tempero_coral   as 3 cabecas de coral do Recife assentam no chao; o golpe da Faca e o arpao de perto (3 m) e de
     ///                     longe; 6 golpes pelo broadcast dao 3 Cristais de Sal e 2 moreias; a moreia morta nao entra no
     ///                     inventario nem no save do jogador e some do ItemManager; o 7o golpe nao faz nada; com o
@@ -156,7 +160,6 @@ namespace ArquipelagoPerdido.Dev
                 if (ModIslands.CurDef == null) yield return GoIsland("recife");
                 // cada risco a parte: um que cai nao pula os outros nem a limpeza
                 yield return Guarded(RiskKnifeUnderwater(), "qa_tempero_riscos (a)");
-                yield return Guarded(RiskGrill(), "qa_tempero_riscos (c)");
                 yield return Guarded(RiskMast(), "qa_tempero_riscos (b)");
             }
             finally
@@ -236,51 +239,6 @@ namespace ArquipelagoPerdido.Dev
                 }
             spot = default;
             return false;
-        }
-
-        /// <summary>(c) Peixe abatido na grelha da ilha: +0,25 +- 0,03 de cozimento em 1 s.</summary>
-        private IEnumerator RiskGrill()
-        {
-            var b = ModIslands.CurBuild;
-            var box = b != null && b.Root ? b.Root.GetComponentsInChildren<GrillBox>(true).FirstOrDefault() : null;
-            Ok(box, "(c) grelha ArqGrill na ilha");
-            if (!box) yield break;
-            if (!R.Get<bool>(box, "_isUnlocked"))
-            {
-                R.Set(box, "_isUnlocked", true);
-                Log("  grelha trancada neste save (churrasqueiro do jogo): liberada so nesta grelha, para o teste");
-            }
-            float perTick = R.Get<float>(box, "_cookPerTick");
-            Log($"  _cookPerTick {perTick:0.#####} por FixedUpdate, passo {Time.fixedDeltaTime:0.####} s, escala {Time.timeScale:0.##}: {perTick / Mathf.Max(1e-5f, Time.fixedDeltaTime):0.###}/s");
-
-            var trig = box.GetComponents<Collider>().FirstOrDefault(c => c.isTrigger) ?? box.GetComponentInChildren<Collider>(true);
-            var at = trig ? trig.bounds.center : box.transform.position + Vector3.up * 0.3f;
-            var def = ModContent.Creatures.FirstOrDefault(c => c.Prefab && c.Boss == BossType.None);
-            Ok(def != null, "(c) peixe do mod para a grelha");
-            if (def == null) yield break;
-            var fish = Object.Instantiate((Item)def.Prefab, at, Quaternion.identity);
-            fish.Creature.ServerKillOnSpawn();
-            Server.Instance.Spawn(fish.gameObject);
-            yield return Until(() => !fish || (fish.IsInteractable && fish.Creature.IsDead), 3f);
-            if (!fish) { Ok(false, "(c) peixe de teste nasceu"); yield break; }
-            fish.RigidbodySync.StartSimulateLocal();
-            fish.transform.position = at;
-            fish.Rig.position = at;
-            fish.Rig.linearVelocity = Vector3.zero;
-            var items = R.Get<List<Item>>(box, "_items");
-            yield return Until(() => !fish || items.Contains(fish), 3f);
-            if (fish && !items.Contains(fish))
-            {
-                items.Add(fish);
-                Log("  o peixe nao entrou sozinho no gatilho da grelha: posto na lista dela");
-            }
-            float c0 = fish ? fish.Cookness : 0f;
-            yield return new WaitForSeconds(1f);
-            bool still = fish && items.Contains(fish);
-            float gain = (fish ? fish.Cookness : c0) - c0;
-            Ok(still, "(c) o peixe ficou na grelha o segundo inteiro");
-            Ok(Mathf.Abs(gain - 0.25f) <= 0.03f, $"(c) grelha deu +{gain:0.###} de cozimento em 1 s (esperado 0,25 ± 0,03)");
-            if (fish) fish.Despawn();
         }
 
         /// <summary>(b) Corda do arpao no mastro do naufragio grande do Cemiterio, a ate 25 m.</summary>
@@ -547,21 +505,21 @@ namespace ArquipelagoPerdido.Dev
             SpiceNet.NodeChanged -= onNode;
             Ok(!node.HasValue && !SpiceNet.TryLast(sent.Node, out _), "no esquecido (Forget) nao e reenviado");
 
-            var seasonings = new[]
+            var cues = new[]
             {
-                new SpiceNet.Seasoning { Fish = -9006, Kind = (sbyte)SpiceKind.Glacial, Bursts = 3, Done = false },
-                new SpiceNet.Seasoning { Fish = -9007, Kind = -1, Bursts = 0, Done = true },
+                new SpiceNet.Seasoned { Fish = -9006, Kind = (sbyte)SpiceKind.Glacial },
+                new SpiceNet.Seasoned { Fish = -9007, Kind = (sbyte)SpiceKind.Pimenta },
             };
-            foreach (var want in seasonings)
+            foreach (var want in cues)
             {
-                SpiceNet.Seasoning? got = null;
-                Action<SpiceNet.Seasoning> onSeason = m => { if (m.Fish == want.Fish) got = m; };
-                SpiceNet.SeasoningChanged += onSeason;
+                SpiceNet.Seasoned? got = null;
+                Action<SpiceNet.Seasoned> onSeason = m => { if (m.Fish == want.Fish) got = m; };
+                SpiceNet.SeasonedFish += onSeason;
                 SpiceNet.Publish(want);
                 yield return Until(() => got.HasValue, 3f);
-                SpiceNet.SeasoningChanged -= onSeason;
-                bool same = got.HasValue && got.Value.Fish == want.Fish && got.Value.Kind == want.Kind && got.Value.Bursts == want.Bursts && got.Value.Done == want.Done;
-                Ok(same, $"Seasoning: ida e volta com os campos iguais ({(got.HasValue ? $"peixe {got.Value.Fish} tipo {got.Value.Kind} estouros {got.Value.Bursts} fim {got.Value.Done}" : "nao chegou")})");
+                SpiceNet.SeasonedFish -= onSeason;
+                bool same = got.HasValue && got.Value.Fish == want.Fish && got.Value.Kind == want.Kind;
+                Ok(same, $"Seasoned: ida e volta com os campos iguais ({(got.HasValue ? $"peixe {got.Value.Fish} tipo {got.Value.Kind}" : "nao chegou")})");
             }
 
             // aviso do mundo (Service -1) e resposta da Temperaria (Service = Stall.Spice)
@@ -590,16 +548,18 @@ namespace ArquipelagoPerdido.Dev
             Ok(SpiceNet.ToMenu(spice, true, spice) && !SpiceNet.ToMenu(spice, false, spice), "resposta da Temperaria vai para o menu dela so se ele estiver aberto");
         }
 
-        // ------------------------------------------------------------------ qa_tempero_grelha
+        // ------------------------------------------------------------------ qa_tempero_dose
 
-        /// <summary>O que os passos do teste da grelha dividem.</summary>
-        private sealed class GrelhaQa
+        /// <summary>O que os passos do teste da dose dividem.</summary>
+        private sealed class DoseQa
         {
             public GrillBox Box;
             public List<Item> Items;
             public CreatureDef Def;
-            public Vector3 At, Away;
+            /// <summary>At: centro da grelha. Ground: chao ao lado do jogador, fora da grelha. Away: onde vao os peixes tirados.</summary>
+            public Vector3 At, Ground, Away, Side;
             public readonly List<SpiceNet.Notice> Notes = new List<SpiceNet.Notice>();
+            public readonly List<SpiceNet.Seasoned> Cues = new List<SpiceNet.Seasoned>();
             public readonly List<Item> Made = new List<Item>();
             public bool Saved;
         }
@@ -625,16 +585,16 @@ namespace ArquipelagoPerdido.Dev
         private static Vector3 GroundAt(Vector3 at) =>
             Physics.Raycast(at + Vector3.up * 3f, Vector3.down, out var h, 8f, GameInfo.LevelLayer, QueryTriggerInteraction.Ignore) ? h.point : at;
 
-        private static bool Got(GrelhaQa q, (string pt, string en) msg) => q.Notes.Any(n => n.Error && n.Text == ModText.Pick(msg.pt, msg.en));
+        private static bool Got(DoseQa q, (string pt, string en) msg) => q.Notes.Any(n => n.Error && n.Text == ModText.Pick(msg.pt, msg.en));
 
-        private static string Said(GrelhaQa q) => q.Notes.Count == 0 ? "nenhum aviso" : string.Join(" | ", q.Notes.Select(n => (n.Error ? "erro: " : "") + n.Text));
+        private static string Said(DoseQa q) => q.Notes.Count == 0 ? "nenhum aviso" : string.Join(" | ", q.Notes.Select(n => (n.Error ? "erro: " : "") + n.Text));
 
-        private IEnumerator QaTemperoGrelha()
+        private IEnumerator QaTemperoDose()
         {
-            Log("[qa] temperos: grelha");
+            Log("[qa] temperos: dose no peixe");
             if (ModIslands.CurDef == null) yield return GoIsland("recife");
             var b = ModIslands.CurBuild;
-            var q = new GrelhaQa();
+            var q = new DoseQa();
             q.Box = b != null && b.Root ? b.Root.GetComponentsInChildren<GrillBox>(true).FirstOrDefault() : null;
             Ok(q.Box, "grelha ArqGrill na ilha");
             if (!q.Box) yield break;
@@ -645,33 +605,40 @@ namespace ArquipelagoPerdido.Dev
             }
             q.Items = R.Get<List<Item>>(q.Box, "_items");
             q.Def = ModContent.Creatures.FirstOrDefault(c => c.Prefab && c.Boss == BossType.None && c.Prefab.DefaultWorth > 0);
-            Ok(q.Def != null, "peixe do mod com valor para a grelha");
+            Ok(q.Def != null, "peixe do mod com valor para o teste");
             if (q.Def == null) yield break;
 
-            // jogador ao lado da grelha, olhando para ela; o ponto 'Away' (no chao, fora do gatilho) guarda os peixes tirados
+            // jogador ao lado da grelha, olhando para ela; 'Ground' (no chao, ao lado dele) recebe os peixes fora da grelha e
+            // 'Away' (mais atras) guarda os peixes tirados
             var trig = q.Box.GetComponents<Collider>().FirstOrDefault(c => c.isTrigger) ?? q.Box.GetComponentInChildren<Collider>(true);
             q.At = trig ? trig.bounds.center : q.Box.transform.position + Vector3.up * 0.3f;
             float reach = trig ? Mathf.Max(trig.bounds.extents.x, trig.bounds.extents.z) : 0.5f;
             var p = Player.LocalPlayer;
             var side = Vector3.ProjectOnPlane(p.Transform.position - q.At, Vector3.up);
-            side = side.sqrMagnitude > 0.01f ? side.normalized : Vector3.forward;
+            q.Side = side = side.sqrMagnitude > 0.01f ? side.normalized : Vector3.forward;
+            var across = Vector3.Cross(Vector3.up, side);
             var stand = GroundAt(q.At + side * (reach + 0.9f)) + Vector3.up * 0.3f;
-            q.Away = GroundAt(q.At + side * (reach + 2.4f) + Vector3.Cross(Vector3.up, side) * 0.8f) + Vector3.up * 0.4f;
+            q.Away = GroundAt(q.At + side * (reach + 2.4f) + across * 0.8f) + Vector3.up * 0.4f;
+            q.Ground = GroundAt(stand - across * 1.4f) + Vector3.up * 0.4f;
             var look = q.At - stand;
             p.LocalTeleport(stand, Mathf.Atan2(look.x, look.z) * Mathf.Rad2Deg, true);
             yield return new WaitForSecondsRealtime(1f);
             Log($"  grelha em {q.At} (gatilho {(trig ? trig.bounds.size.ToString() : "-")}), jogador em {p.Transform.position}, " +
+                $"peixe no chao em {q.Ground}{(trig && trig.bounds.Contains(q.Ground) ? " (DENTRO do gatilho!)" : "")}, " +
                 $"peixe tirado vai para {q.Away}{(trig && trig.bounds.Contains(q.Away) ? " (DENTRO do gatilho!)" : "")}; peixe de teste {q.Def.Key}");
             var held = p.Holding.HeldItem;
             if (held) { held.Drop(true); yield return new WaitForSecondsRealtime(0.4f); }
 
             Action<SpiceNet.Notice> onNote = n => q.Notes.Add(n);
+            Action<SpiceNet.Seasoned> onCue = m => q.Cues.Add(m);
             SpiceNet.Noticed += onNote;
-            try { yield return Guarded(GrelhaCases(q), "qa_tempero_grelha"); }
+            SpiceNet.SeasonedFish += onCue;
+            try { yield return Guarded(DoseCases(q), "qa_tempero_dose"); }
             finally
             {
                 // vale tambem se o teste cair no meio
                 SpiceNet.Noticed -= onNote;
+                SpiceNet.SeasonedFish -= onCue;
                 foreach (var it in q.Made) if (it && !it.IsDestroying && !it.IsDeinitializing) it.Despawn();
             }
 
@@ -680,134 +647,130 @@ namespace ArquipelagoPerdido.Dev
             if (q.Saved) SaveManager.SaveServer();
         }
 
-        private IEnumerator GrelhaCases(GrelhaQa q)
+        private IEnumerator DoseCases(DoseQa q)
         {
             var p = Player.LocalPlayer;
-            var sal = GrillSeasoning.Windows(SpiceKind.Sal);
-            var glacial = GrillSeasoning.Windows(SpiceKind.Glacial);
-            var pimenta = GrillSeasoning.Windows(SpiceKind.Pimenta);
+            float sal = FishSeasoning.Bonus(SpiceKind.Sal);
+            float glacial = FishSeasoning.Bonus(SpiceKind.Glacial);
+            float pimenta = FishSeasoning.Bonus(SpiceKind.Pimenta);
             Item fish = null, dose = null;
 
-            // ---- 1. Sal em 0,1, tirado em 1,0, pelo clique de verdade (Postfix do PrimaryInput + mira de 3 m)
-            yield return GrFish(q, f => fish = f);
+            // ---- 1. Sal num peixe cru no chao, fora da grelha, pelo clique de verdade (Postfix do PrimaryInput + mira de 3 m)
+            yield return DsFish(q, q.Ground, true, f => fish = f);
             var a = fish;
-            if (!a) { Ok(false, "peixe de teste abatido na grelha"); yield break; }
+            if (!a) { Ok(false, "peixe de teste abatido no chão"); yield break; }
             float betA = a.BettingMultiplier;
-            float cru = a.DefaultWorth * a.RandomizedWeight * a.KillScoreMultiplier;
-            yield return GrDose(q, SpiceKind.Sal, d => dose = d);
+            yield return DsDose(q, SpiceKind.Sal, d => dose = d);
             if (!dose) { Ok(false, "dose de Sal na mão"); yield break; }
             int idA = a.ObjectId, idDose = dose.ObjectId;
-            SetCook(a, 0.1f);
+            bool offGrill = !q.Items.Contains(a);
             AimAt(CenterOf(a));
             yield return new WaitForSecondsRealtime(0.3f);
             SpiceNet.Use? clicked = null;
             Action<Player, SpiceNet.Use> onUse = (pl, m) => { if (pl == p) clicked = m; };
             SpiceNet.UseReceived += onUse;
             q.Notes.Clear();
+            q.Cues.Clear();
             PressPrimary();
             ReleasePrimary();
             yield return Until(() => clicked.HasValue, 1.5f);
             SpiceNet.UseReceived -= onUse;
             Ok(clicked.HasValue && clicked.Value.Fish == idA && clicked.Value.Dose == idDose,
                 $"clique com a dose mirando o peixe manda o Use ({(clicked.HasValue ? $"peixe {clicked.Value.Fish}, dose {clicked.Value.Dose}; esperado {idA}, {idDose}" : "nada saiu")})");
-            if (!clicked.HasValue)
-            {
-                // a mira falhou: segue pelo caminho da rede para os outros casos rodarem
-                SetCook(a, 0.1f);
-                yield return GrUse(q, a, dose);
-            }
+            // a mira falhou: segue pelo caminho da rede para os outros casos rodarem
+            if (!clicked.HasValue) yield return DsUse(q, a, dose);
             else yield return Until(() => q.Notes.Count > 0, 3f);
-            var gsA = a ? a.GetComponent<GrillSeasoning>() : null;
-            Log($"  Sal: tempero em curso {(bool)gsA}, cozimento {(a ? a.Cookness : -1f):0.00}; {Said(q)}");
-            yield return GrTakeOut(a, 1f);
-            if (a)
-            {
-                var sc = a.GetComponent<SeasonedCatch>();
-                float curve = GameInfo.CooknessWorthCurve.Evaluate(a.Cookness);
-                int want = WorthWith(a, betA * sal.bonus);
-                Ok(sc && sc.Kind == (int)SpiceKind.Sal && Mathf.Abs(a.BettingMultiplier - betA * sal.bonus) < 1e-3f && Mathf.Abs(a.TotalWorth - want) <= 1,
-                    $"Sal em 0,1 tirado em {a.Cookness:0.00}: valor {a.TotalWorth} = cru {cru:0} × {curve:0.###} (curva) × 1,5 (esperado {want} ± 1; multiplicador {a.BettingMultiplier:0.###}, tempero {(sc ? sc.Kind.ToString() : "-")})");
-                Ok(Mathf.Abs(GameInfo.CooknessWorthCurve.Evaluate(1f) - 1.5f) < 0.02f,
-                    $"a curva do jogo dá ×1,5 no ponto ({GameInfo.CooknessWorthCurve.Evaluate(1f):0.###} em 1,0; {GameInfo.CooknessWorthCurve.Evaluate(0f):0.###} cru)");
-            }
-            else Ok(false, "Sal: o peixe sumiu antes da conferência");
+            yield return Until(() => q.Cues.Count > 0, 1.5f);
+            if (!a) { Ok(false, "Sal: o peixe sumiu antes da conferência"); yield break; }
+            var scA = a.GetComponent<SeasonedCatch>();
+            bool spentA = !dose || dose.IsDestroying;
+            int wantA = WorthWith(a, betA * sal);
+            Ok(offGrill && scA && scA.Kind == (int)SpiceKind.Sal && spentA &&
+               Mathf.Abs(a.BettingMultiplier - betA * sal) < 1e-3f && Mathf.Abs(a.TotalWorth - wantA) <= 1,
+                $"Sal no peixe cru no chão: pega na hora, sem grelha (fora da grelha {offGrill}, dose gasta {spentA}, " +
+                $"multiplicador {a.BettingMultiplier:0.###}, valor {a.TotalWorth} de {wantA}; {Said(q)})");
+            Ok(q.Cues.Any(m => m.Fish == idA && m.Kind == (sbyte)SpiceKind.Sal && !m.Quiet),
+                $"o anfitrião avisa todos do tempero, para o chiado e o brilho ({q.Cues.Count} avisos)");
+            yield return CrustOn(a, SpiceKind.Sal, "o peixe ganha a marca do Sal");
 
-            // ---- 2. Glacial em 0,2: fora da entrada (0,4-0,7), recusado e a dose gasta
-            yield return GrFish(q, f => fish = f);
-            var bFish = fish;
-            if (!bFish) { Ok(false, "segundo peixe na grelha"); yield break; }
-            float betB = bFish.BettingMultiplier;
-            yield return GrDose(q, SpiceKind.Glacial, d => dose = d);
+            // ---- 2. Glacial num peixe na grelha, com o cozimento em 0,2: pega igual
+            yield return DsGrillFish(q, f => fish = f);
+            var g = fish;
+            if (!g) { Ok(false, "segundo peixe na grelha"); yield break; }
+            float betG = g.BettingMultiplier;
+            yield return DsDose(q, SpiceKind.Glacial, d => dose = d);
             if (!dose) { Ok(false, "dose Glacial na mão"); yield break; }
-            SetCook(bFish, 0.2f);
-            yield return GrUse(q, bFish, dose);
-            bool spent = !dose || dose.IsDestroying;
-            Ok(spent && !bFish.GetComponent<GrillSeasoning>() && Mathf.Abs(bFish.BettingMultiplier - betB) < 1e-3f && q.Notes.Any(n => n.Error),
-                $"Glacial em 0,2 (entra {GrillSeasoning.Span(glacial.enter, true)}): recusado e dose gasta (gasta {spent}; {Said(q)})");
+            SetCook(g, 0.2f);
+            yield return DsUse(q, g, dose);
+            if (!g) { Ok(false, "Glacial: o peixe sumiu"); yield break; }
+            var scG = g.GetComponent<SeasonedCatch>();
+            Ok(scG && scG.Kind == (int)SpiceKind.Glacial && Mathf.Abs(g.BettingMultiplier - betG * glacial) < 1e-3f,
+                $"Glacial no peixe na grelha em 0,2: ×{glacial:0.0#} na hora (multiplicador {g.BettingMultiplier:0.###}; {Said(q)})");
+            yield return CrustOn(g, SpiceKind.Glacial, "o peixe ganha a marca do Cristal Glacial");
+            if (g) PlaceAt(g, q.Away);
 
-            // ---- 3. Pimenta em 0,9, tirada antes do 1o estouro: sem bonus. Sem depender do relogio: no MESMO quadro, aplica
-            // (TryApply direto, no anfitriao), poe o cozimento em 1,0 (dentro da saida) e tira o peixe da grelha. O estouro
-            // so acontece com o peixe na grelha (e 0,6 s depois de temperar, no minimo), entao a saida tem sempre 0
-            // estouros; o cozimento na janela garante que so a regra do estouro pode negar o bonus.
-            yield return GrDose(q, SpiceKind.Pimenta, d => dose = d);
-            if (!dose) { Ok(false, "dose de Pimenta na mão"); yield break; }
-            // o Until volta no mesmo quadro em que o peixe esta na lista (os gatilhos so mudam a lista no passo de fisica)
-            yield return Until(() => !bFish || q.Items.Contains(bFish), 1f);
-            if (!bFish) { Ok(false, "Pimenta: o peixe sumiu"); yield break; }
-            SetCook(bFish, 0.9f);
-            q.Notes.Clear();
-            bool tookB = GrillSeasoning.TryApply(p, bFish, dose);
-            var gsB = bFish.GetComponent<GrillSeasoning>();
-            SetCook(bFish, 1f);
-            q.Items.Remove(bFish);
-            PlaceAt(bFish, q.Away);
-            yield return Until(() => !bFish || !bFish.GetComponent<GrillSeasoning>(), 3f);
-            var exitB = GrillSeasoning.LastExit;
-            Ok(tookB && gsB && exitB.HasValue && exitB.Value.Fish == bFish.ObjectId && exitB.Value.Bursts == 0 &&
-               GrillSeasoning.In(exitB.Value.Cook, pimenta.exit) && !exitB.Value.Hit &&
-               !bFish.GetComponent<SeasonedCatch>() && Mathf.Abs(bFish.BettingMultiplier - betB) < 1e-3f,
-                $"Pimenta tirada antes do 1º estouro: sem bônus (pegou na entrada {tookB}, saída {(exitB.HasValue ? $"{exitB.Value.Cook:0.00} com {exitB.Value.Bursts} estouros" : "-")}, multiplicador {bFish.BettingMultiplier:0.###}; {Said(q)})");
-
-            // ---- 4. Pimenta com 1 estouro, tirada em 1,05: x2,5
-            yield return GrFish(q, f => fish = f);
+            // ---- 3. Pimenta num peixe no ponto (1,0), no chao: o bonus vem em cima do x1,5 do cozimento
+            yield return DsFish(q, q.Ground + Vector3.up * 0.3f, true, f => fish = f);
             var c = fish;
-            if (!c) { Ok(false, "terceiro peixe na grelha"); yield break; }
+            if (!c) { Ok(false, "terceiro peixe no chão"); yield break; }
             float betC = c.BettingMultiplier;
-            yield return GrDose(q, SpiceKind.Pimenta, d => dose = d);
+            yield return DsDose(q, SpiceKind.Pimenta, d => dose = d);
             if (!dose) { Ok(false, "dose de Pimenta na mão"); yield break; }
-            SetCook(c, 0.9f);
-            yield return GrUse(q, c, dose);
-            var gsC = c.GetComponent<GrillSeasoning>();
-            if (gsC) yield return Until(() => !gsC || gsC.Bursts >= 1, GrillSeasoning.BurstEveryMax + 1f);
-            byte burstsC = gsC ? gsC.Bursts : (byte)0;
-            yield return GrTakeOut(c, 1.05f);
-            var exitC = GrillSeasoning.LastExit;
-            var scC = c ? c.GetComponent<SeasonedCatch>() : null;
-            int wantC = c ? WorthWith(c, betC * pimenta.bonus) : -1;
-            Ok(c && scC && scC.Kind == (int)SpiceKind.Pimenta && burstsC >= 1 && exitC.HasValue && exitC.Value.Fish == c.ObjectId && exitC.Value.Hit &&
-               Mathf.Abs(c.BettingMultiplier - betC * pimenta.bonus) < 1e-3f && Mathf.Abs(c.TotalWorth - wantC) <= 1,
-                $"Pimenta com 1 estouro tirada em 1,05: ×2,5 (estouros {burstsC}, saída {(exitC.HasValue ? exitC.Value.Cook.ToString("0.00") : "-")}, multiplicador {(c ? c.BettingMultiplier : 0f):0.###}, valor {(c ? c.TotalWorth : 0)} de {wantC})");
+            SetCook(c, 1f);
+            q.Notes.Clear();
+            bool tookC = FishSeasoning.TryApply(p, c, dose);
+            var scC = c.GetComponent<SeasonedCatch>();
+            int wantC = WorthWith(c, betC * pimenta);
+            float curve = GameInfo.CooknessWorthCurve.Evaluate(1f);
+            Ok(tookC && scC && scC.Kind == (int)SpiceKind.Pimenta &&
+               Mathf.Abs(c.BettingMultiplier - betC * pimenta) < 1e-3f && Mathf.Abs(c.TotalWorth - wantC) <= 1,
+                $"Pimenta no peixe no ponto: ×{pimenta:0.0#} em cima da curva (pegou {tookC}, multiplicador {c.BettingMultiplier:0.###}, valor {c.TotalWorth} de {wantC})");
+            Ok(Mathf.Abs(curve - 1.5f) < 0.02f,
+                $"a curva do jogo dá ×1,5 no ponto ({curve:0.###} em 1,0; {GameInfo.CooknessWorthCurve.Evaluate(0f):0.###} cru)");
+            yield return CrustOn(c, SpiceKind.Pimenta, "o peixe ganha a marca da Pimenta");
+            // quem entra depois: o cliente sem a marca pede o estado ao entrar e o anfitriao reenvia, quieto
+            SpiceCrust.Forget(c);
+            yield return null;
+            q.Cues.Clear();
+            SpiceNet.AskForNodes();
+            yield return CrustOn(c, SpiceKind.Pimenta, "quem entra depois recebe a marca da Pimenta");
+            Ok(q.Cues.Count > 0 && q.Cues.All(m => m.Quiet), $"o reenvio a quem entra vem quieto, sem o chiado ({q.Cues.Count} avisos)");
 
-            // ---- 5. segunda dose no peixe com SeasonedCatch (de volta na grelha, cozimento dentro da entrada do Sal)
-            if (c && c.Holder) { c.Drop(true); yield return new WaitForSecondsRealtime(0.2f); }
-            if (c) PlaceAt(c, q.At + Vector3.up * 0.1f);
-            yield return Until(() => !c || q.Items.Contains(c), 3f);
-            yield return GrDose(q, SpiceKind.Sal, d => dose = d);
-            if (!dose || !c) { Ok(false, "dose de Sal na mão e peixe temperado na grelha"); yield break; }
+            // ---- 4. segunda dose no peixe que ja tem tempero: recusada, dose mantida
+            yield return DsDose(q, SpiceKind.Sal, d => dose = d);
+            if (!dose) { Ok(false, "dose de Sal na mão"); yield break; }
             float betC2 = c.BettingMultiplier;
-            SetCook(c, 0.1f);
-            bool cOnGrill = q.Items.Contains(c);
-            yield return GrUse(q, c, dose);
-            Ok(cOnGrill && dose && !dose.IsDestroying && dose.SyncedHolder == p && !c.GetComponent<GrillSeasoning>() &&
-               Mathf.Abs(c.BettingMultiplier - betC2) < 1e-3f && Got(q, GrillSeasoning.MsgSeasoned),
-                $"segunda dose num peixe com SeasonedCatch: recusada, dose mantida (na grelha {cOnGrill}; {Said(q)})");
+            yield return DsUse(q, c, dose);
+            Ok(dose && !dose.IsDestroying && dose.SyncedHolder == p && c && Mathf.Abs(c.BettingMultiplier - betC2) < 1e-3f &&
+               Got(q, FishSeasoning.MsgSeasoned),
+                $"segunda dose num peixe com SeasonedCatch: recusada, dose mantida ({Said(q)})");
 
-            // ---- 6. dose com o peixe fora da grelha (o da Pimenta sem bonus, no chao) e sem peixe na mira
-            SetCook(bFish, 0.1f);
-            bool bOff = !q.Items.Contains(bFish) && !bFish.SyncedHolder;
-            yield return GrUse(q, bFish, dose);
-            Ok(bOff && dose && !dose.IsDestroying && dose.SyncedHolder == p && !bFish.GetComponent<GrillSeasoning>() && Got(q, GrillSeasoning.MsgNotOnGrill),
-                $"dose com o peixe fora da grelha: recusada, dose mantida (fora {bOff}; {Said(q)})");
+            // ---- 5. peixe vivo: recusado, dose mantida
+            yield return DsFish(q, q.Ground + Vector3.up * 0.3f, false, f => fish = f);
+            var live = fish;
+            if (!live) { Ok(false, "peixe vivo de teste"); yield break; }
+            bool alive = live.Creature && !live.Creature.IsDead;
+            q.Notes.Clear();
+            bool tookL = FishSeasoning.TryApply(p, live, dose);
+            yield return Until(() => q.Notes.Count > 0, 3f);
+            Ok(alive && !tookL && dose && !dose.IsDestroying && dose.SyncedHolder == p && !live.GetComponent<SeasonedCatch>() &&
+               Got(q, FishSeasoning.MsgAlive),
+                $"dose num peixe vivo: recusada, dose mantida (vivo {alive}; {Said(q)})");
+            live.Despawn();
+
+            // ---- 6. peixe abatido longe do jogador: recusado, dose mantida
+            yield return DsFish(q, p.Transform.position + q.Side * 8f + Vector3.up * 0.5f, true, f => fish = f);
+            var far = fish;
+            if (!far) { Ok(false, "peixe abatido longe"); yield break; }
+            float dist = Vector3.Distance(p.Transform.position, far.transform.position);
+            q.Notes.Clear();
+            bool tookF = FishSeasoning.TryApply(p, far, dose);
+            yield return Until(() => q.Notes.Count > 0, 3f);
+            Ok(dist > FishSeasoning.ReachSlack && !tookF && dose && !dose.IsDestroying && dose.SyncedHolder == p &&
+               !far.GetComponent<SeasonedCatch>() && Got(q, FishSeasoning.MsgFar),
+                $"dose num peixe a {dist:0.0} m: recusada, dose mantida ({Said(q)})");
+
+            // ---- 7. clique sem peixe na mira: nada vai ao anfitriao
             var cam = p.Camera.CamTransform;
             AimAt(cam.position + Vector3.up * 20f + cam.forward);
             yield return new WaitForSecondsRealtime(0.5f);
@@ -820,99 +783,105 @@ namespace ArquipelagoPerdido.Dev
             Ok(!clicked.HasValue && dose && !dose.IsDestroying && dose.SyncedHolder == p,
                 "clique com a dose sem peixe na mira: nada vai ao anfitrião e a dose fica na mão");
 
-            // ---- 7. dose no tick em que o colisor pisca: pega; depois o peixe empurrado para fora da grelha (AddForce)
-            // dentro da janela de saida: recebe o bonus
-            yield return GrFish(q, f => fish = f);
-            var e = fish;
-            if (!e) { Ok(false, "quarto peixe na grelha"); yield break; }
-            float betE = e.BettingMultiplier;
-            yield return GrDose(q, SpiceKind.Glacial, d => dose = d);
-            if (!dose) { Ok(false, "dose Glacial na mão"); yield break; }
-            SetCook(e, 0.5f);
-            // primeiro o colisor do peixe pisca (o OnTriggerExit de verdade da grelha tira o peixe da lista) e a dose chega
-            // nesse mesmo tick: vale a grelha em que ele estava ha menos de 0,3 s; o proximo OnTriggerStay o poe de volta
-            yield return Until(() => !e || q.Items.Contains(e), 1f);
-            var colE = e ? e.GetComponentsInChildren<Collider>().FirstOrDefault(cl => ItemManager.Get(cl) == e) : null;
-            if (colE) AccessTools.Method(typeof(GrillBox), "OnTriggerExit").Invoke(q.Box, new object[] { colE });
-            bool blinked = colE && e && !q.Items.Contains(e);
-            q.Notes.Clear();
-            bool tookE = blinked && GrillSeasoning.TryApply(p, e, dose);
-            Ok(blinked && tookE && e.GetComponent<GrillSeasoning>(),
-                $"o colisor do peixe pisca fora da lista da grelha e a dose nesse tick pega (fora da lista {blinked}, pegou {tookE})");
-            if (!tookE) yield return GrUse(q, e, dose); // segue pelo caminho da rede para o caso do empurrao rodar
-            var gsE = e.GetComponent<GrillSeasoning>();
-            SetCook(e, 1f);
-            var push = Vector3.ProjectOnPlane(q.Away - q.At, Vector3.up).normalized * 6f + Vector3.up * 2.5f;
-            e.RigidbodySync.StartSimulateLocal();
-            e.Rig.AddForce(push, ForceMode.VelocityChange);
-            yield return Until(() => !e || !e.GetComponent<GrillSeasoning>(), 3f);
-            var exitE = GrillSeasoning.LastExit;
-            var scE = e ? e.GetComponent<SeasonedCatch>() : null;
-            Ok(gsE && e && scE && scE.Kind == (int)SpiceKind.Glacial && !q.Items.Contains(e) && !e.SyncedHolder &&
-               Mathf.Abs(e.BettingMultiplier - betE * glacial.bonus) < 1e-3f,
-                $"peixe empurrado para fora da grelha por AddForce na janela: recebe o bônus (saída {(exitE.HasValue ? exitE.Value.Cook.ToString("0.00") : "-")}, multiplicador {(e ? e.BettingMultiplier : 0f):0.###})");
-
-            // ---- 8. salvar e carregar com o tempero em curso: sem erro, peixe sem bonus
-            yield return GrFish(q, f => fish = f);
-            var g = fish;
-            if (!g) { Ok(false, "quinto peixe na grelha"); yield break; }
-            float betG = g.BettingMultiplier;
-            yield return GrDose(q, SpiceKind.Sal, d => dose = d);
-            if (!dose) { Ok(false, "dose de Sal na mão"); yield break; }
-            SetCook(g, 0.1f);
-            yield return GrUse(q, g, dose);
-            bool runningG = g.GetComponent<GrillSeasoning>();
-            int idG = g.ObjectId;
-            // quem entra no meio: o cliente que nao sabe do tempero pede o estado ao entrar e recebe o tempero em curso
-            SpiceNet.Seasoning? resent = null;
-            Action<SpiceNet.Seasoning> onSeason = m => { if (m.Fish == idG && !m.Done) resent = m; };
-            SpiceNet.SeasoningChanged += onSeason;
-            SpiceBar.Forget(idG);
-            SpiceNet.AskForNodes();
-            yield return Until(() => resent.HasValue, 3f);
-            Ok(runningG && resent.HasValue && resent.Value.Kind == (sbyte)SpiceKind.Sal && SpiceBar.Running(idG) == SpiceKind.Sal,
-                $"quem entra no meio recebe o tempero em curso e a barra volta a saber dele ({(resent.HasValue ? $"tipo {resent.Value.Kind}, estouros {resent.Value.Bursts}" : "nada reenviado")})");
+            // ---- 8. salvar e carregar o peixe temperado: o tempero e o bonus voltam
             int errs = 0;
             Application.LogCallback cb = (msg, st, type) => { if (type == LogType.Exception || type == LogType.Error) errs++; };
             Application.logMessageReceived += cb;
             SaveManager.SaveServer();
             q.Saved = true;
-            var saved = (SavedItem)AccessTools.Method(typeof(SaveManager), "ItemToSavedItem").Invoke(null, new object[] { (byte)0, g });
-            bool inSave = SaveManager.CurServerSave?.WorldItems?.Any(w => w?.Item != null && w.Item.ItemID == g.ID && Mathf.Abs(w.Item.Cookness - g.Cookness) < 0.05f) ?? false;
+            var saved = a ? (SavedItem)AccessTools.Method(typeof(SaveManager), "ItemToSavedItem").Invoke(null, new object[] { (byte)0, a }) : null;
             // "carregar": o mesmo caminho do jogo para item do mundo salvo
-            var loaded = ItemManager.Instance.SpawnSavedItem(new SavedWorldItem
+            var loaded = saved != null ? ItemManager.Instance.SpawnSavedItem(new SavedWorldItem
             {
                 Item = saved, Position = q.Away + Vector3.up * 0.3f - Island.GetClosestIslandPos(Vector3.zero), Rotation = Quaternion.identity, IsDeadCreature = true,
-            }, true);
+            }, true) : null;
             if (loaded) q.Made.Add(loaded);
             yield return new WaitForSecondsRealtime(1f);
-            // e o mundo fechando: o peixe com o tempero em curso some
-            g.Despawn();
-            yield return new WaitForSecondsRealtime(0.6f);
             Application.logMessageReceived -= cb;
-            resent = null;
-            SpiceNet.AskForNodes();
-            yield return Until(() => resent.HasValue, 1.5f);
-            SpiceNet.SeasoningChanged -= onSeason;
-            Ok(!resent.HasValue, "o tempero que acabou (peixe sumiu) sai do cache e não é reenviado a quem entra");
-            Ok(runningG && errs == 0 && saved != null && Mathf.Abs(saved.BettingMultiplier - betG) < 1e-3f && loaded &&
-               !loaded.GetComponent<SeasonedCatch>() && !loaded.GetComponent<GrillSeasoning>() && GrillSeasoning.Active(loaded) == null &&
-               Mathf.Abs(loaded.BettingMultiplier - betG) < 1e-3f && SpiceBar.Running(idG) == null,
-                $"salvar e carregar com tempero em curso: sem erro, peixe sem bônus ({errs} erros; tempero em curso {runningG}; no save {inSave}; " +
-                $"multiplicador salvo {(saved != null ? saved.BettingMultiplier : -1f):0.###}, carregado {(loaded ? loaded.BettingMultiplier : -1f):0.###})");
+            if (loaded) yield return CrustOn(loaded, SpiceKind.Sal, "o peixe que volta do save ganha a marca do Sal");
+            var scL = loaded ? loaded.GetComponent<SeasonedCatch>() : null;
+            Ok(errs == 0 && saved != null && Mathf.Abs(saved.BettingMultiplier - betA * sal) < 1e-3f && loaded && scL &&
+               scL.Kind == (int)SpiceKind.Sal && Mathf.Abs(loaded.BettingMultiplier - betA * sal) < 1e-3f,
+                $"salvar e carregar o peixe temperado: volta com o Sal e o bônus ({errs} erros; multiplicador salvo " +
+                $"{(saved != null ? saved.BettingMultiplier : -1f):0.###}, carregado {(loaded ? loaded.BettingMultiplier : -1f):0.###}, tempero {(scL ? scL.Kind.ToString() : "-")})");
+        }
+
+        /// <summary>Espera a marca do tempero montar no peixe e confere o tipo.</summary>
+        private IEnumerator CrustOn(Item fish, SpiceKind kind, string what)
+        {
+            SpiceCrust crust = null;
+            yield return Until(() => !fish || ((bool)(crust = fish.GetComponent<SpiceCrust>()) && crust.Pieces > 0), 3f);
+            Ok(fish && crust && crust.Kind == kind && crust.Pieces > 0, $"{what} ({(crust ? crust.Pieces : 0)} pedaços)");
+        }
+
+        // ------------------------------------------------------------------ qa_tempero_vitrine
+
+        private IEnumerator QaTemperoVitrine()
+        {
+            Log("[qa] temperos: vitrine da marca");
+            if (ModIslands.CurDef == null) yield return GoIsland("recife");
+            var p = Player.LocalPlayer;
+            var def = ModContent.Creatures.FirstOrDefault(c => c.Prefab && c.Boss == BossType.None && c.Prefab.DefaultWorth > 0);
+            Ok(def != null, "peixe do mod para a vitrine");
+            if (def == null) yield break;
+            var cam = p.Camera.CamTransform;
+            var fwd = Vector3.ProjectOnPlane(cam.forward, Vector3.up);
+            fwd = fwd.sqrMagnitude > 0.01f ? fwd.normalized : Vector3.forward;
+            var right = Vector3.Cross(Vector3.up, fwd);
+            var basePos = GroundAt(p.Transform.position + fwd * 2f) + Vector3.up * 0.3f;
+            var kinds = new[] { SpiceKind.Sal, SpiceKind.Glacial, SpiceKind.Pimenta };
+            var made = new List<Item>();
+            try
+            {
+                for (int i = 0; i < kinds.Length; i++)
+                {
+                    var fish = Object.Instantiate((Item)def.Prefab, basePos + right * ((i - 1) * 0.9f), Quaternion.LookRotation(right));
+                    fish.Creature.ServerKillOnSpawn();
+                    Server.Instance.Spawn(fish.gameObject);
+                    made.Add(fish);
+                }
+                yield return Until(() => made.All(f => !f || (f.IsInteractable && f.Creature.IsDead)), 3f);
+                yield return new WaitForSeconds(1.2f); // assenta no chao antes do tempero (o polvilhado e de cima)
+                for (int i = 0; i < kinds.Length; i++) if (made[i]) FishSeasoning.Season(made[i], kinds[i]);
+                for (int i = 0; i < kinds.Length; i++)
+                    if (made[i]) yield return CrustOn(made[i], kinds[i], $"vitrine: marca de {FishSeasoning.Name(kinds[i]).pt}");
+                yield return new WaitForSeconds(0.8f);
+                var mid = made[1] ? CenterOf(made[1]) : basePos;
+                var eye = mid + Vector3.up * 1.1f - fwd * 1.5f;
+                yield return FreeCam(eye, Quaternion.LookRotation(mid - eye), "tempero_vitrine", 50f);
+                for (int i = 0; i < kinds.Length; i++)
+                {
+                    if (!made[i]) continue;
+                    var ctr = CenterOf(made[i]);
+                    eye = ctr + Vector3.up * 0.4f - fwd * 0.45f;
+                    yield return FreeCam(eye, Quaternion.LookRotation(ctr - eye), "tempero_" + kinds[i].ToString().ToLowerInvariant(), 40f);
+                }
+            }
+            finally
+            {
+                foreach (var f in made) if (f && !f.IsDestroying && !f.IsDeinitializing) f.Despawn();
+            }
+        }
+
+        /// <summary>Peixe do mod novo em 'at', abatido ('dead') ou vivo.</summary>
+        private IEnumerator DsFish(DoseQa q, Vector3 at, bool dead, Action<Item> got)
+        {
+            Item fish = Object.Instantiate(q.Def.Prefab, at, Quaternion.identity);
+            if (dead) fish.Creature.ServerKillOnSpawn();
+            Server.Instance.Spawn(fish.gameObject);
+            q.Made.Add(fish);
+            yield return Until(() => !fish || (fish.IsInteractable && fish.Creature.IsDead == dead), 3f);
+            if (!fish) { got(null); yield break; }
+            PlaceAt(fish, at);
+            got(fish);
         }
 
         /// <summary>Peixe do mod novo, abatido, posto no gatilho da grelha.</summary>
-        private IEnumerator GrFish(GrelhaQa q, Action<Item> got)
+        private IEnumerator DsGrillFish(DoseQa q, Action<Item> got)
         {
-            var at = q.At + Vector3.up * 0.1f;
-            Item fish = Object.Instantiate(q.Def.Prefab, at, Quaternion.identity);
-            fish.Creature.ServerKillOnSpawn();
-            Server.Instance.Spawn(fish.gameObject);
-            q.Made.Add(fish);
-            yield return Until(() => !fish || (fish.IsInteractable && fish.Creature.IsDead), 3f);
+            Item fish = null;
+            yield return DsFish(q, q.At + Vector3.up * 0.1f, true, f => fish = f);
             if (!fish) { got(null); yield break; }
-            PlaceAt(fish, at);
             yield return Until(() => !fish || q.Items.Contains(fish), 3f);
             if (fish && !q.Items.Contains(fish))
             {
@@ -922,22 +891,26 @@ namespace ArquipelagoPerdido.Dev
             got(fish);
         }
 
-        /// <summary>Dose nova do tempero na mao do jogador (a mao livre antes).</summary>
-        private IEnumerator GrDose(GrelhaQa q, SpiceKind kind, Action<Item> got)
+        /// <summary>
+        /// Dose nova do tempero na mao do jogador (a mao livre antes), pelo hold da ponte, como a faca do qa_tempero_riscos:
+        /// o PickUp de uma dose solta no chao nao chegava na mao no save de teste.
+        /// </summary>
+        private IEnumerator DsDose(DoseQa q, SpiceKind kind, Action<Item> got)
         {
             var p = Player.LocalPlayer;
-            yield return GrFreeHand(q);
-            var dose = SpiceItems.Spawn(kind, p.Transform.position + p.Transform.forward * 0.6f + Vector3.up, 1).FirstOrDefault();
-            if (!dose) { got(null); yield break; }
-            q.Made.Add(dose);
-            yield return Until(() => !dose || dose.IsInteractable, 2f);
-            if (dose) dose.PickUp(p, true, true);
-            yield return Until(() => !dose || (p.Holding.HeldItem == dose && dose.SyncedHolder == p), 3f);
-            got(dose && p.Holding.HeldItem == dose && dose.SyncedHolder == p ? dose : null);
+            yield return DsFreeHand(q);
+            var prefab = SpiceItems.PrefabOf(kind);
+            if (!prefab) { got(null); yield break; }
+            yield return Exec("hold " + prefab.name.ToLowerInvariant());
+            var dose = p.Holding.HeldItem;
+            bool ok = dose && SpiceItems.KindOf(dose) == kind && dose.SyncedHolder == p;
+            if (dose && SpiceItems.KindOf(dose).HasValue) q.Made.Add(dose);
+            if (!ok) Log($"  a dose nao veio para a mao (na mao: {(dose ? dose.name : "nada")}, dono {(dose && dose.SyncedHolder ? dose.SyncedHolder.name : "-")})");
+            got(ok ? dose : null);
         }
 
         /// <summary>Mao livre: dose que sobrou some; peixe do teste vai para o chao, fora da grelha; o resto cai.</summary>
-        private IEnumerator GrFreeHand(GrelhaQa q)
+        private IEnumerator DsFreeHand(DoseQa q)
         {
             var held = Player.LocalPlayer.Holding.HeldItem;
             if (!held) yield break;
@@ -959,25 +932,11 @@ namespace ArquipelagoPerdido.Dev
         }
 
         /// <summary>Usa a dose pelo caminho da rede (o que o clique manda) e espera o aviso do anfitriao.</summary>
-        private IEnumerator GrUse(GrelhaQa q, Item fish, Item dose)
+        private IEnumerator DsUse(DoseQa q, Item fish, Item dose)
         {
             q.Notes.Clear();
             SpiceNet.SendUse(fish ? fish.ObjectId : -1, dose ? dose.ObjectId : -1);
             yield return Until(() => q.Notes.Count > 0, 3f);
-        }
-
-        /// <summary>
-        /// Tira o peixe da grelha com a mao, com o cozimento em 'cook', e espera o fim do tempero. Antes espera a dose gasta
-        /// sair da mao (senao o SetItemHolder do jogo tenta guardar a dose que esta sumindo no inventario).
-        /// </summary>
-        private IEnumerator GrTakeOut(Item fish, float cook)
-        {
-            var p = Player.LocalPlayer;
-            yield return Until(() => !p.Holding.HeldItem, 0.6f);
-            if (!fish) yield break;
-            SetCook(fish, cook);
-            fish.PickUp(p, true, true);
-            yield return Until(() => !fish || !fish.GetComponent<GrillSeasoning>(), 3f);
         }
 
         // ------------------------------------------------------------------ coletas (comuns)

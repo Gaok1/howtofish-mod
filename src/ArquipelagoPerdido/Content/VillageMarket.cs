@@ -194,20 +194,20 @@ namespace ArquipelagoPerdido.Content
         }
 
         /// <summary>
-        /// 1.2.4: a Temperaria nao vende mais tempero (ele sai das coletas e pega na grelha, GrillSeasoning). Com um peixe
+        /// 1.2.4: a Temperaria nao vende mais tempero (ele sai das coletas e vai no peixe pela dose, FishSeasoning). Com um peixe
         /// abatido na mao, o mestre so diz se ele ja tem tempero: o SeasonedCatch existe so no anfitriao. Nada e cobrado.
         /// </summary>
         private static void Inspect(Player p, Item fish)
         {
             if (fish.TryGetComponent<SeasonedCatch>(out var seasoned))
             {
-                var (pt, en) = GrillSeasoning.Name((SpiceKind)Mathf.Clamp(seasoned.Kind, 0, 2));
-                SpiceNet.Tell(p, $"Esse peixe já leva {pt}. Um tempero por peixe.",
-                    $"This fish already has {en}. One spice per fish.", false, Stall.Spice);
+                var (pt, en) = FishSeasoning.Name((SpiceKind)Mathf.Clamp(seasoned.Kind, 0, 2));
+                SpiceNet.Tell(p, $"Esse já leva {pt}. Mais que isso estraga.",
+                    $"This one already has {en}. Any more would ruin it.", false, Stall.Spice);
                 return;
             }
-            SpiceNet.Tell(p, "Esse ainda está sem tempero. Ponha na grelha e use uma dose olhando para ele.",
-                "This one has no spice yet. Put it on the grill and use a dose while looking at it.", false, Stall.Spice);
+            SpiceNet.Tell(p, "Tá sem tempero nenhum. Peixe bom desses, que desperdício.",
+                "No spice on it at all. A fine fish like that, what a waste.", false, Stall.Spice);
         }
 
         /// <summary>Entregas com o dobro por turno de 5 min (antes nao tinha limite: dava para estocar peixe morto e vender
@@ -258,10 +258,29 @@ namespace ArquipelagoPerdido.Content
         }
     }
 
-    /// <summary>Peixe temperado (1.2.4: com acerto na grelha; antes, comprado na Temperaria). Kind = SpiceKind. Vai no save
+    /// <summary>Peixe temperado (1.2.4: com a dose usada no peixe; antes, comprado na Temperaria). Kind = SpiceKind. Vai no save
     /// (VillageMarket.Save) e impede um segundo tempero.</summary>
     internal sealed class SeasonedCatch : MonoBehaviour
     {
         public int Kind;
+        /// <summary>Os clientes ja sabem (o tempero posto agora avisa com o chiado; o que volta do save avisa aqui, quieto).</summary>
+        public bool Announced;
+
+        /// <summary>Anfitriao: todos os peixes temperados, para reenviar a quem entra (SpiceNet).</summary>
+        internal static readonly HashSet<SeasonedCatch> All = new HashSet<SeasonedCatch>();
+
+        private void Awake() => All.Add(this);
+
+        private void OnDestroy() => All.Remove(this);
+
+        private void Update()
+        {
+            if (Announced) { enabled = false; return; }
+            var it = GetComponent<Item>();
+            if (!it || !it.IsSpawned) return;
+            Announced = true;
+            enabled = false;
+            SpiceNet.Publish(new SpiceNet.Seasoned { Fish = it.ObjectId, Kind = (sbyte)Kind, Quiet = true });
+        }
     }
 }

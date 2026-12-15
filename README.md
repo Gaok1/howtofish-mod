@@ -7,8 +7,8 @@ novas com poderes e 3 chefes com lutas próprias.
 
 - **Tempero novo, como desafio.** A Temperaria não vende mais tempero, e a Pimenta não sorteia mais o multiplicador. Cada
   ilha tem a sua coleta: o coral brilhante no fundo do Recife, o monte de neve que o pinguim domesticado fareja na Geleira
-  e a pimenteira no topo do mastro do Cemitério, que só brota na névoa verde (a cada 8 min, por 2 min). O tempero se
-  aplica na grelha, com uma janela para pôr e outra para tirar. Veja **Temperos**.
+  e a pimenteira no topo do mastro do Cemitério, que só brota na névoa verde (a cada 8 min, por 2 min). A dose vai em
+  qualquer peixe abatido que estiver na sua frente, sem precisar de grelha. Veja **Temperos**.
 - **Picareta de Gelo** ($2.000, só na armaria da Geleira): a ferramenta que cava o monte de neve.
 - **Radar Náutico:** texto da carta aparece no Linux/Proton.
 - **Besta Baleeira:** sem as duas caudas de baleia que flutuavam fora da arma.
@@ -43,7 +43,7 @@ Aproxime-se do balcão e aperte **E** para abrir o menu da banca.
 | Geleira | Peixe-gelo | +20% |
 | Cemitério de Navios | Piranha-Esqueleto | +25% |
 
-- **Temperaria** — Desde a 1.2.4 não vende tempero. O mestre explica onde nasce o ingrediente da ilha, o que levar e como temperar na grelha (veja **Temperos**). Com uma dose na mão, ele dá a dica da grelha; com um peixe abatido na mão, diz se o peixe já tem tempero.
+- **Temperaria** — O mestre do tempero dá as dicas de onde achar o ingrediente da ilha (veja **Temperos**). Mostre um peixe abatido e ele diz se já tem tempero.
 - **Restaurante** — Consome o peixe indicado na mão, recupera 40 de saciedade e aumenta a velocidade por dois minutos. Uma nova refeição substitui o efeito da anterior.
 - **Peixaria** — Mostra a encomenda da vez. Entregue a espécie pedida ao comprador local para receber o dobro do valor.
 - **Mercado clandestino** — Compra e equipa a isca anunciada com 25% de desconto. A oferta e a encomenda da peixaria mudam a cada cinco minutos.
@@ -52,8 +52,7 @@ Aproxime-se do balcão e aperte **E** para abrir o menu da banca.
 ## Temperos (1.2.4)
 
 Tempero **não se compra mais**. Cada ilha tem um ingrediente que nasce num lugar difícil e pede uma ferramenta. Depois
-ele é aplicado na grelha, com hora certa para pôr e para tirar, como quem acerta o ponto do cozimento. O ingrediente vai
-para o inventário, e cada item é uma dose. O mestre da **Temperaria** de cada ilha explica tudo no balcão e na conversa.
+é só usar a dose no peixe, onde ele estiver. O ingrediente vai para o inventário, e cada item é uma dose. O mestre da **Temperaria** de cada ilha explica tudo no balcão e na conversa.
 
 ### Onde nasce cada ingrediente
 
@@ -76,35 +75,25 @@ inventário), e viva ela vai embora sozinha em 3 min.
 O save do mundo guarda as coletas: o coral quebrado continua quebrado (e volta no tempo que faltava) e a pimenteira
 colhida continua colhida até a primeira névoa verde depois de abrir o mundo.
 
-### Temperar na grelha
+### Temperar
 
-Com o peixe abatido na grelha (vale para minichefe e carne de chefe), segure a dose, olhe para o peixe a até 3 m e aperte
-o botão esquerdo. Embaixo da mira aparece uma barra com o cozimento, de 0 a 2 (o ponto é 1,0):
+Segure a dose, olhe para um peixe abatido a até 3 m e aperte o botão esquerdo. Vale com o peixe em qualquer lugar: no
+chão, na grelha, boiando na água, cru ou assado (vale também para minichefe e carne de chefe). A dose some, o peixe chia e
+brilha, e o valor de venda ganha o bônus na hora. O peixe fica marcado, à vista de todos: grãos cor-de-rosa no Sal, lascas de
+gelo e geada no Cristal Glacial, flocos vermelhos e verdes soltando faísca na Pimenta.
 
-- **faixa amarela**: a hora de pôr. Use a dose com a agulha dentro dela (a agulha fica verde). Na Pimenta, logo que ela
-  acender (veja abaixo).
-- **faixa verde**: a hora de tirar. Tire o peixe da grelha com a agulha dentro dela. Quando o peixe chega lá, ele chia e
-  brilha. Na Pimenta a faixa fica laranja até o primeiro estouro de chama.
+| Tempero | Bônus no valor de venda |
+|---|---|
+| Sal de Coral | ×1,5 |
+| Cristal Glacial | ×1,8 |
+| Pimenta Amaldiçoada | ×2,5 |
 
-Temperado, o peixe cozinha mais devagar naquela grelha, para dar tempo de tirar. O bônus multiplica o valor de venda
-**em cima** do ×1,5 do cozimento no ponto.
+O bônus vem **em cima** do cozimento: o ×1,5 do peixe no ponto continua valendo, antes ou depois do tempero. Exemplo no
+ponto: um peixe de $2.000 vai a $3.000 só cozido e a $4.500 com Sal; um Tubarão-Fantasma de $24.000 vai a $90.000 com
+Pimenta.
 
-| Tempero | Use com o cozimento em | Na grelha | Tire com o cozimento em | Bônus |
-|---|---|---|---|---|
-| Sal de Coral | 0,0–0,3 (cru) | cozinha na metade da velocidade | 0,9–1,2 | ×1,5 |
-| Cristal Glacial | 0,4–0,7 | cozinha a um quarto da velocidade | 0,85–1,35 (janela larga) | ×1,8 |
-| Pimenta Amaldiçoada | 0,8–1,0 (jogue logo em 0,8) | metade da velocidade, com estouros de chama a cada 0,6–1,2 s (+0,05 a +0,15 de uma vez) | 0,95–1,15, depois de pelo menos 1 estouro | ×2,5 |
-
-Exemplo no ponto: um peixe de $2.000 vai a $3.000 só cozido e a $4.500 com Sal; um Tubarão-Fantasma de $24.000 vai a
-$90.000 com Pimenta.
-
-- Usada fora da faixa amarela, ou com o peixe tirado fora da verde, a dose não pega e **se perde**. O peixe fica com o
-  cozimento que tiver.
-- **Pimenta: jogue assim que a faixa amarela acender.** O estouro é obrigatório e chega logo, somando de uma vez. Com a
-  dose posta no fim da faixa (0,95–1,0), o primeiro estouro costuma levar o peixe além de 1,15, e a dose se perde.
-- Vale qualquer jeito de o peixe sair da grelha: pela mão, empurrado, numa explosão ou levado por uma gaivota.
-- Sem peixe na mira, com o peixe fora da grelha, já temperado ou temperando, a dose é recusada e **não** se gasta.
-- Um tempero por peixe. O tempero fica salvo no peixe; um peixe salvo no meio do tempero volta sem o bônus.
+- Sem peixe abatido na mira, com o peixe vivo, longe ou já temperado, a dose é recusada e **não** se gasta.
+- Um tempero por peixe. O tempero fica salvo no peixe.
 - Os bônus dos compradores (+50% da espécie em destaque e o dobro da encomenda) contam sobre o valor sem tempero.
 
 ## Começar rápido: save "Arquipelago - Pronto v4"

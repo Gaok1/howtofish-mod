@@ -503,7 +503,7 @@ namespace ArquipelagoPerdido.Content
             if (dist > HitReach)
             {
                 Plugin.L.LogInfo($"[tempero] golpe no no {Id} ignorado: jogador a {dist:0.0} m");
-                Warn(p, "Longe demais: chegue mais perto para golpear.", "Too far: get closer to strike it.");
+                Warn(p, "Longe demais.", "Too far.");
                 return false;
             }
             if (Kind == SpiceKind.Glacial && !(tool == SpiceNet.ToolPicareta && HoldsPickaxe(p)))
@@ -545,8 +545,8 @@ namespace ArquipelagoPerdido.Content
 
         // avisos de recusa da colheita (o qa_tempero_pimenta confere pelo texto)
         internal static readonly (string pt, string en) MsgFogGone =
-            ("A névoa verde passou: a pimenteira sumiu.", "The green fog lifted: the pepper bush is gone.");
-        internal static readonly (string pt, string en) MsgPicked = ("Essa pimenta já foi colhida.", "That pepper has already been picked.");
+            ("A pimenteira sumiu com a névoa.", "The pepper bush faded with the fog.");
+        internal static readonly (string pt, string en) MsgPicked = ("Essa já foi colhida.", "That one's already been picked.");
 
         /// <summary>
         /// Anfitriao: aviso curto de recusa a 'p' (golpe ou colheita que nao valeu). O mesmo aviso sai no maximo a cada
@@ -607,7 +607,7 @@ namespace ArquipelagoPerdido.Content
             if (dist > PickReach)
             {
                 Plugin.L.LogInfo($"[tempero] pimenta {index} ignorada: jogador a {dist:0.0} m");
-                Warn(p, "Longe demais: chegue mais perto da pimenta.", "Too far: get closer to the pepper.");
+                Warn(p, "Longe demais.", "Too far.");
                 return false;
             }
             Mask = (byte)(Mask & ~bit);

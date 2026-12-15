@@ -46,7 +46,8 @@ namespace ArquipelagoPerdido.Content
             if (!IsHost || string.IsNullOrEmpty(spawnName)) return null;
             Item prefab = null;
             try { prefab = GameInfo.GetSpawnable(spawnName); } catch { }
-            if (!prefab || !prefab.Creature)
+            // o Item.Creature so e preenchido no Awake, que nao roda no prefab: a piranha do jogo caia aqui
+            if (!(prefab is Creature))
             {
                 Plugin.L.LogWarning($"[tempero] guardia '{spawnName}' nao achada em GameInfo._nameToSpawnable");
                 return null;

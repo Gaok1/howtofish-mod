@@ -16,13 +16,13 @@ namespace ArquipelagoPerdido.Content
     /// <summary>
     /// 1.2.4: mensagens dos temperos, em broadcasts proprios do FishNet (mesmo padrao do Progress.Network). O cliente so
     /// pede (Hit, Use, Pick). Quem muda valor, cria item ou cria monstro e o anfitriao, que responde para todos
-    /// (NodeState, Seasoning) ou para um jogador so (Notice, que so entra no menu de banca se vier dessa banca).
+    /// (NodeState, Seasoned) ou para um jogador so (Notice, que so entra no menu de banca se vier dessa banca).
     ///
-    /// O anfitriao guarda o ultimo NodeState de cada no e o ultimo Seasoning de cada tempero em curso, e reenvia os dois a
-    /// quem entra: o cliente pede ao iniciar o jogador, como o ProgressRequest. O cliente guarda o ultimo estado recebido
-    /// de cada no, para o no que so for montado depois da mensagem (TryLast).
+    /// O anfitriao guarda o ultimo NodeState de cada no e reenvia a quem entra: o cliente pede ao iniciar o jogador, como
+    /// o ProgressRequest. O cliente guarda o ultimo estado recebido de cada no, para o no que so for montado depois da
+    /// mensagem (TryLast). Os peixes temperados (SeasonedCatch) tambem vao, em Seasoned quieto, para a marca aparecer.
     ///
-    /// A logica fica com quem usa (SpiceNode, GrillSeasoning, SpiceBar...), pelos eventos abaixo. Os eventos *Received
+    /// A logica fica com quem usa (SpiceNode, FishSeasoning...), pelos eventos abaixo. Os eventos *Received
     /// rodam so no anfitriao; os outros rodam em todo mundo, o anfitriao incluido (ele tambem e cliente).
     /// </summary>
     internal static class SpiceNet
@@ -41,7 +41,7 @@ namespace ArquipelagoPerdido.Content
         /// <summary>Cliente: arrancar uma pimenta do pe (Index = qual delas).</summary>
         internal struct Pick : IBroadcast { public int Node; public byte Index; }
 
-        /// <summary>Cliente: quem entra pede o estado dos nos e dos temperos em curso.</summary>
+        /// <summary>Cliente: quem entra pede o estado dos nos e dos peixes temperados.</summary>
         private struct NodesRequest : IBroadcast { public int Unused; }
 
         /// <summary>Anfitriao: estado de um no. Kind = SpiceKind; Mask: bit i ligado = a pimenta i ainda esta no pe.</summary>
@@ -55,13 +55,15 @@ namespace ArquipelagoPerdido.Content
             public byte Mask;
         }
 
-        /// <summary>Anfitriao: tempero em curso num peixe (Kind = SpiceKind, -1 = nenhum). Done = acabou (saiu da grelha).</summary>
-        internal struct Seasoning : IBroadcast
+        /// <summary>
+        /// Anfitriao: o peixe leva tempero (Kind = SpiceKind): todo mundo poe a marca nele (SpiceCrust). Quiet = so a marca,
+        /// sem o chiado (peixe que voltou do save, ou reenvio para quem entrou depois).
+        /// </summary>
+        internal struct Seasoned : IBroadcast
         {
             public int Fish;
             public sbyte Kind;
-            public byte Bursts;
-            public bool Done;
+            public bool Quiet;
         }
 
         /// <summary>
@@ -85,16 +87,14 @@ namespace ArquipelagoPerdido.Content
         internal static event Action<Player, Pick> PickReceived;
         /// <summary>Todos: estado novo de um no.</summary>
         internal static event Action<NodeState> NodeChanged;
-        /// <summary>Todos: tempero novo ou atualizado num peixe.</summary>
-        internal static event Action<Seasoning> SeasoningChanged;
+        /// <summary>Todos: um peixe pegou tempero.</summary>
+        internal static event Action<Seasoned> SeasonedFish;
         /// <summary>Todos: aviso recebido (depois de mostrado no chat ou no menu).</summary>
         internal static event Action<Notice> Noticed;
 
         private static NetworkManager net;
         /// <summary>Anfitriao: ultimo estado publicado de cada no.</summary>
         private static readonly Dictionary<int, NodeState> Published = new Dictionary<int, NodeState>();
-        /// <summary>Anfitriao: ultimo estado de cada tempero em curso (sai no Done), para quem entra no meio.</summary>
-        private static readonly Dictionary<int, Seasoning> Seasonings = new Dictionary<int, Seasoning>();
         /// <summary>Cliente: ultimo estado recebido de cada no.</summary>
         private static readonly Dictionary<int, NodeState> Known = new Dictionary<int, NodeState>();
 
@@ -138,7 +138,7 @@ namespace ArquipelagoPerdido.Content
             return true;
         }
 
-        /// <summary>Cliente: pede ao anfitriao o estado de todos os nos e dos temperos em curso (ao entrar).</summary>
+        /// <summary>Cliente: pede ao anfitriao o estado de todos os nos (ao entrar).</summary>
         internal static void AskForNodes()
         {
             var c = Client;
@@ -155,14 +155,10 @@ namespace ArquipelagoPerdido.Content
             net.ServerManager.Broadcast(state);
         }
 
-        /// <summary>Anfitriao: publica o tempero em curso num peixe para todos.</summary>
-        internal static void Publish(Seasoning state)
+        /// <summary>Anfitriao: avisa todos que o peixe leva tempero.</summary>
+        internal static void Publish(Seasoned state)
         {
             if (!IsHost || !net) return;
-            // guarda o tempero em curso para reenviar a quem entrar (como o NodeState); o fim tira do cache.
-            // ID negativo (qa_tempero_rede) nao e peixe de verdade: nao entra no cache
-            if (state.Done || state.Kind < 0) Seasonings.Remove(state.Fish);
-            else if (state.Fish >= 0) Seasonings[state.Fish] = state;
             net.ServerManager.Broadcast(state);
         }
 
@@ -222,12 +218,10 @@ namespace ArquipelagoPerdido.Content
         {
             if (!IsHost || !net || conn == null) return;
             foreach (var s in Published.Values) net.ServerManager.Broadcast(conn, s);
-            // temperos em curso; o peixe que sumiu sem o fim chegar (mundo fechando) sai do cache aqui
-            var spawned = net.ServerManager.Objects?.Spawned;
-            foreach (var fish in Seasonings.Keys.ToList())
+            foreach (var sc in SeasonedCatch.All)
             {
-                if (spawned == null || !spawned.ContainsKey(fish)) { Seasonings.Remove(fish); continue; }
-                net.ServerManager.Broadcast(conn, Seasonings[fish]);
+                var it = sc ? sc.GetComponent<Item>() : null;
+                if (it && it.IsSpawned) net.ServerManager.Broadcast(conn, new Seasoned { Fish = it.ObjectId, Kind = (sbyte)sc.Kind, Quiet = true });
             }
         }
 
@@ -237,7 +231,7 @@ namespace ArquipelagoPerdido.Content
             Raise(NodeChanged, m, "estado do no");
         }
 
-        private static void ReceiveSeasoning(Seasoning m, Channel channel) => Raise(SeasoningChanged, m, "tempero");
+        private static void ReceiveSeasoned(Seasoned m, Channel channel) => Raise(SeasonedFish, m, "tempero");
 
         private static void ReceiveNotice(Notice m, Channel channel)
         {
@@ -278,7 +272,6 @@ namespace ArquipelagoPerdido.Content
             {
                 net = ____netMan;
                 Published.Clear();
-                Seasonings.Clear();
                 Known.Clear();
                 GenericWriter<Hit>.SetWrite((w, m) => { w.WriteInt32(m.Node); w.WriteUInt8Unpacked(m.Tool); });
                 GenericReader<Hit>.SetRead(r => new Hit { Node = r.ReadInt32(), Tool = r.ReadUInt8Unpacked() });
@@ -302,17 +295,8 @@ namespace ArquipelagoPerdido.Content
                     Node = r.ReadInt32(), Kind = r.ReadUInt8Unpacked(), Pos = r.ReadVector3(),
                     HitsLeft = r.ReadUInt8Unpacked(), Ready = r.ReadBoolean(), Mask = r.ReadUInt8Unpacked(),
                 });
-                GenericWriter<Seasoning>.SetWrite((w, m) =>
-                {
-                    w.WriteInt32(m.Fish);
-                    w.WriteInt8Unpacked(m.Kind);
-                    w.WriteUInt8Unpacked(m.Bursts);
-                    w.WriteBoolean(m.Done);
-                });
-                GenericReader<Seasoning>.SetRead(r => new Seasoning
-                {
-                    Fish = r.ReadInt32(), Kind = r.ReadInt8Unpacked(), Bursts = r.ReadUInt8Unpacked(), Done = r.ReadBoolean(),
-                });
+                GenericWriter<Seasoned>.SetWrite((w, m) => { w.WriteInt32(m.Fish); w.WriteInt8Unpacked(m.Kind); w.WriteBoolean(m.Quiet); });
+                GenericReader<Seasoned>.SetRead(r => new Seasoned { Fish = r.ReadInt32(), Kind = r.ReadInt8Unpacked(), Quiet = r.ReadBoolean() });
                 GenericWriter<Notice>.SetWrite((w, m) => { w.WriteString(m.Text ?? ""); w.WriteBoolean(m.Error); w.WriteInt32(m.Service); });
                 GenericReader<Notice>.SetRead(r => new Notice { Text = r.ReadStringAllocated(), Error = r.ReadBoolean(), Service = r.ReadInt32() });
 
@@ -321,7 +305,7 @@ namespace ArquipelagoPerdido.Content
                 ____netMan.ServerManager.RegisterBroadcast<Pick>(ReceivePick);
                 ____netMan.ServerManager.RegisterBroadcast<NodesRequest>(ReceiveRequest);
                 ____netMan.ClientManager.RegisterBroadcast<NodeState>(ReceiveNode);
-                ____netMan.ClientManager.RegisterBroadcast<Seasoning>(ReceiveSeasoning);
+                ____netMan.ClientManager.RegisterBroadcast<Seasoned>(ReceiveSeasoned);
                 ____netMan.ClientManager.RegisterBroadcast<Notice>(ReceiveNotice);
             }
         }
@@ -337,11 +321,10 @@ namespace ArquipelagoPerdido.Content
                 ____netMan.ServerManager.UnregisterBroadcast<Pick>(ReceivePick);
                 ____netMan.ServerManager.UnregisterBroadcast<NodesRequest>(ReceiveRequest);
                 ____netMan.ClientManager.UnregisterBroadcast<NodeState>(ReceiveNode);
-                ____netMan.ClientManager.UnregisterBroadcast<Seasoning>(ReceiveSeasoning);
+                ____netMan.ClientManager.UnregisterBroadcast<Seasoned>(ReceiveSeasoned);
                 ____netMan.ClientManager.UnregisterBroadcast<Notice>(ReceiveNotice);
                 net = null;
                 Published.Clear();
-                Seasonings.Clear();
                 Known.Clear();
             }
         }
@@ -366,7 +349,7 @@ namespace ArquipelagoPerdido.Content
         [HarmonyPatch(typeof(Server), nameof(Server.OnStopServer))]
         private static class ForgetOnStopServer
         {
-            private static void Prefix() { Published.Clear(); Seasonings.Clear(); }
+            private static void Prefix() => Published.Clear();
         }
 
         [HarmonyPatch(typeof(Server), nameof(Server.OnStopClient))]
