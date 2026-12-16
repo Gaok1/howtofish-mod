@@ -1,4 +1,4 @@
-"""Kar 98 (Geleira), v3: as proporcoes e as pecas que identificam a arma, para o lugar da Besta Baleeira.
+"""Kar 98 da Coruja (Geleira), v4:  as proporcoes e as pecas que identificam a arma, para o lugar da Besta Baleeira.
 Uso: python kar98.py [pasta de saida]   (modulo bpy)
 So reaproveita da Sniperrifle do jogo os ossos (Gun, Bolt, Mag, MagRelease, Trigger) e onde as maos encostam:
 direita no punho (y -0.215, z -0.085), esquerda no fuste (y 0.14, z -0.05). +Y cano, +Z cima, +X direita.
@@ -86,6 +86,54 @@ def cartridge(L=.056, r=.0060, segs=6):
     return lathe([(0, r, BR_D), (.0025, r, BR_D), (.0035, r * .82, BR), (.0060, r, BR_L), (L * .62, r * .95, BR), (L * .70, r * .66, BR), (L * .74, r * .66, COP), (L * .88, r * .46, COP), (L, 0)], segs)
 
 
+SNOW, SNOW2, SNOW3, BAR, AMB, AMB2 = '#eefcff', '#c4d4dc', '#a9bcc8', '#553818', '#ffd35a', '#e8902a'
+ICE1, ICE2, ICE3 = '#bff0ff', '#8fdcf5', '#5fb8e0'
+
+
+def owl_face(s, t=.0026):
+    """Cara da coruja-das-neves: disco branco, olhos ambar, bico escuro. Plano YZ, 1 unidade = s."""
+    k = 1 / s
+    g = slab([(-.40, .52), (-.22, .50), (0, .56), (.22, .50), (.40, .52), (.50, .18), (.46, -.16), (.26, -.44), (0, -.56), (-.26, -.44), (-.46, -.16), (-.50, .18)], t * k, t * k * .25, SNOW3)
+    for e in (-1, 1):
+        g.add(slab([(e * .03, .34), (e * .22, .42), (e * .41, .28), (e * .42, -.02), (e * .28, -.28), (e * .06, -.40)], (t + .0010) * k, 0, SNOW))
+        g.add(disc(.150, (t + .0018) * k, BLK, 10).mv(0, e * .215, .07))
+        g.add(disc(.118, (t + .0026) * k, AMB, 10).mv(0, e * .215, .07))
+        g.add(disc(.056, (t + .0034) * k, BLK, 8).mv(0, e * .215, .07))
+        g.add(slab([(e * .06, .20), (e * .10, .28), (e * .40, .34), (e * .38, .25)], (t + .0032) * k, 0, SNOW3))          # sobrancelha: cara de brava
+    g.add(slab([(-.065, .02), (.065, .02), (.030, -.20), (0, -.27), (-.030, -.20)], (t + .0036) * k, 0, BLK2))
+    for y, z in ((-.12, .43), (.12, .43), (0, .36)):
+        g.add(slab([(y - .035, z), (y, z + .05), (y + .035, z), (y, z - .05)], (t + .0012) * k, 0, BAR))
+    return g.sc(s, s, s)
+
+
+def quill(L, w, t, bars=3, col=SNOW, tip=SNOW2):
+    """Pena deitada no plano YZ, ponta para +Y, com a haste e as faixas escuras da coruja-das-neves."""
+    g = slab([(0, -.10 * w), (.10 * L, -.42 * w), (.45 * L, -.52 * w), (.80 * L, -.36 * w), (L, 0), (.82 * L, .30 * w), (.45 * L, .44 * w), (.10 * L, .36 * w), (0, .10 * w)], t, 0, col)
+    for i in range(bars):
+        y = L * (.34 + .20 * i)
+        g.add(slab([(y, -.42 * w), (y + .065 * L, -.40 * w), (y + .085 * L, .33 * w), (y + .020 * L, .35 * w)], t * 1.35, 0, BAR))
+    g.add(slab([(-.10 * L, -.035 * w), (.92 * L, -.015 * w), (.92 * L, .015 * w), (-.10 * L, .035 * w)], t * 1.8, 0, tip))
+    return g
+
+
+def flying_owl():
+    """Coruja de asas abertas (embutida na madeira, dos dois lados). Centro na origem, envergadura ~0,15."""
+    g = Geo()
+    for e in (-1, 1):
+        for i in range(6):                                                  # primarias em leque
+            q = quill(.058 - .0052 * abs(i - 1.2), .0125, .0020, 1, SNOW if i % 2 else SNOW2)
+            q.rot('X', 24 - i * 14).mv(0, .0140 + .0035 * (5 - i) * .6, .0060 - i * .0016)
+            g.add(q if e > 0 else q.sc(sy=-1.0))
+        arm = slab([(.006, .0020), (.020, .0120), (.040, .0150), (.052, .0110), (.040, .0070), (.022, .0020), (.010, -.0060)], .0032, .0006, SNOW3)
+        g.add(arm if e > 0 else arm.sc(sy=-1.0))
+    for i in (-1, 0, 1):
+        g.add(quill(.0200, .0090, .0022, 1, SNOW2).rot('X', -90 + i * 20).mv(0, i * .0030, -.0090))
+    g.add(slab([(-.0085, .0080), (.0085, .0080), (.0090, -.0030), (.0050, -.0130), (-.0050, -.0130), (-.0090, -.0030)], .0034, .0008, SNOW))
+    for y, z in ((-.004, -.004), (.004, -.004), (0, -.008)):
+        g.add(slab([(y - .0016, z), (y, z + .0014), (y + .0016, z), (y, z - .0014)], .0044, 0, BAR))
+    return g.add(owl_face(.0215, .0040).mv(0, 0, .0085))
+
+
 def kar98():
     w = V.Weapon("kar98", "Sniperrifle", V.SNIPER_B, V.M_SNIPER, "Kar 98")
     G = "Gun"
@@ -100,11 +148,11 @@ def kar98():
     # rebaixo da madeira onde a bola do ferrolho encosta
     w.put(lathe([(-.0012, .0185, W5), (.0012, .0185)], 12, sx=.80).rot('Z', -90).mv(.0218, -0.170, -0.0210), G)
     # uso: lascas, marcas na coronha, rachadura com grampos
-    for y, z, a, L in ((-0.392, -0.112, 18, .030), (-0.300, -0.060, -24, .020), (0.330, -0.016, 4, .036), (-0.020, -0.030, -6, .024), (0.262, -0.026, 10, .018)):
+    for y, z, a, L in ((-0.300, -0.060, -24, .020), (0.330, -0.016, 4, .036), (-0.020, -0.030, -6, .024), (0.262, -0.026, 10, .018)):
         for s in (1, -1):
             w.put(box(.0014, L, .0017, 0, W5).rot('X', a * s).mv(s * (at(y)[2] - .0002), y + (.014 if s < 0 else 0), z), G)
     for i in range(6):
-        w.put(box(.0014, .0020, .0140 if i != 5 else .0230, 0, W5).rot('X', 8 if i != 5 else 62).mv(-.0226, -0.418 + (i if i != 5 else 2.1) * .0062, -0.052), G)
+        w.put(box(.0014, .0020, .0140 if i != 5 else .0230, 0, W5).rot('X', 8 if i != 5 else 62).mv(-.0226, -0.424 + (i if i != 5 else 2.1) * .0062, -0.1230), G)
     crack = [(-0.335, -0.094), (-0.318, -0.086), (-0.306, -0.089), (-0.290, -0.078)]
     for a, b in zip(crack, crack[1:]):
         L = math.hypot(b[0] - a[0], b[1] - a[1])
@@ -245,6 +293,51 @@ def kar98():
     w.put(slab([(-0.165, ZB + .0170), (-0.160, ZB + .0300), (-0.126, ZS - .0140), (-0.100, ZS - .0140), (-0.100, ZS - .0230), (-0.142, ZB + .0240), (-0.146, ZB + .0170)], .0110, .0020, BLU).mv(-.0100), G, group=S)
     for y, z in ((0.020, ZS - .026), (0.032, ZS - .026)):
         w.put(disc(.0030, .0165, STL, 8).mv(0, y, z), G, group=S)
+    # ================================================================ TEMA: coruja-das-neves
+    for s in (1, -1):
+        w.put(flying_owl().sc(1, .84, .76).mv(s * .0226, -0.046, -0.0205), G)                                  # asas abertas sob a acao
+        w.put(owl_face(.0440).mv(s * .0222, -0.4110, -0.0760), G)                              # rosto na coronha
+        for i in range(6):                                                                     # asa entalhada ao longo do fuste
+            y = 0.262 + i * .0330
+            hw = at(y + .015)[2]
+            w.put(quill(.0440 - i * .0012, .0150 - i * .0007, .0020, 2, SNOW if i % 2 == 0 else SNOW2).rot('X', -5).mv(s * (hw - .0004), y, -0.0135 + i * .0011), G)
+    # bola do ferrolho: olho de coruja virado para fora
+    eye = (.0410, -0.1694, ZB + .0012 - .0350)
+    for rr, dx, c in ((.0096, .0098, BLK), (.0086, .0108, AMB2), (.0072, .0114, AMB), (.0036, .0120, BLK)):
+        w.put(disc(rr, .0040, c, 14).mv(eye[0] + dx, eye[1], eye[2]), "Bolt")
+    w.put(disc(.0011, .0042, SNOW, 6).mv(eye[0] + .0124, eye[1] + .0018, eye[2] + .0022), "Bolt")
+    # panos brancos de inverno, enrolados no fuste e na luneta
+    rnd = random.Random(11)
+    for y0, n in ((0.500, 3),):
+        for i in range(n):
+            y = y0 + i * .0150
+            b = at(y)
+            tilt = .0045 if i % 2 else -.0035
+            rows = []
+            for yy, g in ((y, .0012), (y + .0015, .0030 + .0006 * (i % 2)), (y + .0155, .0028), (y + .0170, .0010)):
+                rows.append([(px, py + tilt * (pz / .03) + .0012 * math.sin(q * 2.1 + i), pz) for q, (px, py, pz) in enumerate(sec(yy, .0335 + g, b[1] - g, b[2] + g, 2.3))])
+            w.put(loft(rows, lambda k, j, i=i: (SNOW, SNOW2)[(j + i) % 2] if k == 1 else SNOW3), G)
+    w.put(slab([(0, 0), (.0100, .0020), (.0120, -.0300), (.0060, -.0250), (.0010, -.0340)], .0016, 0, SNOW2).rot('X', 10).mv(-.0205, 0.512, -0.0180), G)     # ponta solta
+    for y in (-0.032, -0.018, 0.044):
+        w.put(lathe([(y, .0128, SNOW3), (y + .0012, .0142, SNOW), (y + .0110, .0140, SNOW2), (y + .0122, .0128)], 12, cz=ZS), G, group="scope")
+    # penacho: tres penas, contas e uma garra, presos na braçadeira de tras
+    bx, by, bz = .0215, 0.487, -0.0180
+    w.put(sweep([(.0190, by, -0.0060), (bx, by, -0.0100), (bx + .0010, by, bz - .0060)], [.0016, .0016, .0014], 5, LEA_D), G)
+    for z, c, rd in ((bz - .0020, ICE3, .0042), (bz - .0085, SNOW, .0034), (bz - .0140, AMB2, .0038)):
+        w.put(ball(rd, c).mv(bx + .0010, by, z), G)
+    for L, lean, dy, dx in ((.092, -8, -.004, .0000), (.078, 12, .006, .0026), (.062, -26, -.010, .0032)):
+        q = quill(L, .0200, .0017, 3).rot('X', -90 + lean)
+        w.put(q.mv(bx + .0010 + dx, by + dy, bz - .0190), G)
+    claw = [(0, 0, 0), (0, .0030, -.0090), (0, .0090, -.0170), (0, .0180, -.0215)]
+    w.put(sweep(claw, [.0040, .0038, .0026, 0], 7, [BLK2, BLK2, STL]).mv(bx + .0030, by + .0150, bz - .0110), G)
+    w.put(sweep([(bx + .0010, by, bz - .0040), (bx + .0030, by + .0090, bz - .0060), (bx + .0030, by + .0150, bz - .0110)], [.0012] * 3, 4, LEA_D), G)
+    # geada: cristais nascendo na braçadeira da frente e no cano
+    for i, (y, a, L, rd) in enumerate(((0.616, 205, .020, .0040), (0.622, 238, .027, .0046), (0.618, 268, .022, .0042), (0.624, 300, .026, .0044), (0.616, 332, .018, .0038), (0.640, 222, .015, .0030), (0.646, 318, .014, .0030))):
+        rr = .0125 if y < .63 else .0080
+        ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
+        w.put(V.shard(L, rd, (ICE1, ICE2)[i % 2], 5, i, ICE2).aim((ca * .45, .85, sa * .45)).mv(ca * rr, y - .004, ZB - .004 + sa * rr), G, "glow" if i in (1, 3) else "default")
+    for y, g in ((0.632, .0006), (0.652, .0005)):
+        w.put(lathe([(y, .0094, ICE1), (y + .0010, .0094 + g, SNOW), (y + .0060, .0094 + g, ICE1), (y + .0070, .0093)], 12, cz=ZB), G)
     w.mark("muzzle", (0, 0.7135, ZB))
     w.mark("grip", (0, -0.218, -0.078))
     w.mark("left_hand", (0, 0.140, -0.048))
