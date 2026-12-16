@@ -292,8 +292,9 @@ namespace ArquipelagoPerdido.Content
         private void Fly(Vector3 want, float accel, float clear, Vector3 face = default)
         {
             var before = FlatV(_vel);
-            _vel = Vector3.MoveTowards(_vel, want, accel * Dt);
-            var p = transform.position + _vel * Dt;
+            float slow = KarSlow.Factor(_boss); // Kar 98: voa mais devagar, sem perder o rumo
+            _vel = Vector3.MoveTowards(_vel, want, accel * slow * Dt);
+            var p = transform.position + _vel * slow * Dt;
             float floor = Top(p) + clear;
             if (p.y < floor)
             {
@@ -440,14 +441,15 @@ namespace ArquipelagoPerdido.Content
                 var from = transform.position;
                 while (s < SwoopLen && !Gone)
                 {
+                    float slow = KarSlow.Factor(_boss);
                     v = Mathf.Min(SwoopSpeed, v + 90f * Dt);
-                    s += v * Dt;
+                    s += v * slow * Dt;
                     var g = BossFx.Ground(startG + dir * s);
                     float h = Mathf.Lerp(Mathf.Max(2.5f, from.y - g.y), 2.5f, Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(s / 9f)));
                     var aim = new Vector3(g.x, Mathf.Lerp(transform.position.y, g.y + h, 0.5f), g.z);
                     // voa ate a linha: no maximo 1,6x a velocidade da passada (se nao chegou no ponto de partida, alcanca a
                     // linha em curva em vez de pular de uma vez)
-                    var pos = Vector3.MoveTowards(transform.position, aim, Mathf.Max(v, 20f) * 1.6f * Dt);
+                    var pos = Vector3.MoveTowards(transform.position, aim, Mathf.Max(v, 20f) * 1.6f * slow * Dt);
                     _vel = (pos - transform.position) / Dt;
                     transform.position = pos;
                     _roll = Mathf.Lerp(_roll, 0f, 0.2f);

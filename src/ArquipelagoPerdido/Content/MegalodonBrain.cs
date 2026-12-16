@@ -115,7 +115,7 @@ namespace ArquipelagoPerdido.Content
         private static float Water => WaterManager.WaterHeight;
         private Vector3 C => BossFx.Center(_boss);
         private bool Gone => !_boss || _boss.IsDead;
-        /// <summary>Congelado (Besta Baleeira) ou sem fisica: nao escreve velocidade neste quadro.</summary>
+        /// <summary>Congelado ou sem fisica: nao escreve velocidade neste quadro.</summary>
         private bool Stuck => !_rig || _rig.isKinematic || WeaponPowers.IsFrozen(_boss);
 
         private void FixedUpdate()

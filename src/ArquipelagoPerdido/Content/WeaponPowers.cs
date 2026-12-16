@@ -19,7 +19,7 @@ namespace ArquipelagoPerdido.Content
     /// Poderes proprios das armas do mod (nao sao so reskin):
     ///  - Tridente de Coral: raio em cadeia, ate 3 criaturas perto do alvo levam metade do dano.
     ///  - Arpao: puxa a criatura atingida ate o atirador; tiro na agua tem chance de fisgar um peixe.
-    ///  - Besta Baleeira: o virote congela a criatura atingida (para de nadar/se debater).
+    ///  - Kar 98 da Coruja: o tiro gelado deixa a criatura lenta (KarSlow).
     ///  - Garrucha Pirata: coice que joga o atirador pra tras e tiro que arremessa o alvo (atributos em ModWeapons).
     ///  - Canhao de Mao: bala unica que explode no impacto.
     /// Tudo roda por eventos que o jogo ja sincroniza (ObserverHit das criaturas, projeteis replicados em todos os
@@ -28,7 +28,7 @@ namespace ArquipelagoPerdido.Content
     /// </summary>
     internal static class WeaponPowers
     {
-        public const byte Tridente = 230, Arpao = 231, Garrucha = 234, Canhao = 235, Besta = 236;
+        public const byte Tridente = 230, Arpao = 231, Garrucha = 234, Canhao = 235, Kar98 = 236;
 
         // dir minusculo marca acerto "derivado" (corrente do tridente) para nao encadear de novo
         /// <summary>Direcao minuscula: marca um acerto "silencioso" (OnCreatureHit ignora; nao dispara outra cadeia).</summary>
@@ -83,7 +83,7 @@ namespace ArquipelagoPerdido.Content
         public static void TrackSource(Projectile projectile, WeaponInfo info)
         {
             var weapon = info?.Weapon;
-            // qualquer arma do mod (antes era a faixa 230..235 fixa: a Besta, 236, ficava de fora em silencio)
+            // qualquer arma do mod (antes era a faixa 230..235 fixa: a 236 ficava de fora em silencio)
             if (weapon && ModWeapons.ById(weapon.ID) != null)
             {
                 bool gatling = HarpoonGatling.IsMounted(weapon);
@@ -126,7 +126,9 @@ namespace ArquipelagoPerdido.Content
                     if (HarpoonGatling.IsMounted(who.Holding ? who.Holding.HeldItem : null)) break;
                     if (ShotRecently(who, Arpao, 0.6f)) { Pull(c, who, pos); HarpoonMark.Apply(c, who); }
                     break;
-                case Besta: IceHit(c, c.BossType == BossType.None ? 3.5f : 1.2f); break;
+                case Kar98:
+                    if (ShotRecently(who, Kar98, 0.6f)) KarSlow.Apply(c, pos);
+                    break;
             }
         }
 

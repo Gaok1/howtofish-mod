@@ -101,7 +101,7 @@ O código funciona **sem** a arte (kit invisível e clipes do arpão), para o QA
 
 ## Revisão (16/12, depois da rodada 3 da arte): munição em ESTEIRA puxada de um caixote
 O usuário trocou a munição. Esta seção **substitui** o estoque de feixes e a recarga de tambor descritos acima.
-- **Caixote de arpões** (item novo, id 249, comprado na Oficina pela compra nativa do jogo, que põe o item na mão):
+- **Caixote de arpões** (item novo, id 250 (o 249 ficou com a Mochila da 1.2.70), comprado na Oficina pela compra nativa do jogo, que põe o item na mão):
   um caixote enferrujado com uma esteira de **60 arpõezinhos** presos lado a lado entre correntes.
 - **Engatar:**
   - com a gatling montada, R perto de um caixote no chão (até ~2,5 m) engata a ponta da esteira na boca da roda;

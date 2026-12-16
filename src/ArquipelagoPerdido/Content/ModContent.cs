@@ -228,6 +228,8 @@ namespace ArquipelagoPerdido.Content
             // 1.2.5: caixote de arpoes da gatling, depois dos temperos
             try { HarpoonCrate.Register(allItems, idTo, nameTo, nob => NetPrefabs.Add(nob)); }
             catch (Exception e) { Plugin.L.LogError("[gatling] registro do caixote: " + e); }
+            try { BackpackItem.Register(allItems, idTo, nameTo, nob => NetPrefabs.Add(nob)); }
+            catch (Exception e) { Plugin.L.LogError("[mochila] registro: " + e); }
 
             // iscas: no FIM da lista (rede e save usam o indice)
             var baits = R.GetStatic<List<BaitInfo>>(typeof(GameInfo), "_allBaits");

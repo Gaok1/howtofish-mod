@@ -20,6 +20,11 @@ namespace ArquipelagoPerdido.Content
 
         internal static void ClearSaves() => saves.Clear();
 
+        /// <summary>Tempero anotado num item salvo (SpiceKind), ou -1. A mochila guarda junto com o item.</summary>
+        internal static int SpiceOf(SavedItem item) => item != null && savedRecipes.TryGetValue(item, out var recipe) ? recipe.Kind : -1;
+
+        internal static void SetSpice(SavedItem item, int kind) => savedRecipes.GetOrCreateValue(item).Kind = kind;
+
         internal static void ReadSave(JObject json)
         {
             if (json[MarketKey] is JObject data && json["Name"] != null)

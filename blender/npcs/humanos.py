@@ -447,15 +447,161 @@ def capitao_caveira():
     return P
 
 
+# ====================================================================== 4. PIRATA DO 21 (crupie)
+def pirata_21():
+    """Crupie pirata: lenco vermelho de bolinhas, viseira verde de crupie, tapa-olho, barba preta com contas de ouro,
+    camisa listrada de manga arregacada com elastico, colete, faixa e tatuagem de ancora."""
+    P = []
+    A = P.append
+    SK, SK2 = "#e0a070", "#bc7a50"
+    WH, NV = "#eeeeee", "#2c3f6b"
+    VEST, VEST2, VEST3 = "#4b2e63", "#33204a", "#6b4a86"
+    RED, RED2 = "#c03a3a", "#8a2a2a"
+    GOLD, GOLD2 = "#f0bb50", "#a88439"
+    HAIR, HAIR2 = "#2b2320", "#171212"
+    PANT, BOOT, BOOT2 = "#5e4a3a", "#3a2418", "#1e120c"
+    seg = 12
+
+    T = [(.345, .132, .112, .006), (.44, .140, .120, .008), (.60, .152, .138, .014), (.74, .150, .130, .012), (.90, .140, .108, .008),
+         (1.01, .124, .092, .006), (1.055, .080, .066, .004)]
+    # camisa listrada: faixas alternadas
+    zs = [.345, .40, .44, .50, .55, .60, .65, .70, .74, .79, .845, .90, .955, 1.01, 1.055]
+    spec = [(z,) + prof(T, z) for z in zs]
+    A(tube_z("shirt", spec, seg=seg, colors=[WH if i % 2 else NV for i in range(len(zs) - 1)], cap_colors=[NV, NV]))
+    # colete aberto (duas metades), com debrum e botoes
+    for s in (-1, 1):
+        rg = []
+        for z in (.56, .64, .74, .84, .94, 1.03):
+            rx, ry, cy = prof(T, z)
+            rx, ry = rx + .012, ry + .012
+            a0, a1 = (28, 180)
+            ring = []
+            for k in range(8):
+                t = math.radians(90 - s * (a0 + (a1 - a0) * k / 7))
+                ring.append(Vector((rx * math.cos(t), cy + ry * math.sin(t), z)))
+            inner = [Vector((v.x * .93, cy + (v.y - cy) * .93, z)) for v in reversed(ring)]
+            rg.append(ring + inner)
+        A(loft("vest" + side(s), rg, paint=lambda c, n, b: VEST2 if b < 0 else (VEST3 if c.z > .95 else VEST)))
+        for z in (.62, .70, .78):
+            rx, ry, cy = prof(T, z)
+            t = math.radians(90 - s * 36)
+            A(ball("btn" + side(s), .012, ((rx + .018) * math.cos(t), cy + (ry + .018) * math.sin(t), z), GOLD, bone="Body", scale=(1, .6, 1)))
+    # faixa na cintura com no e pontas
+    rx, ry, cy = prof(T, .53)
+    A(loft("sash", [ring_z(.485, rx + .004, ry + .004, 0, cy, seg), ring_z(.505, rx + .016, ry + .016, 0, cy, seg), ring_z(.545, rx + .016, ry + .016, 0, cy, seg),
+                    ring_z(.566, rx + .006, ry + .006, 0, cy, seg)], colors=[GOLD2, GOLD, GOLD2], caps=(False, False)))
+    A(ball("knot", .030, (-.096, cy + ry * .82, .525), GOLD, bone="Body", scale=(1, .8, 1)))
+    for i, (dx, dz, r) in enumerate(((-.012, -.085, 8), (.026, -.070, -10))):
+        A(box(f"tail{i}", (.036, .010, .130), (-.100 + dx, cy + ry * .86, .525 + dz), GOLD if i else GOLD2, bone="Body", rot=(-6, r, 0)))
+    # lenco no pescoco e corrente
+    A(loft("neck", [ring_z(1.02, .066, .060, 0, .004, 10), ring_z(1.16, .060, .058, 0, .006, 10)], color=SK, bone="Body"))
+    rx, ry, cy = prof(T, .97)
+    for i in range(7):
+        a = math.radians(90 + (i - 3) * 15)
+        A(ball(f"chain{i}", .0095, (rx * .98 * math.cos(a), cy + (ry + .006) * math.sin(a), .985 - .060 * math.cos((i - 3) * .48)), GOLD, bone="Body"))
+    A(cyl("medal", .025, .008, (0, front_y(T, .90, seg) + .008, .895), GOLD, bone="Body", rot=(90, 0, 0), seg=10))
+
+    for s in (-1, 1):
+        # manga listrada arregacada, elastico de crupie, antebraco forte
+        xs = [(.085, .062, .068), (.13, .067, .071), (.18, .066, .068), (.23, .063, .064), (.28, .061, .061), (.33, .060, .060)]
+        A(tube_x("sleeve" + side(s), s, xs, colors=[NV, WH, NV, WH, NV], cap_colors=[NV, NV]))
+        A(tube_x("garter" + side(s), s, [(.205, .068, .070), (.228, .068, .069)], color=RED, caps=(False, False), bone="ArmUpper_" + side(s)))
+        A(tube_x("roll" + side(s), s, [(.315, .060, .060), (.325, .070, .070), (.358, .071, .071), (.366, .060, .060)], colors=[WH, NV, WH], cap_colors=[WH, WH]))
+        A(tube_x("fore" + side(s), s, [(.340, .048, .048), (.39, .052, .050), (.45, .042, .040), (.50, .031, .030)], color=SK))
+        hand(P, s, SK)
+        A(tube_x("bracelet" + side(s), s, [(.468, .043, .042), (.492, .040, .039)], color=GOLD if s > 0 else BOOT, caps=(False, False), bone="ArmLower_" + side(s)))
+        # calca, botas
+        A(tube_z("pant" + side(s), [(.22, .060, .062), (.30, .066, .068), (.42, .068, .070)], cx=s * .064, seg=8, color=PANT))
+        A(tube_z("boot" + side(s), [(.04, .054, .058, .004), (.14, .057, .060, 0), (.225, .062, .064, 0)], cx=s * .064, seg=8, color=BOOT))
+        A(tube_z("bootcuff" + side(s), [(.190, .062, .065), (.205, .076, .079), (.255, .080, .083), (.262, .060, .062)], cx=s * .064, seg=8, color=BOOT2, bone="LegLower_" + side(s)))
+        A(tube_y("bootf" + side(s), [(-.068, .044, .034, .038), (-.02, .058, .050, .052), (.08, .060, .046, .048), (.155, .056, .036, .038), (.200, .037, .021, .025)],
+                 cx=s * .064, paint=lambda c, n, b_: BOOT2 if n.z < -.5 or c.z < .015 else BOOT))
+        A(box("bootbk" + side(s), (.046, .014, .034), (s * .064, .120, .070), GOLD, bone="Foot_" + side(s), rot=(62, 0, 0)))
+    # tatuagem de ancora no antebraco direito
+    b = "ArmLower_R"
+    for nm, sz, lc in (("v", (.034, .010, .007), (.405, .049, 1.006)), ("h", (.007, .010, .024), (.392, .050, 1.006)), ("b", (.007, .010, .034), (.421, .047, 1.006))):
+        A(box("tat_" + nm, sz, (lc[0] if b.endswith("R") and PIVOT[b][0] > 0 else -lc[0], lc[1], lc[2]), NV, bone=b))
+
+    # ---- cabeca
+    human_head(SK, P, nose="#d07850", nose_size=1.45)
+    es = -1 if PIVOT["Eye_L"][0] < 0 else 1
+    P += eye(es)
+    y_e = head_y(.040, 1.283)
+    A(cyl("patch", .036, .012, (-es * .041, y_e + .010, 1.283), HAIR2, bone="Head", rot=(90, 0, 0), seg=8))
+    MS = Matrix.Translation((0, 0, 1.295)) @ Matrix.Rotation(math.radians(es * 16), 4, 'Y') @ Matrix.Translation((0, 0, -1.295))
+    A(loft("strap", xform([ring_z(1.288, .0965, .0930, 0, .009, 10), ring_z(1.302, .0955, .0920, 0, .009, 10)], MS), color=HAIR2, caps=(False, False), bone="Head"))
+    A(ball("brow", .020, (es * .043, head_y(.043, 1.322) + .010, 1.326), HAIR, bone="Head", scale=(1.5, .7, .5), rot=(0, es * -16, 0)))
+    # cicatriz na bochecha
+    A(box("scar", (.006, .006, .040), (es * .066, head_y(.066, 1.235) + .001, 1.236), "#f0b090", bone="Head", rot=(0, es * 20, 0)))
+    # bigode de pontas viradas (MouthUpper)
+    y0 = head_y(0, 1.225) + .012
+    for s in (-1, 1):
+        A(tube_x("stache" + side(s), s, [(-.004, .012, .011, y0, 1.232), (.024, .020, .016, y0 + .004, 1.228), (.052, .016, .013, y0 - .006, 1.222),
+                                        (.078, .009, .009, y0 - .020, 1.236), (.090, .004, .004, y0 - .024, 1.252)], seg=6, color=HAIR, bone="MouthUpper"))
+    my = lambda x: head_y(x, 1.21)
+    A(box("mouth_in", (.050, .012, .022), (0, my(0) - .001, 1.213), "#3c1414", bone="Head"))
+    for i in range(4):
+        A(box(f"tooth{i}", (.0105, .010, .012), (-.018 + .012 * i, my(0) + .003, 1.219), GOLD if i == 2 else "#eeeeee", bone="MouthUpper"))
+    A(lip("lipL", 1.206, .022, .005, "MouthLower", SK2, my, dy=.006, hz=.006))
+    # barba preta em duas trancas com contas
+    B = [(1.200, .096, .068, .034), (1.165, .104, .080, .038), (1.11, .086, .074, .050), (1.075, .050, .045, .060)]
+    rings = []
+    for i, (z, a, b2, cy2) in enumerate(B):
+        r = ring_z(z, a, b2, 0, cy2, 10)
+        rings.append(zig(r, .07, i) if 0 < i < len(B) - 1 else r)
+    A(loft("beard", rings, colors=[HAIR, HAIR2, HAIR], cap_colors=[HAIR2, HAIR2], bone="Head"))
+    for s in (-1, 1):
+        A(tube_z("braid" + side(s), [(.965, .006, .006, .098), (.995, .016, .014, .096), (1.035, .020, .017, .090), (1.095, .024, .022, .076)], cx=s * .032, seg=6,
+                 colors=[HAIR2, HAIR, HAIR2], bone="Head"))
+        A(cyl("bead" + side(s), .020, .020, (s * .032, .0955, .999), GOLD, bone="Head", seg=8))
+        # costeletas
+        A(box("burn" + side(s), (.018, .046, .080), (s * .090, .014, 1.245), HAIR, bone="Head"))
+    # cabelo na nuca
+    A(loft("hair", [ring_z(1.15, .074, .050, 0, -.046, 8), zig(ring_z(1.20, .096, .062, 0, -.040, 8), .05), ring_z(1.30, .098, .070, 0, -.026, 8)], color=HAIR, bone="Head"))
+    # argola de ouro
+    for i in range(8):
+        a0, a1 = 2 * math.pi * i / 8, 2 * math.pi * (i + 1) / 8
+        m = (a0 + a1) / 2
+        A(box(f"ring{i}", (.008, .020, .008), (es * .104, .012 + .024 * math.cos(m), 1.205 + .024 * math.sin(m)), GOLD, bone="Head", rot=(math.degrees(m) + 90, 0, 0)))
+    # ---- lenco vermelho de bolinhas, no atras
+    HB = [(1.306, .100, .098, .006), (1.345, .102, .100, .004), (1.392, .088, .088, .000), (1.425, .054, .056, -.004), (1.436, .016, .018, -.004)]
+    A(tube_z("bandana", HB, seg=12, colors=[RED2, RED, RED, RED], cap_colors=[RED2, RED], bone="Head"))
+    for i, (az, z) in enumerate(((60, 1.372), (120, 1.372), (90, 1.402), (20, 1.366), (160, 1.366), (200, 1.375), (250, 1.366), (300, 1.372), (340, 1.395), (225, 1.408))):
+        rx, ry, cy3 = prof(HB, z)
+        a = math.radians(az)
+        A(ball(f"dot{i}", .0115, (rx * .965 * math.cos(a), cy3 + ry * .965 * math.sin(a), z), WH, bone="Head"))
+    A(ball("hknot", .030, (0, -.104, 1.318), RED, bone="Head", scale=(1.2, .8, .9)))
+    for i, s in enumerate((-1, 1)):
+        A(box(f"htail{i}", (.040, .010, .120), (s * .030, -.122, 1.262), RED2 if i else RED, bone="Head", rot=(14, s * -14, 0)))
+    # viseira verde de crupie
+    V = []
+    for k, (r, z) in enumerate(((1.02, 1.330), (1.02, 1.342))):
+        pass
+    top, low = [], []
+    for i in range(9):
+        a = math.radians(18 + 144 * i / 8)
+        top.append((math.cos(a), math.sin(a)))
+    rg = []
+    for c, s_ in top:
+        inn = Vector((.101 * c, .004 + .099 * s_, 1.334))
+        out = Vector((.128 * c, .004 + .176 * s_, 1.318 - .012 * s_))
+        rg.append([inn, out, out + Vector((0, 0, .007)), inn + Vector((0, 0, .010))])
+    A(loft("visor", rg, paint=lambda c, n, b: "#2c8a4a" if n.z > 0 else "#1c5a34", bone="Head"))
+    A(loft("vband", [ring_z(1.326, .1045, .1025, 0, .005, 12), ring_z(1.350, .1055, .1035, 0, .004, 12)], color=HAIR2, caps=(False, False), bone="Head"))
+    return P
+
+
 # ====================================================================== main
-NPCS = [("pescadora", pescadora), ("velho_gelo", velho_gelo), ("capitao_caveira", capitao_caveira)]
+NPCS = [("pescadora", pescadora), ("velho_gelo", velho_gelo), ("capitao_caveira", capitao_caveira),
+        ("pirata_21", pirata_21)]
 
 
 def main():
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     paths = []
     ok_all = True
-    for nid, fn in NPCS:
+    only = [n for n, _ in NPCS if n in args]     # ex.: -- pirata_21   (so ele)
+    for nid, fn in [x for x in NPCS if not only or x[0] in only]:
         path = os.path.join(N.ROOT, "assets", "models", f"npc_{nid}.htfm")
         if "so_previa" not in args:
             H.clear_scene()
@@ -465,7 +611,7 @@ def main():
         ok_all = ok_all and ok
         paths.append(path)
     refs = [os.path.join(N.BLENDER_DIR, "ref", "Character.json")]
-    labels = ["boneco do jogo", "pescadora", "velho_gelo", "capitao_caveira"]
+    labels = ["boneco do jogo"] + (only or [n for n, _ in NPCS])
     N.sheet(os.path.join(N.ROOT, "build", "previews", "qa_npcs_humanos.png"), paths, refs, labels=labels)
     tmp = r"D:\tools\tmp\npch"
     if os.path.isdir(tmp):  # conferencia extra (nao vai para o projeto): pose de teste dos pesos + closes

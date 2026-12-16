@@ -15,7 +15,7 @@ namespace ArquipelagoPerdido.Content
     /// </summary>
     internal static class HarpoonCrate
     {
-        internal const byte Id = 249;
+        internal const byte Id = 250; // 249 e a Mochila (1.2.70)
         internal const int Size = 60;
         internal const int Price = 5000;
         private const string BaseName = "Pufferfish Fin";

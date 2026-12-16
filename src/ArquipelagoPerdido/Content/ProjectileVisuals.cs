@@ -10,7 +10,7 @@ namespace ArquipelagoPerdido.Content
 {
     /// <summary>
     /// Projeteis visiveis das armas do mod (so visual, cada cliente desenha os projeteis que ja recebe do jogo):
-    /// bala de canhao e virote da besta seguem o projetil do jogo; o arpao (tiro instantaneo) voa ate o alvo;
+    /// bala de canhao segue o projetil do jogo; o arpao (tiro instantaneo) voa ate o alvo;
     /// fumaca na boca da garrucha e do canhao.
     /// </summary>
     internal sealed class ProjectileVisuals : MonoBehaviour
@@ -51,7 +51,6 @@ namespace ArquipelagoPerdido.Content
             switch (id)
             {
                 case WeaponPowers.Canhao: return "proj_bala_canhao";
-                case WeaponPowers.Besta: return "proj_besta";
                 default: return null;
             }
         }
@@ -79,27 +78,6 @@ namespace ArquipelagoPerdido.Content
             }
             Live[pr] = (go, Time.time);
             _ = Inst;
-        }
-
-        private static readonly List<GameObject> Stuck = new List<GameObject>();
-        private const int StuckMax = 24;
-        private const float StuckLife = 45f;
-
-        /// <summary>
-        /// Besta: o peixe-virote fica cravado onde caiu (no lugar da flecha espetada do Arco), preso ao que acertou
-        /// (chao, barco, bicho), com o bico enterrado. Some depois de StuckLife s; no maximo StuckMax no mundo.
-        /// </summary>
-        public static void StuckBolt(Vector3 pos, Vector3 dir, Transform parent)
-        {
-            if (dir.sqrMagnitude < 1e-6f) return;
-            var go = Make("proj_besta");
-            if (!go) return;
-            go.transform.SetPositionAndRotation(pos + dir.normalized * 0.12f, Quaternion.LookRotation(dir));
-            if (parent) go.transform.SetParent(parent, true);
-            Object.Destroy(go, StuckLife);
-            Stuck.RemoveAll(x => !x);
-            Stuck.Add(go);
-            while (Stuck.Count > StuckMax) { if (Stuck[0]) Object.Destroy(Stuck[0]); Stuck.RemoveAt(0); }
         }
 
         /// <summary>

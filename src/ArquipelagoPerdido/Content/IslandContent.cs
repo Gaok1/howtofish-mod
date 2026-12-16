@@ -65,7 +65,7 @@ namespace ArquipelagoPerdido.Content
             {
                 VanillaBaits = OnlyCrabBait,
                 ModBaits = new[] { "congelada", "krill", "coral" },
-                Weapons = new[] { "tridente", "arpao", "besta", "picareta" }, // 1.2.1: armas das ilhas anteriores tambem; 1.2.4: picareta so aqui
+                Weapons = new[] { "tridente", "arpao", "kar98", "picareta" }, // 1.2.1: armas das ilhas anteriores tambem; 1.2.4: picareta so aqui
                 SharpExtra = 2, BulletExtra = 2, Roulette = true,
             });
             OwlNest(b);
@@ -89,7 +89,7 @@ namespace ArquipelagoPerdido.Content
             {
                 VanillaBaits = OnlyCrabBait,
                 ModBaits = new[] { "fantasma", "moeda", "carcaca", "congelada", "coral" }, // 1.2.1: iscas das ilhas anteriores
-                Weapons = new[] { "tridente", "arpao", "besta", "garrucha", "canhao_mao" },
+                Weapons = new[] { "tridente", "arpao", "kar98", "garrucha", "canhao_mao" },
                 SharpExtra = Upgrades.Extra, BulletExtra = Upgrades.Extra, PirateMotor = true, Roulette = true,
             });
         }
@@ -317,13 +317,15 @@ namespace ArquipelagoPerdido.Content
                 Vanilla(b, "dock_radar", "Boat Radar");
                 try { VillageMarket.Build(b); }
                 catch (Exception e) { Plugin.L.LogError($"[vila] {b.Def.Key}: {e}"); }
+                try { Backpack.Build(b); }
+                catch (Exception e) { Plugin.L.LogError($"[mochila] banca {b.Def.Key}: {e}"); }
                 Vanilla(b, "rod_1", "Cast Fishing Rod");
                 if (!Vanilla(b, "rod_2", "Crab Fishing Rod")) Vanilla(b, "rod_2", "CrabFishingRod");
                 int shelf = 7;
                 foreach (var key in plan.ModBaits)
                     if (Shop(b, "bait_" + shelf, key)) shelf++;
                 Slots(b, "shop_8");
-                if (plan.Roulette) { Roulette(b); try { Jackpot.Build(b); } catch (Exception e) { Plugin.L.LogError("[jackpot] " + b.Def.Key + ": " + e); } }
+                if (plan.Roulette) { Roulette(b); try { Blackjack.Build(b); } catch (Exception e) { Plugin.L.LogError("[21] " + b.Def.Key + ": " + e); } try { Jackpot.Build(b); } catch (Exception e) { Plugin.L.LogError("[jackpot] " + b.Def.Key + ": " + e); } }
                 Grill(b);
                 return;
             }
@@ -358,7 +360,7 @@ namespace ArquipelagoPerdido.Content
             foreach (var k in plan.ModBaits) { if (i > 7) break; if (Shop(b, "shop_" + i, k)) i++; }
             Slots(b, "shop_8");
 
-            if (plan.Roulette) { Roulette(b); try { Jackpot.Build(b); } catch (Exception e) { Plugin.L.LogError("[jackpot] " + b.Def.Key + ": " + e); } }
+            if (plan.Roulette) { Roulette(b); try { Blackjack.Build(b); } catch (Exception e) { Plugin.L.LogError("[21] " + b.Def.Key + ": " + e); } try { Jackpot.Build(b); } catch (Exception e) { Plugin.L.LogError("[jackpot] " + b.Def.Key + ": " + e); } }
             Grill(b);
         }
 

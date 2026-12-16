@@ -8,7 +8,7 @@ namespace ArquipelagoPerdido.Content
     /// <summary>
     /// 1.2.3: a loja de acessorios so vende para a arma do mod o que ela mostra e usa. As armas do mod escondem as pecas da
     /// arma base (HideBaseParts), entao mira, laser e cano comprados ficavam invisiveis; e o pente estendido nao faz nada
-    /// quando o pente estendido e igual ao normal (Besta, Garrucha) ou com o Carregador de mola do arpao.
+    /// quando o pente estendido e igual ao normal (Kar 98, Garrucha) ou com o Carregador de mola do arpao.
     /// Attachments.CanAttach vale para a placa da loja (Hover), para a compra (Interact) e para o servidor (SetAttachment).
     /// </summary>
     [HarmonyPatch(typeof(Attachments), nameof(Attachments.CanAttach))]
