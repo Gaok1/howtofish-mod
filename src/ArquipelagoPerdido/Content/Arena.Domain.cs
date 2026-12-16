@@ -8,8 +8,9 @@ namespace ArquipelagoPerdido.Content
 {
     internal static partial class Arena
     {
-        private const float OpenTime = 3.1f, CloseTime = 2.35f;
+        internal const float OpenTime = 2.4f, CloseTime = 2.6f;
         private static Vector3 origin;
+        private static float reach;
         private static int serial;
         private static bool solo, stands;
         private sealed class Home
@@ -21,6 +22,12 @@ namespace ArquipelagoPerdido.Content
         }
         private static readonly Dictionary<int,Home> homes = new Dictionary<int,Home>();
         private static readonly HashSet<int> ready = new HashSet<int>();
+        /// <summary>Raio da sombra aos <paramref name="age"/> s da abertura: parada na invocação, alcança <paramref name="reach"/> aos 2,2 s.</summary>
+        private static float FrontRadius(float age, float reach) => reach * Mathf.SmoothStep(0, 1, (age - .6f) / 1.6f);
+        private static float Flat(Vector3 a, Vector3 b) { a.y = b.y; return Vector3.Distance(a, b); }
+        private static readonly AccessTools.FieldRef<PlayerCamera, Vector3> LookRot = AccessTools.FieldRefAccess<PlayerCamera, Vector3>("_rot");
+        /// <summary>Para onde o jogador olha, sem o tremor de câmera (que entra na rotação da câmera local).</summary>
+        private static float LookYaw(Player p) => p == Player.LocalPlayer && p.Camera ? LookRot(p.Camera).y : p.CamObject.eulerAngles.y;
         private static bool Inside(Phase s) => s != Phase.None && s != Phase.Lobby;
         private static bool InPlay(Phase s) => s == Phase.Fight || s == Phase.Countdown || s == Phase.Preview;
         private static IEnumerable<Player> Online => PlayerManager.Players.Where(p => p && p.Owner.IsActive && !p.IsDeinitializing);
@@ -54,7 +61,7 @@ namespace ArquipelagoPerdido.Content
         {
             var t = p.Transform; var v = p.Vitals;
             bool boat = p.Movement.OnBoat && BoatManager.Boat;
-            homes[p.Owner.ClientId] = new Home { Pos = t.position, Yaw = p.CamObject.eulerAngles.y,
+            homes[p.Owner.ClientId] = new Home { Pos = t.position, Yaw = LookYaw(p),
                 OnBoat = boat, BoatLocal = boat ? BoatManager.Boat.VisualBoat.InverseTransformPoint(t.position) : default,
                 Hp = v.Health, Fire = v._syncedFire.Value, Poison = v._syncedPoison.Value, Hunger = v._syncedFullness.Value };
         }
@@ -66,7 +73,7 @@ namespace ArquipelagoPerdido.Content
             float r = seated ? 27.58f : n == 2 ? 11.5f : 20;
             return c + new Vector3(Mathf.Cos(a)*r, seated ? 7.05f : 1.05f, Mathf.Sin(a)*r);
         }
-        private static void Move(Player p, bool seated)
+        private static void Move(Player p, bool seated, bool keepYaw = false)
         {
             if (!homes.TryGetValue(p.Owner.ClientId,out var h) || IsDead(p)) return;
             var spot = Slot(center,p.Owner.ClientId,fighters.Select(f=>f.Client).ToArray(),seated);
@@ -78,7 +85,7 @@ namespace ArquipelagoPerdido.Content
                 if (!seated) p.Vitals.Heal(100);
             }
             h.Moved = true; h.LastMove = Time.time;
-            p.RPCTeleport(p.Owner,spot,Mathf.Atan2(d.x,d.z)*Mathf.Rad2Deg);
+            p.RPCTeleport(p.Owner,spot,keepYaw?LookYaw(p):Mathf.Atan2(d.x,d.z)*Mathf.Rad2Deg);
         }
         private static void ReturnAll()
         {
@@ -125,15 +132,18 @@ namespace ArquipelagoPerdido.Content
                 }
                 else if (players.All(p=>ready.Contains(p.Owner.ClientId)))
                 {
+                    reach=Mathf.Max(30,players.Max(p=>Flat(p.Transform.position,origin))+4);
                     phase=Phase.Opening; endsAt=now+OpenTime; Sync();
                 }
                 return true;
             }
             if (phase==Phase.Opening)
             {
+                float front=now<endsAt?FrontRadius(OpenTime-(endsAt-now),reach):float.MaxValue;
+                foreach (var p in players)
+                    if (!homes[p.Owner.ClientId].Moved && SwallowAt(Flat(p.Transform.position,origin))<front) Move(p,solo?stands:!Active(p),true);
                 if (now<endsAt) return true;
                 phase=solo?Phase.Preview:Phase.Countdown; endsAt=now+CountdownSeconds; lastCount=-1;
-                foreach (var p in players) Move(p,!Active(p));
                 Sync(); return true;
             }
             foreach (var p in players)

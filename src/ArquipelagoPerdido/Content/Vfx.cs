@@ -135,6 +135,7 @@ namespace ArquipelagoPerdido.Content
         private sealed class BoltFx : MonoBehaviour
         {
             public Mesh Mesh;
+            private void OnDestroy() { if (Mesh) Destroy(Mesh); }
             public Vector2 Uv;
             public float Width, Life;
             public readonly List<(List<Vector3> pts, float widthMul, bool taper)> Lines = new List<(List<Vector3>, float, bool)>();
@@ -329,6 +330,7 @@ namespace ArquipelagoPerdido.Content
         private sealed class RingFx : MonoBehaviour
         {
             public Mesh Mesh;
+            private void OnDestroy() { if (Mesh) Destroy(Mesh); }
             public Vector2 Uv;
             public float R0, R1, Life, Width, Height;
             public bool Glow;

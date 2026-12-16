@@ -23,7 +23,7 @@ namespace ArquipelagoPerdido.Content
             public static Vector3 Center, Origin;
             public static int Serial;
             public static bool Solo, Stands;
-            public static float Radius, EndsAt;
+            public static float Radius, EndsAt, Reach;
             public static int Fee, Pot, Creator = -1;
             public static int[] Fighters = new int[0];
             public static bool[] Alive = new bool[0];
@@ -64,7 +64,7 @@ namespace ArquipelagoPerdido.Content
             Seen.Phase = (Phase)s.Phase;
             Seen.Center = s.Center;
             Seen.Origin=s.Origin; Seen.Serial=s.Serial; Seen.Solo=s.Solo; Seen.Stands=s.Stands;
-            Seen.Radius = s.Radius;
+            Seen.Radius = s.Radius; Seen.Reach = s.Reach;
             Seen.Fee = s.Fee;
             Seen.Pot = s.Pot;
             Seen.Creator = s.Creator;
@@ -111,7 +111,7 @@ namespace ArquipelagoPerdido.Content
                 failed=-1;
                 Seen.Fighters = new int[0];
                 Seen.Alive = new bool[0];
-                ClearRing();
+                ClearRing(); ClearSombra(); ResetFlash(); ClearSpell();
             }
         }
 

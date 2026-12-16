@@ -31,7 +31,7 @@ namespace ArquipelagoPerdido.Content
             public Vector3 Center, Origin;
             public int Serial;
             public bool Solo, Stands;
-            public float Radius, TimeLeft;
+            public float Radius, TimeLeft, Reach;
             public int[] Fighters;
             public bool[] Alive;
         }
@@ -108,6 +108,7 @@ namespace ArquipelagoPerdido.Content
                 w.WriteVector3(m.Center); w.WriteVector3(m.Origin); w.WriteInt32(m.Serial); w.WriteBoolean(m.Solo); w.WriteBoolean(m.Stands);
                 w.WriteSingle(m.Radius);
                 w.WriteSingle(m.TimeLeft);
+                w.WriteSingle(m.Reach);
                 int n = m.Fighters?.Length ?? 0;
                 w.WriteInt32(n);
                 for (int i = 0; i < n; i++)
@@ -121,7 +122,7 @@ namespace ArquipelagoPerdido.Content
                 var s = new State
                 {
                     Phase = r.ReadInt32(), Fee = r.ReadInt32(), Pot = r.ReadInt32(), Creator = r.ReadInt32(),
-                    Center = r.ReadVector3(), Origin = r.ReadVector3(), Serial = r.ReadInt32(), Solo = r.ReadBoolean(), Stands = r.ReadBoolean(), Radius = r.ReadSingle(), TimeLeft = r.ReadSingle(),
+                    Center = r.ReadVector3(), Origin = r.ReadVector3(), Serial = r.ReadInt32(), Solo = r.ReadBoolean(), Stands = r.ReadBoolean(), Radius = r.ReadSingle(), TimeLeft = r.ReadSingle(), Reach = r.ReadSingle(),
                 };
                 int n = Mathf.Clamp(r.ReadInt32(), 0, 64);
                 s.Fighters = new int[n];
@@ -205,6 +206,7 @@ namespace ArquipelagoPerdido.Content
             Center = center, Origin = origin, Serial = serial, Solo = solo, Stands = stands,
             Radius = radius,
             TimeLeft = Inside(phase) ? Mathf.Max(0, endsAt - Time.time) : 0,
+            Reach = reach,
             Fighters = fighters.Select(f => f.Client).ToArray(),
             Alive = fighters.Select(f => f.Alive).ToArray(),
         };
@@ -361,7 +363,7 @@ namespace ArquipelagoPerdido.Content
             if (!solo) foreach (var f in fighters) PersonalWallet.GiveTo(f.Steam, fee);
             if (net) net.ServerManager.Broadcast(new Notice { Text = message });
             pot = 0; fee = 0;
-            EndDomain();
+            CloseDomain(); // quem já está no convés volta pela ruptura, não num corte seco
         }
 
         /// <summary>Antes de salvar ao fechar o servidor: o dinheiro retido volta para os bolsos.</summary>
