@@ -54,6 +54,7 @@ namespace ArquipelagoPerdido.Content
                 Jackpot.StartWorld(SaveManager.CurServerSave);
                 Skills.StartWorld(SaveManager.CurServerSave);
                 Backpack.StartWorld(SaveManager.CurServerSave);
+                Blackjack.StartWorld();
                 Arena.StartWorld();
                 Handshake.StartWorld();
                 _hostId = SteamUser.GetSteamID().m_SteamID;
@@ -123,9 +124,11 @@ namespace ArquipelagoPerdido.Content
                 if (!_saving || name != _saveName) return;
 
                 var host = GetWallet(_hostId);
+                // o que esta em jogo na mesa de 21 conta como do jogador: fechar o mundo no meio da mao devolve a aposta
+                int Dollars(ulong id, Balance b) => (int)Math.Min(int.MaxValue, b.Dollars + Blackjack.Owed(id));
                 var entries = new JObject();
                 foreach (var wallet in Wallets)
-                    entries[wallet.Key.ToString()] = new JArray { wallet.Value.Dollars, wallet.Value.Euros };
+                    entries[wallet.Key.ToString()] = new JArray { Dollars(wallet.Key, wallet.Value), wallet.Value.Euros };
 
                 var save = JObject.Parse(saveString);
                 VillageMarket.WriteSave(save, SaveManager.CurServerSave);
@@ -134,7 +137,7 @@ namespace ArquipelagoPerdido.Content
                 Skills.WriteSave(save);
                 Backpack.WriteSave(save);
                 save[SaveField] = entries;
-                save["Money"] = host.Dollars;
+                save["Money"] = Dollars(_hostId, host);
                 save["Euro"] = host.Euros;
                 saveString = save.ToString(Newtonsoft.Json.Formatting.None);
                 SavedWallets[name] = entries;

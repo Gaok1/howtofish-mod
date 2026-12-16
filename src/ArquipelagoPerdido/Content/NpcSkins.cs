@@ -40,6 +40,7 @@ namespace ArquipelagoPerdido.Content
             { 203, "npc_pinguim" },
             { 204, "npc_capitao_caveira" },
             { 205, "npc_papagaio" },
+            { 218, "npc_pirata_21" }, { 219, "npc_pirata_21" }, { 220, "npc_pirata_21" }, // crupiê do 21, um por ilha
         };
 
         private static readonly Dictionary<string, string[]> BonesCache = new Dictionary<string, string[]>();

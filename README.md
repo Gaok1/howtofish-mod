@@ -48,6 +48,19 @@ Aperte **F8** para abrir. Cada jogador tem a sua, salva junto com a partida.
 
 Os números ficam em `src/ArquipelagoPerdido/Content/SkillRules.cs`.
 
+## Mesa de 21 (1.2.90)
+
+Ao lado da roleta, no cassino das três ilhas do mod. Um pirata crupiê dá as cartas, e você aposta o dinheiro do seu bolso.
+Olhe para a mesa e aperte **E**.
+
+- **Aposta:** de $100 a $50.000 por mão.
+- **Suas jogadas:** pedir, parar ou dobrar (dobra a aposta, recebe uma carta só e para). Não tem dividir par nem seguro.
+- **O pirata** compra até 17 e para em qualquer 17. A segunda carta dele fica virada até você parar.
+- **Pagamento:** vitória paga o valor apostado, vinte-e-um nas duas primeiras cartas paga 3 para 2, e empate devolve a aposta.
+- **Com amigos:** cada um joga a própria mão contra o pirata, ao mesmo tempo. Ganhos de $10.000 ou mais aparecem no chat.
+- **Saiu no meio:** a mão espera você voltar à mesa. Se a sua conexão cair por mais de 30 s, ela é encerrada como "parar".
+  Se o mundo for fechado, a aposta em aberto volta para o seu bolso.
+
 ## Kar 98 da Coruja (1.2.80)
 
 Entra no lugar da Besta Baleeira, que saiu do jogo. **Quem já tinha a besta recebe a Kar 98 no lugar dela**, com o mesmo

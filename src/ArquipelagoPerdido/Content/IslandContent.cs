@@ -325,7 +325,7 @@ namespace ArquipelagoPerdido.Content
                 foreach (var key in plan.ModBaits)
                     if (Shop(b, "bait_" + shelf, key)) shelf++;
                 Slots(b, "shop_8");
-                if (plan.Roulette) { Roulette(b); try { Jackpot.Build(b); } catch (Exception e) { Plugin.L.LogError("[jackpot] " + b.Def.Key + ": " + e); } }
+                if (plan.Roulette) { Roulette(b); try { Blackjack.Build(b); } catch (Exception e) { Plugin.L.LogError("[21] " + b.Def.Key + ": " + e); } try { Jackpot.Build(b); } catch (Exception e) { Plugin.L.LogError("[jackpot] " + b.Def.Key + ": " + e); } }
                 Grill(b);
                 return;
             }
@@ -360,7 +360,7 @@ namespace ArquipelagoPerdido.Content
             foreach (var k in plan.ModBaits) { if (i > 7) break; if (Shop(b, "shop_" + i, k)) i++; }
             Slots(b, "shop_8");
 
-            if (plan.Roulette) { Roulette(b); try { Jackpot.Build(b); } catch (Exception e) { Plugin.L.LogError("[jackpot] " + b.Def.Key + ": " + e); } }
+            if (plan.Roulette) { Roulette(b); try { Blackjack.Build(b); } catch (Exception e) { Plugin.L.LogError("[21] " + b.Def.Key + ": " + e); } try { Jackpot.Build(b); } catch (Exception e) { Plugin.L.LogError("[jackpot] " + b.Def.Key + ": " + e); } }
             Grill(b);
         }
 
