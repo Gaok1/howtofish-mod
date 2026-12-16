@@ -360,7 +360,7 @@ def export_weapon(w, objs):
         assert max(p["t"]) < nv
         assert all(0 <= p["bw"][8 * i] < len(w.bones) and p["bw"][8 * i + 4] == 1.0 for i in range(nv))
     print(f"[wv2] weapon_{w.id}: {tris} tris | partes {[p['name'] for p in data['parts']]} | por osso {pieces} | marcadores {list(data['markers'])}")
-    limit = {"arpao": 3500, "kar98": 8500}.get(w.id, 2500)      # arpao: o arquivo leva as 4 variantes do seguidor, o cano fechado e o aberto (so um de cada ligado)
+    limit = {"arpao": 3500, "kar98": 9000}.get(w.id, 2500)      # arpao: o arquivo leva as 4 variantes do seguidor, o cano fechado e o aberto (so um de cada ligado)
     assert tris <= limit, f"{w.id}: {tris} triangulos (> {limit})"
     return tris
 

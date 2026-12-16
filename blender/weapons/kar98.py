@@ -1,4 +1,4 @@
-"""Kar 98 do Cacador (Geleira), v2: desenho proprio, para o lugar da Besta Baleeira.
+"""Kar 98 (Geleira), v3: as proporcoes e as pecas que identificam a arma, para o lugar da Besta Baleeira.
 Uso: python kar98.py [pasta de saida]   (modulo bpy)
 So reaproveita da Sniperrifle do jogo os ossos (Gun, Bolt, Mag, MagRelease, Trigger) e onde as maos encostam:
 direita no punho (y -0.215, z -0.085), esquerda no fuste (y 0.14, z -0.05). +Y cano, +Z cima, +X direita.
@@ -18,7 +18,7 @@ BONE, BONE_D = '#f4e2c8', '#c4b49c'
 LEA, LEA_D, THR = '#7a5428', '#4a2c1a', '#e6d2a8'
 FUR, FUR2, FUR3 = '#eefcff', '#c4d4dc', '#a9bcc8'
 COP, RED, GLASS = '#b0603c', '#b03c34', '#5fb8e0'
-ZB, ZS = 0.016, 0.074   # eixo do cano e da luneta
+ZB, ZS = 0.013, 0.076   # eixo do cano e da luneta
 N = 12
 
 
@@ -44,10 +44,10 @@ def smooth(keys, n):
     return out + [tuple(keys[-1])]
 
 
-# coronha longa de caca: pescoco fino, punho de pistola marcado, barriga no meio e fuste que afina
-KEYS = [(-0.452, 0.012, -0.142, 0.0200), (-0.400, 0.016, -0.134, 0.0235), (-0.335, 0.010, -0.112, 0.0230), (-0.288, -0.008, -0.094, 0.0190),
-        (-0.252, -0.022, -0.126, 0.0180), (-0.222, -0.020, -0.116, 0.0185), (-0.190, -0.006, -0.070, 0.0200), (-0.150, 0.006, -0.050, 0.0245),
-        (-0.060, 0.008, -0.054, 0.0265), (0.040, 0.008, -0.052, 0.0255), (0.140, 0.010, -0.050, 0.0240), (0.250, 0.012, -0.036, 0.0205), (0.372, 0.013, -0.018, 0.0170)]
+# proporcoes da arma de verdade (1,11 m): pente reto que desce, meio punho de pistola, madeira quase ate a boca do cano
+KEYS = [(-0.452, -0.024, -0.156, 0.0205), (-0.400, -0.021, -0.146, 0.0226), (-0.345, -0.017, -0.124, 0.0228), (-0.308, -0.015, -0.105, 0.0212), (-0.278, -0.025, -0.095, 0.0192),
+        (-0.246, -0.025, -0.099, 0.0186), (-0.214, -0.017, -0.083, 0.0188), (-0.182, -0.006, -0.063, 0.0202), (-0.150, 0.003, -0.051, 0.0224), (-0.060, 0.005, -0.048, 0.0230),
+        (0.040, 0.005, -0.048, 0.0230), (0.130, 0.006, -0.045, 0.0222), (0.300, 0.007, -0.036, 0.0202), (0.470, 0.008, -0.027, 0.0184), (0.606, 0.009, -0.021, 0.0170)]
 BODY = smooth(KEYS, 3)
 
 
@@ -56,45 +56,30 @@ def at(y):
         if a[0] <= y <= b[0]:
             t = (y - a[0]) / (b[0] - a[0])
             return [a[i] + (b[i] - a[i]) * t for i in (1, 2, 3)]
-    return BODY[-1][1:]
+    return BODY[0][1:] if y < 0 else BODY[-1][1:]
 
 
 def wood(k, j):
-    """Verniz gasto: claro em cima, quase preto embaixo, com os veios correndo ao longo da arma."""
+    """Nogueira oleada e gasta: quina de cima clara, barriga escura, veios compridos."""
     if k < 0: return W4
     if j in (7, 8, 9, 10): return W5 if j in (8, 9) else W4
-    if j in (2, 3): return W1 if k % 11 not in (4, 5, 6) else W2
-    return W3 if (k // 6 + j) % 3 == 0 else W2
+    if j in (2, 3): return W1
+    return W3 if (k // 7 + j) % 3 == 0 else W2
 
 
-def helix(y0, y1, r, col_a, col_b, lobes=5, turns=.9, steps=14, cz=0.0):
-    """Corpo do ferrolho com canais em espiral."""
+def band(y0, y1, grow, col, top=None, e=2.6):
     rows = []
-    m = lobes * 2
-    for i in range(steps + 1):
-        t = i / steps
-        ph = t * turns * math.tau
-        rows.append([(math.cos(ph + math.tau * j / m) * r * (1.0 if j % 2 else .74), y0 + (y1 - y0) * t, cz + math.sin(ph + math.tau * j / m) * r * (1.0 if j % 2 else .74)) for j in range(m)])
-    return loft(rows, lambda k, j: col_a if j % 2 else col_b)
-
-
-def band(y0, y1, grow, col, top=None):
-    rows = []
-    for y in (y0, y0 + .002, y1 - .002, y1):
+    for y, g in ((y0, grow * .3), (y0 + .0018, grow), (y1 - .0018, grow), (y1, grow * .3)):
         t, b, w = at(y)
-        g = grow if y0 < y < y1 else grow * .35
-        rows.append(sec(y, (t if top is None else top) + g, b - g, w + g))
+        rows.append(sec(y, (t if top is None else top) + g, b - g, w + g, e))
     return loft(rows, col)
 
 
-def owl(s):
-    """Cara de coruja em latao, embutida na madeira (plano YZ)."""
-    g = slab([(-.5, .52), (-.30, .40), (0, .46), (.30, .40), (.5, .52), (.46, .05), (.30, -.34), (0, -.56), (-.30, -.34), (-.46, .05)], .0030 / s, .0008 / s, BR)
-    for e in (-1, 1):
-        g.add(disc(.185, .0044 / s, BLK, 8).mv(0, e * .21, .10))
-        g.add(disc(.105, .0054 / s, BR_L, 6).mv(0, e * .21, .10))
-    g.add(slab([(-.07, -.02), (.07, -.02), (0, -.26)], .0056 / s, 0, BONE))
-    return g.sc(s, s, s)
+def tube(y0, y1, ro, ri, col, segs=12, cz=0.0):
+    """Anel oco (protetor da massa de mira)."""
+    prof = [(y0, ri), (y0, ro), (y1, ro), (y1, ri), (y0, ri)]
+    rows = [[(r * math.cos(math.tau * (j + .5) / segs), y, cz + r * math.sin(math.tau * (j + .5) / segs)) for j in range(segs)] for y, r in prof]
+    return loft(rows, lambda k, j: BLK if k == 3 else col, cap=False)
 
 
 def cartridge(L=.056, r=.0060, segs=6):
@@ -102,174 +87,167 @@ def cartridge(L=.056, r=.0060, segs=6):
 
 
 def kar98():
-    w = V.Weapon("kar98", "Sniperrifle", V.SNIPER_B, V.M_SNIPER, "Kar 98 do Cacador")
+    w = V.Weapon("kar98", "Sniperrifle", V.SNIPER_B, V.M_SNIPER, "Kar 98")
     G = "Gun"
-    # ================================================================ madeira
+    DK = '#343e46'
+    # ================================================================ madeira: peca unica ate a frente + guarda-mao
     w.put(loft([sec(*s) for s in BODY], wood), G)
-    # apoio do rosto: gota saliente em cima da coronha
-    cheek = smooth([(-0.438, 0.010, -0.030, 0.0130), (-0.418, 0.021, -0.046, 0.0238), (-0.385, 0.026, -0.052, 0.0258), (-0.345, 0.022, -0.046, 0.0256), (-0.315, 0.010, -0.032, 0.0225), (-0.298, -0.002, -0.022, 0.0140)], 2)
-    w.put(loft([sec(*c, 3.2) for c in cheek], lambda k, j: W1 if j in (1, 2, 3, 4) else W2), G)
-    # canal dos dedos no fuste e xadrez no punho
-    for s in (1, -1):
-        w.put(slab([(0.066, -0.016), (0.074, -0.010), (0.196, -0.008), (0.204, -0.013), (0.196, -0.020), (0.074, -0.023)], .0030, 0, W5).mv(s * .0236), G)
-        for i in range(5):
-            for d in (28, -28):
-                w.put(box(.0014, .0300, .0014, 0, W5).rot('X', d).mv(s * .0187, -0.250 + i * .0090, -0.066 + (i % 2) * .002), G)
-    # guarda-mao: meia-cana com tres sulcos
-    hg = smooth([(0.176, 0.036, 0.006, 0.0165), (0.200, 0.043, 0.006, 0.0200), (0.290, 0.039, 0.006, 0.0185), (0.372, 0.034, 0.006, 0.0160)], 2)
-    w.put(loft([sec(*c, 2.3) for c in hg], lambda k, j: W1 if j in (2, 3) else W2), G)
-    for y in (0.212, 0.224, 0.236):
-        w.put(lathe([(y, .0208, W5), (y + .0045, .0208)], 12, cz=0.0222, sz=1.0, sx=.965), G)
-    # ponteira de chifre: a ponta da madeira termina em osso claro
-    w.put(loft([sec(0.366, 0.0365, -0.0205, 0.0188), sec(0.372, 0.0375, -0.0210, 0.0192), sec(0.398, 0.0345, -0.0130, 0.0172), sec(0.410, 0.0300, -0.0040, 0.0140)], lambda k, j: BONE_D if j in (7, 8, 9, 10) or k == 0 else BONE), G)
-    w.put(band(0.356, 0.367, .0030, BR, top=0.0345), G)
-    # soleira curva de latao com calcanhar
-    heel = []
-    for y0, g in ((0.0, .0010), (-.0030, .0034), (-.0085, .0034), (-.0120, .0005)):
-        row = []
-        for x, y, z in sec(-0.449, 0.014 + g, -0.144 - g, 0.0205 + g, 3.0):
-            u = (z + .065) / .079                       # -1 embaixo, +1 em cima: a chapa curva para dentro no meio
-            row.append((x, y + y0 - .0075 * u * u + .0040, z))
-        heel.append(row)
-    w.put(loft(heel, lambda k, j: BR_L if k == 1 else BR), G)
-    for z in (-0.020, -0.112):
-        w.put(disc(.0040, .0050, BR_D, 6).rot('Z', 90).mv(0, -0.4590, z), G)
-    # coruja embutida dos dois lados + rachadura remendada com grampos de ferro
-    for s in (1, -1):
-        w.put(owl(.052).mv(s * .0232, -0.372, -0.066), G)
-        crack = [(0.018, -0.020), (0.034, -0.026), (0.046, -0.022), (0.060, -0.032)]
-        for a, b in zip(crack, crack[1:]):
-            L = math.hypot(b[0] - a[0], b[1] - a[1])
-            w.put(box(.0016, L * 1.08, .0018, 0, BLK).rot('X', math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))).mv(s * .0256, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2), G)
-    for y, z in ((0.026, -0.023), (0.052, -0.027)):
-        w.put(box(.0036, .0055, .0200, .0008, STL).rot('X', 12).mv(.0262, y, z), G)
-    # ================================================================ acao: berco preto aberto em cima, ferrolho a vista
-    cradle = [[(x * 1.0, y, ZB + z) for x, z in ((-.0215, .0110), (-.0215, -.0060), (-.0130, -.0180), (.0130, -.0180), (.0215, -.0060), (.0215, .0030), (.0160, .0030), (.0130, -.0075), (-.0130, -.0075), (-.0160, .0110))] for y in (-0.168, 0.004)]
-    w.put(loft(cradle, lambda k, j: BLU if j in (0, 9) else BLK2), G)
-    # anel da frente, octogonal e grosso, com cinta de latao; ponte de tras
-    w.put(lathe([(-0.004, .0215, BLU), (0.000, .0250, BLU), (0.046, .0250, BLK2), (0.050, .0265, BR), (0.058, .0265, BR), (0.062, .0225, BLK2)], 8, cz=ZB), G)
-    w.put(loft([[(x, y, ZB + z) for x, z in ((-.0225, -.004), (-.0225, .0120), (-.0120, .0225), (.0120, .0225), (.0225, .0120), (.0225, .0040), (.0150, .0040), (.0118, .0135), (-.0118, .0135), (-.0150, -.004))] for y in (-0.172, -0.138)], lambda k, j: BLU if j in (1, 2, 3) else BLK2), G)
-    for x in (-.0085, .0085):
-        w.put(box(.0035, .0090, .0100, .001, STL).mv(x, -0.1345, ZB + .0220), G)
-    # placa gravada do lado esquerdo
-    w.put(slab([(-0.130, 0.010), (-0.122, 0.022), (-0.016, 0.022), (-0.008, 0.010), (-0.016, 0.002), (-0.122, 0.002)], .0030, .0008, BR).mv(-.0222), G)
-    for i in range(5):
-        w.put(box(.0014, .0100, .0016, 0, BR_D).rot('X', 45 if i % 2 else -45).mv(-.0240, -0.104 + i * .0180, .0120), G)
-    # ================================================================ cano: raiz oitavada, degraus, boca com coroa
-    w.put(lathe([(0.060, .0200, BLK2), (0.120, .0188, BLU), (0.180, .0176)], 8, cz=ZB), G)
-    w.put(lathe([(0.372, .0122, BLK2), (0.430, .0118, BLK2), (0.434, .0142, BR), (0.444, .0142, BR), (0.448, .0112, BLU), (0.560, .0104, BLK2), (0.636, .0100, BLU), (0.640, .0128, BLK2),
-                 (0.676, .0135, BLU), (0.682, .0152, BR), (0.694, .0152, BR_L), (0.698, .0125, BR_D), (0.698, .0058, BLK), (0.650, .0058, BLK)], 10, cz=ZB), G)
-    # alca de mira em folha, levantada, com entalhe em V
-    w.put(slab([(0.084, .034), (0.084, .040), (0.104, .043), (0.146, .040), (0.150, .032)], .0190, .002, BLU), G)
-    for s in (-1, 1):
-        w.put(slab([(0.092, .040), (0.092, .0530), (0.0965, .0530), (0.0980, .040)], .0056, .0008, STL).mv(s * .0062), G)
-    w.put(box(.0180, .0046, .0050, 0, STL).mv(0, 0.0948, .0430), G)
-    # massa de mira: conta de osso entre duas orelhas
-    w.put(box(.0130, .0300, .0060, .0015, BLU).mv(0, 0.655, ZB + .0155), G)
-    w.put(slab([(0.646, ZB + .017), (0.652, ZB + .032), (0.657, ZB + .032), (0.664, ZB + .017)], .0026, 0, BLU), G)
-    w.put(ball(.0036, BONE).mv(0, 0.6545, ZB + .0335), G)
-    for s in (-1, 1):
-        w.put(slab([(0.643, ZB + .015), (0.647, ZB + .036), (0.655, ZB + .040), (0.663, ZB + .036), (0.667, ZB + .015)], .0024, 0, BLK2).rot('Y', s * 10, (0, 0, ZB + .015)).mv(s * .0075), G)
-    # ================================================================ guarda-mato com voluta e gatilho
-    w.put(sweep([(0, -0.206, -0.088), (0, -0.197, -0.0985), (0, -0.182, -0.1030), (0, -0.160, -0.1035), (0, -0.136, -0.1010), (0, -0.116, -0.0940), (0, -0.104, -0.0800), (0, -0.0985, -0.0500)],
-                [.0040] * 8, 5, BR).sc(sx=2.1), G)
-    w.put(sweep([(0, -0.188, -0.1030), (0, -0.1960, -0.1100), (0, -0.2050, -0.1120)], [.0036, .0030, .0016], 5, BR).sc(sx=2.0), G)      # esporao
-    w.put(sweep([(0, -0.1375, -0.044), (0, -0.1380, -0.058), (0, -0.1335, -0.070), (0, -0.1270, -0.078)], [.0040, .0038, .0034, .0026], 5, POL).sc(sx=1.5), "Trigger")
-    # ================================================================ FERROLHO (osso Bolt)
-    zb = ZB + .0045
-    w.put(helix(-0.150, -0.012, .0136, POL, STL, cz=zb), "Bolt")                                             # corpo com canais em espiral
-    w.put(lathe([(-0.013, .0136, POL), (-0.002, .0136, STL), (0.000, .0110)], 10, cz=zb), "Bolt")
-    w.put(lathe([(-0.178, .0130, STL), (-0.174, .0158, POL), (-0.152, .0158, POL), (-0.148, .0136)], 10, cz=zb), "Bolt")   # colar da alavanca
-    # peca de armar: pescoco, molas a vista e um anel grande para puxar com o dedo
-    w.put(lathe([(-0.214, .0075, BLU), (-0.176, .0075)], 8, cz=zb), "Bolt")
-    for i in range(4):
-        w.put(lathe([(-0.209 + i * .0082, .0090, BR), (-0.2065 + i * .0082, .0112, BR_L), (-0.204 + i * .0082, .0090)], 8, cz=zb), "Bolt")
-    w.put(lathe([(-0.226, .0110, BLU), (-0.222, .0140, STL), (-0.214, .0140, BLU), (-0.211, .0100)], 8, cz=zb), "Bolt")
-    rr = [(0, -0.2365 + .0125 * math.cos(math.tau * i / 10), zb + .0125 * math.sin(math.tau * i / 10)) for i in range(10)]
-    ring = []
-    for i in range(11):
-        p = rr[i % 10]
-        ring.append(p)
-    w.put(sweep(ring, [.0030] * 11, 5, POL), "Bolt")
-    # alavanca: sai grossa, abre para fora, dobra para tras e termina numa bola de osso com gola de latao
-    arm = [(.0100, -0.163, zb + .0020), (.0260, -0.164, zb + .0060), (.0400, -0.169, zb + .0020), (.0500, -0.178, zb - .0130), (.0560, -0.188, zb - .0310)]
-    w.put(sweep(arm, [.0086, .0074, .0064, .0058, .0056], 7, [STL, POL, POL, POL, STL]), "Bolt")
-    d = (.0060, -.0100, -.0180)
-    w.put(lathe([(-.0040, .0070, BR), (-.0010, .0094, BR_L), (.0030, .0094, BR), (.0055, .0070)], 8).aim(d).mv(.0568, -0.1894, zb - .0335), "Bolt")
-    w.put(lathe([(0, .0080, BONE_D), (.0050, .0138, BONE), (.0130, .0165, BONE), (.0215, .0140, BONE), (.0275, .0075, BR), (.0285, .0060, BR), (.0295, 0)], 9).aim(d).mv(.0584, -0.1920, zb - .0385), "Bolt")
-    # extrator comprido, de garra, do lado direito
-    w.put(slab([(-0.140, -.0022), (-0.140, .0022), (-0.020, .0030), (-0.006, .0046), (-0.004, -.0010), (-0.020, -.0030)], .0040, .0008, BR).mv(.0146, 0, zb + .0020), "Bolt")
-    # ================================================================ carregador de barriga (osso Mag): 5 tiros
-    belly = [(-0.100, -0.046), (-0.100, -0.062), (-0.086, -0.079), (-0.030, -0.084), (0.006, -0.074), (0.016, -0.058), (0.016, -0.046)]
-    w.put(slab(belly, .0330, .0050, BLU), "Mag")
-    w.put(slab([(-0.088, -0.0785), (-0.086, -0.0835), (-0.030, -0.0885), (0.006, -0.0785), (0.008, -0.0735), (-0.030, -0.0830)], .0240, .0015, BR), "Mag")
-    for s in (-1, 1):
-        w.put(slab([(-0.084, -0.054), (-0.078, -0.069), (-0.032, -0.074), (0.000, -0.066), (0.004, -0.054)], .0020, 0, BLK2).mv(s * .0168), "Mag")
-        for y in (-0.070, -0.042, -0.014):
-            w.put(disc(.0030, .0030, STL, 6).mv(s * .0178, y, -0.0625), "Mag")
-    for i in range(3):
-        w.put(cartridge(.076, .0046, 5).mv(.0020 * (-1 if i % 2 else 1), -0.082, -0.0400 + i * .0088), "Mag")
-    w.put(box(.0100, .0070, .0150, .002, STL).mv(0, 0.0215, -0.0560), "MagRelease")
-    # ================================================================ pele branca amarrada no fuste, com penas
-    rnd = random.Random(5)
-    M = 26
-    rag = [[rnd.uniform(.002, .006) if q % 2 else rnd.uniform(.010, .017) for q in range(M)] for _ in range(2)]      # borda irregular
-    lump = [[rnd.uniform(-.0012, .0016) for _ in range(M)] for _ in range(9)]
-    rows = []
-    prof = ((0.270, .0006, -1), (0.272, .0052, -.75), (0.279, .0088, -.2), (0.2835, .0058, 0), (0.294, .0108, 0), (0.3045, .0058, 0), (0.309, .0088, .2), (0.316, .0052, .75), (0.318, .0006, 1))
-    for r, (y, g, e) in enumerate(prof):
-        t, b, hw = at(min(max(y, .255), .335))
-        c, h = (.0385 + b) / 2, (.0385 - b) / 2
-        row = []
-        for q in range(M):
-            a = math.tau * q / M
-            gg = g + (lump[r][q] + (.0011 if (q + r) % 2 else -.0007) if abs(e) < 1 else 0)
-            row.append(((hw + gg) * math.cos(a), y + e * rag[0 if e < 0 else 1][q], c + (h + gg) * math.sin(a)))
-        rows.append(row)
-    w.put(loft(rows, lambda k, j: FUR3 if k in (0, 7) and j % 2 else (FUR, FUR, FUR2)[(k * 2 + j) % 3]), G)
-    for y in (0.283, 0.305):
-        t, b, hw = at(y)
-        w.put(loft([sec(yy, .0385 + .0078, b - .0078, hw + .0078, 2.0) for yy in (y - .0026, y + .0026)], LEA_D), G)
-    for dy, L, lean, x in ((0.0, .088, 9, .0240), (.013, .066, -10, .0262)):
-        k = L / .074
-        f = [(0, .002), (.0075 * k, -.012 * k), (.0100 * k, -.032 * k), (.0078 * k, -.054 * k), (0, -.074 * k), (-.0070 * k, -.054 * k), (-.0088 * k, -.032 * k), (-.0065 * k, -.012 * k)]
-        g = slab(f, .0020, 0, FUR)
-        g.add(slab([(-.0010, .006), (.0010, .006), (.0004, -.070 * k), (-.0004, -.070 * k)], .0032, 0, BR_D))
-        for z in (-.026, -.041, -.056):
-            g.add(box(.0026, .0150 * k, .0042, 0, BR_D).mv(0, 0, z * k))
-        w.put(g.rot('X', lean).mv(x, 0.290 + dy, -0.034), G)
-    w.put(ball(.0052, RED).mv(.0250, 0.296, -0.0330), G)
-    # ================================================================ bandoleira por baixo, com quatro cartuchos
-    for y, z in ((0.344, -0.0250), (-0.398, -0.1370)):
-        w.put(sweep([(-.0090, y, z), (-.0090, y, z - .014), (.0090, y, z - .014), (.0090, y, z)], [.0022] * 4, 4, STL), G)
-    pts = smooth([(0.344, -0.037), (0.250, -0.080), (0.120, -0.116), (-0.020, -0.140), (-0.160, -0.156), (-0.290, -0.160), (-0.398, -0.149)], 2)
-    rows = []
-    for i, (y, z) in enumerate(pts):
-        a, b = pts[max(0, i - 1)], pts[min(len(pts) - 1, i + 1)]
+    hg = smooth([(0.172, 0.0310, 0.004, 0.0150), (0.182, 0.0385, 0.004, 0.0186), (0.300, 0.0365, 0.004, 0.0180), (0.470, 0.0335, 0.004, 0.0168), (0.606, 0.0315, 0.004, 0.0158)], 3)
+    w.put(loft([sec(*c, 2.2) for c in hg], lambda k, j: W1 if j in (2, 3) else (W3 if (k // 4 + j) % 3 == 0 else W2)), G)
+    for s in (1, -1):                                                       # emenda do guarda-mao e canal dos dedos
+        w.put(box(.0012, .4250, .0016, 0, W5).rot('X', -.35).mv(s * .0183, 0.392, .0075), G)
+        w.put(slab([(0.070, -0.0135), (0.077, -0.0085), (0.228, -0.0075), (0.235, -0.0120), (0.228, -0.0165), (0.077, -0.0185)], .0024, 0, W5).mv(s * .0218), G)
+    # rebaixo da madeira onde a bola do ferrolho encosta
+    w.put(lathe([(-.0012, .0185, W5), (.0012, .0185)], 12, sx=.80).rot('Z', -90).mv(.0218, -0.170, -0.0210), G)
+    # uso: lascas, marcas na coronha, rachadura com grampos
+    for y, z, a, L in ((-0.392, -0.112, 18, .030), (-0.300, -0.060, -24, .020), (0.330, -0.016, 4, .036), (-0.020, -0.030, -6, .024), (0.262, -0.026, 10, .018)):
+        for s in (1, -1):
+            w.put(box(.0014, L, .0017, 0, W5).rot('X', a * s).mv(s * (at(y)[2] - .0002), y + (.014 if s < 0 else 0), z), G)
+    for i in range(6):
+        w.put(box(.0014, .0020, .0140 if i != 5 else .0230, 0, W5).rot('X', 8 if i != 5 else 62).mv(-.0226, -0.418 + (i if i != 5 else 2.1) * .0062, -0.052), G)
+    crack = [(-0.335, -0.094), (-0.318, -0.086), (-0.306, -0.089), (-0.290, -0.078)]
+    for a, b in zip(crack, crack[1:]):
         L = math.hypot(b[0] - a[0], b[1] - a[1])
-        ny, nz = -(b[1] - a[1]) / L * .0016, (b[0] - a[0]) / L * .0016
-        rows.append([(sx * .0115, y + q * ny, z + q * nz) for sx, q in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
-    w.put(loft(rows, lambda k, j: LEA if j in (0, 2) else LEA_D), G)
-    for i in range(4):
-        y = -0.010 - i * .0190
-        z = -0.1385 - i * .0028
-        w.put(box(.0260, .0150, .0150, .003, LEA_D).mv(0, y, z - .0040), G)
-        w.put(cartridge(.048, .0056, 5).rot('Z', -90).mv(-.0240, y, z - .0060), G)
-    # ================================================================ LUNETA antiga (grupo separado)
+        w.put(box(.0014, L * 1.08, .0018, 0, BLK).rot('X', math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))).mv(at((a[0] + b[0]) / 2)[2] - .0004, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2), G)
+    for y, z in ((-0.326, -0.090), (-0.300, -0.084)):
+        w.put(box(.0030, .0042, .0160, .0006, STL).rot('X', 20).mv(at(y)[2] - .0004, y, z), G)
+    # soleira de aco em copo, que abraca a ponta da coronha
+    cup = []
+    for y, g in ((-0.4610, -.0030), (-0.4600, .0014), (-0.4560, .0026), (-0.4400, .0022), (-0.4388, .0002)):
+        t, b, hw = at(max(y, -.452))
+        cup.append(sec(y, t + g, b - g, hw + g, 2.8))
+    w.put(loft(cup, lambda k, j: STL if j in (1, 2, 3, 4) else BLU), G)
+    for z in (-0.050, -0.128):
+        w.put(disc(.0040, .0026, BLK2, 8).rot('Z', 90).mv(0, -0.4612, z), G)
+    # disco de desmontagem do percussor: anel de aco com furo
+    for s in (1, -1):
+        w.put(disc(.0105, .0030, STL, 12, .0008).mv(s * .0226, -0.372, -0.078), G)
+        w.put(disc(.0048, .0038, BLK, 8).mv(s * .0226, -0.372, -0.078), G)
+    # ================================================================ braçadeiras: as duas da frente, parafusos, mola e dente da baioneta
+    w.put(band(0.478, 0.496, .0022, BLU, top=0.0335), G)
+    w.put(band(0.484, 0.490, .0032, STL, top=0.0335), G)
+    H1 = [(0.576, .0020), (0.578, .0028), (0.612, .0028), (0.614, .0010)]
+    w.put(loft([sec(y, .0318 + g, at(min(y, .606))[1] - g, at(min(y, .606))[2] + g, 2.5) for y, g in H1], lambda k, j: STL if j in (1, 2, 3, 4) else BLU), G)
+    w.put(loft([sec(0.556, .0200, -.0060, .0192, 3.4), sec(0.580, .0200, -.0060, .0200, 3.4)], BLU), G)                                # perna do H
+    w.put(loft([sec(0.611, .0305, -.0215, .0172), sec(0.620, .0262, -.0180, .0150)], BLU), G)
+    for x in (1, -1):
+        w.put(disc(.0036, .0030, POL, 8).mv(x * .0206, 0.594, -0.0060), G)
+        w.put(box(.0012, .0058, .0010, 0, BLK).mv(x * .0222, 0.594, -0.0060), G)
+    w.put(slab([(0.500, -0.0060), (0.500, -0.0015), (0.552, -0.0015), (0.556, -0.0040), (0.552, -0.0060)], .0022, .0005, STL).mv(.0188), G)      # mola da braçadeira
+    w.put(slab([(0.606, -0.0210), (0.606, -0.0060), (0.664, -0.0060), (0.668, -0.0100), (0.664, -0.0165), (0.640, -0.0210)], .0110, .0020, BLU), G)
+    w.put(lathe([(0.660, .0030, STL), (0.684, .0030, POL), (0.685, .0046, POL), (0.694, .0046, STL), (0.696, .0036)], 8, cz=-0.0115), G)
+    # ================================================================ cano
+    w.put(lathe([(0.055, .0172, BLU), (0.088, .0160, BLU), (0.094, .0146, BLK2), (0.180, .0138)], 12, cz=ZB), G)
+    w.put(lathe([(0.606, .0094, BLU), (0.640, .0092, BLU), (0.706, .0090, STL), (0.710, .0090, POL), (0.7135, .0074, STL), (0.7135, .0046, BLK), (0.680, .0046, BLK)], 12, cz=ZB), G)
+    # alca tangente: rampa curva, lamina e cursor com botoes
+    ramp = smooth([(0.092, .0295), (0.112, .0385), (0.140, .0400), (0.170, .0345)], 3)
+    w.put(slab([(0.092, .0230)] + ramp + [(0.170, .0230)], .0165, .0016, BLU), G)
+    w.put(slab([(0.093, .0335), (0.0935, .0375), (0.168, .0440), (0.1695, .0405)], .0108, .0008, STL), G)
+    w.put(slab([(0.0915, .0345), (0.0905, .0460), (0.0945, .0460), (0.0965, .0350)], .0150, .0006, BLK2), G)
+    w.put(box(.0032, .0050, .0046, 0, STL).mv(0, 0.0926, .0450), G)
+    w.put(box(.0180, .0100, .0078, .0016, BLU).mv(0, 0.1240, .0388), G)
+    for s in (1, -1):
+        w.put(disc(.0038, .0050, STL, 8).mv(s * .0110, 0.1240, .0388), G)
+        for i in range(4):
+            w.put(box(.0020, .0012, .0012, 0, BLK).mv(s * .0030, 0.1350 + i * .0075, .0424 + i * .00065), G)
+    # massa de mira dentro do anel protetor
+    w.put(lathe([(0.668, .0118, BLU), (0.670, .0126, BLU), (0.698, .0126, BLU), (0.700, .0112)], 12, cz=ZB), G)
+    w.put(box(.0110, .0280, .0070, .0012, BLU).mv(0, 0.684, ZB + .0140), G)
+    w.put(slab([(0.679, ZB + .016), (0.6835, ZB + .0300), (0.6855, ZB + .0300), (0.689, ZB + .016)], .0022, 0, POL), G)
+    w.put(tube(0.671, 0.697, .0122, .0100, STL, 14, ZB + .0268), G)
+    # ================================================================ caixa da culatra (aco redondo, aberta em cima)
+    arc = lambda r, a0, a1, n: [(r * math.cos(math.radians(a0 + (a1 - a0) * i / n)), r * math.sin(math.radians(a0 + (a1 - a0) * i / n))) for i in range(n + 1)]
+    cr = arc(.0182, 158, 368, 9) + arc(.0132, 368, 158, 7)
+    w.put(loft([[(x, y, ZB + z) for x, z in cr] for y in (-0.150, 0.004)], lambda k, j: STL if j in (0, 8, 9, 17) else BLU), G)
+    w.put(lathe([(-0.004, .0185, STL), (-0.001, .0205, BLU), (0.050, .0205, BLU), (0.056, .0186)], 14, cz=ZB), G)
+    w.put(lathe([(0.004, .02085, STL), (0.0065, .02085)], 14, cz=ZB), G)
+    for i in range(4):                                                       # numero de serie batido no anel
+        w.put(box(.0012, .0030 if i % 2 else .0012, .0046, 0, POL).mv(-.0204, 0.016 + i * .0062, ZB + .0010), G)
+    br = arc(.0192, -8, 188, 10) + arc(.0130, 188, -8, 8)
+    w.put(loft([[(x, y, ZB + z) for x, z in br] for y in (-0.178, -0.138)], lambda k, j: STL if j in (3, 4, 5, 6) else BLU), G)
+    for s in (1, -1):                                                        # guias do clipe de municao
+        w.put(slab([(-0.146, ZB + .0160), (-0.146, ZB + .0285), (-0.137, ZB + .0285), (-0.134, ZB + .0160)], .0042, .0008, STL).mv(s * .0098), G)
+    w.put(box(.0030, .0360, .0120, .0010, BLU).mv(-.0202, -0.160, ZB + .0030), G)          # retem do ferrolho
+    w.put(disc(.0026, .0050, POL, 6).mv(-.0210, -0.147, ZB + .0030), G)
+    w.put(slab([(-0.206, -0.0150), (-0.206, -0.0030), (-0.188, ZB - .0020), (-0.172, ZB - .0020), (-0.172, -0.0170)], .0150, .0020, BLU), G)  # rabicho
+    # ================================================================ guarda-mato e tampa do carregador, rentes
+    w.put(sweep([(0, -0.206, -0.0800), (0, -0.196, -0.0880), (0, -0.180, -0.0925), (0, -0.156, -0.0930), (0, -0.132, -0.0890), (0, -0.116, -0.0780), (0, -0.1095, -0.0640), (0, -0.1080, -0.0480)],
+                [.0038] * 8, 6, BLU).sc(sx=2.3), G)
+    w.put(sweep([(0, -0.1420, -0.046), (0, -0.1425, -0.058), (0, -0.1385, -0.069), (0, -0.1310, -0.077)], [.0040, .0038, .0034, .0024], 6, STL).sc(sx=1.5), "Trigger")
+    w.put(slab([(0.018, -0.0440), (0.018, -0.0515), (0.026, -0.0525), (0.046, -0.0505), (0.050, -0.0440)], .0200, .0020, BLU), G)
+    w.put(disc(.0050, .0022, STL, 8).rot('Y', 90).mv(0, 0.036, -0.0522), G)
+    # ================================================================ FERROLHO (osso Bolt)
+    zb, B = ZB + .0012, "Bolt"
+    jewel = [(-0.152 + i * .0118, .0122, POL if i % 2 else STL) for i in range(13)] + [(0.002, .0122)]                      # aco "perolado", em faixas
+    w.put(lathe(jewel, 14, cz=zb), B)
+    w.put(lathe([(0.002, .0104, STL), (0.006, .0104)], 12, cz=zb), B)
+    w.put(box(.0046, .0900, .0030, .0006, POL).rot('Y', 35).mv(-.0070, -0.086, zb + .0105), B)                              # nervura guia
+    # extrator de garra, comprido, com a cinta
+    w.put(slab([(-0.134, -.0040), (-0.128, -.0054), (-0.020, -.0054), (0.004, -.0044), (0.006, 0), (0.004, .0044), (-0.020, .0054), (-0.128, .0054), (-0.134, .0040)], .0032, .0010, DK).rot('Y', -24).mv(.0118, 0, zb + .0052), B)
+    w.put(lathe([(-0.078, .0136, BLU), (-0.0765, .0142, STL), (-0.066, .0142, STL), (-0.0645, .0136)], 14, cz=zb), B)
+    for y in (-0.112, -0.099):
+        w.put(disc(.0022, .0030, BLK, 6).rot('Y', -90).mv(-.0030, y, zb + .0118), B)                                        # furos de alivio de gas
+    # raiz da alavanca, haste torneada que sai e desce rente a madeira, e a bola
+    w.put(lathe([(-0.180, .0128, STL), (-0.178, .0140, POL), (-0.154, .0140, POL), (-0.152, .0124)], 14, cz=zb), B)
+    w.put(box(.0130, .0190, .0150, .0030, POL).mv(.0150, -0.1660, zb + .0010), B)
+    arm = smooth([(.0160, -0.1660, zb + .0010), (.0290, -0.1665, zb - .0004), (.0375, -0.1675, zb - .0085), (.0405, -0.1690, zb - .0235)], 3)
+    w.put(sweep(arm, [.0070, .0064, .0058, .0055, .0052, .0050, .0049, .0048, .0048, .0050][:len(arm)], 8, POL), B)
+    ballp = [(math.cos(math.pi * i / 8) * -.0132, max(0.0, math.sin(math.pi * i / 8) * .0132)) for i in range(9)]
+    w.put(lathe([(y, r, POL if i < 4 else STL) for i, (y, r) in enumerate(ballp)], 12).rot('X', -90).mv(.0410, -0.1694, zb - .0350), B)
+    # luva com o escudo de gas, que e bem caracteristico, trava de asa e percussor
+    w.put(lathe([(-0.206, .0105, BLU), (-0.202, .0118, BLU), (-0.190, .0122, STL), (-0.1885, .0178, STL), (-0.1840, .0182, POL), (-0.1810, .0150)], 14, cz=zb), B)
+    w.put(box(.0105, .0200, .0150, .0020, BLU).mv(0, -0.1980, zb + .0100), B)
+    wing = [(-0.0020, 0), (-0.0070, .0060), (-0.0086, .0130), (-0.0060, .0190), (0, .0212), (.0060, .0190), (.0086, .0130), (.0070, .0060), (.0020, 0)]
+    w.put(slab(wing, .0040, .0010, STL).rot('Z', 90).mv(0, -0.2000, zb + .0150), B)
+    for i in range(3):
+        w.put(box(.0130, .0050, .0011, 0, BLK2).mv(0, -0.2000, zb + .0250 + i * .0034), B)
+    w.put(lathe([(-0.2330, .0046, POL), (-0.2320, .0066, STL), (-0.2240, .0070, STL), (-0.2230, .0088, BLU), (-0.2060, .0092, BLU), (-0.2050, .0070)], 10, cz=zb), B)
+    for i in range(3):
+        w.put(lathe([(-0.2205 + i * .0046, .0096, STL), (-0.2185 + i * .0046, .0096)], 10, cz=zb), B)
+    # ================================================================ carregador interno (osso Mag): tampa e clipe com 5 cartuchos
+    w.put(slab([(-0.1050, -0.0440), (-0.1050, -0.0505), (-0.0960, -0.0545), (0.0060, -0.0540), (0.0160, -0.0505), (0.0160, -0.0440)], .0245, .0030, BLU), "Mag")
+    w.put(box(.0130, .0800, .0016, .0005, STL).mv(0, -0.0450, -0.0542), "Mag")
+    w.put(box(.0120, .0036, .0330, .0008, STL).mv(0, -0.0850, -0.0270), "Mag")
+    for i in range(5):
+        w.put(cartridge(.078, .0044, 6).mv(.0018 * (-1 if i % 2 else 1), -0.0830, -0.0405 + i * .0074), "Mag")
+    w.put(disc(.0036, .0040, POL, 8).rot('Y', 90).mv(0, -0.1000, -0.0530), "MagRelease")
+    # ================================================================ bandoleira na lateral esquerda, do jeito dela
+    for s in (1, -1):                                                        # rasgo na coronha por onde a correia passa
+        w.put(slab([(-0.3480, -0.0440), (-0.3430, -0.0400), (-0.3380, -0.0440), (-0.3380, -0.0820), (-0.3430, -0.0860), (-0.3480, -0.0820)], .0022, 0, BLK).mv(s * .0224), G)
+    w.put(box(.0060, .0150, .0230, .0015, BLU).mv(-.0222, 0.487, -0.0060), G)                                               # argola da braçadeira
+    pts = smooth([(-.0248, 0.487, -0.0060), (-.0262, 0.440, -0.0210), (-.0272, 0.300, -0.0440), (-.0290, 0.120, -0.0600), (-.0300, -0.060, -0.0680), (-.0286, -0.210, -0.0690), (-.0262, -0.300, -0.0655), (-.0232, -0.343, -0.0630)], 2)
+    rows = []
+    for i, p in enumerate(pts):
+        a, b = pts[max(0, i - 1)], pts[min(len(pts) - 1, i + 1)]
+        L = math.hypot(b[1] - a[1], b[2] - a[2])
+        ny, nz = -(b[2] - a[2]) / L, (b[1] - a[1]) / L
+        rows.append([(p[0] + sx * .0012, p[1] + q * ny * .0115, p[2] + q * nz * .0115) for sx, q in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+    w.put(loft(rows, lambda k, j: LEA_D if j in (0, 1, 2) else LEA), G)
+    for y, z, c in ((-0.095, -0.0682, 'b'), (-0.062, -0.0680, 'l'), (0.395, -0.0300, 'l')):
+        if c == 'b':
+            for dy in (-.0115, .0115):
+                w.put(box(.0032, .0030, .0290, .0006, STL).mv(-.0312, y + dy, z), G)
+            for dz in (-.0130, .0130):
+                w.put(box(.0032, .0260, .0030, .0006, STL).mv(-.0312, y, z + dz), G)
+            w.put(box(.0030, .0190, .0026, 0, POL).mv(-.0320, y, z), G)
+        else:
+            w.put(box(.0052, .0090, .0262, .0010, LEA_D).rot('X', 9 if y > .2 else 0).mv(-.0302 if y < .2 else -.0270, y, z), G)
+    # ================================================================ LUNETA (grupo separado): tubo fino de aco em torre alta
     S = "scope"
-    w.put(lathe([(-0.232, .0170, BLK), (-0.232, .0205, BR), (-0.222, .0205, BLK2), (-0.190, .0195, BLK2), (-0.172, .0132, BLU), (-0.104, .0132, BLK2), (-0.100, .0150, BR), (-0.094, .0150, BR),
-                 (-0.090, .0132, BLU), (0.030, .0132, BLK2), (0.052, .0200, BLK2), (0.096, .0212, BR), (0.106, .0212, BR), (0.106, .0172, BLK)], 10, cz=ZS), G, group=S)
-    for y in (-0.2325, 0.1065):
-        w.put(lathe([(y - .0006, .0165, GLASS), (y + .0006, .0165)], 10, cz=ZS), G, group=S)
-    w.put(lathe([(0, .0090, BLU), (.0100, .0090, BR), (.0120, .0104, BR), (.0180, .0104, BR_L), (.0190, .0060)], 8).rot('X', 90).mv(0, -0.060, ZS + .0110), G, group=S)
-    w.put(lathe([(0, .0080, BLU), (.0090, .0080, BR), (.0150, .0092, BR), (.0160, .0050)], 8).rot('Z', 90).mv(-.0110, -0.060, ZS), G, group=S)
-    for y in (-0.152, 0.024):
-        w.put(lathe([(y - .0075, .0150, STL), (y - .0060, .0168, STL), (y + .0060, .0168, STL), (y + .0075, .0150)], 10, cz=ZS), G, group=S)
-        w.put(slab([(y - .0060, .036), (y - .0090, .046), (y - .0055, .060), (y + .0055, .060), (y + .0090, .046), (y + .0060, .036)], .0130, .002, BLU), G, group=S)
-        w.put(disc(.0042, .0200, BR, 6).mv(0, y, .0480), G, group=S)
-    w.mark("muzzle", (0, 0.698, ZB))
-    w.mark("grip", (0, -0.222, -0.080))
-    w.mark("left_hand", (0, 0.140, -0.052))
+    w.put(lathe([(-0.176, .0145, BLK), (-0.176, .0168, BLU), (-0.168, .0172, BLK2), (-0.140, .0168, BLK2), (-0.128, .0125, BLU), (-0.066, .0125, BLK2), (-0.063, .0150, BLU), (-0.046, .0150, BLU),
+                 (-0.043, .0125, BLK2), (0.056, .0125, BLK2), (0.070, .0172, BLU), (0.112, .0180, BLK2), (0.116, .0184, STL), (0.122, .0184, STL), (0.122, .0158, BLK)], 14, cz=ZS), G, group=S)
+    for y in (-0.1762, 0.1222):
+        w.put(lathe([(y - .0005, .0150, GLASS), (y + .0005, .0150)], 14, cz=ZS), G, group=S)
+    w.put(lathe([(0, .0090, BLU), (.0080, .0090, STL), (.0095, .0105, BLU), (.0150, .0105, STL), (.0162, .0070)], 12).rot('X', 90).mv(0, -0.0545, ZS + .0125), G, group=S)
+    for y in (-0.112, 0.026):
+        w.put(lathe([(y - .0090, .0140, BLU), (y - .0075, .0156, STL), (y + .0075, .0156, STL), (y + .0090, .0140)], 14, cz=ZS), G, group=S)
+    w.put(slab([(0.012, ZB + .0180), (0.012, ZS - .0140), (0.040, ZS - .0140), (0.040, ZB + .0180)], .0150, .0025, BLU), G, group=S)
+    w.put(slab([(-0.165, ZB + .0170), (-0.160, ZB + .0300), (-0.126, ZS - .0140), (-0.100, ZS - .0140), (-0.100, ZS - .0230), (-0.142, ZB + .0240), (-0.146, ZB + .0170)], .0110, .0020, BLU).mv(-.0100), G, group=S)
+    for y, z in ((0.020, ZS - .026), (0.032, ZS - .026)):
+        w.put(disc(.0030, .0165, STL, 8).mv(0, y, z), G, group=S)
+    w.mark("muzzle", (0, 0.7135, ZB))
+    w.mark("grip", (0, -0.218, -0.078))
+    w.mark("left_hand", (0, 0.140, -0.048))
     return w
 
 
