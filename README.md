@@ -33,6 +33,22 @@ Cada jogador tem seu saldo de dólares e euros, salvo junto com a partida. Venda
 - Digite `/bolso` no chat para ver seu saldo e o ID dos amigos conectados.
 - Digite `/pagar 2 500` para enviar $500 ao jogador #2, ou `/pagar 2 50 eur` para enviar €50.
 
+## Árvore de habilidades (1.2.50)
+
+Aperte **F8** para abrir. Cada jogador tem a sua, salva junto com a partida.
+
+- **XP:** vender peixe dá XP igual à raiz quadrada de (valor natural ÷ 10). O valor natural é o preço do peixe cru com o peso dele.
+- **Nível:** cada nível dá 1 ponto, até 15. O primeiro pede 75 XP e cada um seguinte pede 25 a mais.
+- **Dinheiro a mais:** conta só sobre o valor natural. Cozimento, tempero e aposta não aumentam o bônus.
+
+| Habilidade | Níveis | Efeito | Libera com |
+|---|---|---|---|
+| Boa Lábia | 5 | +4% por nível em toda venda de peixe | 0 pontos |
+| Freguesia Fiel | 3 | +5% por nível em encomendas e peixes em destaque | 3 pontos gastos |
+| Grande Negócio | 1 | 10% de chance de ganhar de novo o valor natural | 8 pontos gastos |
+
+Os números ficam em `src/ArquipelagoPerdido/Content/SkillRules.cs`.
+
 ## Lojas das vilas (1.1.0)
 
 Aproxime-se do balcão e aperte **E** para abrir o menu da banca.

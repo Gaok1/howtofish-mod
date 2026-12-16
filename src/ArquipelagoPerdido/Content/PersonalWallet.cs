@@ -52,6 +52,7 @@ namespace ArquipelagoPerdido.Content
                 VillageMarket.StartWorld(SaveManager.CurServerSave);
                 SpiceNode.StartWorld(SaveManager.CurServerSave);
                 Jackpot.StartWorld(SaveManager.CurServerSave);
+                Skills.StartWorld(SaveManager.CurServerSave);
                 Arena.StartWorld();
                 Handshake.StartWorld();
                 _hostId = SteamUser.GetSteamID().m_SteamID;
@@ -86,6 +87,7 @@ namespace ArquipelagoPerdido.Content
                 SavedWallets.Clear();
                 VillageMarket.ClearSaves();
                 SpiceNode.ClearSaves();
+                Skills.ClearSaves();
                 foreach (var json in __result)
                 {
                     try
@@ -94,6 +96,7 @@ namespace ArquipelagoPerdido.Content
                         VillageMarket.ReadSave(save);
                         SpiceNode.ReadSave(save);
                         Jackpot.ReadSave(save);
+                        Skills.ReadSave(save);
                         if (save[SaveField] is JObject entries && save["Name"] != null)
                             SavedWallets[save["Name"].ToString()] = entries;
                     }
@@ -125,6 +128,7 @@ namespace ArquipelagoPerdido.Content
                 VillageMarket.WriteSave(save, SaveManager.CurServerSave);
                 SpiceNode.WriteSave(save, SaveManager.CurServerSave);
                 Jackpot.WriteSave(save);
+                Skills.WriteSave(save);
                 save[SaveField] = entries;
                 save["Money"] = host.Dollars;
                 save["Euro"] = host.Euros;
@@ -189,7 +193,8 @@ namespace ArquipelagoPerdido.Content
             if (!seller) seller = item.LastHolder;
             if (!seller) seller = item.LastPlayer;
             if (ServerReady && item.Creature) VillageMarket.Record(item);
-            ChangeBalance((long)item.TotalWorth + bonus, seller, item.Currency);
+            int skills = Skills.OnSale(item, seller, bonus > 0);
+            ChangeBalance((long)item.TotalWorth + bonus + skills, seller, item.Currency);
         }
 
         [HarmonyPatch(typeof(MoneyManager), nameof(MoneyManager.SellItem))]
