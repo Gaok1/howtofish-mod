@@ -67,7 +67,7 @@ namespace ArquipelagoPerdido.Content
             new CreatureDef { Key = "trombeta", BaseName = "Gar", Id = 206, Pt = "Peixe-trombeta", En = "Trumpetfish", Worth = 2100, Reels = false, Hp = 950 },
             new CreatureDef { Key = "garoupa", BaseName = "Amberjack", Id = 207, Pt = "Garoupa-coral", En = "Coral Grouper", Worth = 2800, Reels = false, Hp = 1260 },
             new CreatureDef { Key = "barracuda", BaseName = "Tuna", Id = 203, Pt = "Barracuda-Rei", En = "King Barracuda", Worth = 6000, Boss = BossType.Mini, Drip = false, Hp = 10000 },
-            new CreatureDef { Key = "jamanta", BaseName = "Manta", Id = 204, Pt = "Jamanta-Trovão", En = "Thunder Manta", Worth = 30000, Boss = BossType.Boss, ExtraScale = 1.4f, HpMul = 6.2f, BossTime = 300f, Drip = false, ModelFile = "boss_jamanta" },
+            new CreatureDef { Key = "jamanta", BaseName = "Manta", Id = 204, Pt = "Jamanta-Trovão", En = "Thunder Manta", Worth = 30000, Boss = BossType.Boss, ExtraScale = 1.4f, HpMul = 6.2f, BossTime = 380f, Drip = false, ModelFile = "boss_jamanta" },
             // ---- Geleira do Norte
             new CreatureDef { Key = "gelo", BaseName = "Char", Id = 210, Pt = "Peixe-gelo", En = "Icefish", Worth = 2600, Hp = 1170 },
             new CreatureDef { Key = "pinguim", BaseName = "Bass", Id = 211, Pt = "Peixe-pinguim", En = "Penguin Fish", Worth = 3200, Hp = 1440 },
@@ -436,6 +436,7 @@ namespace ArquipelagoPerdido.Content
                 foreach (var bc in c.GetComponents<BoxCollider>())
                     if (bc != pick) { bc.size *= total; bc.center *= total; }
                 if (d.Id == 225) MegalodonBody.Fit(c, mesh, pick);
+                if (d.Id == 204) JamantaBody.Fit(c, mesh);
                 if (d.Fat > 1.01f)
                     foreach (var bc in c.GetComponentsInChildren<BoxCollider>(true))
                         bc.size = new Vector3(bc.size.x, bc.size.y * d.Fat, bc.size.z * d.Fat);
