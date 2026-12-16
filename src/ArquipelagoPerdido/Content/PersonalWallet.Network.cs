@@ -47,6 +47,9 @@ namespace ArquipelagoPerdido.Content
                 Handshake.Register(____netMan);
                 Jackpot.Register(____netMan);
                 HarpoonWorkshop.Register(____netMan);
+                Skills.Register(____netMan);
+                Backpack.Register(____netMan);
+                Blackjack.Register(____netMan);
                 GenericWriter<WalletRequest>.SetWrite((w, m) =>
                 {
                     w.WriteInt32(m.Recipient);
@@ -90,6 +93,9 @@ namespace ArquipelagoPerdido.Content
                 if (!____netMan) return;
                 VillageMarket.Unregister(____netMan);
                 HarpoonWorkshop.Unregister(____netMan);
+                Skills.Unregister(____netMan);
+                Backpack.Unregister(____netMan);
+                Blackjack.Unregister(____netMan);
                 Arena.Unregister(____netMan);
                 Handshake.Unregister(____netMan);
                 Jackpot.Unregister(____netMan);

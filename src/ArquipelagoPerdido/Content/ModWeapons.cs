@@ -95,11 +95,10 @@ namespace ArquipelagoPerdido.Content
                 Tweak = it => { SetGun(it, "_recoilKnockback", 9); MulInfo(it, 5f); Mag(it, 2, 2); } }, // 1.2.3: garrucha de dois canos (herdava o pente 10/17 da pistola: ~2.800 de DPS, o dobro do Fuzil)
             new WeaponDef { Key = "canhao_mao", BaseName = "Shotgun", Id = 235, Pt = "Canhão de Mão", En = "Hand Cannon", Cost = 70000, DmgMul = 2.8f, CostScale = 3.5f, SizeMul = 1.15f, Fire = "canhao_tiro2", Reload = new[] { "canhao_recarga", "escopeta_fecha" },
                 Tweak = it => { SetGun(it, "_recoilKnockback", 12); SetGun(it, "_projectileCountPerShot", 1); Mag(it, 1, 2); MulGun(it, "_spread", 0.2f); MulGun(it, "_timeBetweenShots", 1.6f); } },
-            // 1.2.3: no lugar do Peixe-Espada Congelado (232) e da Escopeta Glacial (233). Clone do Arco: segurar = girar o
-            // sarilho (carga), soltar = tiro. O virote congela o alvo (WeaponPowers). Dano a calibrar em jogo: Arco 250..500
-            // x2,6 = 650..1300 por virote, ciclo ~3,7 s (carga 1 s + tiro 0,45 s + recarga 2,3 s).
-            new WeaponDef { Key = "besta", BaseName = "Bow", Id = 236, Pt = "Besta Baleeira", En = "Whaler's Crossbow", Cost = 38000, DmgMul = 2.6f, CostScale = 2.25f, SizeMul = 1.0f,
-                Tweak = it => { Mag(it, 1, 1); Besta.Setup(it); } },
+            // 1.2.80: no lugar da Besta Baleeira, com o mesmo ID (a besta comprada vira esta). Sniper do jogo com pente de 5,
+            // luneta de fabrica e lentidao no acerto (Kar98.cs). Dano: 1.300 onde o Arpao (x1,8) da 1.150.
+            new WeaponDef { Key = "kar98", BaseName = "Sniperrifle", Id = 236, Pt = "Kar 98 da Coruja", En = "Owl Kar 98", Cost = 38000, DmgMul = 2.03f, CostScale = 2.25f, SizeMul = 1.0f,
+                Tweak = it => { Mag(it, 5, 5); Kar98.BuiltInScope(it); } },
             // 1.2.4: ferramenta da coleta do Cristal Glacial (monte de neve), nao arma: dano minimo em criatura e sem
             // afiacao. So na loja da Geleira.
             new WeaponDef { Key = "picareta", BaseName = "Knife", Id = 245, Pt = "Picareta de Gelo", En = "Ice Pick", Cost = 2000, DmgMul = 0.1f, Late = true,
@@ -129,7 +128,7 @@ namespace ArquipelagoPerdido.Content
                     R.Set(typeof(Item), it, "_id", d.Id);
                     R.Set(typeof(Item), it, "_cost", d.Cost);
                     R.Set(typeof(Item), it, "_worth", d.Cost / 4);
-                    R.Set(typeof(Item), it, "_currency", Currency.Dollar); // o Arco do jogo (base da besta) e vendido em euro
+                    R.Set(typeof(Item), it, "_currency", Currency.Dollar);
                     R.Set(typeof(Item), it, "_nameLocalized", ModText.Make(d.Pt, d.En));
                     ModText.ItemNames[d.Id] = (d.Pt, d.En);
                     Buff(it, d.DmgMul);
@@ -425,7 +424,7 @@ namespace ArquipelagoPerdido.Content
             main.bones = allBones;
 
             // pecas opcionais (carregador do arpao) viram renderers proprios, ligados e desligados por instancia
-            bool Optional(string name) => d.Key == "arpao" && (name == "weapon_arpao_cano" || name.StartsWith("weapon_arpao_mag_", StringComparison.Ordinal));
+            bool Optional(string name) => name == "weapon_kar98_scope" || d.Key == "arpao" && (name == "weapon_arpao_cano" || name.StartsWith("weapon_arpao_mag_", StringComparison.Ordinal));
             var extras = new List<SkinnedMeshRenderer>();
             foreach (var (p, _) in model.Parts.Where(x => Optional(x.part.name)))
             {
@@ -450,7 +449,8 @@ namespace ArquipelagoPerdido.Content
             main.sharedMesh = mesh;
             main.sharedMaterials = new[] { ModMaterials.For("default") };
             main.updateWhenOffscreen = true;
-            R.Set(typeof(Item), it, "_mesh", mesh);
+            // icone do inventario e vitrine da loja: uma malha so, entao a da Kar 98 ja leva a luneta
+            R.Set(typeof(Item), it, "_mesh", d.Key == "kar98" ? SkinnedPart(model.Parts.Select(x => x.part), d, map, gunFile, bindposes, out _) : mesh);
             R.Set(typeof(Item), it, "_skinRenderers", new List<Renderer>());
             if (extras.Count > 0)
             {
@@ -475,6 +475,7 @@ namespace ArquipelagoPerdido.Content
                 var pick = R.Get<Collider>(typeof(Item), it, "_pickUpCollider") as BoxCollider;
                 if (pick) pick.size = Vector3.Scale(pick.size, new Vector3(1.3f, 1.3f, d.SizeMul));
             }
+            if (d.Key == "kar98") KarScope.Attach(it, extras.FirstOrDefault());
             if (d.Key == "canhao_mao") FuseFx.Attach(it, main, baseMesh, model);
             Plugin.L.LogInfo($"[armas] {d.Key}: modelo v2 com ossos [{string.Join(",", fileBones)}] -> renderer; {nVerts} vert, {mesh.triangles.Length / 3} tri, {extras.Count} pecas opcionais, {hidden} renderers extras escondidos{(faltam.Count > 0 ? ", ossos faltando: " + string.Join(",", faltam) : "")}");
         }

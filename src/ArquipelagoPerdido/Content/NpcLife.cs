@@ -45,6 +45,7 @@ namespace ArquipelagoPerdido.Content
                 case "npc_pinguim": return new Style { Name = "pinguim", Waddle = 4f, Flap = true, Sway = 0.5f, Gesture = 0.8f };
                 case "npc_capitao_caveira": return new Style { Name = "capitao", Rock = 2.6f, Sway = 0.6f, Gesture = 1.2f };
                 case "npc_papagaio": return new Style { Name = "papagaio", Bird = true, Flap = true, Breath = 1.4f, BreathRate = 0.45f, Nod = 1.3f, Gesture = 0.9f };
+                case "npc_pirata_21": return new Style { Name = "crupie", Rock = 1.4f, Sway = 1.1f, Gesture = 1.3f, Nod = 1.1f };
                 default: return new Style();
             }
         }

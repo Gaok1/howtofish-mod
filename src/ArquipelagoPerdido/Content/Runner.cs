@@ -21,9 +21,12 @@ namespace ArquipelagoPerdido.Content
         {
             VillageMarket.UpdateMeal();
             PenguinTaming.Tick();
+            try { Skills.Tick(); } catch (System.Exception e) { Plugin.L.LogError("[habilidades] " + e); }
+            try { Backpack.Tick(); } catch (System.Exception e) { Plugin.L.LogError("[mochila] " + e); }
             try { Arena.ServerTick(); } catch (System.Exception e) { Plugin.L.LogError("[arena] servidor: " + e); }
             try { Handshake.ServerTick(); } catch (System.Exception e) { Plugin.L.LogError("[versão] " + e); }
             Arena.ClientTick();
+            try { Blackjack.Tick(); } catch (System.Exception e) { Plugin.L.LogError("[21] " + e); }
             try { Jackpot.Tick(); } catch (System.Exception e) { Plugin.L.LogError("[jackpot] " + e); }
         }
 
