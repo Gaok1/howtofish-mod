@@ -1,6 +1,7 @@
-"""Mochila do pescador (1.2.60): tres tamanhos na mesma mochila, um por cima do outro, e a banca da loja.
+"""Mochila do pescador (1.2.70): tres tamanhos na mesma mochila, um por cima do outro, e a banca da loja.
 Uso: python mochila.py   (modulo bpy) ou blender --background --factory-startup --python mochila.py
 Saida: assets/models/mochila.htfm       (axis="mesh": espaco da malha do Character, presa no osso Body)
+       assets/models/item_mochila.htfm (axis="world": o item na mao e no chao)
        assets/models/prop_mochila.htfm  (axis="world": a banca de madeira com a mochila em cima)
 Partes da mochila: n1 (sempre), n2 (media e grande), n3 e n3_luz (so a grande).
 Blender: o jogador olha para +Y, as costas dele ficam em -Y, Z para cima, origem nos pes.
@@ -126,6 +127,16 @@ def alcas():
     return p
 
 
+def alcas_soltas():
+    """As mesmas alcas com a mochila na mao ou no chao: encostadas nas costas dela."""
+    p = []
+    for s in (-1, 1):
+        x = s * 0.082
+        p.append(strap("alca", [(x, BACK - 0.006, 0.955), (x, BACK + 0.026, 0.935), (x, BACK + 0.046, 0.860), (x, BACK + 0.046, 0.770), (x, BACK + 0.028, 0.690), (x, BACK - 0.010, 0.660)], 0.040, 0.014, COURO))
+        p.append(box("alca_fivela", (x, BACK + 0.054, 0.770), (0.050, 0.012, 0.030), LATAO, 0.003))
+    return p
+
+
 def nivel2():
     p = []
     for s in (-1, 1):
@@ -238,6 +249,16 @@ def build():
     return m
 
 
+def build_item():
+    """Item na mao e no chao: centro da mochila na origem, partes separadas por tamanho."""
+    H.clear_scene()
+    m = [join(nivel1() + alcas_soltas(), "n1"), join(nivel2(), "n2"), join(nivel3(), "n3"), join(luz(), "n3_luz", "glow")]
+    for o in m:
+        o.data.transform(Matrix.Translation((0, -CY, -(Z0 + Z1) / 2)))
+    H.export_model(os.path.join(MODELS, "item_mochila.htfm"), objects=m, axis="world")
+    return m
+
+
 def build_shop():
     H.clear_scene()
     b = banca()
@@ -251,5 +272,6 @@ def build_shop():
 
 if __name__ == "__main__":
     build()
+    build_item()
     build_shop()
     print("[mochila] ok")

@@ -164,6 +164,9 @@ namespace ArquipelagoPerdido.Content
 
         internal static bool TryPay(Player player, int price) => TryTake(player, price, Currency.Dollar);
 
+        /// <summary>Servidor: o jogador tem esse valor em dólares?</summary>
+        internal static bool CanPay(Player player, int price) => ServerReady && player && GetWallet(player.SteamID).Dollars >= price;
+
         /// <summary>Servidor: tira <paramref name="amount"/> do bolso do jogador se ele tiver o valor inteiro.</summary>
         internal static bool TryTake(Player player, int amount, Currency currency)
         {

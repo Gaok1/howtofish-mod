@@ -13,7 +13,7 @@ namespace ArquipelagoPerdido
     {
         public const string Guid = "gaok1.howtofish.arquipelagoperdido";
         public const string Name = "Arquipelago Perdido";
-        public const string Version = "1.2.60";
+        public const string Version = "1.2.70";
 
         internal static Plugin Instance;
         internal static ManualLogSource L;

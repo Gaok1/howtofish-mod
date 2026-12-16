@@ -225,6 +225,8 @@ namespace ArquipelagoPerdido.Content
             Plugin.L.LogInfo($"[armas] {ferramentas} ferramentas registradas");
             try { SpiceItems.Register(allItems, idTo, nameTo, nob => NetPrefabs.Add(nob)); }
             catch (Exception e) { Plugin.L.LogError("[tempero] registro: " + e); }
+            try { BackpackItem.Register(allItems, idTo, nameTo, nob => NetPrefabs.Add(nob)); }
+            catch (Exception e) { Plugin.L.LogError("[mochila] registro: " + e); }
 
             // iscas: no FIM da lista (rede e save usam o indice)
             var baits = R.GetStatic<List<BaitInfo>>(typeof(GameInfo), "_allBaits");

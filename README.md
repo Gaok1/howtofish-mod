@@ -49,9 +49,9 @@ Aperte **F8** para abrir. Cada jogador tem a sua, salva junto com a partida.
 
 Os números ficam em `src/ArquipelagoPerdido/Content/SkillRules.cs`.
 
-## Mochila (1.2.60)
+## Mochila (1.2.70)
 
-Guarda peixe abatido, tempero, arma e qualquer outro item fora do inventário. É vendida numa banca ao lado do mercadinho, nas três vilas do mod. Cada jogador tem a sua, salva junto com a partida.
+É um item de verdade: ocupa um espaço do inventário, dá para largar e pegar, e guarda peixe abatido, tempero, arma e outros itens. É vendida numa banca perto do mercadinho, nas três vilas do mod.
 
 | Tamanho | Espaços | Preço |
 |---|---|---|
@@ -59,13 +59,15 @@ Guarda peixe abatido, tempero, arma e qualquer outro item fora do inventário. �
 | Média | 12 | + $35.000 |
 | Grande | 18 | + $80.000 |
 
-- **F9** abre. Com o item na mão, clique em Guardar. Clique num item da lista para ele voltar para a sua mão.
+- **Abrir:** clique com ela na mão, ou aperte **F9** com ela no bolso. Para aumentar, leve a sua até a banca.
+- **Morreu:** a mochila cai junto com os outros itens, com tudo dentro. Quem pegar pode abrir.
+- **Na água** ela boia até alguém pegar.
+- **Sumiu?** Se ela for destruída ou ficar para trás (lava, roleta, troca de ilha), reaparece com tudo dentro perto de quem segurou por último, uns 10 segundos depois.
 - O item volta como entrou: peso, cozimento, tempero, skin, mira, pente e melhorias. A arma volta carregada.
-- O que está na mochila não cai quando você morre.
-- Não entram: bicho vivo, explosivo e o corpo de outro jogador.
-- Os outros jogadores veem a mochila nas suas costas, e ela muda conforme o tamanho.
+- Não entram: bicho vivo, explosivo, o corpo de outro jogador e outra mochila.
+- Com ela no bolso, os outros jogadores a veem nas suas costas.
 
-Espaços e preços ficam em `src/ArquipelagoPerdido/Content/BackpackData.cs`. O modelo sai de `blender/props/mochila.py`.
+Espaços e preços ficam em `src/ArquipelagoPerdido/Content/BackpackData.cs`. Os modelos saem de `blender/props/mochila.py`.
 
 ## Lojas das vilas (1.1.0)
 
