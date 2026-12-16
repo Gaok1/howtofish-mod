@@ -1458,7 +1458,8 @@
    "duration": 1.1,
    "dur_bruto": 1.5,
    "link": "https://elevenlabs.io/app/sound-effects?q=mechanical+ratchet+gears+locking+metal#6WSTROyMN0C07GVpU8sv",
-   "novo": true
+   "novo": true,
+   "escolhido": true
   },
   {
    "file": "6_dente_engrenagem.wav",
@@ -1485,7 +1486,8 @@
    "duration": 0.88,
    "dur_bruto": 1.0,
    "link": "https://elevenlabs.io/app/sound-effects?q=rusty+crank+mechanism+turning#mt5GYRgwEv8l4guUVTJj",
-   "novo": true
+   "novo": true,
+   "escolhido": true
   }
  ],
  "arpao_gat_desmonta": [

@@ -189,6 +189,7 @@ namespace ArquipelagoPerdido.Content
             }
             CancelReload();
             _mounted = true;
+            _angle = 0f; // o GatMount sai da pose guardada: sem o giro antigo por cima
             FullAuto(_weapon) = true;
             SpreadOf(_weapon) = Spread;
             Knock(_weapon) = 0; // a 8 tiros/s, ate 15% do empurrao da sniper arrastava o jogador metros

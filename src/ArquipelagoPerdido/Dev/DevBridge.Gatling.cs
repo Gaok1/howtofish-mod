@@ -337,19 +337,21 @@ namespace ArquipelagoPerdido.Dev
             if (!g.HasVisual) yield break;
             HarpoonWorkshop.TestBuy(HarpoonWorkshop.Up.Carregador);
             yield return new WaitForSecondsRealtime(0.5f);
+            Ok(!g.GatShown && g.BoxShown, "sem a melhoria: nada da gatling na arma, so o carregador");
             HarpoonWorkshop.TestBuy(HarpoonWorkshop.Up.Gatling);
             yield return new WaitForSecondsRealtime(0.6f);
             var an = R.Get<Animation>(typeof(Weapon), w, "_anim");
             var cam = p.Camera.CamTransform;
-            Ok(!g.GatShown && g.BoxShown, "desmontada: so o carregador aparece");
+            Ok(g.GatShown && g.BoxShown && g.Stowed, "comprada e desmontada: a gatling fica guardada na arma, com o carregador");
+            yield return FreeCam(cam.position, cam.rotation, "gat_guardada", 60f);
 
             g.TestToggle();
             yield return new WaitForSecondsRealtime(0.15f);
-            Ok(an.IsPlaying("GatMountMag") && !g.GatShown && g.BoxShown, "montando com carregador: antes do mag_hide a caixa ainda aparece");
+            Ok(an.IsPlaying("GatMountMag") && g.GatShown && g.BoxShown && g.BoxOnCaixa, "montando com carregador: nada some, a caixa vai pelo GatCaixa");
             Ok(SeqActive(w, "GatMountMag"), "montar toca os sons do clipe");
             yield return FreeCam(cam.position, cam.rotation, "gat_montando", 60f);
             yield return new WaitForSecondsRealtime(HarpoonGatling.MountTime);
-            Ok(g.Mounted && g.GatShown && !g.BoxShown, "montada: pecas da gatling aparecem e a caixa some");
+            Ok(g.Mounted && g.GatShown && g.BoxShown && g.BoxOnCaixa && !g.Stowed, "montada: gatling aberta e a caixa pendurada no GatCaixa");
             Ok(an["Idle"] && Mathf.Abs(an["Idle"].length - 0.8f) < 0.01f, $"Idle da gatling (GatIdle, 0,8 s; tocando {(an["Idle"] ? an["Idle"].length : -1f):0.00} s)");
             yield return FreeCam(cam.position, cam.rotation, "gat_montada", 60f);
 
@@ -378,9 +380,9 @@ namespace ArquipelagoPerdido.Dev
             yield return new WaitForSecondsRealtime(0.15f);
             Ok(SeqActive(w, "GatUnmountMag"), "desmontar toca os sons do clipe");
             yield return new WaitForSecondsRealtime(HarpoonGatling.UnmountTime + 0.35f);
-            Ok(!g.Mounted && !g.GatShown && g.BoxShown, "desmontada: a caixa volta e a gatling some");
+            Ok(!g.Mounted && g.GatShown && g.BoxShown && !g.BoxOnCaixa, "desmontada: a gatling continua na arma e a caixa volta ao lugar");
             Ok(an["Idle"] && Mathf.Abs(an["Idle"].length - 0.8f) > 0.01f, $"Idle de sempre de volta ({(an["Idle"] ? an["Idle"].length : -1f):0.00} s)");
-            Ok(g.TamborBone.localPosition == Vector3.zero && g.TamborBone.localRotation == Quaternion.identity, "ossos da gatling no descanso");
+            Ok(g.Stowed, "ossos da gatling na pose guardada");
             yield return FreeCam(cam.position, cam.rotation, "gat_desmontada", 60f);
             yield return ClearCrates(p);
         }

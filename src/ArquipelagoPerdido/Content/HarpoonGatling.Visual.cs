@@ -8,6 +8,8 @@ namespace ArquipelagoPerdido.Content
     /// <summary>
     /// Visual da gatling (arte do Astra, conceito C "Leque de porao"): pecas weapon_arpao_gat_* no modelo do arpao,
     /// presas aos ossos Gat* que o mod cria, e os clipes GatMount(Mag)/GatUnmount(Mag)/GatIdle/GatArm do arpao.anim.json.
+    /// Comprada, a gatling fica sempre na arma: desmontada, na pose do clipe GatGuardada (os clipes base nao mexem nos
+    /// Gat*); o T so desdobra e recolhe. Nada aparece nem some.
     ///  - Montar e tirar tocam o clipe; os eventos dele (gat_show/gat_hide, mag_hide/mag_show) dizem quando as pecas
     ///    da gatling e a caixa do carregador aparecem. Na troca com carregador, a caixa segue o osso GatCaixa.
     ///  - Montada, o "Idle" do jogo vira o GatIdle (a mao esquerda no pomo da manivela).
@@ -39,7 +41,9 @@ namespace ArquipelagoPerdido.Content
         [SerializeField] private bool _visual;
 
         private float _angle;
-        private bool _boxOnCaixa;
+        private bool _boxOnCaixa, _stowTried;
+        private Vector3[] _stowP;
+        private Quaternion[] _stowQ;
         private string _idleOn;
         private readonly Dictionary<Transform, (Vector3 p, Quaternion q, Vector3 wp, Quaternion wq)> _poses = new Dictionary<Transform, (Vector3, Quaternion, Vector3, Quaternion)>();
         private Transform[] _boxBones;
@@ -140,6 +144,25 @@ namespace ArquipelagoPerdido.Content
         internal bool GatShown => _gatParts.Any(r => r && !r.forceRenderingOff);
         internal bool BoxShown => _boxParts.Any(r => r && !r.forceRenderingOff);
         internal Transform TamborBone => _tambor;
+        internal bool BoxOnCaixa => _boxOnCaixa;
+
+        /// <summary>Ossos Gat* (menos o GatCaixa) na pose GatGuardada, e ela nao e o descanso.</summary>
+        internal bool Stowed
+        {
+            get
+            {
+                if (_stowP == null) return false;
+                bool off = false;
+                for (int i = 0; i < _gatBones.Length; i++)
+                {
+                    var b = _gatBones[i];
+                    if (!b || b == _caixa) continue;
+                    if ((b.localPosition - _stowP[i]).sqrMagnitude > 1e-8f || Quaternion.Angle(b.localRotation, _stowQ[i]) > 0.05f) return false;
+                    off |= _stowP[i] != Vector3.zero || _stowQ[i] != Quaternion.identity;
+                }
+                return off;
+            }
+        }
         internal Transform HandIK => _lIK;
 
         /// <summary>Tocando algum clipe da gatling (montar, tirar ou engatar).</summary>
@@ -179,8 +202,38 @@ namespace ArquipelagoPerdido.Content
             _poses.Clear();
         }
 
-        /// <summary>Durante a troca com carregador, a caixa (pesada no Gun/Trigger) segue o osso GatCaixa.</summary>
-        private void BoxOnCaixa(bool on)
+        /// <summary>Pose guardada dos ossos Gat*, amostrada uma vez do clipe GatGuardada. Falso sem o clipe.</summary>
+        private bool EnsureStow(Animation an)
+        {
+            if (_stowTried) return _stowP != null;
+            _stowTried = true;
+            var clip = an ? an.GetClip("GatGuardada") : null;
+            if (!clip) { Plugin.L.LogWarning("[gatling] sem o clipe GatGuardada: a gatling so aparece montada"); return false; }
+            var keepP = _gatBones.Select(b => b ? b.localPosition : Vector3.zero).ToArray();
+            var keepQ = _gatBones.Select(b => b ? b.localRotation : Quaternion.identity).ToArray();
+            clip.SampleAnimation(an.gameObject, 0f);
+            _stowP = _gatBones.Select(b => b ? b.localPosition : Vector3.zero).ToArray();
+            _stowQ = _gatBones.Select(b => b ? b.localRotation : Quaternion.identity).ToArray();
+            for (int i = 0; i < _gatBones.Length; i++)
+                if (_gatBones[i]) { _gatBones[i].localPosition = keepP[i]; _gatBones[i].localRotation = keepQ[i]; }
+            return true;
+        }
+
+        private void ApplyStow()
+        {
+            for (int i = 0; i < _gatBones.Length; i++)
+            {
+                var b = _gatBones[i];
+                if (!b) continue;
+                bool caixa = b == _caixa; // a caixa so vai pelo GatCaixa montada ou na troca
+                b.localPosition = caixa ? Vector3.zero : _stowP[i];
+                b.localRotation = caixa ? Quaternion.identity : _stowQ[i];
+            }
+            _poses.Clear();
+        }
+
+        /// <summary>Montada ou na troca com carregador, a caixa (pesada no Gun/Trigger) segue o osso GatCaixa.</summary>
+        private void SetBoxOnCaixa(bool on)
         {
             if (on == _boxOnCaixa || _boxParts.Count == 0) return;
             _boxOnCaixa = on;
@@ -201,31 +254,19 @@ namespace ArquipelagoPerdido.Content
             var an = Anim(_weapon);
             var clip = PlayingTransition(an);
 
-            bool showGat = _mounted, hideBox = _mounted;
-            if (clip != null && WeaponAnims.Events.TryGetValue(("arpao", clip), out var evs))
-            {
-                bool mounting = clip.StartsWith("GatMount");
-                showGat = !mounting; hideBox = !mounting;
-                float t = an[clip].time;
-                foreach (var (et, name) in evs)
-                {
-                    if (et > t) break;
-                    if (name == "gat_show") showGat = true;
-                    else if (name == "gat_hide") showGat = false;
-                    else if (name == "mag_hide") hideBox = true;
-                    else if (name == "mag_show") hideBox = false;
-                }
-            }
-            foreach (var r in _gatParts) if (r) r.forceRenderingOff = !showGat;
-            if (hideBox) foreach (var r in _boxParts) if (r) r.forceRenderingOff = true;
-            BoxOnCaixa(clip == "GatMountMag" || clip == "GatUnmountMag");
+            bool owned = HarpoonWorkshop.HasGatling(_item);
+            bool stow = owned && EnsureStow(an);
+            bool show = owned && (stow || _mounted || clip != null);
+            foreach (var r in _gatParts) if (r) r.forceRenderingOff = !show;
+            SetBoxOnCaixa(owned && HarpoonWorkshop.HasMag(_item) && (_mounted || clip == "GatMountMag" || clip == "GatUnmountMag"));
 
             if (clip == null)
             {
                 SetIdle(an, _mounted);
                 if (!_mounted)
                 {
-                    if (_poses.Count > 0 || _tambor.localPosition != Vector3.zero) ResetGatBones();
+                    if (stow) ApplyStow();
+                    else if (_poses.Count > 0 || _tambor.localPosition != Vector3.zero) ResetGatBones();
                     return;
                 }
                 if (an && !an.isPlaying) an.Play("Idle"); // assenta a pose montada depois da troca ou de outro clipe

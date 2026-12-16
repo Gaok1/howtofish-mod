@@ -1,38 +1,12 @@
 {
- "tempero_chiado": {
+ "arpao_gat_monta": {
   "legal": [
-   "4_bAHIke.wav"
+   "5_steampunk_equipa.wav",
+   "8_manivela_tensa.wav"
   ],
-  "usar": "4_bAHIke.wav",
+  "usar": "5_steampunk_equipa.wav",
   "mais": false,
-  "nota": ""
+  "nota": "usa as duas pros dois propositos.. não gostei dos audios do arpão_desmonta"
  },
- "cristal_quebra": {
-  "legal": [
-   "3_0cOlVp.wav"
-  ],
-  "usar": "3_0cOlVp.wav",
-  "mais": false,
-  "nota": ""
- },
- "gelo_cava": {
-  "legal": [
-   "2_4E4vtf.wav",
-   "3_M3sGhZ.wav",
-   "5_dpBdQn.wav"
-  ],
-  "usar": "2_4E4vtf.wav",
-  "mais": false,
-  "nota": ""
- },
- "pimenta_arranca": {
-  "legal": [
-   "1_mzAych.wav",
-   "5_TltZNg.wav"
-  ],
-  "usar": "5_TltZNg.wav",
-  "mais": false,
-  "nota": ""
- },
- "_pronto": "14/12/2026, 16:13:16"
+ "_pronto": "16/12/2026, 19:17:02"
 }
