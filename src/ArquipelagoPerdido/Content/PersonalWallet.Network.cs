@@ -47,6 +47,8 @@ namespace ArquipelagoPerdido.Content
                 Handshake.Register(____netMan);
                 Jackpot.Register(____netMan);
                 HarpoonWorkshop.Register(____netMan);
+                HarpoonFeixes.Register(____netMan);
+                HarpoonGatling.Register(____netMan);
                 GenericWriter<WalletRequest>.SetWrite((w, m) =>
                 {
                     w.WriteInt32(m.Recipient);
@@ -90,6 +92,8 @@ namespace ArquipelagoPerdido.Content
                 if (!____netMan) return;
                 VillageMarket.Unregister(____netMan);
                 HarpoonWorkshop.Unregister(____netMan);
+                HarpoonFeixes.Unregister(____netMan);
+                HarpoonGatling.Unregister(____netMan);
                 Arena.Unregister(____netMan);
                 Handshake.Unregister(____netMan);
                 Jackpot.Unregister(____netMan);
@@ -105,6 +109,8 @@ namespace ArquipelagoPerdido.Content
             {
                 if (__instance != Player.LocalPlayer) return;
                 __instance.NetworkManager.ClientManager.Broadcast(new WalletRequest { Recipient = -1 });
+                HarpoonFeixes.Query(); // arpoes soltos da gatling
+                HarpoonGatling.RequestSnapshot(); // arpoes ja montados de quem estava na partida
             }
         }
 
@@ -253,6 +259,7 @@ namespace ArquipelagoPerdido.Content
                 {
                     Say($"Seu bolso · ${MoneyManager.Money:N0} · €{MoneyManager.Euro:N0}",
                         $"Your wallet · ${MoneyManager.Money:N0} · €{MoneyManager.Euro:N0}");
+                    Say($"Arpões soltos da gatling: {HarpoonFeixes.Local}", $"Loose gatling harpoons: {HarpoonFeixes.Local}");
                     foreach (var other in PlayerManager.OtherPlayers.Where(p => p && p.Owner.IsActive))
                         ChatManager.ChatMessage($"#{other.Owner.ClientId} {NameFor(other, other.Owner.ClientId)}");
                     Usage();

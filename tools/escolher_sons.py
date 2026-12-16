@@ -40,6 +40,8 @@ PAPEL = {
     "arpao_tiro2": "disparo", "arpao_corda": "corda disparando e puxando o peixe (NOVO: antes tocava o som do carretel)",
     "arpao_carretel": "carretel te puxando (botao direito)", "arpao_manivela": "manivela do carretel na recarga e ao inspecionar", "arpao_recarga_a": "recarga: arpao deslizando", "arpao_recarga_b": "recarga: trava",
     "arpao_fisgou": "peixe arrancado da agua",
+    "arpao_gat_monta": "GATLING (nova): o arpao vira a gatling, pecas encaixando (clipe de 1,2 s; hoje toca so ferrolho + manivela)",
+    "arpao_gat_desmonta": "GATLING (nova): a gatling sai e o arpao volta (clipe de 1,0 s)",
     "arpao_ferrolho_abre": "CARREGADOR (novo): puxar o ferrolho para tras, abre a culatra (clique) [previa publica; o arquivo final baixa depois]",
     "besta_manivela": "BESTA (nova): sarilho/catraca enquanto carrega a corda (~1 s) [previa publica]",
     "besta_tiro": "BESTA (nova): corda estala e lanca o peixe-espada [previa publica]",

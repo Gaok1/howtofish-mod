@@ -24,20 +24,29 @@ namespace ArquipelagoPerdido.Content
     /// A compra vai ao anfitriao (broadcast), que confere o arpao na mao, cobra do bolso e grava o novo nivel.
     /// 1.2.3: quarta melhoria, o Carregador de mola (um nivel so, nos dois bits que sobravam): pente de 4 arpoes, culatra
     /// aberta e ferrolho (HarpoonMag). O tiro com municao ja alimenta o proximo; encher o carregador vazio demora.
+    /// 1.2.5: quinta, a Gatling de manivela (HarpoonGatling), tambem de um nivel. Carregador e gatling dividem os dois
+    /// bits de cima: carregador no bit 6 (os saves da 1.2.3 gravaram ali o nivel 1) e gatling no bit 7.
     /// </summary>
     internal static class HarpoonWorkshop
     {
-        internal enum Up { Corda = 0, Farpa = 1, Carretel = 2, Carregador = 3 }
+        internal enum Up { Corda = 0, Farpa = 1, Carretel = 2, Carregador = 3, Gatling = 4 }
         internal const int Max = 3;
         internal const int MagSize = 4;
 
-        internal static readonly string[] Names = { "Corda reforçada", "Farpa serrilhada", "Carretel rápido", "Carregador de mola" };
-        internal static readonly int[][] Costs = { new[] { 6000, 12000, 20000 }, new[] { 8000, 15000, 25000 }, new[] { 7000, 14000, 22000 }, new[] { 30000 } };
+        internal static readonly string[] Names = { "Corda reforçada", "Farpa serrilhada", "Carretel rápido", "Carregador de mola", "Gatling de manivela" };
+        internal static readonly int[][] Costs = { new[] { 6000, 12000, 20000 }, new[] { 8000, 15000, 25000 }, new[] { 7000, 14000, 22000 }, new[] { 30000 }, new[] { 35000 } };
 
         internal static int MaxOf(Up u) => Costs[(int)u].Length;
 
         /// <summary>Arpao com o carregador de mola comprado.</summary>
         internal static bool HasMag(Item it) => Level(it, Up.Carregador) > 0;
+
+        /// <summary>Arpao com o kit da gatling comprado.</summary>
+        internal static bool HasGatling(Item it) => Level(it, Up.Gatling) > 0;
+
+        /// <summary>Posicao e mascara dos bits de cada melhoria no campo da aljava.</summary>
+        private static (int shift, int mask) Bits(Up u) =>
+            u == Up.Carregador ? (6, 1) : u == Up.Gatling ? (7, 1) : (2 * (int)u, 3);
 
         // ------------------------------------------------------------------ niveis e efeitos
 
@@ -45,14 +54,16 @@ namespace ArquipelagoPerdido.Content
         {
             var a = it ? it.GetComponentInChildren<Attachments>(true) : null;
             if (!a || it.ID != WeaponPowers.Arpao) return 0;
-            return (a.QuiverIndex >> (2 * (int)u)) & 3;
+            var (shift, mask) = Bits(u);
+            return (a.QuiverIndex >> shift) & mask;
         }
 
         private static void SetLevel(Item it, Up u, int lvl)
         {
             var a = it.GetComponentInChildren<Attachments>(true);
-            int v = a.QuiverIndex & ~(3 << (2 * (int)u));
-            a._syncedQuiverIndex.Value = (byte)(v | (Mathf.Clamp(lvl, 0, MaxOf(u)) << (2 * (int)u)));
+            var (shift, mask) = Bits(u);
+            int v = a.QuiverIndex & ~(mask << shift);
+            a._syncedQuiverIndex.Value = (byte)(v | (Mathf.Clamp(lvl, 0, MaxOf(u)) << shift));
         }
 
         /// <summary>Alcance do puxao da corda: 25 m, +5 m por nivel.</summary>
@@ -71,6 +82,7 @@ namespace ArquipelagoPerdido.Content
                 case Up.Corda: return $"puxão até {HarpoonRope.MaxDist + 5f * lvl:0} m";
                 case Up.Farpa: return $"marca +{(HarpoonMark.Bonus - 1f + 0.05f * lvl) * 100f:0}% de dano";
                 case Up.Carregador: return lvl > 0 ? $"{MagSize} arpões, o tiro já arma o próximo" : "1 arpão por vez";
+                case Up.Gatling: return lvl > 0 ? $"esteira de arpões, monta com {HarpoonGatling.KeyName}" : "sem o kit";
                 default: return $"recarga {2.4f / (1f + 0.12f * lvl):0.0} s";
             }
         }
@@ -105,13 +117,15 @@ namespace ArquipelagoPerdido.Content
             string Body()
             {
                 var h = Held();
-                if (!h) return "Segure o Arpão na mão para melhorar.\n\nCorda reforçada: puxão mais longo.\nFarpa serrilhada: o alvo marcado toma mais dano.\nCarretel rápido: recarrega mais rápido.\nCarregador de mola: 4 arpões no pente; encher vazio demora.";
+                if (!h) return "Segure o Arpão na mão para melhorar.\n\nCorda reforçada: puxão mais longo.\nFarpa serrilhada: o alvo marcado toma mais dano.\nCarretel rápido: recarrega mais rápido.\nCarregador de mola: 4 arpões no pente; encher vazio demora.\nGatling de manivela: o arpão vira gatling; puxa arpões de um caixote.\n\n" + Feixes();
                 var lines = new List<string> { "Melhorias deste arpão:" };
                 foreach (Up u in Enum.GetValues(typeof(Up)))
                 {
                     int l = Level(h, u);
                     lines.Add($"{Names[(int)u]}: nível {l}/{MaxOf(u)} ({Effect(u, l)})");
                 }
+                lines.Add("");
+                lines.Add(Feixes());
                 return string.Join("\n", lines);
             }
             var options = new List<(Func<string> label, Action act)>();
@@ -127,7 +141,43 @@ namespace ArquipelagoPerdido.Content
                     return $"{nome}: {Effect(up, l + 1)} (${Costs[(int)up][Mathf.Min(l, MaxOf(up) - 1)]:N0})".Replace(',', '.');
                 }, () => Send(up)));
             }
+            options.Add((() => $"Caixote de arpões: {HarpoonCrate.Size} para a gatling (${HarpoonCrate.Price:N0})".Replace(',', '.'), BuyCrate));
+            HarpoonFeixes.Query(); // arpoes soltos atualizados ao abrir
             StallMenu.Show(counter, Service, "Oficina do Arpão", Body, options);
+        }
+
+        private static string Feixes() => HarpoonFeixes.Local > 0
+            ? $"Arpões soltos guardados para a gatling: {HarpoonFeixes.Local}."
+            : "Gatling: largue um Caixote de arpões no chão e aperte R perto dele.";
+
+        /// <summary>Compra nativa do jogo: o caixote vai para a mao (o que estava nela vai para o inventario).</summary>
+        private static void BuyCrate()
+        {
+            var p = Player.LocalPlayer;
+            if (!p || !HarpoonCrate.Prefab) return;
+            if (MoneyManager.Money < HarpoonCrate.Price) { StallMenu.SetStatus("Saldo insuficiente.", true); AudioManager.PlayGlobalClip("Error", variation: true, 0.3f); return; }
+            // o jogo poe o item comprado na mao e guarda o da mao; sem bolso livre, larga o da mao no chao
+            if (CrateWouldDrop(p.Holding.HeldItem, OpenSlot(p)))
+            {
+                StallMenu.SetStatus("Inventário cheio: libere um bolso antes (o que está na mão cairia no chão).", true);
+                AudioManager.PlayGlobalClip("Error", variation: true, 0.3f);
+                return;
+            }
+            Server.Instance.BuyItem(HarpoonCrate.Id, p, p.Holding.HeldItem, p.Transform.position + Vector3.up, Quaternion.identity);
+            StallMenu.SetStatus("Caixote de arpões na mão. Largue no chão e engate com R.", false);
+            AudioManager.PlayGlobalClip("Click", variation: true, 0.4f);
+        }
+
+        internal static void TestBuyCrate() => BuyCrate();
+
+        /// <summary>Comprar agora largaria o que esta na mao no chao.</summary>
+        internal static bool CrateWouldDrop(bool holding, int openSlot) => holding && openSlot < 0;
+
+        /// <summary>Primeiro bolso livre do jogador (-1 = inventario cheio), pela mesma conta do jogo.</summary>
+        internal static int OpenSlot(Player p)
+        {
+            try { return p && p.Inventory ? Traverse.Create(p.Inventory).Method("GetOpenSlot", -1).GetValue<int>() : -1; }
+            catch (Exception e) { Plugin.L.LogWarning("[gatling] bolso livre: " + e.Message); return 0; }
         }
 
         internal static void TestBuy(Up u) => Send(u);
@@ -199,7 +249,9 @@ namespace ArquipelagoPerdido.Content
             private static void Postfix(Attachments __instance, ref int __result)
             {
                 var it = __instance ? __instance.GetComponentInParent<Item>() : null;
-                if (it && it.ID == WeaponPowers.Arpao && HasMag(it)) __result = MagSize;
+                if (!it || it.ID != WeaponPowers.Arpao) return;
+                if (HarpoonGatling.IsMounted(it)) __result = HarpoonGatling.BeltCap; // a esteira da gatling
+                else if (HasMag(it)) __result = MagSize;
             }
         }
 

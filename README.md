@@ -247,6 +247,27 @@ aperte **E**. As melhorias ficam no próprio arpão (como os upgrades do jogo) e
 | Farpa serrilhada (dano extra no alvo marcado) | +35%, $8.000 | +40%, $15.000 | +45%, $25.000 |
 | Carretel rápido (recarga) | 2,1 s, $7.000 | 1,9 s, $14.000 | 1,8 s, $22.000 |
 
+### Gatling de manivela (1.2.5)
+
+Melhoria da Oficina do Arpão: **$35.000**, compra única, salva no próprio arpão. Ela transforma o arpão numa gatling de
+arpõezinhos: as pás de tubos se abrem na ponta, e a manivela do carretel vira a manivela da gatling. Serve para acertar
+quem só se mostra por um instante, como a Jamanta-Trovão entre um mergulho e outro.
+
+- **Montar e tirar:** com o arpão na mão, aperte **T** (troque em `TeclaGatling` no `.cfg` do mod; teclas do jogo e de
+  cheat como G e H são recusadas). A transformação leva ~1,2 s, e nesse tempo não dá para atirar. Se o arpão tiver o
+  Carregador de mola, a caixa sai na montagem e volta quando você tira a gatling.
+- **Girar e atirar:** segure o botão direito para girar o tambor sem atirar (você não corre enquanto mira). Com o tambor
+  embalado, o botão esquerdo sai a **8 tiros/s**. Sem girar antes, começa a 3 tiros/s e acelera em meio segundo.
+- **Dano:** cada arpãozinho vale ~16% de um tiro do arpão; atirando sem parar, dá ~3 vezes o dano do arpão normal. A
+  gatling **não marca** o alvo, **não puxa** nem prende a corda e **não pesca**.
+- **Munição:** o **Caixote de arpões** ($5.000, na mesma bancada) traz uma esteira de **60 arpõezinhos**. Largue o
+  caixote no chão, chegue perto com a gatling montada e aperte **R**: a ponta da esteira engata no arpão. Conforme você
+  anda, a esteira sai do caixote e depois vem arrastando atrás de você; cada tiro come um elo, então o tamanho do rabo é
+  a munição que sobrou. Dá para emendar um segundo caixote (até 120).
+- A esteira é do arpão: tirar a gatling enrola a esteira no carretel (volta quando monta de novo), e se você morrer o
+  arpão cai com a esteira presa. Ao salvar o mundo, o que sobra nas esteiras vira **arpão solto**: depois, R com a
+  gatling montada e sem caixote por perto usa esses arpões. `/bolso` mostra quantos você tem.
+
 ## Desinstalar
 
 **Antes de tirar o mod, largue no chão tudo que for do mod** (armas, Picareta de Gelo, ingredientes de tempero, peixes

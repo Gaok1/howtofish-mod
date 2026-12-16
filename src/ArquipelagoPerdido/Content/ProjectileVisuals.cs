@@ -102,12 +102,16 @@ namespace ArquipelagoPerdido.Content
             while (Stuck.Count > StuckMax) { if (Stuck[0]) Object.Destroy(Stuck[0]); Stuck.RemoveAt(0); }
         }
 
-        /// <summary>Arpao: voa da boca ate o ponto atingido em ~0,12 s e fica cravado um instante.</summary>
-        public static void Harpoon(Vector3 from, Vector3 to)
+        /// <summary>
+        /// Arpao: voa da boca ate o ponto atingido em ~0,12 s e fica cravado um instante. 'scale' menor que 1 e o
+        /// arpaozinho da gatling (1.2.5), que fica cravado menos tempo (sao 8 por segundo).
+        /// </summary>
+        public static void Harpoon(Vector3 from, Vector3 to, float scale = 1f)
         {
             var go = Make("proj_arpao");
             if (!go) return;
-            Inst.StartCoroutine(Fly(go, from, to, 0.12f, 0.45f));
+            if (scale != 1f) go.transform.localScale *= scale;
+            Inst.StartCoroutine(Fly(go, from, to, 0.12f, scale < 1f ? 0.2f : 0.45f));
         }
 
         private static System.Collections.IEnumerator Fly(GameObject go, Vector3 a, Vector3 b, float dur, float stay)

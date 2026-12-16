@@ -410,7 +410,7 @@ namespace ArquipelagoPerdido.Dev
                 }
                 default:
                 {
-                    var qa = Qa(a) ?? Ui(a) ?? Apostas(a);
+                    var qa = Qa(a) ?? Ui(a) ?? Apostas(a) ?? Gatling(a);
                     if (qa == null) { Log("comando desconhecido"); break; }
                     yield return qa;
                     break;

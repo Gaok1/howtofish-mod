@@ -1,85 +1,105 @@
 {
- "termos": "water column rising geyser whoosh",
+ "termos": "weapon unequip mechanical metal",
  "itens": [
   {
    "n": 1,
-   "id": "CmnJpy70Ip0mS0wWYtTw",
-   "dur": 1.48,
+   "id": "nXHHRXw3duN9hdLIc4QW",
+   "dur": 0.48,
    "downloads": 0,
    "loop": false,
-   "cat": "GEOGeyser",
-   "desc": "Powerful geyser eruption of steam and water for a casual game: a sharp pressurized hiss and burst, then a big rising whoosh as a column shoots upward, ending with light spraying droplets fading out. Fun, punchy, cartoon-like, no voice, no music.",
-   "preview": "https://storage.googleapis.com/eleven-public-prod/user_3301kn6vcpzvev7t6fybcsasymb9/sfx/CmnJpy70Ip0mS0wWYtTw/preview.mp3"
+   "cat": "ROBTMisc",
+   "desc": "A futuristic robotic weapon disengaging from an armored mechanical arm. A short electronic power-down pulse followed by a solid metallic unlocking click. Precise mechanical release, compact, crisp and satisfying. Close-miked, full-bodied and dry sound. No scraping, no hollow metal, no zipper sounds, no hydraulic machinery, no echo, no background noise. One isolated weapon unequip sound.",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/user_3001kmzvdewaeka8p0fqtr8hw1bf/sfx/nXHHRXw3duN9hdLIc4QW/preview.mp3"
   },
   {
    "n": 2,
-   "id": "UrEH5wIx2GoQfZtfzW4Q",
-   "dur": 3.0,
+   "id": "iQjAlVDyLNUPp54isDBt",
+   "dur": 0.68,
    "downloads": 0,
    "loop": false,
-   "cat": "GEOGeyser",
-   "desc": "A geyser erupting: a rising gurgle, then a strong whoosh of hot water and steam shooting up and splashing down, fun and lively, for a children's game. No music, no voices. Duration: 3 seconds.",
-   "preview": "https://storage.googleapis.com/eleven-public-prod/user_9501m9svjvh6ejw9kyns1vnxayd5/sfx/UrEH5wIx2GoQfZtfzW4Q/preview.mp3"
+   "cat": "SCIWeap",
+   "desc": "Short sci-fi weapon unequip sound effect, a crisp mechanical unlocking click followed by a quick metallic sliding sound and a subtle pneumatic release hiss, futuristic weapon module detachment, clean and lightweight, 0.4 seconds, no music, no voice, no background noise.",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/user_4601m7z6ycnkewz8xkz2a9cmyt95/sfx/iQjAlVDyLNUPp54isDBt/preview.mp3"
   },
   {
    "n": 3,
-   "id": "86Sj0XECrFN1RqB4HJGl",
-   "dur": 3.0,
+   "id": "1w1YMqNmMfaWMmy4IPTk",
+   "dur": 1.48,
    "downloads": 0,
-   "loop": false,
-   "cat": "GEOGeyser",
-   "desc": "A geyser erupting: a rising gurgle, then a strong whoosh of hot water and steam shooting up and splashing down, fun and lively, for a children's game. No music, no voices. Duration: 3 seconds.",
-   "preview": "https://storage.googleapis.com/eleven-public-prod/user_9501m9svjvh6ejw9kyns1vnxayd5/sfx/86Sj0XECrFN1RqB4HJGl/preview.mp3"
+   "loop": true,
+   "cat": "SCIWeap",
+   "desc": "Equip or Unequip a Weapon\nA spacecraft weapon module is installed or removed. Heavy mechanical sliding, hydraulic movement, metallic locking or release, and a powerful confirmation clunk.",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/user_7901m7f5adk4fj7by7830wtdgba8/sfx/1w1YMqNmMfaWMmy4IPTk/preview.mp3"
   },
   {
    "n": 4,
-   "id": "5D6L3e12WusLndqfpq4p",
-   "dur": 3.0,
+   "id": "ceg708Q7XVrhQCMPnQvX",
+   "dur": 1.3,
    "downloads": 0,
    "loop": false,
-   "cat": "GEOGeyser",
-   "desc": "A geyser erupting: a rising gurgle, then a strong whoosh of hot water and steam shooting up and splashing down, fun and lively, for a children's game. No music, no voices. Duration: 3 seconds.",
-   "preview": "https://storage.googleapis.com/eleven-public-prod/user_9501m9svjvh6ejw9kyns1vnxayd5/sfx/5D6L3e12WusLndqfpq4p/preview.mp3"
+   "cat": "WEAPMisc",
+   "desc": "Single short punchy metallic weapon-unequip sound, dark survival-horror game UI feedback, solid steel mechanism releasing with a tight muted snap, tactile and controlled, one sound only, no sequence, no secondary click, no weapon handling, no leather, no reverb tail, no music",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/mT7hA2AooZhFIngZymA5utbjnKH3/sfx/ceg708Q7XVrhQCMPnQvX/preview.mp3"
   },
   {
    "n": 5,
-   "id": "1jIYGJhx0HjBKlCU6Lu8",
-   "dur": 3.0,
+   "id": "HCgHg3WoLCwJ6JjdNc6B",
+   "dur": 1.3,
    "downloads": 0,
    "loop": false,
-   "cat": "GEOGeyser",
-   "desc": "A geyser erupting: a rising gurgle, then a strong whoosh of hot water and steam shooting up and splashing down, fun and lively, for a children's game. No music, no voices. Duration: 3 seconds.",
-   "preview": "https://storage.googleapis.com/eleven-public-prod/user_9501m9svjvh6ejw9kyns1vnxayd5/sfx/1jIYGJhx0HjBKlCU6Lu8/preview.mp3"
+   "cat": "GUNRif",
+   "desc": "Create a short assault rifle unequip sound for a fictional weapon called the “Kalash-200.” Duration: 0.7–1 second. Sound like a heavy rifle being quickly lowered and secured: subtle strap/material movement, firm metallic contact, and a final muted mechanical clack. Weighty, tactile and realistic. Close-mic video-game SFX, dry recording, minimal ambience. No gunshot, no music, no voice.",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/0Kfn55q3yLfs5B1eZAmVExrsexo2/sfx/HCgHg3WoLCwJ6JjdNc6B/preview.mp3"
   },
   {
    "n": 6,
-   "id": "6MHDKQLWjWYBMJjyATrn",
-   "dur": 4.0,
+   "id": "ixVHCxNkChkE9YXrqcAP",
+   "dur": 1.3,
    "downloads": 0,
    "loop": false,
-   "cat": "WATRImpt",
-   "desc": "Huge column of seawater erupting upward after a lightning hit, 4 seconds long. Powerful rising whoosh and roar of water with deep bass impact, hissing steam and crackling electricity, then heavy water crashing back down. Cinematic. No music, no voice.",
-   "preview": "https://storage.googleapis.com/eleven-public-prod/user_1401m90pazndemvvjqkqr5szc42x/sfx/6MHDKQLWjWYBMJjyATrn/preview.mp3"
+   "cat": "WEAPBow",
+   "desc": "game crossbow unequip sound effect. Short, clean and controlled weapon handling sound with a solid wooden movement, subtle metallic contact, a tight mechanical click and a smooth final settling sound. Punchy and tactile at the beginning, then naturally and cleanly decays at the end. Crisp transients, clear midrange, polished cinematic game audio.",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/Qvv96VX3bXfRqHuWR7R6hbOIgJl1/sfx/ixVHCxNkChkE9YXrqcAP/preview.mp3"
   },
   {
    "n": 7,
-   "id": "OVgFyUUOMvXYRsRm2BJa",
-   "dur": 25.0,
-   "downloads": 0,
+   "id": "6aidUYgN5iNtVbjOULn1",
+   "dur": 2.0,
+   "downloads": 94,
    "loop": false,
-   "cat": "NATDMisc",
-   "desc": "Cinematic storm lightning sequence, no music, no voice. Rising electric charge hum with crackling static, fast chain whirling whoosh, whip throw zap, big water splash, distant thunder rumble approaching, massive lightning strike with huge thunder crack and bass boom, water column erupting, electric zap racing back along a chain, magical shimmering rising whoosh, fading thunder echo.",
-   "preview": "https://storage.googleapis.com/eleven-public-prod/user_1401m90pazndemvvjqkqr5szc42x/sfx/OVgFyUUOMvXYRsRm2BJa/preview.mp3"
+   "cat": "WEAPMisc",
+   "desc": "Stylized heavy power shotgun single shot, one explosive shotgun blast only, thick compressed plasma shell firing, deep concussive boom, heavy mechanical recoil snap, metal parts clanking, short electric energy crackle, strong close-range arcade weapon, powerful and satisfying, no burst, no automatic fire, no repeated shots, no laser beam, no music, no background ambience, clean isolated SFX, less than 1 second",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/user_8201ks15c0c6ep7b5bhy7q9xcava/sfx/6aidUYgN5iNtVbjOULn1/preview.mp3"
   },
   {
    "n": 8,
-   "id": "lVTrceD70VXBXWCnEwnC",
-   "dur": 3.48,
-   "downloads": 1,
+   "id": "LwAI2O4g6ZLsUNPwwwlG",
+   "dur": 1.3,
+   "downloads": 99,
    "loop": false,
-   "cat": "GEOGeyser",
-   "desc": "Old Faithful geyser erupting up close: a deep underground gurgle bursts into a powerful roaring jet of boiling water shooting high into the air, loud rushing whoosh of the water column, heavy rain of water splashing onto wet rocks, steam hiss fading. Realistic field recording, no music.",
-   "preview": "https://storage.googleapis.com/eleven-public-prod/klYRaQTXIefYj9iGQyIYAt8ZKJA2/sfx/lVTrceD70VXBXWCnEwnC/preview.mp3"
+   "cat": "GUNMech",
+   "desc": "Gun reload mechanic click, metallic slide racking, weapon cocking sound, crisp military gear rustle, ammo pickup feedback.",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/ON37Rf2Yp8fbR8siKaVug6b6X983/sfx/LwAI2O4g6ZLsUNPwwwlG/preview.mp3"
+  },
+  {
+   "n": 9,
+   "id": "cB9JKkwoWGNoElLuhA4c",
+   "dur": 2.0,
+   "downloads": 88,
+   "loop": false,
+   "cat": "WEAPMisc",
+   "desc": "Stylized heavy power shotgun single shot, one explosive shotgun blast only, thick compressed plasma shell firing, deep concussive boom, heavy mechanical recoil snap, metal parts clanking, short electric energy crackle, strong close-range arcade weapon, powerful and satisfying, no burst, no automatic fire, no repeated shots, no laser beam, no music, no background ambience, clean isolated SFX, less than 1 second",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/zquxCCy185MjYATPJVuJVjgFxrn1/sfx/cB9JKkwoWGNoElLuhA4c/preview.mp3"
+  },
+  {
+   "n": 10,
+   "id": "cpRi8uAA09vX7sjXvcq6",
+   "dur": 1.5,
+   "downloads": 41,
+   "loop": true,
+   "cat": "GUNRif",
+   "desc": "Realistic AK-47 single gunshot sound effect, one powerful and sharp rifle crack with a deep punchy bass thump, crisp metallic attack, brief mechanical bolt sound, authentic Kalashnikov assault rifle audio, slight outdoor echo and natural reverb, gritty and raw, realistic FiveM / GTA V weapon sound replacement, one shot only, no automatic fire, no voices, no music, clean isolated audio.",
+   "preview": "https://storage.googleapis.com/eleven-public-prod/user_9801m4kvtcgrfx38wchwv0dd6yyp/sfx/cpRi8uAA09vX7sjXvcq6/preview.mp3"
   }
  ]
 }

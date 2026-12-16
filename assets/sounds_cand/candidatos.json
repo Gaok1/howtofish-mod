@@ -1413,5 +1413,135 @@
    "link": "https://elevenlabs.io/app/sound-effects?q=picking+fruit+from+branch+snap#IwD7SNi8ao4mLaVpZzX0",
    "novo": true
   }
+ ],
+ "arpao_gat_monta": [
+  {
+   "file": "1_upgrade_clanks.wav",
+   "id": "J0fvtPB0JFG2qpAgtVC8",
+   "title": "A satisfying mechanical building upgrade sound effect. Heavy metallic clanks, interlocking steel components, rotating gears, hydraulic piston movements, and a powerful mechanical locking sound at the end. Convey machinery assembling, structural reinforcement, and successful technological advancement. Industrial, sturdy, precise, and futuristic. No magical sounds, no electronic chimes, no music, no voices, no background ambience.",
+   "duration": 1.63,
+   "dur_bruto": 2.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=rusty+metal+contraption+assembling+clank#J0fvtPB0JFG2qpAgtVC8",
+   "novo": true
+  },
+  {
+   "file": "2_sucata_engrenagem.wav",
+   "id": "3P83xYXmfP5ef8Jqnz3Q",
+   "title": "scrap metal crash, junk impact, rusty gears, loose chains rattle, heavy clanking, metal hammer, steam exhaust, junkyard assembly, rough engine.",
+   "duration": 2.0,
+   "dur_bruto": 2.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=rusty+metal+contraption+assembling+clank#3P83xYXmfP5ef8Jqnz3Q",
+   "novo": true
+  },
+  {
+   "file": "3_catraca_trava.wav",
+   "id": "AhhRGXjgNgKAbHEkpgGj",
+   "title": "Industrial rarity upgrade sound: heavy mechanical clunks, ratcheting gears, hydraulic lock, metallic rising tension, then a powerful forged steel impact and satisfying machine confirmation.",
+   "duration": 1.81,
+   "dur_bruto": 2.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=mechanical+ratchet+gears+locking+metal#AhhRGXjgNgKAbHEkpgGj",
+   "novo": true
+  },
+  {
+   "file": "4_pecas_encaixam.wav",
+   "id": "HoVNs8aisT892LwWOiEN",
+   "title": "Two heavy brass machine parts locking together, mechanical gears engaging in a rising ratchet, then one bright powerful metal clank with a warm shimmering ring, rewarding, no music",
+   "duration": 1.4,
+   "dur_bruto": 1.6,
+   "link": "https://elevenlabs.io/app/sound-effects?q=mechanical+ratchet+gears+locking+metal#HoVNs8aisT892LwWOiEN",
+   "novo": true
+  },
+  {
+   "file": "5_steampunk_equipa.wav",
+   "id": "6WSTROyMN0C07GVpU8sv",
+   "title": "Steampunk mechanical equipment being equipped, intricate brass gears turning with distinct rhythmic clicking and ratcheting, winding clockwork mechanisms, followed by a satisfying metallic locking clunk and a subtle puff of steam. Crisp, detailed, mechanical game SFX. No music.",
+   "duration": 1.1,
+   "dur_bruto": 1.5,
+   "link": "https://elevenlabs.io/app/sound-effects?q=mechanical+ratchet+gears+locking+metal#6WSTROyMN0C07GVpU8sv",
+   "novo": true
+  },
+  {
+   "file": "6_dente_engrenagem.wav",
+   "id": "dkCkyz5Gc2EfsgZTc0p4",
+   "title": "Single heavy iron gear tooth clicking into place, deep solid metallic clank with slight rusty creak, mechanical ratchet lock, crisp foley impact game sound effect",
+   "duration": 0.38,
+   "dur_bruto": 0.5,
+   "link": "https://elevenlabs.io/app/sound-effects?q=mechanical+ratchet+gears+locking+metal#dkCkyz5Gc2EfsgZTc0p4",
+   "novo": true
+  },
+  {
+   "file": "7_trava_kachunk.wav",
+   "id": "C0UWHiXqqIllQEs2R2kN",
+   "title": "Heavy metal docking clamp locking with a loud KA-CHUNK, thick steel latches slamming shut, short metallic ring-out, and a small hydraulic hiss.",
+   "duration": 0.82,
+   "dur_bruto": 1.2,
+   "link": "https://elevenlabs.io/app/sound-effects?q=metal+latch+clamp+attach+heavy#C0UWHiXqqIllQEs2R2kN",
+   "novo": true
+  },
+  {
+   "file": "8_manivela_tensa.wav",
+   "id": "mt5GYRgwEv8l4guUVTJj",
+   "title": "A heavy mechanical hand crank turning under tension, with rusty gear clicks, metallic grinding, and a satisfying locking clunk. Old industrial machinery, no background ambience. 1 second",
+   "duration": 0.88,
+   "dur_bruto": 1.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=rusty+crank+mechanism+turning#mt5GYRgwEv8l4guUVTJj",
+   "novo": true
+  }
+ ],
+ "arpao_gat_desmonta": [
+  {
+   "file": "1_torre_recolhe.wav",
+   "id": "jF2mzN2PrU3knAt3Vxqe",
+   "title": "Mechanical turret disassembling, metal parts retracting, short less than 2 seconds long",
+   "duration": 1.85,
+   "dur_bruto": 2.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=mechanical+parts+disassembling+detach+metal#jF2mzN2PrU3knAt3Vxqe",
+   "novo": true
+  },
+  {
+   "file": "2_alavanca.wav",
+   "id": "CyhvqB6ovMufb6nNjr56",
+   "title": "Single isolated pull of a long heavy industrial control lever. Initial metal release, resistant mechanical travel, restrained gear-and-ratchet movement and a solid end-stop clunk as the lever locks into position. Weighty, practical and slower than a breaker switch. No electrical surge, spark, hum, alarm, footsteps, hand Foley, rain, voice, music, long reverb or cinematic boom.",
+   "duration": 1.08,
+   "dur_bruto": 1.1,
+   "link": "https://elevenlabs.io/app/sound-effects?q=heavy+metal+gear+unlock+release+ratchet#CyhvqB6ovMufb6nNjr56",
+   "novo": true
+  },
+  {
+   "file": "3_cremalheira_volta.wav",
+   "id": "4lu0izA43h6YgsYGHS1d",
+   "title": "MASSIVE Heavy electrical connector sliding back along a toothed rack: gear whirr, ratchet clicks, final latch unlocking with a metallic clunk and a short electric hum dying out. Close, dry.",
+   "duration": 1.2,
+   "dur_bruto": 1.2,
+   "link": "https://elevenlabs.io/app/sound-effects?q=heavy+metal+gear+unlock+release+ratchet#4lu0izA43h6YgsYGHS1d",
+   "novo": true
+  },
+  {
+   "file": "4_trinco_solta.wav",
+   "id": "fahSmoFUeyqyhi12oNlM",
+   "title": "A heavy square steel trap door in a floor suddenly drops open: a loud latch release clank, a short rusty hinge creak, then a big hollow metal bang as it swings down. No voice, no music.",
+   "duration": 1.03,
+   "dur_bruto": 1.5,
+   "link": "https://elevenlabs.io/app/sound-effects?q=metal+latch+release+unclip+rusty+clank#fahSmoFUeyqyhi12oNlM",
+   "novo": true
+  },
+  {
+   "file": "5_desequipa_aco.wav",
+   "id": "ceg708Q7XVrhQCMPnQvX",
+   "title": "Single short punchy metallic weapon-unequip sound, dark survival-horror game UI feedback, solid steel mechanism releasing with a tight muted snap, tactile and controlled, one sound only, no sequence, no secondary click, no weapon handling, no leather, no reverb tail, no music",
+   "duration": 0.45,
+   "dur_bruto": 1.0,
+   "link": "https://elevenlabs.io/app/sound-effects?q=weapon+unequip+mechanical+metal#ceg708Q7XVrhQCMPnQvX",
+   "novo": true
+  },
+  {
+   "file": "6_desequipa_besta.wav",
+   "id": "ixVHCxNkChkE9YXrqcAP",
+   "title": "game crossbow unequip sound effect. Short, clean and controlled weapon handling sound with a solid wooden movement, subtle metallic contact, a tight mechanical click and a smooth final settling sound. Punchy and tactile at the beginning, then naturally and cleanly decays at the end. Crisp transients, clear midrange, polished cinematic game audio.",
+   "duration": 0.6,
+   "dur_bruto": 0.8,
+   "link": "https://elevenlabs.io/app/sound-effects?q=weapon+unequip+mechanical+metal#ixVHCxNkChkE9YXrqcAP",
+   "novo": true
+  }
  ]
 }

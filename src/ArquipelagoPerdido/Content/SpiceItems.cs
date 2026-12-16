@@ -96,19 +96,24 @@ namespace ArquipelagoPerdido.Content
             return ok;
         }
 
-        /// <summary>Troca a malha da barbatana pelo modelo do ingrediente. Sem o modelo, fica a barbatana (aviso no log).</summary>
-        private static void ApplyModel(Item it, Def d)
+        private static void ApplyModel(Item it, Def d) => ApplyModel(it, d.Model, d.Key, "tempero");
+
+        /// <summary>
+        /// Troca a malha de um clone da barbatana pelo modelo dado e ajusta colisores e icone. Sem o modelo, fica a
+        /// barbatana (aviso no log). Usado tambem pelo Caixote de arpoes (HarpoonCrate).
+        /// </summary>
+        internal static void ApplyModel(Item it, string model, string key, string tag)
         {
-            if (!Htfm.Exists(d.Model))
+            if (!Htfm.Exists(model))
             {
-                Plugin.L.LogWarning($"[tempero] modelo {d.Model} ausente: {d.Key} fica com a cara da barbatana do jogo");
+                Plugin.L.LogWarning($"[{tag}] modelo {model} ausente: {key} fica com a cara da barbatana do jogo");
                 return;
             }
             var mf = it.GetComponentInChildren<MeshFilter>(true);
             var mr = mf ? mf.GetComponent<MeshRenderer>() : null;
-            if (!mf || !mr) { Plugin.L.LogWarning($"[tempero] {d.Key}: barbatana sem MeshFilter, modelo nao aplicado"); return; }
-            var mesh = Htfm.Load(d.Model).Combined(1f, null, false);
-            mesh.name = "Arq_" + d.Model;
+            if (!mf || !mr) { Plugin.L.LogWarning($"[{tag}] {key}: barbatana sem MeshFilter, modelo nao aplicado"); return; }
+            var mesh = Htfm.Load(model).Combined(1f, null, false);
+            mesh.name = "Arq_" + model;
             float oldSize = mf.sharedMesh ? Biggest(mf.sharedMesh.bounds.size) : 0.37f;
             float newSize = Mathf.Max(0.01f, Biggest(mesh.bounds.size));
             mf.sharedMesh = mesh;
@@ -131,7 +136,7 @@ namespace ArquipelagoPerdido.Content
             }
             // icone do inventario do mesmo tamanho que o da barbatana
             R.Set(typeof(Item), it, "_inventoryMeshScale", R.Get<float>(typeof(Item), it, "_inventoryMeshScale") * Mathf.Clamp(1f / k, 0.3f, 3f));
-            Plugin.L.LogInfo($"[tempero] {d.Key}: modelo {d.Model} ({newSize:0.00} m, barbatana {oldSize:0.00} m)");
+            Plugin.L.LogInfo($"[{tag}] {key}: modelo {model} ({newSize:0.00} m, barbatana {oldSize:0.00} m)");
         }
 
         private static float Biggest(Vector3 v) => Mathf.Max(v.x, Mathf.Max(v.y, v.z));
