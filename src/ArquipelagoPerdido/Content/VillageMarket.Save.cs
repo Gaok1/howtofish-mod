@@ -43,6 +43,7 @@ namespace ArquipelagoPerdido.Content
         internal static void StartWorld(SaveManager.ServerSaveObject world)
         {
             records.Clear();
+            MuseumChanged();
             savedRecipes = new ConditionalWeakTable<SavedItem, Recipe>();
             if (world == null || !saves.TryGetValue(world.Name, out var data) ||
                 data["Time"]?.ToString() != world.LastSave.ToString()) return;
@@ -103,15 +104,25 @@ namespace ArquipelagoPerdido.Content
         {
             if (ModContent.ById(fish.ID) == null) return; // 1.2.3: os peixes novos vao de 237 a 244
             float weight = R.Get<float>(typeof(Item), fish, "_weight") * fish.RandomizedWeight;
-            if (!records.TryGetValue(fish.ID, out float best) || weight > best) records[fish.ID] = weight;
+            if (!records.TryGetValue(fish.ID, out float best) || weight > best) Keep(fish.ID, weight);
         }
 
-        private string Exhibit()
+        /// <summary>Guarda o recorde; espécie nova entra na coleção do Museu e vai para os outros jogadores.</summary>
+        private static void Keep(byte id, float weight)
         {
-            var lines = ModContent.Creatures.Where(c => c.IslandIndex == island && records.ContainsKey(c.Id))
+            bool fresh = !records.ContainsKey(id);
+            records[id] = weight;
+            if (fresh) { MuseumChanged(); SendMuseumToEveryone(); }
+        }
+
+        internal string Exhibit()
+        {
+            var species = Species(island);
+            string count = $"Coleção: {species.Count(Collected)} de {species.Count}";
+            var lines = species.Where(c => records.ContainsKey(c.Id))
                 .OrderByDescending(c => records[c.Id]).Take(3).Select(c => $"{c.Pt}  {records[c.Id]:0.##} kg").ToArray();
-            return lines.Length == 0 ? "Venda uma captura desta ilha para inaugurar a coleção!" :
-                "<b>Maiores capturas vendidas da ilha</b>\n" + string.Join("\n", lines);
+            return lines.Length == 0 ? count + "\nVenda uma captura desta ilha para inaugurar a coleção!" :
+                count + "\n\n<b>Maiores capturas vendidas da ilha</b>\n" + string.Join("\n", lines);
         }
     }
 }

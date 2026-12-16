@@ -48,6 +48,7 @@ namespace ArquipelagoPerdido.Content
             try { File.WriteAllText(FilePath, JsonConvert.SerializeObject(Data, Formatting.Indented)); }
             catch (Exception e) { Plugin.L.LogWarning("[progresso] nao gravei: " + e.Message); }
             Plugin.L.LogInfo($"[progresso] save '{k}': chefe {bossId} derrotado");
+            VillageMarket.MuseumChanged();
             SendToEveryone();
         }
 

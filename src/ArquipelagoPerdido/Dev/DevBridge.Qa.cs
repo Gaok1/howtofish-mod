@@ -72,6 +72,7 @@ namespace ArquipelagoPerdido.Dev
                 case "qa_tempero_coral": return QaTemperoCoral();
                 case "qa_tempero_faro": return QaTemperoFaro(a.Length > 1 ? F(a[1]) : 20f);
                 case "qa_tempero_pimenta": return QaTemperoPimenta();
+                case "qa_museu": return QaMuseu(a.Length > 1 ? a[1].ToLowerInvariant() : "recife");
                 default: return null;
             }
         }

@@ -107,12 +107,14 @@ namespace ArquipelagoPerdido.Content
             });
             net.ServerManager.RegisterBroadcast<Request>(Handle);
             net.ClientManager.RegisterBroadcast<Reply>(Receive);
+            RegisterMuseum(net);
         }
 
         internal static void Unregister(NetworkManager net)
         {
             net.ServerManager.UnregisterBroadcast<Request>(Handle);
             net.ClientManager.UnregisterBroadcast<Reply>(Receive);
+            UnregisterMuseum(net);
         }
 
         private static void Receive(Reply message, Channel channel)

@@ -47,7 +47,7 @@ Aproxime-se do balcão e aperte **E** para abrir o menu da banca.
 - **Restaurante** — Consome o peixe indicado na mão, recupera 40 de saciedade e aumenta a velocidade por dois minutos. Uma nova refeição substitui o efeito da anterior.
 - **Peixaria** — Mostra a encomenda da vez. Entregue a espécie pedida ao comprador local para receber o dobro do valor.
 - **Mercado clandestino** — Compra e equipa a isca anunciada com 25% de desconto. A oferta e a encomenda da peixaria mudam a cada cinco minutos.
-- **Museu de troféus** — Mostra os três maiores recordes de peso entre as espécies locais vendidas neste mundo.
+- **Museu de troféus** — A coleção da ilha. Cada espécie entra na vitrine na primeira vez que alguém vende uma neste mundo, e o chefe entra depois de derrotado. O menu mostra quantas espécies você já tem e os três maiores recordes de peso.
 
 ## Temperos (1.2.4)
 

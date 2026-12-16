@@ -78,15 +78,8 @@ namespace ArquipelagoPerdido.Content
             {
                 Shown(Stall.Fish, Fish(b, "shop_" + (i + 1), Catch(i), .6f));
                 Shown(Stall.Fish, Fish(b, "shop_" + (i + 5), Catch(2 - i), .6f));
-                Shown(Stall.Museum, Fish(b, "gun_" + (1 + i * 2), Catch(i), .77f));
             }
-            Shown(Stall.Museum, Fish(b, "gun_6", Catch(3), .86f));
-            Shown(Stall.Museum, Fish(b, "gun_9", Catch(island == 2 ? 5 : 4), 1.15f));
-            if (island == 2) Shown(Stall.Museum, Fish(b, "gun_7", Catch(4), .84f));
-            var gold = Jar(Vfx.Orange);
-            for (int i = 1; i <= 6; i++)
-                if (b.TryMarker("att_" + i, out _, out _))
-                    Shown(Stall.Museum, Show(b.At("att_" + i, "Troféu"), gold, .25f));
+            MuseumShelves(b);
         }
 
         /// <summary>Peças expostas de cada banca: o jogo as contorna quando você olha para o balcão.</summary>
@@ -310,6 +303,7 @@ namespace ArquipelagoPerdido.Content
 
         private void LateUpdate()
         {
+            if (museumShown != museumVersion) RefreshMuseum();
             var player = Player.LocalPlayer;
             var camera = player ? player.CurCam : null;
             if (!signCanvas)

@@ -71,6 +71,7 @@ namespace ArquipelagoPerdido.Content
         {
             if (IsHost) return; // o anfitriao le o proprio arquivo
             _fromHost = update.Mask;
+            VillageMarket.MuseumChanged();
             var abertas = GateBosses.Where((_, i) => (update.Mask & (1 << i)) != 0).Select(b => b.ToString());
             Plugin.L.LogInfo($"[progresso] chefes ja derrotados neste save, segundo o anfitriao: {string.Join(", ", abertas)}");
         }
