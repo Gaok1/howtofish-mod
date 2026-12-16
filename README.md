@@ -49,6 +49,24 @@ Aperte **F8** para abrir. Cada jogador tem a sua, salva junto com a partida.
 
 Os números ficam em `src/ArquipelagoPerdido/Content/SkillRules.cs`.
 
+## Mochila (1.2.60)
+
+Guarda peixe abatido, tempero, arma e qualquer outro item fora do inventário. É vendida numa banca ao lado do mercadinho, nas três vilas do mod. Cada jogador tem a sua, salva junto com a partida.
+
+| Tamanho | Espaços | Preço |
+|---|---|---|
+| Pequena | 6 | $15.000 |
+| Média | 12 | + $35.000 |
+| Grande | 18 | + $80.000 |
+
+- **F9** abre. Com o item na mão, clique em Guardar. Clique num item da lista para ele voltar para a sua mão.
+- O item volta como entrou: peso, cozimento, tempero, skin, mira, pente e melhorias. A arma volta carregada.
+- O que está na mochila não cai quando você morre.
+- Não entram: bicho vivo, explosivo e o corpo de outro jogador.
+- Os outros jogadores veem a mochila nas suas costas, e ela muda conforme o tamanho.
+
+Espaços e preços ficam em `src/ArquipelagoPerdido/Content/BackpackData.cs`. O modelo sai de `blender/props/mochila.py`.
+
 ## Lojas das vilas (1.1.0)
 
 Aproxime-se do balcão e aperte **E** para abrir o menu da banca.

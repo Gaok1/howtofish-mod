@@ -317,6 +317,8 @@ namespace ArquipelagoPerdido.Content
                 Vanilla(b, "dock_radar", "Boat Radar");
                 try { VillageMarket.Build(b); }
                 catch (Exception e) { Plugin.L.LogError($"[vila] {b.Def.Key}: {e}"); }
+                try { Backpack.Build(b); }
+                catch (Exception e) { Plugin.L.LogError($"[mochila] banca {b.Def.Key}: {e}"); }
                 Vanilla(b, "rod_1", "Cast Fishing Rod");
                 if (!Vanilla(b, "rod_2", "Crab Fishing Rod")) Vanilla(b, "rod_2", "CrabFishingRod");
                 int shelf = 7;
