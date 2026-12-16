@@ -65,7 +65,7 @@ namespace ArquipelagoPerdido.Content
             {
                 VanillaBaits = OnlyCrabBait,
                 ModBaits = new[] { "congelada", "krill", "coral" },
-                Weapons = new[] { "tridente", "arpao", "besta", "picareta" }, // 1.2.1: armas das ilhas anteriores tambem; 1.2.4: picareta so aqui
+                Weapons = new[] { "tridente", "arpao", "kar98", "picareta" }, // 1.2.1: armas das ilhas anteriores tambem; 1.2.4: picareta so aqui
                 SharpExtra = 2, BulletExtra = 2, Roulette = true,
             });
             OwlNest(b);
@@ -89,7 +89,7 @@ namespace ArquipelagoPerdido.Content
             {
                 VanillaBaits = OnlyCrabBait,
                 ModBaits = new[] { "fantasma", "moeda", "carcaca", "congelada", "coral" }, // 1.2.1: iscas das ilhas anteriores
-                Weapons = new[] { "tridente", "arpao", "besta", "garrucha", "canhao_mao" },
+                Weapons = new[] { "tridente", "arpao", "kar98", "garrucha", "canhao_mao" },
                 SharpExtra = Upgrades.Extra, BulletExtra = Upgrades.Extra, PirateMotor = true, Roulette = true,
             });
         }

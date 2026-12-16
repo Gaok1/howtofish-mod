@@ -11,7 +11,6 @@ novas com poderes e 3 chefes com lutas próprias.
   qualquer peixe abatido que estiver na sua frente, sem precisar de grelha. Veja **Temperos**.
 - **Picareta de Gelo** ($2.000, só na armaria da Geleira): a ferramenta que cava o monte de neve.
 - **Radar Náutico:** texto da carta aparece no Linux/Proton.
-- **Besta Baleeira:** sem as duas caudas de baleia que flutuavam fora da arma.
 - Peixes temperados em saves antigos continuam com o bônus que já tinham. O temperado com Cristal Glacial na 1.2.3 não
   cozinha mais devagar: fica só com o bônus.
 
@@ -48,6 +47,17 @@ Aperte **F8** para abrir. Cada jogador tem a sua, salva junto com a partida.
 | Grande Negócio | 1 | 10% de chance de ganhar de novo o valor natural | 8 pontos gastos |
 
 Os números ficam em `src/ArquipelagoPerdido/Content/SkillRules.cs`.
+
+## Kar 98 da Coruja (1.2.80)
+
+Entra no lugar da Besta Baleeira, que saiu do jogo. **Quem já tinha a besta recebe a Kar 98 no lugar dela**, com o mesmo
+nível de munição, esteja ela na mão, no chão ou na mochila.
+
+- **Luneta de fábrica** (botão direito). Pente de 5 balas, 1 s entre os tiros. A armaria vende só a melhoria de munição.
+- **Dano por tiro:** 406 ao comprar, 1.015 no último nível do jogo e, nos níveis extras das ilhas, 1.218, 1.462, 1.754
+  e 2.105. No mesmo nível, dá 13% a mais que o Arpão.
+- **Lentidão:** a Coruja voa 35% mais devagar por 3 s, inclusive no rasante e no bote de garras. Peixes e criaturas ficam
+  lentos por 4 s. Acertar de novo renova o tempo, sem somar. Cristais de gelo em volta do alvo mostram o efeito.
 
 ## Mochila (1.2.70)
 
@@ -261,7 +271,7 @@ acima são a base; o peso do peixe muda o preço de venda.
 |---|---|---|---|
 | Tridente | Recife | $22.000 | A estocada fura até 4 criaturas em fila e solta raio em cadeia. Botão direito arremessa: ele atravessa o que cruzar, crava com uma descarga de raio e volta (botão direito de novo com a mão vazia, ou sozinho em 8 s). Com ele na mão você respira debaixo d'água e nada rápido |
 | Arpão | Recife | $25.000 | Marca o alvo: +30% de dano de todos por 6 s. Logo após acertar o chão, o barco ou um chefe, segure o botão direito para se puxar até lá (até 25 m). Puxa peixes; no mar aberto pode fisgar |
-| Besta Baleeira | Geleira | $38.000 | Segure o botão esquerdo para girar o sarilho e solte para atirar: quanto mais carga, mais dano. O virote congela a criatura atingida (no chefe, por pouco tempo) |
+| Kar 98 da Coruja | Geleira | $38.000 | Fuzil de ferrolho com luneta de fábrica e pente de 5. O acerto deixa o alvo lento: 4 s nas criaturas, 3 s nos chefes. Veja **Kar 98 da Coruja** |
 | Garrucha Pirata | Cemitério | $50.000 | Tiro pesado |
 | Canhão de Mão | Cemitério | $70.000 | Bala explosiva. Não explode a menos de 6 m de quem atirou |
 | Picareta de Gelo | Geleira | $2.000 | Ferramenta (1.2.4): só ela cava o monte de neve do Cristal Glacial. Quase não fere criaturas e não tem afiação |
