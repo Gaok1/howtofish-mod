@@ -137,7 +137,7 @@ namespace ArquipelagoPerdido.Content
                     try { ApplySounds(it, d); } catch (Exception e) { Plugin.L.LogWarning($"[armas] sons {d.Key}: {e.Message}"); }
                     if (it.GetComponentInChildren<Melee>(true)) Plugin.L.LogInfo($"[anim] {d.Key} golpe atual: {WeaponAnims.DumpMelee(it)}");
                     // osso novo do ferrolho (carregador do arpao): tem de existir antes dos clipes, que resolvem ossos por nome
-                    if (d.Key == "arpao") HarpoonMag.AddBone(it);
+                    if (d.Key == "arpao") { HarpoonMag.AddBone(it); HarpoonGatling.AddBones(it); HarpoonGatling.Setup(it); }
                     try { WeaponAnims.Apply(it, d); } catch (Exception e) { Plugin.L.LogWarning($"[anim] {d.Key}: {e}"); }
                     var file = "weapon_" + d.Key;
                     if (Htfm.Exists(file) && IsRigged(file)) ApplyRigged(it, d, Htfm.Load(file), file);
@@ -401,22 +401,27 @@ namespace ArquipelagoPerdido.Content
             var map = new int[fileBones.Length];
             var faltam = new List<string>();
             int gun = boneList.FindIndex(b => b && (b.name == "Gun" || b.name == "Knife" || b.name == "Bow"));
-            for (int i = 0; i < fileBones.Length; i++)
+            for (int i = 0; i < fileBones.Length; i++) map[i] = boneList.FindIndex(b => b && b.name == fileBones[i]);
+            // ossos criados pelo mod como filhos de um osso da arma, com local identidade (ex.: Ferrolho sob Gun; os Gat*
+            // da gatling, alguns filhos de outro osso novo): entram no fim da lista com a bindpose do pai, quantas
+            // passadas forem precisas para o pai entrar antes do filho
+            var mine = it.GetComponentsInChildren<Transform>(true);
+            for (bool grew = true; grew;)
             {
-                map[i] = boneList.FindIndex(b => b && b.name == fileBones[i]);
-                if (map[i] >= 0) continue;
-                // osso criado pelo mod como filho de um osso da arma, com local identidade (ex.: Ferrolho sob Gun):
-                // entra no fim da lista com a bindpose do pai
-                var extra = it.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == fileBones[i] && t.parent && boneList.Contains(t.parent));
-                if (extra)
+                grew = false;
+                for (int i = 0; i < fileBones.Length; i++)
                 {
+                    if (map[i] >= 0) continue;
+                    var extra = mine.FirstOrDefault(t => t.name == fileBones[i] && t.parent && boneList.Contains(t.parent));
+                    if (!extra) continue;
                     boneList.Add(extra);
                     bindList.Add(bindList[boneList.IndexOf(extra.parent)]);
                     map[i] = boneList.Count - 1;
-                    continue;
+                    grew = true;
                 }
-                faltam.Add(fileBones[i]); map[i] = Mathf.Max(0, gun);
             }
+            for (int i = 0; i < fileBones.Length; i++)
+                if (map[i] < 0) { faltam.Add(fileBones[i]); map[i] = Mathf.Max(0, gun); }
             int gunFile = Array.IndexOf(fileBones, "Gun");
             if (gunFile < 0) gunFile = Array.IndexOf(fileBones, "Bow");
             var bindposes = bindList.ToArray();
@@ -424,7 +429,8 @@ namespace ArquipelagoPerdido.Content
             main.bones = allBones;
 
             // pecas opcionais (carregador do arpao) viram renderers proprios, ligados e desligados por instancia
-            bool Optional(string name) => name == "weapon_kar98_scope" || d.Key == "arpao" && (name == "weapon_arpao_cano" || name.StartsWith("weapon_arpao_mag_", StringComparison.Ordinal));
+            bool Optional(string name) => name == "weapon_kar98_scope" || d.Key == "arpao" && (name == "weapon_arpao_cano" || name.StartsWith("weapon_arpao_mag_", StringComparison.Ordinal)
+                                                                || name.StartsWith("weapon_arpao_gat_", StringComparison.Ordinal));
             var extras = new List<SkinnedMeshRenderer>();
             foreach (var (p, _) in model.Parts.Where(x => Optional(x.part.name)))
             {
@@ -469,6 +475,8 @@ namespace ArquipelagoPerdido.Content
                 try { HarpoonSight.Setup(it, main, mesh); }
                 catch (Exception e) { Plugin.L.LogWarning("[mira] arpao: " + e); }
                 HarpoonMag.Setup(it, extras);
+                try { HarpoonGatling.SetupVisual(it, main, model, extras); }
+                catch (Exception e) { Plugin.L.LogWarning("[gatling] visual: " + e); }
             }
             if (d.SizeMul > 1.05f)
             {

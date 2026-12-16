@@ -17,7 +17,7 @@ namespace ArquipelagoPerdido.Content
     /// </summary>
     internal sealed class HarpoonMag : MonoBehaviour
     {
-        private const string Key = "arpao";
+        internal const string Key = "arpao";
 
         [SerializeField] private Item _item;
         [SerializeField] private Weapon _weapon;
@@ -94,7 +94,8 @@ namespace ArquipelagoPerdido.Content
                 if (_anim.IsPlaying(n)) { playing = n; break; }
 
             // o Ferrolho so tem chave nos clipes novos; o Animation legado deixa o osso onde o ultimo clipe largou
-            if (_ferrolho && (playing == null || (!mag && playing != "Fire")))
+            // com a gatling montada ou trocando, os clipes dela mexem no ferrolho
+            if (_ferrolho && !HarpoonGatling.IsActive(_item) && (playing == null || (!mag && playing != "Fire")))
             {
                 _ferrolho.localPosition = Vector3.zero;
                 _ferrolho.localRotation = Quaternion.identity;

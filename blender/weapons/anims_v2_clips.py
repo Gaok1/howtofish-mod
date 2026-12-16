@@ -451,6 +451,259 @@ def make_garrucha():
 
 
 # ====================================================================================================== ARPAO BALEEIRO
+# pico (s) de assets/sounds/arpao_gat_monta.wav e arpao_gat_manivela.wav, medido no envelope de 5 ms
+GAT_MONTA_PICO, GAT_MANIVELA_PICO = 0.179, 0.488
+
+
+def gatling_clips(c, idle, pivot):
+    """Leque de porão. Uma curva reversível, da posição guardada à montada."""
+    import arpao_gatling as g
+    import arpao_mag as mag
+
+    # Acrescenta ao fim, sem renumerar os índices do rig publicado.
+    rig = c.rig
+    for name, parent in g.PARENTS.items():
+        rig.first[name], rig.count[name] = rig.n, 1
+        rig.tr.append(dict(name=name, parent=parent, lp=[0, 0, 0], lr=[0, 0, 0, 1], ls=[1, 1, 1]))
+        rig.parent.append(rig.first[parent])
+        rig.n += 1
+    c.B = rig.clip_pose("Idle", 0)
+    c.bones.extend(g.PARENTS)
+    c.scale_bones.append("GatPresilha")
+    for clip in c.clips.values():
+        clip.setdefault("skip", {}).update(dict.fromkeys(g.PARENTS, ("lp", "lr", "ls")))
+
+    def sound(t, name, vol=0.8):
+        return dict(t=round(t, 4), name="arpao_" + name, vol=vol)
+
+    def ramp(t, start, end):
+        return smooth((t - start) / (end - start))
+
+    def palm(e, knob):
+        return e.hand(knob + [-0.013, 0, 0], (0.2, 0.5, -1), (1, 0, 0.1))
+
+    def box_pose(u):
+        # A caixa sai para a esquerda, gira e pende no gancho da sapata.
+        box = ramp(u, 0.0833, 0.39)
+        return T(0.023 * box - 0.114 * math.sin(math.pi * box), -0.246 * box, -0.209 * box) @ Rpiv(
+            "y", -45 * box, (0, 0, mag.ZB)
+        )
+
+    def mechanism(e, u):
+        # Mesmo percurso nos dois sentidos. As pausas nas pontas deixam
+        # tempo para o trinco bater antes de a mão mudar de pega.
+        release = ramp(u, 0.10, 0.2222) - ramp(u, 0.80, 0.9333)
+        e.part("MagRelease", Rpiv("x", -80 * release, mag.PIVOT))
+        swing = ramp(u, 0.39, 0.64)
+        glide = ramp(u, 0.2222, 0.51)
+        fan = ramp(u, 0.57, 0.83)
+        seat = ramp(u, 0.47, 0.55)
+        kick = ramp(u, 0.80, 0.86) - ramp(u, 0.86, 0.9333)
+        # Os pares ficam um atrás do outro à direita. Primeiro avançam
+        # dobrados, só abrem depois de passar a frente do carregador.
+        travel = np.array(
+            [0.109 * (1 - swing), -0.184 * (1 - glide) + 0.012 * kick, -0.015 * math.sin(math.pi * swing)]
+        )
+        drum = T(travel) @ Rpiv("y", 8 * math.sin(math.pi * fan) + 4 * kick, g.DRUM)
+        e.part("GatTambor", drum)
+        for j in range(4):
+            stored = (0, 180, 0, 180)[j]
+            delta = (stored - g.blade_angle(j)) * (1 - fan)
+            shift = (0.027 if j < 2 else -0.027) * (1 - seat)
+            e.part(f"GatPa{j + 1}", drum @ T(y=shift) @ Rpiv("y", delta, g.DRUM))
+
+        e.part("Bolt", T(0, 0.094 * ramp(u, 0.78, 0.90), -0.126 * ramp(u, 0.34, 0.46)))
+        slide = T(0.109 * (1 - swing), 0, -0.015 * math.sin(math.pi * swing))
+        e.part("GatDescida", slide)
+        e.part("GatCorredica", T(0.065 * (1 - swing), 0, 0) @ Rpiv("y", -12 * (1 - swing), (0.032, 0.32, 0)))
+        e.part(
+            "GatEscora",
+            T(-0.012 * (1 - swing), 0.012 * (1 - swing), 0)
+            @ Rpiv("z", 3 * (1 - swing), g.BRACE)
+            @ Rpiv("x", 1 * (1 - swing), g.BRACE),
+        )
+        for i, name in enumerate(("GatIda", "GatVolta")):
+            a, _ = g.line(i)
+            e.part(
+                name, T((0.018 + 0.016 * i) * (1 - swing), 0, 0) @ Rpiv("z", (-13.4 + 2.4 * i) * (1 - swing), a)
+            )
+
+        feed = ramp(u, 0.52, 0.80)
+        path = T(0.408 * (1 - feed), -0.084 * (1 - feed) - 0.17 * math.sin(math.pi * feed), -0.046 * (1 - feed))
+        e.part("GatBoca", path @ Rpiv("y", 165 * (1 - feed) ** 0.60, g.MOUTH))
+        e.part(
+            "GatEstrela",
+            T(0.383 * (1 - feed), -0.094 * (1 - feed) - 0.029 * math.sin(math.pi * feed), 0.044 * (1 - feed))
+            @ Rpiv("z", -90 * (1 - feed), g.STAR),
+        )
+        # Ponta destacável da esteira, entregue apenas em GatArm.
+        e.hide("GatPresilha")
+
+        e.part("GatCaixa", box_pose(u))
+
+        # O braço contorna a mão de apoio por baixo. Sua matriz local
+        # continua relativa ao Mag mesmo quando a base gira na recarga.
+        turn = ramp(u, 0.36, 0.81)
+        reel = Rpiv("x", g.PHASE * ramp(u, 0.31, 0.45) + 360 * turn, mag.REEL)
+        arc = ramp(u, 0.13, 0.36)
+        elbow = (
+            T(
+                0.198 * (1 - arc),
+                -0.045 * (1 - arc) + 0.076 * math.sin(math.pi * arc),
+                0.017 * (1 - arc) - 0.083 * math.sin(math.pi * arc),
+            )
+            @ Rpiv("y", -180 * (1 - arc), g.ARM)
+            @ Rpiv("x", -g.OPEN * (1 - arc), g.ARM)
+        )
+        e.part("Mag", reel)
+        e.part("GatBraco", reel @ elbow)
+        return pt(reel @ elbow @ Rpiv("x", g.OPEN, g.ARM), g.HANDLE)
+
+    def change(t, upgraded):
+        pose = K(
+            t,
+            [
+                (0, [0] * 6),
+                (0.20, [0.028, 0.046, 0.025, 7, 13, 26]),
+                (0.38, [0.034, 0.051, 0.034, 9, 18, 31]),
+                (0.64, [0.024, 0.044, 0.022, 6, 21, 27]),
+                (0.80, [0.012, 0.013, 0.014, 4, 9, 12]),
+                (0.86, [0.008, 0.024, 0.009, 1, 7, 9]),
+                (0.9333, [0.002, -0.011, 0.002, 1, 1, 3]),
+                (1, [0] * 6),
+            ],
+        )
+        e = c.env(idle @ gun_xf(pose, pivot))
+        knob = mechanism(e, t)
+        if upgraded:
+            touch = pt(box_pose(t), mag.tilt_pt((-0.052, 0.401, -0.117)))
+            pull = touch
+        else:
+            touch, pull = (-0.067, 0.284, -0.054), (-0.073, 0.258, -0.171)
+        e.lhand(
+            seq(
+                t,
+                [
+                    (0, e.idle_hand()),
+                    (0.12, e.hand(touch, (0.2, 0.8, -0.7), (1, 0, 0.1))),
+                    (0.137, e.hand(pull, (0.2, 0.6, -1), (1, 0, 0.1))),
+                    (0.222, e.hand((-0.070, 0.016, -0.262), (0.2, 0.5, -1), (1, 0, 0.1))),
+                    (0.25, palm(e, knob + [-0.030, 0, -0.035])),
+                    (0.315, palm(e, knob)),
+                ],
+            )
+        )
+        e.fingers(
+            float(
+                K(
+                    t,
+                    [
+                        (0, 1),
+                        (0.07, 0.29),
+                        (0.13, 1.04),
+                        (0.15, 0.93),
+                        (0.21, 0.28),
+                        (0.275, 1),
+                        (0.80, 1),
+                        (0.86, 1.08),
+                        (0.94, 1),
+                    ],
+                )
+            )
+        )
+        return e.P
+
+    # Sobreposição local. Nenhuma curva de mão, corpo ou caixa.
+    skip = {b: ("lp", "lr", "ls") for b in c.bones if b not in g.PARENTS or b == "GatCaixa"}
+    c.clip("GatGuardada", 0.1, lambda t: change(0, False), loop=True, skip=skip)
+
+    def transition(upgraded, back):
+        length = 1.0 if back else 1.2
+        name = ("GatUnmount" if back else "GatMount") + ("Mag" if upgraded else "")
+
+        def pose(t):
+            u = t / length
+            return change(1 - u if back else u, upgraded)
+
+        # O pico dos WAV ocorre depois do início do arquivo.
+        unlock, start, latch = (6, 7, 24) if back else (8, 12, 34)
+        # sons escolhidos pelo dono (ElevenLabs, 16/12/2026), os dois na montagem e na desmontagem: as engrenagens com o
+        # pico na destrava e a manivela tensa com o pico no encaixe
+        sounds = [
+            sound(unlock / 30 - mag.ABRE_PICO, "ferrolho_abre"),
+            sound(max(0.0, unlock / 30 - GAT_MONTA_PICO), "gat_monta"),
+            sound(latch / 30 - GAT_MANIVELA_PICO, "gat_manivela"),
+            sound(latch / 30 - mag.FECHA_PICO, "ferrolho_fecha"),
+        ]
+        if upgraded:
+            if back:
+                sounds.append(sound(27 / 30, "recarga_b"))
+            else:
+                sounds.insert(1, sound(4 / 30, "recarga_a"))
+        c.clip(name, length, pose, sounds=sounds, skip={"Bolt": ("ls",)})
+
+    for upgraded in (False, True):
+        transition(upgraded, False)
+        transition(upgraded, True)
+
+    def rest(t):
+        return change(1, False)
+
+    def arm(t):
+        # A ponta chega de baixo à esquerda. A mão acompanha a travessa
+        # durante o encaixe e volta ao pomo. Depois o jogo assume a esteira.
+        hold = K(
+            t,
+            [
+                (0, [0] * 6),
+                (0.19, [0.035, 0.058, 0.024, 8, 25, 20]),
+                (0.31, [0.032, 0.054, 0.022, 6, 23, 19]),
+                (0.5, [0] * 6),
+            ],
+        )
+        e = c.env(idle @ gun_xf(hold, pivot))
+        knob = mechanism(e, 1)
+        pos = K(
+            t,
+            [
+                (0, [-0.36, 0.21, -0.55]),
+                (0.1333, [-0.278, 0.31, -0.164]),
+                (0.2333, [-0.224, 0.477, -0.045]),
+                (0.30, g.MOUTH),
+            ],
+        )
+        hook = T(pos - g.MOUTH) @ Rpiv("y", 65 * (1 - ramp(t, 0.08, 0.29)), g.MOUTH)
+        e.part("GatPresilha", hook)
+        if t >= 1 / 30:
+            e.P.scale("GatPresilha", 1)
+        grip = e.hand(pt(hook, g.MOUTH + [-0.057, -0.026, 0.008]), (0.2, 0.75, -0.65), (1, 0, 0.2))
+        crank = palm(e, knob)
+        e.lhand(
+            seq(
+                t,
+                [
+                    (0, crank),
+                    (0.1333, grip),
+                    (0.31, grip),
+                    (0.39, e.hand((-0.236, 0.267, -0.108), (0.2, 0.55, -1), (1, 0, 0.1))),
+                    (0.5, crank),
+                ],
+            )
+        )
+        e.fingers(float(K(t, [(0, 1), (0.08, 0.28), (0.14, 1.08), (0.30, 1.08), (0.36, 0.26), (0.5, 1)])))
+        return e.P
+
+    c.clip("GatIdle", 0.8, rest, loop=True, skip={"Bolt": ("ls",)})
+    c.clip(
+        "GatArm",
+        0.5,
+        arm,
+        events=[dict(t=0.3, name="gat_engate")],
+        sounds=[sound(0.0333, "corda", 0.5), sound(0.247, "ferrolho_fecha")],
+        skip={"Bolt": ("ls",)},
+    )
+
+
 def make_arpao():
     c = Ctx("arpao", "Sniperrifle", "arqarpao", "Arpão Baleeiro", ["Gun", "Bolt", "Mag", "MagRelease", "Trigger"])
     c.scale_bones = ["Bolt"]
@@ -539,6 +792,7 @@ def make_arpao():
     c.notes += ' | sons 1.1.5: o carretel (arpao_carretel) so toca quando o jogador se puxa; a recarga usa arpao_manivela; tempos casados com Bolt/MagRelease/Mag (recarga a 0,65x).'
     import arpao_mag
     arpao_mag.clips(c, IDLEM, piv)
+    gatling_clips(c, IDLEM, piv)
     return c
 
 

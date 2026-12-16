@@ -35,7 +35,7 @@ namespace ArquipelagoPerdido.Dev
         {
             switch (a[0].ToLowerInvariant())
             {
-                case "qa_reset": _pass = _fail = 0; Fails.Clear(); return Nothing();
+                case "qa_reset": _pass = _fail = 0; Fails.Clear(); MuteMouse = false; return Nothing();
                 case "qa_resumo": return Resumo();
                 case "qa_bait": return QaBait(a[1], a.Length > 2 ? int.Parse(a[2]) : 300);
                 case "qa_boss": return QaBoss(a[1]);
@@ -630,6 +630,7 @@ namespace ArquipelagoPerdido.Dev
             Ok(shark && !shark.IsDead, "tubarao vivo para marcar");
             if (shark)
             {
+                yield return Exec("fire 1 0.1"); // a marca so vale logo depois de um tiro do arpao (ShotRecently)
                 Server.Instance.HitCreature(shark, p, 1, shark.transform.position, Vector3.forward);
                 yield return new WaitForSecondsRealtime(0.5f);
                 Ok(HarpoonMark.IsMarked(shark), "arpao marcou o tubarao");
@@ -650,6 +651,7 @@ namespace ArquipelagoPerdido.Dev
 
                 // morre marcado: corda some sem erro
                 yield return Exec("hold arqarpao");
+                yield return Exec("fire 1 0.1");
                 Server.Instance.HitCreature(shark, p, 1, shark.transform.position, Vector3.forward);
                 yield return new WaitForSecondsRealtime(0.4f);
                 int errs = 0;

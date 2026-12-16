@@ -24,11 +24,15 @@ namespace ArquipelagoPerdido.Content
 
         public static bool Active => _active;
 
+        /// <summary>Ancoras postas desde que o jogo abriu (QA: Active so liga quando o jogador recolhe).</summary>
+        internal static int Anchors { get; private set; }
+
         private static Vector3 Anchor => _follow ? _follow.TransformPoint(_local) : _point;
 
         public static void SetAnchor(Vector3 point, Transform follow, bool pullsPlayer)
         {
             Release();
+            Anchors++;
             _point = point;
             _follow = follow;
             _local = follow ? follow.InverseTransformPoint(point) : Vector3.zero;
@@ -120,6 +124,7 @@ namespace ArquipelagoPerdido.Content
             try
             {
                 if (!__instance || __instance.ID != WeaponPowers.Arpao || !__instance.Holder || !__instance.Holder.Owner.IsLocalClient) return true;
+                if (HarpoonGatling.IsMounted(__instance)) return true; // gatling: o botao direito mira e gira o tambor
                 return !HarpoonRope.TryReel();
             }
             catch (Exception e) { Plugin.L.LogWarning("[poderes] recolher: " + e.Message); return true; }

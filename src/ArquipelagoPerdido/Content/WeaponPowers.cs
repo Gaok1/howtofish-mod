@@ -67,7 +67,15 @@ namespace ArquipelagoPerdido.Content
         {
             internal byte WeaponId;
             internal bool CannonImpact;
+            /// <summary>Arpaozinho da gatling (1.2.5): sem corda, sem ancora e sem pesca.</summary>
+            internal bool Gatling;
         }
+
+        /// <summary>O ultimo tiro de arpao registrado saiu com a gatling montada.</summary>
+        internal static bool LastShotWasGatling { get; private set; }
+
+        internal static bool IsGatling(Projectile projectile) =>
+            projectile != null && Sources.TryGetValue(projectile, out var source) && source.Gatling;
 
         private static readonly ConditionalWeakTable<Projectile, ProjectileSource> Sources =
             new ConditionalWeakTable<Projectile, ProjectileSource>();
@@ -77,7 +85,11 @@ namespace ArquipelagoPerdido.Content
             var weapon = info?.Weapon;
             // qualquer arma do mod (antes era a faixa 230..235 fixa: a 236 ficava de fora em silencio)
             if (weapon && ModWeapons.ById(weapon.ID) != null)
-                Sources.Add(projectile, new ProjectileSource { WeaponId = weapon.ID });
+            {
+                bool gatling = HarpoonGatling.IsMounted(weapon);
+                if (weapon.ID == Arpao) LastShotWasGatling = gatling;
+                Sources.Add(projectile, new ProjectileSource { WeaponId = weapon.ID, Gatling = gatling });
+            }
         }
 
         public static byte ShotId(Projectile projectile)
@@ -110,7 +122,8 @@ namespace ArquipelagoPerdido.Content
                 case Tridente: Chain(c, who, pos, dir, dmg); break;
                 case Arpao:
                     // so o acerto do proprio tiro (logo depois de atirar): dano de queda/impacto com o arpao na mao
-                    // nao puxa nem marca de novo (antes virava um laco de puxoes)
+                    // nao puxa nem marca de novo (antes virava um laco de puxoes). 1.2.5: a gatling nao marca nem puxa
+                    if (HarpoonGatling.IsMounted(who.Holding ? who.Holding.HeldItem : null)) break;
                     if (ShotRecently(who, Arpao, 0.6f)) { Pull(c, who, pos); HarpoonMark.Apply(c, who); }
                     break;
                 case Kar98:
@@ -149,8 +162,12 @@ namespace ArquipelagoPerdido.Content
             }
         }
 
+        /// <summary>Puxoes de criatura pelo arpao desde que o jogo abriu (QA).</summary>
+        internal static int Pulls { get; private set; }
+
         private static void Pull(Creature c, Player who, Vector3 pos)
         {
+            Pulls++;
             Beam(HandPos(who), pos, UvRope, 0.03f, 0.5f, false);
             ModSounds.PlayAt("arpao_corda", pos, 0.9f); // 1.1.5: a corda tem som proprio (o carretel e so do puxao do jogador)
             Plugin.L.LogInfo($"[poderes] arpao: puxando {c.name} (simula aqui={(c.RigidbodySync && c.RigidbodySync.IsSimulatedLocal)})");
@@ -272,7 +289,7 @@ namespace ArquipelagoPerdido.Content
             if (id != Canhao && id != Arpao) return;
             if (id == Arpao)
             {
-                if (pr.IsLocal) AnchorHarpoon(hit);
+                if (pr.IsLocal && !IsGatling(pr)) AnchorHarpoon(hit);
                 return;
             }
 
@@ -362,6 +379,7 @@ namespace ArquipelagoPerdido.Content
                 return;
             }
             if (id != Arpao) return;
+            if (IsGatling(pr)) return; // arpaozinho da gatling: sem corda e sem pesca (8 tiros/s virariam fazenda de peixe)
             Beam(HandPos(pr.Owner), pos, UvRope, 0.03f, 0.6f, false);
             // pesca de arpao: so longe da margem (>= 8 m do atirador) e no maximo 1 peixe a cada 3 s por jogador
             int okey = pr.Owner.GetInstanceID();
@@ -383,18 +401,19 @@ namespace ArquipelagoPerdido.Content
             if (id == Arpao)
             {
                 // arpao visivel voando ate o que o tiro instantaneo acertou (ou ate a agua / 80 m)
+                bool gatling = IsGatling(pr);
                 Vector3 end = pr.Position + dir * 80f;
                 if (Physics.SphereCast(pr.Position, type.WidthRadius, dir, out var h, 80f, GameInfo.ProjectileHitLayer))
                 {
                     end = h.point;
-                    if (pr.IsLocal) AnchorHarpoon(h);
+                    if (pr.IsLocal && !gatling) AnchorHarpoon(h);
                 }
                 if (dir.y < -1e-3f)
                 {
                     float kw = (WaterManager.WaterHeight - pr.Position.y) / dir.y;
                     if (kw > 0f && kw < (end - pr.Position).magnitude) end = pr.Position + dir * kw;
                 }
-                ProjectileVisuals.Harpoon(pr.Position, end);
+                ProjectileVisuals.Harpoon(pr.Position, end, gatling ? 0.55f : 1f);
             }
             if (dir.y > -1e-3f) return;
             float wh = WaterManager.WaterHeight;

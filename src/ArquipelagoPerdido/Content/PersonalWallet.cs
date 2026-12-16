@@ -52,6 +52,8 @@ namespace ArquipelagoPerdido.Content
                 VillageMarket.StartWorld(SaveManager.CurServerSave);
                 SpiceNode.StartWorld(SaveManager.CurServerSave);
                 Jackpot.StartWorld(SaveManager.CurServerSave);
+                HarpoonFeixes.StartWorld(SaveManager.CurServerSave);
+                HarpoonGatling.StartWorld();
                 Skills.StartWorld(SaveManager.CurServerSave);
                 Backpack.StartWorld(SaveManager.CurServerSave);
                 Blackjack.StartWorld();
@@ -89,6 +91,7 @@ namespace ArquipelagoPerdido.Content
                 SavedWallets.Clear();
                 VillageMarket.ClearSaves();
                 SpiceNode.ClearSaves();
+                HarpoonFeixes.ClearSaves();
                 Skills.ClearSaves();
                 Backpack.ClearSaves();
                 foreach (var json in __result)
@@ -99,6 +102,7 @@ namespace ArquipelagoPerdido.Content
                         VillageMarket.ReadSave(save);
                         SpiceNode.ReadSave(save);
                         Jackpot.ReadSave(save);
+                        HarpoonFeixes.ReadSave(save);
                         Skills.ReadSave(save);
                         Backpack.ReadSave(save);
                         if (save[SaveField] is JObject entries && save["Name"] != null)
@@ -134,6 +138,7 @@ namespace ArquipelagoPerdido.Content
                 VillageMarket.WriteSave(save, SaveManager.CurServerSave);
                 SpiceNode.WriteSave(save, SaveManager.CurServerSave);
                 Jackpot.WriteSave(save);
+                HarpoonFeixes.WriteSave(save, name);
                 Skills.WriteSave(save);
                 Backpack.WriteSave(save);
                 save[SaveField] = entries;

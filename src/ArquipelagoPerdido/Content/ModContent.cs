@@ -225,6 +225,9 @@ namespace ArquipelagoPerdido.Content
             Plugin.L.LogInfo($"[armas] {ferramentas} ferramentas registradas");
             try { SpiceItems.Register(allItems, idTo, nameTo, nob => NetPrefabs.Add(nob)); }
             catch (Exception e) { Plugin.L.LogError("[tempero] registro: " + e); }
+            // 1.2.5: caixote de arpoes da gatling, depois dos temperos
+            try { HarpoonCrate.Register(allItems, idTo, nameTo, nob => NetPrefabs.Add(nob)); }
+            catch (Exception e) { Plugin.L.LogError("[gatling] registro do caixote: " + e); }
             try { BackpackItem.Register(allItems, idTo, nameTo, nob => NetPrefabs.Add(nob)); }
             catch (Exception e) { Plugin.L.LogError("[mochila] registro: " + e); }
 

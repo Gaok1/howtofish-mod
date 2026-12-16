@@ -101,7 +101,13 @@ def rule_arpao(geo, bone, mat, group):
     return geo, bone, mat, group
 
 
-RULES = {"canhao_mao": (rule_canhao, extra_canhao), "garrucha": (rule_garrucha, extra_garrucha), "arpao": (rule_arpao, AM.extra_model)}
+def extra_arpao(w):
+    import arpao_gatling
+    AM.extra_model(w)
+    arpao_gatling.extra_model(w)
+
+
+RULES = {"canhao_mao": (rule_canhao, extra_canhao), "garrucha": (rule_garrucha, extra_garrucha), "arpao": (rule_arpao, extra_arpao)}
 
 
 def build_models(ids):

@@ -24,6 +24,7 @@ namespace ArquipelagoPerdido
         internal static ConfigEntry<bool> QuitAfterDump;
         internal static ConfigEntry<string> AutoStart;
         internal static ConfigEntry<bool> SavePronto;
+        internal static ConfigEntry<string> GatlingKey;
 
         private void Awake()
         {
@@ -37,6 +38,9 @@ namespace ArquipelagoPerdido
             QuitAfterDump = Config.Bind("Dev", "QuitAfterDump", false, "Fecha o jogo depois do relatorio.");
             SavePronto = Config.Bind("Jogo", "SavePronto", true,
                 "Cria a partida 'Arquipelago - Pronto': jogo base completo ate a Ilha do Vulcao, pronto para ir as ilhas novas.");
+            GatlingKey = Config.Bind("Jogo", "TeclaGatling", "T",
+                "Tecla que monta e tira a gatling do Arpao (nome da tecla do Input System: T, Y, K, F8...). Teclas do jogo, " +
+                "de cheat (G, H, M, N, O, U) e do mod (M, F7) sao recusadas e volta a T.");
             AutoStart = Config.Bind("Dev", "AutoStart", "",
                 "Teste automatico: 'solo' abre uma partida offline; 'solo:recife', 'solo:geleira' ou 'solo:cemiterio' ainda leva a ilha.");
 

@@ -1,16 +1,8 @@
-Escolhas de som (formulario) - salvo em 2026-12-14 16:13:16
+Escolhas de som (formulario) - salvo em 2026-12-16 19:17:02
 
-cristal_quebra:
-  usar no jogo: 3_0cOlVp.wav
-  legais: 3_0cOlVp.wav
-gelo_cava:
-  usar no jogo: 2_4E4vtf.wav
-  legais: 2_4E4vtf.wav, 3_M3sGhZ.wav, 5_dpBdQn.wav
-pimenta_arranca:
-  usar no jogo: 5_TltZNg.wav
-  legais: 1_mzAych.wav, 5_TltZNg.wav
-tempero_chiado:
-  usar no jogo: 4_bAHIke.wav
-  legais: 4_bAHIke.wav
+arpao_gat_monta:
+  usar no jogo: 5_steampunk_equipa.wav
+  legais: 5_steampunk_equipa.wav, 8_manivela_tensa.wav
+  nota: usa as duas pros dois propositos.. não gostei dos audios do arpão_desmonta
 
-PRONTO (o usuario terminou) em 14/12/2026, 16:13:16
+PRONTO (o usuario terminou) em 16/12/2026, 19:17:02
