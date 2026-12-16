@@ -308,13 +308,14 @@ aperte **E**. As melhorias ficam no próprio arpão (como os upgrades do jogo) e
 
 ### Gatling de manivela (1.2.5)
 
-Melhoria da Oficina do Arpão: **$35.000**, compra única, salva no próprio arpão. Ela transforma o arpão numa gatling de
-arpõezinhos: as pás de tubos se abrem na ponta, e a manivela do carretel vira a manivela da gatling. Serve para acertar
-quem só se mostra por um instante, como a Jamanta-Trovão entre um mergulho e outro.
+Melhoria da Oficina do Arpão: **$35.000**, compra única, salva no próprio arpão. Depois da compra, a gatling fica
+guardada no arpão, dobrada embaixo da ponta. Montada, ela transforma o arpão numa gatling de arpõezinhos: as pás de tubos
+se abrem na ponta, e a manivela do carretel vira a manivela da gatling. Serve para acertar quem só se mostra por um
+instante, como a Jamanta-Trovão entre um mergulho e outro.
 
-- **Montar e tirar:** com o arpão na mão, aperte **T** (troque em `TeclaGatling` no `.cfg` do mod; teclas do jogo e de
-  cheat como G e H são recusadas). A transformação leva ~1,2 s, e nesse tempo não dá para atirar. Se o arpão tiver o
-  Carregador de mola, a caixa sai na montagem e volta quando você tira a gatling.
+- **Montar e tirar:** com o arpão na mão, aperte **Y** (troque em `TeclaGatling` no `.cfg` do mod; teclas do jogo e de
+  cheat como G, H e T são recusadas). A transformação leva ~1,2 s, e nesse tempo não dá para atirar. Se o arpão tiver o
+  Carregador de mola, a caixa desce para um gancho na montagem e volta quando você recolhe a gatling.
 - **Girar e atirar:** segure o botão direito para girar o tambor sem atirar (você não corre enquanto mira). Com o tambor
   embalado, o botão esquerdo sai a **8 tiros/s**. Sem girar antes, começa a 3 tiros/s e acelera em meio segundo.
 - **Dano:** cada arpãozinho vale ~16% de um tiro do arpão; atirando sem parar, dá ~3 vezes o dano do arpão normal. A

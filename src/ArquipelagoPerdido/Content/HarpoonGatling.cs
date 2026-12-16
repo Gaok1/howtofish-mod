@@ -26,6 +26,7 @@ namespace ArquipelagoPerdido.Content
     {
         internal const float DmgMul = 0.16f, MinRate = 3f, MaxRate = 8f, SpinUp = 0.5f, SpinDown = 0.8f;
         internal const float MountTime = 1.2f, UnmountTime = 1.0f, Spread = 0.8f, RecoilMul = 0.15f, SoundMul = 0.55f;
+        private const string ShotSound = "arpao_tiro2";
         /// <summary>Arpoes que cabem na esteira (dois caixotes emendados).</summary>
         internal const int BeltCap = 2 * HarpoonCrate.Size;
         /// <summary>Distancia ate o caixote para engatar com R (m).</summary>
@@ -352,19 +353,22 @@ namespace ArquipelagoPerdido.Content
             }
         }
 
-        /// <summary>Sem a sequencia da trava da sniper nem o clipe Fire: o tambor e a manivela giram pelo codigo.</summary>
+        /// <summary>
+        /// Sem a sequencia Fire (tiro + ferrolho + recarga do arpao) nem o clipe Fire: o tambor e a manivela giram pelo
+        /// codigo. O som de tiro do arpao mora nessa sequencia (o da sniper base e calado em P_MuteBaseFireSound), entao
+        /// cada arpaozinho toca o arpao_tiro2 sozinho, mais baixo. Roda em todo cliente, como o efeito de tiro do jogo.
+        /// </summary>
         [HarmonyPatch(typeof(Weapon), "AfterShootEffects")]
         private static class P_ShotFx
         {
-            private static bool Prefix(Weapon __instance) => !(Arpao(__instance) && IsMounted(__instance));
-        }
-
-        [HarmonyPatch(typeof(Weapon), "GetFireSoundVolumeMultiplier")]
-        private static class P_Volume
-        {
-            private static void Postfix(Weapon __instance, ref float __result)
+            private static bool Prefix(Weapon __instance)
             {
-                if (Arpao(__instance) && IsMounted(__instance)) __result *= SoundMul;
+                if (!(Arpao(__instance) && IsMounted(__instance))) return true;
+                var holder = __instance.Holder;
+                if (holder)
+                    AudioManager.PlayPlayerClip(ShotSound, holder, variation: true, AudioDistance.Long,
+                        SoundMul * (holder.Owner.IsLocalClient ? 1f : 0.9f), minDelay: 0.05f);
+                return false;
             }
         }
 

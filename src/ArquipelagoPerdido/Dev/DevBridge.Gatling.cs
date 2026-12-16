@@ -6,6 +6,7 @@ using HarmonyLib;
 using UnityEngine;
 using Object = UnityEngine.Object;
 using Up = ArquipelagoPerdido.Content.HarpoonWorkshop.Up;
+using Key = UnityEngine.InputSystem.Key;
 
 namespace ArquipelagoPerdido.Dev
 {
@@ -170,10 +171,13 @@ namespace ArquipelagoPerdido.Dev
             var pos0 = p.Transform.position;
             int a0 = w.Ammo;
             float t0 = Time.realtimeSinceStartup;
+            ShotSounds = 0; CountShotSounds = true;
             Set(w, "_holdingFireInput", true);
             while (w.Ammo > a0 - 12 && Time.realtimeSinceStartup - t0 < 4f) yield return null;
             float took = Time.realtimeSinceStartup - t0;
             Set(w, "_holdingFireInput", false);
+            CountShotSounds = false;
+            Ok(ShotSounds >= 12, $"cada arpaozinho toca o tiro do arpao ({ShotSounds} de 12)");
             g.TestSpin(false);
             float moved = (p.Transform.position - pos0).magnitude;
             Ok(w.Ammo == a0 - 12 && took <= 1.9f, $"12 tiros em {took:0.00} s (esteira {a0} -> {w.Ammo})");
@@ -220,14 +224,13 @@ namespace ArquipelagoPerdido.Dev
         private IEnumerator QaGatlingBordas()
         {
             Log("[qa] gatling: bordas");
-            // tecla: invalida, numero, do jogo, de cheat ou do mod -> padrao T; as livres passam
+            // tecla: invalida, numero, do jogo, de cheat ou do mod -> padrao Y; as livres passam
             foreach (var (name, want) in new (string, UnityEngine.InputSystem.Key)[]
             {
-                ("G", UnityEngine.InputSystem.Key.T), ("g", UnityEngine.InputSystem.Key.T), ("H", UnityEngine.InputSystem.Key.T),
-                ("R", UnityEngine.InputSystem.Key.T), ("E", UnityEngine.InputSystem.Key.T), ("M", UnityEngine.InputSystem.Key.T),
-                ("F7", UnityEngine.InputSystem.Key.T), ("5", UnityEngine.InputSystem.Key.T), ("xyz", UnityEngine.InputSystem.Key.T),
-                ("", UnityEngine.InputSystem.Key.T), (null, UnityEngine.InputSystem.Key.T), ("K", UnityEngine.InputSystem.Key.K),
-                ("t", UnityEngine.InputSystem.Key.T), ("F8", UnityEngine.InputSystem.Key.F8),
+                ("G", Key.Y), ("g", Key.Y), ("H", Key.Y), ("R", Key.Y), ("E", Key.Y), ("M", Key.Y), ("F7", Key.Y), ("5", Key.Y), ("xyz", Key.Y),
+                ("", Key.Y), (null, Key.Y), ("K", Key.K), ("y", Key.Y),
+                // T desacelera o tempo (cheat do jogo); Ponto, Virgula e Enter sao do jogo; F8 e F9, habilidades e mochila
+                ("T", Key.Y), ("t", Key.Y), ("Period", Key.Y), ("Comma", Key.Y), ("Enter", Key.Y), ("F8", Key.Y), ("F9", Key.Y), ("F6", Key.F6),
             })
             {
                 var got = GatlingRules.ParseKey(name, out string why);
@@ -466,6 +469,16 @@ namespace ArquipelagoPerdido.Dev
 
         /// <summary>Durante o QA da gatling, os botoes do mouse de verdade nao chegam a arma (so o teste atira e mira).</summary>
         internal static bool MuteMouse;
+
+        /// <summary>QA: conta os "arpao_tiro2" tocados (sequencia do Fire ou tiro proprio da gatling).</summary>
+        internal static int ShotSounds;
+        internal static bool CountShotSounds;
+
+        [HarmonyPatch(typeof(AudioManager), nameof(AudioManager.PlayPlayerClip))]
+        private static class P_QaCountShot
+        {
+            private static void Prefix(string clip) { if (CountShotSounds && clip == "arpao_tiro2") ShotSounds++; }
+        }
 
         [HarmonyPatch(typeof(PlayerHolding), "PrimaryInput")]
         private static class P_QaMutePrimary
