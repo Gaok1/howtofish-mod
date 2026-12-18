@@ -96,6 +96,26 @@ namespace ArquipelagoPerdido.Content
         internal Transform IkLeft => _ikL;
         internal Transform IkRight => _ikR;
         internal Transform[] Eyes => _eyes;
+        internal Transform HandBoneR => _handR;
+        internal Transform HandBoneL => _handL;
+        internal Transform ArmLowerR => _handR ? _handR.parent : null;
+        internal Transform ArmLowerL => _handL ? _handL.parent : null;
+
+        /// <summary>
+        /// Pose de fora (o crupie da mesa de 21 dando as cartas): punhos e olhar no mundo e inclinacao/giro do tronco,
+        /// misturados por cima da vida de sempre pelo peso (0 = so a vida, 1 = so a pose de fora).
+        /// </summary>
+        internal struct Acting
+        {
+            public float Weight;
+            public bool HasR, HasL, HasLook;
+            public Vector3 HandR, HandL, Look;
+            public float Lean, Turn; // graus: + inclina para a frente, + gira para a direita dele
+        }
+
+        /// <summary>Quem dirige a pose de fora (nulo = nada). Chamado uma vez por quadro, no comeco do Update.</summary>
+        internal Func<Acting> Act;
+        private Vector3 _ikLOff, _ikROff;
 
         private void Start()
         {
@@ -122,6 +142,13 @@ namespace ArquipelagoPerdido.Content
             if (!_head) { Plugin.L.LogWarning($"[npc vida] {name}: sem Head"); return false; }
             _ikL = _handL && _handL.GetComponent<IK>() is IK il ? il.Target : null;
             _ikR = _handR && _handR.GetComponent<IK>() is IK ir ? ir.Target : null;
+            // o IK leva o punho ao alvo + giro do alvo * deslocamento: a pose de fora desconta isso
+            try
+            {
+                if (_handL && _handL.GetComponent<IK>() is IK kl) _ikLOff = R.Get<Vector3>(typeof(IK), kl, "_targetOffset");
+                if (_handR && _handR.GetComponent<IK>() is IK kr) _ikROff = R.Get<Vector3>(typeof(IK), kr, "_targetOffset");
+            }
+            catch { }
             _questGo = R.Get<Component>(typeof(NPC), _npc, "questInteractable") is Component q && q ? q.gameObject : null;
             _eyes = (R.Get<Transform[]>(typeof(NPC), _npc, "_eyes") ?? new Transform[0]).Where(e => e).ToArray();
 
@@ -246,6 +273,13 @@ namespace ArquipelagoPerdido.Content
             _t += dt;
             float t = _t;
             var s = _s;
+            Acting act = default;
+            if (Act != null)
+            {
+                try { act = Act(); }
+                catch (Exception e) { Act = null; Plugin.L.LogWarning($"[npc vida] {name}: pose de fora: {e.Message}"); }
+            }
+            float aw = Mathf.Clamp01(act.Weight);
             const float Tau = Mathf.PI * 2f;
 
             // ---- pesos dos estados (sobem e descem suaves)
@@ -273,6 +307,7 @@ namespace ArquipelagoPerdido.Content
                     tracking = true;
                 }
             }
+            if (aw > 0.01f && act.HasLook) { lookPos = act.Look; tracking = true; }
             if (tracking)
             {
                 var d = _char.InverseTransformDirection(lookPos - headPos);
@@ -344,7 +379,7 @@ namespace ArquipelagoPerdido.Content
             }
 
             var sway = Quaternion.Euler(bodyPitch, 0f, roll);
-            var bodyRel = Quaternion.Euler(0f, bodyYaw, 0f) * sway;
+            var bodyRel = Quaternion.Euler(0f, bodyYaw + act.Turn * aw, 0f) * Quaternion.Euler(act.Lean * aw, 0f, 0f) * sway;
             _char.localPosition = _char0 + Vector3.up * hop;
             var cr = _char.rotation;
             _body.rotation = cr * bodyRel * _bodyRest;
@@ -401,6 +436,11 @@ namespace ArquipelagoPerdido.Content
                 float free = 1f - _busyR;
                 var off = _char.TransformVector(HandOffset(1f, t, talkW * _gestR, eagerW, flap) * free) + hopW * free;
                 _ikR.localPosition = _ikR0 + _ikR.parent.InverseTransformVector(off);
+            }
+            if (aw > 0f)
+            {
+                if (_ikR && act.HasR) _ikR.position = Vector3.Lerp(_ikR.position, act.HandR - _ikR.rotation * _ikROff, aw);
+                if (_ikL && act.HasL) _ikL.position = Vector3.Lerp(_ikL.position, act.HandL - _ikL.rotation * _ikLOff, aw);
             }
 
             // ---- piscar (as vezes duas vezes)

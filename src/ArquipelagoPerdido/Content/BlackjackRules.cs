@@ -35,6 +35,33 @@ namespace ArquipelagoPerdido.Content
 
         internal static bool Red(int card) => card / 13 == 1 || card / 13 == 2;
 
+        /// <summary>Valores das fichas da mesa, da maior para a menor (indice = modelo ficha_&lt;valor&gt;).</summary>
+        internal static readonly int[] ChipValues = { 10000, 5000, 1000, 500, 100 };
+
+        /// <summary>
+        /// Fichas de um valor, da maior para a menor (indices de ChipValues). O que sobra abaixo de 100 (o 3 para 2 de uma
+        /// aposta pequena) vira mais uma ficha de 100 no desenho: o valor certo esta no texto.
+        /// </summary>
+        internal static List<int> Chips(long amount)
+        {
+            var chips = new List<int>();
+            for (int i = 0; i < ChipValues.Length && amount > 0; i++)
+                while (amount >= ChipValues[i] && chips.Count < 60)
+                {
+                    chips.Add(i);
+                    amount -= ChipValues[i];
+                }
+            if (amount > 0) chips.Add(ChipValues.Length - 1);
+            return chips;
+        }
+
+        /// <summary>Teste: o valor de uma mao com o as contado como 1 ou 11, em texto ("15" ou "7/17").</summary>
+        internal static string Label(IEnumerable<int> cards)
+        {
+            var (total, soft) = Value(cards);
+            return soft && total < 21 ? $"{total - 10}/{total}" : total.ToString();
+        }
+
         /// <summary>Uma mão de um jogador contra o pirata.</summary>
         internal sealed class Round
         {
