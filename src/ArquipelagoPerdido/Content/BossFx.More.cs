@@ -13,11 +13,19 @@ namespace ArquipelagoPerdido.Content
     internal sealed partial class BossFx
     {
         public const int Empurrao = 1900;
-        public const int CorRasante = 2010, CorChuva = 2020, CorGrito = 2030, CorGarras = 2040, CorFase2 = 2050;
+        public const int CorRasante = 2010, CorChuva = 2020, CorGrito = 2030, CorGarras = 2040;
         // 1.1.5: garras pegaram (a = alvo), grito de dor (garras canceladas), alerta das garras (a = alvo, b.y = tempo ate o mergulho)
         public const int CorPegou = 2041, CorDor = 2042, CorAlerta = 2060;
         // 1.1.6: largou o corpo no ninho (a = ponto do ninho)
         public const int CorNinho = 2043;
+        // Coruja-mae: o filhote para e chama a mae (a = centro), o piado gigante com ela ainda invisivel (a = de onde ela
+        // vem), a mae chega rugindo (a = centro), o filhote chora fugindo (a = centro) e ela aparece no horizonte e vem
+        // planando (a = de onde vem)
+        public const int CorTroca = 2070, CorPiado = 2072, CorMae = 2073, CorChoro = 2074, CorChegada = 2075;
+        // Grito Colossal (a = centro, b = (lentidao s, aviso s, raio m)), Vendaval de Penas (a = centro, b.y = aviso),
+        // uma pena (a = origem, b = velocidade), impacto das garras (a = chao, b = (raio do miolo, raio de fora)) e rajada da
+        // decolagem (a = chao, b.x = raio)
+        public const int CorGritoMae = 2031, CorPenas = 2080, CorPena = 2081, CorImpacto = 2082, CorRajada = 2083;
         public const int MegBoteAviso = 3010, MegBoteQueda = 3011, MegMordidaAviso = 3020, MegMordidaPegou = 3021,
                          MegIscas = 3030, MegRugido = 3040, MegInvoca = 3041, MegFuria = 3050, MegRetorno = 3051, MegDespertar = 3052;
 
@@ -36,13 +44,16 @@ namespace ArquipelagoPerdido.Content
         }
 
         /// <summary>Regra do Grito Gelido, igual no servidor (dano) e no cliente (lentidao): ate 16 m no plano e sem parede no meio.</summary>
-        public static bool ScreamReaches(Vector3 from, Player p)
+        public static bool ScreamReaches(Vector3 from, Player p) => ScreamReaches(from, p, GritoRaio);
+
+        /// <summary>O mesmo com outro alcance (Grito Colossal da mae: 48 m).</summary>
+        public static bool ScreamReaches(Vector3 from, Player p, float radius)
         {
             if (!p || !p.Transform) return false;
             var head = p.Transform.position + Vector3.up * 1.4f;
             var d = head - from;
             d.y = 0f;
-            if (d.magnitude > GritoRaio) return false;
+            if (d.magnitude > radius) return false;
             try { return !Physics.Linecast(from, head, GameInfo.LevelLayer, QueryTriggerInteraction.Ignore); }
             catch { return true; }
         }
@@ -136,6 +147,7 @@ namespace ArquipelagoPerdido.Content
         private void OnEventMore(Creature boss, int code, Vector3 a, Vector3 b, float warn)
         {
             if (boss && boss.ID == 225) MegFin.Of(boss)?.Cue(code, warn);
+            if (boss && boss.ID == 214 && code >= 2000 && code < 2100) CorujaPose.Cue(boss, code, b, warn); // clipes do Astra
             switch (code)
             {
                 case Empurrao:
@@ -144,14 +156,24 @@ namespace ArquipelagoPerdido.Content
 
                 // ---------------------------------------------------------- Coruja (1.1.5: OwlFx.cs, sem marca no chao)
                 case CorRasante: OwlRasante(boss, a, b, warn); break;
-                case CorChuva: StartCoroutine(IcicleSky(Ground(a), warn > 0f ? warn : 1.3f)); break;
+                case CorChuva: StartCoroutine(IcicleSky(Ground(a), warn > 0f ? warn : 1.3f, b.x > 0f ? b.x : 1.6f)); break;
                 case CorGrito: OwlGrito(boss, a, b, warn); break;
                 case CorAlerta: OwlAlert(boss, a, warn > 0f ? warn : 1f); break;
                 case CorGarras: OwlDive(boss); break;
                 case CorPegou: OwlGrab(a); break;
                 case CorNinho: OwlNest(boss, a); break;
                 case CorDor: OwlHurt(boss); break;
-                case CorFase2: OwlPhase2(boss); break;
+                // Coruja-mae (OwlFx.Mae)
+                case CorTroca: OwlTroca(boss, a); break;
+                case CorChoro: OwlChoro(boss, a); break;
+                case CorPiado: OwlPiado(a); break;
+                case CorChegada: OwlChegada(boss, a); break;
+                case CorMae: OwlMaeChega(boss, a); break;
+                case CorGritoMae: OwlGritoMae(boss, a, b, warn); break;
+                case CorPenas: OwlPenas(boss, warn > 0f ? warn : 0.8f); break;
+                case CorPena: StartCoroutine(OwlPena(a, b)); break;
+                case CorImpacto: OwlImpacto(a, b.x > 0f ? b.x : 5f, b.y > 0f ? b.y : 11f); break;
+                case CorRajada: OwlRajada(a, b.x > 0f ? b.x : 16f); break;
 
                 // ---------------------------------------------------------- Megalodon
                 case MegHunt:

@@ -17,9 +17,14 @@ namespace ArquipelagoPerdido.Content
     /// 1.1.6 (docs/superpowers/specs/2026-12-13-coruja-leva-corpo-design.md): dano 2x, e o Rasante que mata agarra o corpo
     /// (DeadPlayer) sem parar, voa com ele ate o ninho e larga la; se nao sobrou ninguem vivo, ela vai embora depois.
     /// O corpo do albatroz e cinematico: move-se escrevendo transform.position/rotation. O modo da pose vai em
-    /// Albatross._animState (1 voo, 2 mergulho, 3 pairar, 4 subir, 5 grito, 6 garras, 7 giro, 8 carregando), lido pela CorujaPose.
+    /// Albatross._animState (1 voo, 2 mergulho, 3 pairar, 4 subir, 5 grito, 6 garras, 7 filhote chamando, 8 carregando,
+    /// 9 escondida, 10 a mae chegando), lido pela CorujaPose; o bit 0x80 marca a Coruja-mae.
+    /// Coruja-mae: esta coruja pequena e o FILHOTE (so a primeira metade da vida, com os ataques da antiga fase 1).
+    /// Na metade ele chama a mae e foge chorando, um piado gigante ecoa e a mesma criatura volta 8x maior, vindo do
+    /// horizonte dentro de uma nevoa densa: a mae (CorujaBrain.Mae.cs) e agressiva como a Jamanta e ataca quem fica
+    /// longe tambem.
     /// </summary>
-    internal sealed class CorujaBrain : MonoBehaviour
+    internal sealed partial class CorujaBrain : MonoBehaviour
     {
         // contadores para o teste (DevBridge qa_luta coruja, qa_leva)
         public static int Swoops, Rains, Icicles, Screams, Claws, Grabs, Phase2, Hits, Alerts, Stalls;
@@ -31,7 +36,7 @@ namespace ArquipelagoPerdido.Content
 
         private Creature _boss;
         private Albatross _alb;
-        private bool _phase2, _changing, _busy, _controls;
+        private bool _changing, _busy, _controls;
         private float _nextAttack, _swoopReady, _rainReady, _screamReady, _clawReady;
         private float _started, _retarget, _flipAt, _stallT;
         private int _orbit = 1;
@@ -52,14 +57,15 @@ namespace ArquipelagoPerdido.Content
         // um pouco mais largo, estalactite um pouco maior, garras mais rapidas e com alcance maior.
         // 1.1.6: dano 2x ("achei que a coruja ta dando pouco dano ... 2x o dano")
         private const float SwoopLen = 40f, SwoopSpeed = 40f, SwoopHalfWidth = 4f;
-        private const int SwoopDmg = 80, IcicleDmg = 44, ScreamDmg = 50, ClawDmg = 60;
+        private const int SwoopDmg = 80, IcicleDmg = 44, ClawDmg = 60;
         private const float IcicleRadius = 2.5f, ClawSpeed = 42f, ClawReach = 3f;
 
         /// <summary>O cerebro esta movendo o corpo num ataque.</summary>
         public bool Busy => _busy || _changing;
         /// <summary>Depois da chegada o corpo e sempre do cerebro.</summary>
         public bool Controls => _controls;
-        public bool InPhase2 => _phase2;
+        /// <summary>Ja e a Coruja-mae (segunda metade da luta).</summary>
+        public bool IsMae => _mae;
         /// <summary>Carregando um corpo para o ninho (teste).</summary>
         public bool Carrying => _carry != null;
         public DeadPlayer CarriedBody => _carry != null ? _carry.Body : null;
@@ -83,6 +89,7 @@ namespace ArquipelagoPerdido.Content
             Swoops = Rains = Icicles = Screams = Claws = Grabs = Phase2 = Hits = Alerts = Stalls = 0;
             Snatches = Drops = FlyAways = EndHeld = LevelPassed = 0;
             MaxSpeed = DryClip = Flown = MaxCarryLag = LastDropDist = CarrySecs = 0f;
+            ResetMaeStats();
             Force = null;
             _boss = GetComponent<Creature>();
             _alb = _boss as Albatross;
@@ -101,7 +108,21 @@ namespace ArquipelagoPerdido.Content
         }
 
         private float MaxHp => BossManager.BossMaxHp > 0 ? BossManager.BossMaxHp : Mathf.Max(1, _boss.MaxHp);
-        private float Gap => _phase2 ? 2.8f : 4f;
+        private float Gap => _mae ? MaeGap * (Slowed ? 1.25f : 1f) : 4f;
+        /// <summary>
+        /// Kar 98: o filhote voa a 65% por 3 s. A mae e enorme e tem embalo: sente so parte (~81%), e alem disso os avisos
+        /// dela ficam mais longos e as penas mais lentas (ver Slowed). A lentidao ajuda, mas nao deixa quem atira em paz.
+        /// </summary>
+        private float Slow => _mae ? Mathf.Lerp(1f, KarSlow.Factor(_boss), MaeSlowK) : KarSlow.Factor(_boss);
+        /// <summary>Teste: fator de lentidao do voo no ultimo passo (1 = sem lentidao do Kar 98).</summary>
+        public static float SlowNow = 1f;
+        /// <summary>Teste: nenhum ataque novo ate esta hora (medir o voo entre ataques).</summary>
+        internal static float QaNoAttackUntil;
+        /// <summary>Teste: o voo fica parado ate esta hora (fotos dos olhos com a cabeca no lugar).</summary>
+        internal static float QaFreezeUntil;
+        /// <summary>Teste: chao do ninho da Geleira (null fora dela).</summary>
+        internal Vector3? NestPoint => Nest();
+        private bool Slowed => KarSlow.Factor(_boss) < 0.999f;
         private static float Dt => Time.fixedDeltaTime;
 
         private void FixedUpdate()
@@ -120,6 +141,9 @@ namespace ArquipelagoPerdido.Content
                 TakeOver();
             }
             Stats();
+            // o relogio da luta para durante a troca (filhote chamando e indo embora, a mae chegando do horizonte)
+            if (_changing) HoldClock();
+            else if (_clockHeld) ReleaseClock();
 
             // fim da luta que ficou segurado: ela ja largou (ou nao chegou a agarrar) e continua sem ninguem vivo
             if (_endPending && !HoldsEnd)
@@ -133,34 +157,55 @@ namespace ArquipelagoPerdido.Content
                 }
             }
 
-            // a troca de fase espera ela largar o corpo
-            if (!_phase2 && !_changing && _carry == null && !_inCarry && !_leaving && _boss.Hp <= MaxHp * 0.5f)
+            // mundo aberto: gente viva em outra ilha nao segura a luta. Ninguem vivo por perto (morreram ou foram embora)
+            // por 3 s: ela vai embora e o chefe some, como quando todos morrem
+            if (!HoldsEnd && !_changing && Alive().Count == 0)
+            {
+                _alone += Dt;
+                if (_alone > 3f)
+                {
+                    _alone = 0f;
+                    if (_action != null) StopCoroutine(_action);
+                    _busy = false;
+                    Plugin.L.LogInfo("[coruja] ninguem vivo por perto: vai embora");
+                    _action = StartCoroutine(Run(FlyAway()));
+                    return;
+                }
+            }
+            else _alone = 0f;
+
+            // na metade da vida o filhote some e vem a mae; a troca espera ela largar o corpo
+            if (!_mae && !_changing && _carry == null && !_inCarry && !_leaving && _boss.Hp <= MaxHp * MaeAt)
             {
                 if (_action != null) StopCoroutine(_action);
                 _busy = false;
-                _action = StartCoroutine(PhaseChange());
+                _action = StartCoroutine(Flat(Metamorphosis()));
                 return;
             }
+            // a mae ataca de longe sem parar o voo (granizo e penas soltas)
+            if (_mae && !_changing && !_leaving && !_inCarry && _carry == null) MaePassives(now);
             if (Busy) return;
 
-            Cruise(now);
-            if (now < _nextAttack) return;
+            if (_mae) MaeCruise(now);
+            else Cruise(now);
+            if (now < _nextAttack || now < QaNoAttackUntil) return;
 
             var players = Alive();
             if (players.Count == 0) return;
-            var target = Visible(players);
+            var target = _mae ? PickMae(players) : Visible(players);
             if (!target) { _nextAttack = now + 1.5f; return; } // todos sob teto: espera
 
-            string pick = Choose(now, target);
+            string pick = _mae ? ChooseMae(now, target) : Choose(now, target);
             if (pick == null) { _nextAttack = now + 1f; return; }
             _nextAttack = now + Gap; // recontado no fim do ataque
             _target = target;
+            if (_mae) { StartMae(pick, target, now); return; }
             switch (pick)
             {
                 case "rasante": _swoopReady = now + 6f; _action = StartCoroutine(Run(Swoop(target, false))); break;
                 case "chuva": _rainReady = now + 8f; _action = StartCoroutine(Run(Rain(target))); break;
                 case "grito": _screamReady = now + 10f; _action = StartCoroutine(Run(Scream(target))); break;
-                case "garras": _clawReady = now + (_phase2 ? 6f : 9f); _action = StartCoroutine(Run(ClawDive(target))); break;
+                case "garras": _clawReady = now + 9f; _action = StartCoroutine(Run(ClawDive(target))); break;
             }
         }
 
@@ -177,10 +222,18 @@ namespace ArquipelagoPerdido.Content
         {
             float v = _vel.magnitude;
             MaxSpeed = Mathf.Max(MaxSpeed, v);
+            SlowNow = Slow;
             Flown += v * Dt;
-            try { if (Physics.CheckSphere(transform.position, 0.6f, GameInfo.LevelLayer, QueryTriggerInteraction.Ignore)) DryClip += Dt; }
+            try
+            {
+                // na mae, o miolo do tronco (o corpo tem 8 m)
+                var at = _mae ? BossFx.Center(_boss) : transform.position;
+                if (Physics.CheckSphere(at, _mae ? 2.5f : 0.6f, GameInfo.LevelLayer, QueryTriggerInteraction.Ignore)) DryClip += Dt;
+            }
             catch { }
-            // presa: andou menos de 2 m em 2 s fora de ataque (nao deveria acontecer voando)
+            // presa: andou menos de 2 m em 2 s inteiros fora de ataque (nao deveria acontecer voando); a janela recomeca
+            // em todo quadro de ataque (o fim de um ataque parado no ar, como o grito, nao conta como empacar)
+            if (Busy) { _stallPos = transform.position; _stallT = 0f; }
             _stallT += Dt;
             if (_stallT >= 2f)
             {
@@ -197,7 +250,7 @@ namespace ArquipelagoPerdido.Content
             if (now >= _swoopReady) opts.Add(("rasante", 3));
             if (now >= _rainReady) opts.Add(("chuva", 3));
             if (now >= _screamReady && Flat(target.Transform.position - transform.position) < 45f) opts.Add(("grito", 2));
-            if (now >= _clawReady) opts.Add(("garras", _phase2 ? 4 : 2)); // na nevasca: o mergulho que sai da neblina
+            if (now >= _clawReady) opts.Add(("garras", 2));
             if (opts.Count == 0) return null;
             int total = opts.Sum(o => o.w), r = _rng.Next(total);
             foreach (var o in opts) { if (r < o.w) return o.name; r -= o.w; }
@@ -208,27 +261,52 @@ namespace ArquipelagoPerdido.Content
         private IEnumerator Run(IEnumerator attack)
         {
             _busy = true;
-            while (true)
+            var it = Flat(attack);
+            while (it.MoveNext()) yield return it.Current;
+            _busy = false;
+            _action = null;
+            _nextAttack = Time.time + Gap;
+        }
+
+        /// <summary>
+        /// Roda o ataque e os passos que ele chama (FlyTo, Swoop emendado...) aqui dentro, um nivel so. Um IEnumerator
+        /// devolvido ao Unity vira outra coroutine, que o StopCoroutine do ataque nao para: o FlyTo seguia voando o corpo
+        /// junto com a troca para a mae.
+        /// </summary>
+        private static IEnumerator Flat(IEnumerator root)
+        {
+            var stack = new List<IEnumerator> { root }; // pilha (o Stack<T> fica num assembly que o mod nao referencia)
+            while (stack.Count > 0)
             {
                 object cur;
                 try
                 {
-                    if (!attack.MoveNext()) break;
-                    cur = attack.Current;
+                    var top = stack[stack.Count - 1];
+                    if (!top.MoveNext()) { stack.RemoveAt(stack.Count - 1); continue; }
+                    cur = top.Current;
                 }
-                catch (Exception e) { Plugin.L.LogWarning("[coruja] ataque: " + e); break; }
+                catch (Exception e) { Plugin.L.LogWarning("[coruja] ataque: " + e); yield break; }
+                if (cur is IEnumerator sub) { stack.Add(sub); continue; }
                 yield return cur;
             }
-            _busy = false;
-            _action = null;
-            _nextAttack = Time.time + Gap;
         }
 
         // ------------------------------------------------------------------ ajuda
 
         private bool Gone => !_boss || _boss.IsDead;
 
-        private static List<Player> Alive() => PlayerManager.AlivePlayers.Where(p => p && p.Transform).ToList();
+        /// <summary>
+        /// Vivos que contam para a luta: a ate 150 m dela ou do ninho (mundo aberto: quem esta em outra ilha nao e alvo
+        /// nem segura a luta).
+        /// </summary>
+        private List<Player> Alive()
+        {
+            var me = transform.position;
+            var nest = Nest();
+            return PlayerManager.AlivePlayers.Where(p => p && p.Transform &&
+                ((p.Transform.position - me).sqrMagnitude < Reach * Reach ||
+                 (nest.HasValue && (p.Transform.position - nest.Value).sqrMagnitude < Reach * Reach))).ToList();
+        }
 
         private static float Flat(Vector3 v) { v.y = 0f; return v.magnitude; }
 
@@ -255,8 +333,10 @@ namespace ArquipelagoPerdido.Content
             return players.Where(p => Sees(from, p)).OrderBy(p => (p.Transform.position - from).sqrMagnitude).FirstOrDefault();
         }
 
+        /// <summary>Modo da pose; na mae vai junto o bit 0x80 (todo cliente escala e poe a nevoa por ele).</summary>
         private void Anim(byte state)
         {
+            if (_mae) state |= CorujaPose.MaeBit;
             try { if (_alb._animState.Value != state) _alb._animState.Value = state; }
             catch { }
         }
@@ -288,14 +368,16 @@ namespace ArquipelagoPerdido.Content
         /// <summary>
         /// Um passo de voo: a velocidade vai ate 'want' com aceleracao limitada (isso faz as curvas), nunca abaixo de
         /// 'clear' m do chao. A inclinacao vem da curva. 'face' = para onde olhar quando quase parada (pairando).
+        /// Na mae 'clear' conta das garras (que ficam metros abaixo da raiz) e o chao e olhado tambem sob as asas.
         /// </summary>
         private void Fly(Vector3 want, float accel, float clear, Vector3 face = default)
         {
+            if (Time.time < QaFreezeUntil) { _vel = Vector3.zero; return; } // teste: parada para as fotos dos olhos
             var before = FlatV(_vel);
-            float slow = KarSlow.Factor(_boss); // Kar 98: voa mais devagar, sem perder o rumo
+            float slow = Slow; // Kar 98: voa mais devagar, sem perder o rumo
             _vel = Vector3.MoveTowards(_vel, want, accel * slow * Dt);
             var p = transform.position + _vel * slow * Dt;
-            float floor = Top(p) + clear;
+            float floor = _mae ? TopWide(p) + _talon + clear : Top(p) + clear;
             if (p.y < floor)
             {
                 p.y = Mathf.Lerp(p.y, floor, 0.35f);
@@ -330,13 +412,14 @@ namespace ArquipelagoPerdido.Content
                 Server.Instance.HitPlayer(p, BossManager.GetBossDamage(baseDmg), push, p.Transform.position, type);
                 if (push.sqrMagnitude > 0.01f) BossFx.Push(_boss, p, push);
                 Hits++;
+                if (_mae) MaeHits++;
             }
             catch (Exception e) { Plugin.L.LogWarning("[coruja] dano: " + e.Message); }
         }
 
         // ------------------------------------------------------------------ voo entre ataques
 
-        /// <summary>Orbita o alvo planando: raio 18 m a 14 m do chao (fase 2: 22 m a 16 m, dentro da neblina de ~18 m).</summary>
+        /// <summary>Orbita o alvo planando: raio 18 m a 14 m do chao.</summary>
         private void Cruise(float now)
         {
             if (now >= _retarget || Dead(_target))
@@ -352,9 +435,9 @@ namespace ArquipelagoPerdido.Content
             float dist = rel.magnitude;
             var radial = dist > 0.5f ? rel / dist : FlatV(transform.forward).normalized;
             var tangent = Vector3.Cross(Vector3.up, radial) * _orbit;
-            float R = _phase2 ? 22f : 18f, H = _phase2 ? 16f : 14f;
+            const float R = 18f, H = 14f;
             var dir = (tangent - radial * Mathf.Clamp((dist - R) / 8f, -1.2f, 1.2f)).normalized;
-            float speed = _phase2 ? 18f : 15f;
+            const float speed = 15f;
             float yWant = Mathf.Max(c.y, TopAhead(p)) + H;
             float vy = Mathf.Clamp((yWant - p.y) * 0.8f, -6f, 7f);
             // algo na frente (penhasco, torre): sobe forte
@@ -397,7 +480,7 @@ namespace ArquipelagoPerdido.Content
 
         private IEnumerator Swoop(Player target, bool chained)
         {
-            int passes = chained ? 2 : _phase2 ? (_rng.Next(2) == 0 ? 3 : 2) : (_rng.NextDouble() < 0.35 ? 2 : 1);
+            int passes = chained ? 2 : (_rng.NextDouble() < 0.35 ? 2 : 1);
             Vector3 firstDir = Vector3.zero;
             for (int k = 0; k < passes && !Gone; k++)
             {
@@ -441,7 +524,7 @@ namespace ArquipelagoPerdido.Content
                 var from = transform.position;
                 while (s < SwoopLen && !Gone)
                 {
-                    float slow = KarSlow.Factor(_boss);
+                    float slow = Slow;
                     v = Mathf.Min(SwoopSpeed, v + 90f * Dt);
                     s += v * slow * Dt;
                     var g = BossFx.Ground(startG + dir * s);
@@ -474,7 +557,7 @@ namespace ArquipelagoPerdido.Content
                 if (_carry != null) { yield return Carry(dir); yield break; }
                 _vel = dir * SwoopSpeed;
 
-                // saida: sobe em arco de costas para os jogadores (janela de dano); entre as passadas da fase 2 e curta
+                // saida: sobe em arco de costas para os jogadores (janela de dano); entre as passadas e curta
                 float outT = k + 1 < passes ? 0.7f : 2f;
                 for (float t = 0f; t < outT && !Gone; t += Dt)
                 {
@@ -588,6 +671,8 @@ namespace ArquipelagoPerdido.Content
         private IEnumerator CarryRoute(Vector3 dir)
         {
             var nest = Nest() ?? transform.position;
+            // a mae leva o corpo nas garras, metros abaixo da raiz: as alturas sobem junto (no filhote, as da 1.1.6)
+            float lift = _mae ? Mathf.Max(0f, _talon - 0.6f) : 0f;
             float t0 = Time.time;
             Plugin.L.LogInfo($"[coruja] levando o corpo para o ninho ({Flat(nest - transform.position):0} m)");
 
@@ -608,9 +693,9 @@ namespace ArquipelagoPerdido.Content
                 var p = transform.position;
                 var flat = FlatV(nest - p);
                 float d = flat.magnitude;
-                if (d < 9f) break;
+                if (d < 9f + lift * 0.5f) break;
                 float speed = Mathf.Lerp(12f, 21f, Mathf.Clamp01((d - 10f) / 30f));
-                float yWant = Mathf.Max(nest.y + 14f, TopAhead(p) + 9f);
+                float yWant = Mathf.Max(nest.y + 14f, TopAhead(p) + 9f) + lift;
                 float vy = Mathf.Clamp((yWant - p.y) * 0.9f, -6f, 9f);
                 try
                 {
@@ -626,7 +711,7 @@ namespace ArquipelagoPerdido.Content
             }
 
             // 3) desce pairando ate ~3 m do chao do ninho
-            var drop = nest + Vector3.up * 3.2f;
+            var drop = nest + Vector3.up * (3.2f + lift);
             for (float t = 0f; t < 4f && Holding; t += Dt)
             {
                 var d = drop - transform.position;
@@ -691,8 +776,7 @@ namespace ArquipelagoPerdido.Content
 
         private IEnumerator Rain(Player target)
         {
-            int n = _phase2 ? 12 : 7;
-            int volleys = _phase2 ? 2 : 1;
+            const int n = 7, volleys = 1;
             var tp0 = target.Transform.position;
             var hover = BossFx.Ground(tp0) + Vector3.up * 14f;
             hover.y = Mathf.Max(hover.y, tp0.y + 14f);
@@ -705,7 +789,7 @@ namespace ArquipelagoPerdido.Content
                 if (Dead(target)) target = Visible(Alive());
                 if (!target) break;
                 var tp = target.Transform.position;
-                int count = volleys == 1 ? n : (v == 0 ? 6 : n - 6);
+                const int count = n;
                 var pts = new List<Vector3>();
                 if (v == 0)
                     foreach (var p in Alive())
@@ -716,9 +800,9 @@ namespace ArquipelagoPerdido.Content
                     pts.Add(tp + new Vector3((float)(Math.Cos(ang) * r), 0f, (float)(Math.Sin(ang) * r)));
                 }
                 // a estalactite se forma no ceu acima do ponto: quem olha para cima ve onde cai
-                float warn = _phase2 ? 1.1f : 1.3f;
+                const float warn = 1.3f;
                 LastWarn = pts[0];
-                foreach (var pt in pts) StartCoroutine(Icicle(pt, warn));
+                foreach (var pt in pts) StartCoroutine(Icicle(pt, warn, IcicleRadius, IcicleDmg, 0f));
                 for (float t = 0f; t < warn + (v + 1 < volleys ? 0.5f : 0.6f) && !Gone; t += Dt)
                 {
                     Hover(hover, FlatV(tp - transform.position));
@@ -727,18 +811,22 @@ namespace ArquipelagoPerdido.Content
             }
         }
 
-        private static Vector3 Lead(Player p)
+        private static Vector3 Lead(Player p, float secs = 0.8f)
         {
             var v = p.Movement ? p.Movement.Velocity : Vector3.zero;
             v.y = 0f;
-            return p.Transform.position + v * 0.8f;
+            return p.Transform.position + v * secs;
         }
 
-        private IEnumerator Icicle(Vector3 pt, float warn)
+        /// <summary>
+        /// Estalactite que se forma no ceu acima de 'pt' e cai em 'warn' s: fere quem estiver a ate 'radius' m.
+        /// 'look' = tamanho dela no cliente (0 = o do filhote).
+        /// </summary>
+        private IEnumerator Icicle(Vector3 pt, float warn, float radius, int dmg, float look)
         {
             var g = BossFx.Ground(pt);
             Icicles++;
-            BossFx.Send(_boss, BossFx.CorChuva, g, new Vector3(0f, warn, 0f));
+            BossFx.Send(_boss, BossFx.CorChuva, g, new Vector3(look, warn, 0f));
             yield return new WaitForSeconds(warn);
             if (Gone) yield break;
             foreach (var p in Alive())
@@ -746,8 +834,8 @@ namespace ArquipelagoPerdido.Content
                 var d = p.Transform.position - g;
                 if (Mathf.Abs(d.y) > 4f) continue;
                 d.y = 0f;
-                if (d.magnitude > IcicleRadius) continue;
-                Hit(p, IcicleDmg, 2, Vector3.zero);
+                if (d.magnitude > radius) continue;
+                Hit(p, dmg, 2, Vector3.zero);
             }
         }
 
@@ -766,7 +854,7 @@ namespace ArquipelagoPerdido.Content
 
             Screams++;
             LastWarn = BossFx.Ground(transform.position);
-            float slow = _phase2 ? 4.5f : 3.5f;
+            const float slow = 3.5f;
             Plugin.L.LogInfo("[coruja] Grito Gelido");
             BossFx.Send(_boss, BossFx.CorGrito, transform.position, new Vector3(slow, 0.8f, 0.5f));
             for (float t = 0f; t < 0.9f && !Gone; t += Dt)
@@ -776,26 +864,15 @@ namespace ArquipelagoPerdido.Content
                 yield return new WaitForFixedUpdate();
             }
             if (Gone) yield break;
-            // golpe: a lentidao e de cada cliente; na fase 2 o grito tambem fere
-            if (_phase2)
-                foreach (var p in Alive())
-                    if (BossFx.ScreamReaches(BossFx.Center(_boss), p)) Hit(p, ScreamDmg, 0, Vector3.zero);
+            // golpe: a lentidao e de cada cliente (o grito do filhote so deixa lento; o da mae tambem fere)
             for (float t = 0f; t < 0.5f && !Gone; t += Dt)
             {
                 Hover(spot, FlatV(transform.forward), 5);
                 yield return new WaitForFixedUpdate();
             }
-            if (Gone) yield break;
-
-            // fase 2: emenda um Rasante
-            if (_phase2)
-            {
-                var t2 = Visible(Alive());
-                if (t2) { _swoopReady = Time.time + 8f; yield return Swoop(t2, true); }
-            }
         }
 
-        // ------------------------------------------------------------------ Garras (fase 2)
+        // ------------------------------------------------------------------ Garras
 
         private IEnumerator ClawDive(Player target)
         {
@@ -858,56 +935,9 @@ namespace ArquipelagoPerdido.Content
             }
         }
 
-        // ------------------------------------------------------------------ troca de fase
-
-        private IEnumerator PhaseChange()
-        {
-            _changing = true;
-            Phase2++;
-            Plugin.L.LogInfo("[coruja] fase 2: nevasca");
-            BossManager.ToggleImmortal(true);
-            BossFx.Send(_boss, BossFx.CorFase2, BossFx.Center(_boss), Vector3.zero);
-            Anim(7);
-            // freia e gira subindo: duas voltas em torno do proprio eixo (de 0,4 s a 2,2 s)
-            var fw = FlatV(transform.forward);
-            if (fw.sqrMagnitude < 1e-4f) fw = Vector3.forward;
-            fw.Normalize();
-            var baseRot = Quaternion.LookRotation(fw, Vector3.up);
-            var v0 = _vel;
-            for (float t = 0f; t < 2.5f && !Gone; t += Dt)
-            {
-                float k = Mathf.Clamp01((t - 0.4f) / 1.8f);
-                float roll = 720f * (k * k * (3f - 2f * k));
-                _vel = Vector3.Lerp(v0, Vector3.up * 2f, Mathf.Clamp01(t / 0.5f));
-                transform.position += _vel * Dt;
-                transform.rotation = Quaternion.Slerp(transform.rotation, baseRot * Quaternion.Euler(0f, 0f, roll), t < 0.4f ? 0.2f : 1f);
-                yield return new WaitForFixedUpdate();
-            }
-            if (!Gone)
-            {
-                transform.rotation = baseRot;
-                _roll = 0f;
-                // chuva de 9 pontos em volta dela
-                var c = BossFx.Ground(transform.position);
-                Rains++;
-                for (int i = 0; i < 9; i++)
-                {
-                    float a = i * Mathf.PI * 2f / 9f, r = i % 2 == 0 ? 5f : 9f;
-                    StartCoroutine(Icicle(c + new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * r, 1.2f));
-                }
-            }
-            yield return new WaitForSeconds(0.5f);
-            BossManager.ToggleImmortal(false);
-            _phase2 = true;
-            _changing = false;
-            _action = null;
-            _vel = fw * 8f + Vector3.up * 4f; // sai subindo para dentro da neblina
-            _nextAttack = Time.time + 4.5f;
-        }
-
         private void OnDestroy()
         {
-            // se morreu no meio da troca de fase, nao deixa o proximo chefe imortal
+            // se morreu (ou sumiu) no meio da troca para a mae, nao deixa o proximo chefe imortal
             if (_changing) { try { BossManager.ToggleImmortal(false); } catch { } }
             // morreu (ou sumiu) carregando: o corpo cai de onde estava
             try { LetGo(_vel * 0.5f); } catch { }
@@ -955,6 +985,14 @@ namespace ArquipelagoPerdido.Content
                 return false;
             }
             catch { return true; }
+        }
+
+        /// <summary>Premio da Coruja-mae em terra (ver CorujaBrain.LandFor): a morte de albatroz solta a carne onde o corpo esta.</summary>
+        [HarmonyPatch(typeof(BossManager), nameof(BossManager.SpawnBossTrophy)), HarmonyPrefix]
+        private static void Meat(ref Vector3 pos)
+        {
+            if (Time.time - CorujaBrain.MaeDiedAt > 5f) return;
+            try { pos = CorujaBrain.LandFor(pos); } catch { }
         }
     }
 }
