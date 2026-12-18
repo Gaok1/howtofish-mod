@@ -18,6 +18,9 @@ namespace ArquipelagoPerdido.Islands
         private const string RadarGuid = "local.howtofish.radarnautico";
         private static readonly string[] Wanted = { "Consolas", "Courier New", "Arial" };
 
+        /// <summary>A fonte da carta foi trocada (mais larga que a Consolas: RadarCarta alarga as etiquetas).</summary>
+        internal static bool Trocada;
+
         internal static void Fix()
         {
             if (!Chainloader.PluginInfos.TryGetValue(RadarGuid, out var info) || !info.Instance) return;
@@ -33,6 +36,7 @@ namespace ArquipelagoPerdido.Islands
             var type = chart.Field("type");
             mono.SetValue(font);
             type.SetValue(null); // o OnGUI remonta o estilo com a fonte nova
+            Trocada = true;
             if (mono.FieldExists() && type.FieldExists())
                 Plugin.L.LogInfo($"[radar] sem Consolas: carta nautica usando {name ?? "LegacyRuntime (embutida)"}");
             else

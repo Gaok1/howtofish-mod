@@ -32,7 +32,8 @@ namespace ArquipelagoPerdido.Content
         private const string SaveField = "ArqBags";
         internal const int Service = 130, ShopService = 131;
 
-        private enum Op { Open, Store, Take, Buy, Upgrade }
+        /// <summary>Peek: conteúdo das mochilas que o jogador carrega, sem abrir o menu (a carta do radar pergunta).</summary>
+        private enum Op { Open, Store, Take, Buy, Upgrade, Peek }
 
         /// <summary>Bag = ObjectId da mochila; Id = item, entrada ou nível, conforme o pedido.</summary>
         private struct BagRequest : IBroadcast { public int Op, Bag, Id; }
@@ -180,6 +181,11 @@ namespace ArquipelagoPerdido.Content
             try
             {
                 if (op == Op.Buy) { Buy(p); return; }
+                if (op == Op.Peek)
+                {
+                    foreach (var carried in Carrying(p).Select(BackpackItem.Of).Where(t => t)) Send(p, carried);
+                    return;
+                }
                 tag = Carried(p, request.Bag);
                 if (!tag) { Say(p, "A mochila não está com você.", "You aren't carrying that backpack.", true); return; }
                 var bag = DataOf(tag);
@@ -444,14 +450,67 @@ namespace ArquipelagoPerdido.Content
 
         private static bool MenuOpen => StallMenu.IsOpen && StallMenu.Service == Service;
 
+        // ------------------------------------------------------------------ radar guardado (carta do Radar Náutico)
+
+        /// <summary>ObjectId da mochila -> tem um radar dentro. O cliente fica sabendo por cada BagUpdate dela.</summary>
+        private static readonly Dictionary<int, bool> RadarIn = new Dictionary<int, bool>();
+
+        /// <summary>QA: o anfitrião faz como um cliente (pergunta pela rede em vez de olhar o próprio conteúdo).</summary>
+        internal static bool QaAsClient;
+
+        internal static bool IsRadar(byte id) => GameInfo.GetSpawnable(id) is Map;
+
+        internal static void QaForgetRadar() => RadarIn.Clear();
+
+        /// <summary>
+        /// Uma das mochilas que o jogador local carrega (mão ou bolso) tem um radar dentro? Null = ainda não se sabe
+        /// (cliente que nunca abriu essa mochila: PeekRadar pergunta). O anfitrião sabe na hora, o conteúdo é dele.
+        /// </summary>
+        internal static bool? CarriesRadar()
+        {
+            var p = Player.LocalPlayer;
+            if (!p) return false;
+            var bags = Carrying(p).Select(BackpackItem.Of).Where(t => t).ToList();
+            if (bags.Count == 0) return false;
+            if (ServerReady && !QaAsClient) return bags.Any(t => DataOf(t).Items.Any(e => IsRadar(e.Item.ItemID)));
+            bool unknown = false;
+            foreach (var t in bags)
+            {
+                if (!RadarIn.TryGetValue(t.Item.ObjectId, out bool has)) unknown = true;
+                else if (has) return true;
+            }
+            return unknown ? (bool?)null : false;
+        }
+
+        /// <summary>Pede ao anfitrião o conteúdo das mochilas carregadas (a resposta é um BagUpdate de cada uma).</summary>
+        internal static void PeekRadar()
+        {
+            var p = Player.LocalPlayer;
+            var bag = Mine();
+            if (!p || !bag) return;
+            // fora do Ask: o limite de cliques do menu não pode engolir a pergunta
+            p.NetworkManager.ClientManager.Broadcast(new BagRequest { Op = (int)Op.Peek, Bag = bag.Item.ObjectId });
+        }
+
+        /// <summary>Mochila que saiu da mão e dos bolsos: alguém pode mexer nela, o que se sabia perde a validade.</summary>
+        private static void ForgetRadar()
+        {
+            if (RadarIn.Count == 0) return;
+            var p = Player.LocalPlayer;
+            var carried = p ? new HashSet<int>(Carrying(p).Where(i => i.ID == BackpackItem.Id).Select(i => i.ObjectId)) : new HashSet<int>();
+            foreach (int id in RadarIn.Keys.Where(k => !carried.Contains(k)).ToList()) RadarIn.Remove(id);
+        }
+
         private static void ReceiveUpdate(BagUpdate update, Channel channel)
         {
             string text = T(update.Pt, update.En);
             bool shop = StallMenu.IsOpen && StallMenu.Service == ShopService;
             if (update.Bag >= 0)
             {
-                bool show = MenuOpen || (update.Open && !StallMenu.IsOpen);
-                open = update;
+                RadarIn[update.Bag] = update.Items != null && update.Items.Any(i => IsRadar(i.ItemId));
+                // o Peek manda todas as mochilas que ele carrega: só a do menu aberto mexe no menu
+                bool show = (MenuOpen && update.Bag == open.Bag) || (update.Open && !StallMenu.IsOpen);
+                if (show || !MenuOpen) open = update;
                 if (show) Show();
                 if (show && string.IsNullOrEmpty(text)) AudioManager.PlayGlobalClip("Click", variation: true, 0.4f);
             }
@@ -470,6 +529,7 @@ namespace ArquipelagoPerdido.Content
                 nextGuard = Time.unscaledTime + 1f;
                 UpdateWorn();
                 Guard();
+                ForgetRadar();
             }
             if (MenuOpen)
             {
