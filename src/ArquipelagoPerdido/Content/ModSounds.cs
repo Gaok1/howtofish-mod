@@ -138,6 +138,23 @@ namespace ArquipelagoPerdido.Content
             catch (Exception e) { Plugin.L.LogWarning($"[sons] PlayAt {full}: {e.Message}"); }
         }
 
+        /// <summary>
+        /// Toca o som como o tiro das armas do jogo (AudioManager.PlayPlayerClip): sem posicao no jogador local, no corpo
+        /// dele nos outros clientes. So o cliente local toca: chame em cada cliente a partir de um evento sincronizado.
+        /// </summary>
+        public static void PlayPlayer(string name, Player player, float vol = 1f, AudioDistance dist = AudioDistance.Medium,
+            bool variation = false, float minDelay = 0.05f)
+        {
+            var full = Full(name);
+            if (string.IsNullOrEmpty(full) || !player) return;
+            try
+            {
+                if (!EnsureRegistered()) return;
+                AudioManager.PlayPlayerClip(full, player, variation, dist, vol, minDelay);
+            }
+            catch (Exception e) { Plugin.L.LogWarning($"[sons] PlayPlayer {full}: {e.Message}"); }
+        }
+
         private static AudioDistance DefaultDistance(string full)
         {
             switch (full)
