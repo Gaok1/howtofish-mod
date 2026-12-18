@@ -102,7 +102,7 @@ namespace ArquipelagoPerdido.Content
         /// Troca a malha de um clone da barbatana pelo modelo dado e ajusta colisores e icone. Sem o modelo, fica a
         /// barbatana (aviso no log). Usado tambem pelo Caixote de arpoes (HarpoonCrate).
         /// </summary>
-        internal static void ApplyModel(Item it, string model, string key, string tag)
+        internal static void ApplyModel(Item it, string model, string key, string tag, float scale = 1f)
         {
             if (!Htfm.Exists(model))
             {
@@ -112,7 +112,7 @@ namespace ArquipelagoPerdido.Content
             var mf = it.GetComponentInChildren<MeshFilter>(true);
             var mr = mf ? mf.GetComponent<MeshRenderer>() : null;
             if (!mf || !mr) { Plugin.L.LogWarning($"[{tag}] {key}: barbatana sem MeshFilter, modelo nao aplicado"); return; }
-            var mesh = Htfm.Load(model).Combined(1f, null, false);
+            var mesh = Htfm.Load(model).Combined(scale, null, false);
             mesh.name = "Arq_" + model;
             float oldSize = mf.sharedMesh ? Biggest(mf.sharedMesh.bounds.size) : 0.37f;
             float newSize = Mathf.Max(0.01f, Biggest(mesh.bounds.size));

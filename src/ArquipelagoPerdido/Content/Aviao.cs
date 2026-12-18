@@ -43,11 +43,33 @@ namespace ArquipelagoPerdido.Content
         internal static bool QaFreio;
         private int _flapPasso;
 
-        internal int Piloto = AviaoRede.Ninguem, Passageiro = AviaoRede.Ninguem;
+        /// <summary>Quem esta em cada assento: 0 piloto, 1-3 passageiros (ObjectId do Player ou Ninguem).</summary>
+        internal readonly int[] Lugares = { AviaoRede.Ninguem, AviaoRede.Ninguem, AviaoRede.Ninguem, AviaoRede.Ninguem };
+        internal int Piloto => Lugares[0];
 
         internal static int IdLocal => Player.LocalPlayer ? Player.LocalPlayer.ObjectId : -2;
         internal bool EuPiloto => Piloto == IdLocal;
-        internal bool EuPassageiro => Passageiro == IdLocal;
+        internal int MeuLugar => System.Array.IndexOf(Lugares, IdLocal);
+        internal int Ocupantes { get { int n = 0; foreach (var l in Lugares) if (l != AviaoRede.Ninguem) n++; return n; } }
+
+        private void CopiarLugares(AviaoRede.Estado e)
+        {
+            for (int i = 0; i < AviaoRede.Lugares; i++) Lugares[i] = AviaoRede.LugarDe(e, i);
+            AjustarCarga();
+        }
+
+        /// <summary>Carga: cada passageiro pesa ~80 kg (cheio fica mais lerdo, decola mais longe e estola mais rapido).</summary>
+        private void AjustarCarga()
+        {
+            if (P == null) return;
+            int n = Mathf.Max(1, Ocupantes);
+            float k = (MassaVazio + 80f * (n - 1)) / MassaVazio;
+            P.Massa = MassaVazio * k;
+            P.Inercia = InerciaVazio * k;
+        }
+
+        internal const float MassaVazio = 700f;
+        private static readonly Vector3 InerciaVazio = new AviaoParams().Inercia;
 
         // ------------------------------------------------------------------ vida
 
@@ -75,6 +97,7 @@ namespace ArquipelagoPerdido.Content
                 a.Modelo = AviaoModelo.Montar(nome, go.transform, 0);
                 a.Modelo.Medir(a.P);
                 a._embarque = AviaoEmbarque.Criar(a);
+                a.CriarColisao();
                 a.CriarSons();
             }
             catch (Exception ex)
@@ -85,8 +108,7 @@ namespace ArquipelagoPerdido.Content
             }
             Instancia = a;
             a.Estacionar(e.Pos, e.Rot);
-            a.Piloto = e.Piloto;
-            a.Passageiro = e.Passageiro;
+            a.CopiarLugares(e);
             Plugin.L.LogInfo($"[aviao] aviao '{nome}' criado em {e.Pos}");
         }
 
@@ -102,6 +124,7 @@ namespace ArquipelagoPerdido.Content
         private void OnDestroy()
         {
             if (Instancia == this) Instancia = null;
+            if (_colRaiz) Destroy(_colRaiz.gameObject);
         }
 
         /// <summary>Estado novo do anfitriao (assentos, pose parada, batida).</summary>
@@ -116,36 +139,27 @@ namespace ArquipelagoPerdido.Content
                 return;
             }
             int pilotoAntes = a.Piloto;
-            a.Piloto = agora.Piloto;
-            a.Passageiro = agora.Passageiro;
+            a.CopiarLugares(agora);
+            int meu = AviaoRede.AssentoDe(agora, eu);
 
             if (agora.Motivo == 1 || agora.Motivo == 2)
             {
-                // batida/resgate: o aviao volta para a rampa e quem estava dentro vai junto (para a terra, perto do Helio)
+                // batida: quem estava dentro e jogado para fora ali mesmo (com o tranco da queda) e o Helio leva o
+                // aviao para a ilha mais perto. Resgate (falar com o Helio): so o aviao volta.
+                var ondeBateu = a.VisPos;
                 a.F = null;
                 a.Estacionar(agora.Pos, agora.Rot);
-                if (estavaDentro)
-                {
-                    AviaoPiloto.Sair(AviaoMissao.PontoDoHelio(), true);
-                    if (agora.Motivo == 1)
-                        ChatManager.ChatMessage(ModText.Pick("<b>Hélio</b>: \"De novo?! Rebocamos vocês e o avião de volta pra oficina. Eu desamasso.\"",
-                            "<b>Helio</b>: \"Again?! We towed you and the plane back to the workshop. I'll hammer it out.\""));
-                }
+                if (estavaDentro) AviaoPiloto.Ejetar(ondeBateu, agora.Forca);
                 return;
             }
 
-            if (agora.Piloto == eu && AviaoPiloto.Lugar != 0)
+            if (meu >= 0 && AviaoPiloto.Lugar != meu)
             {
-                a.ComecarAPilotar();
-                AviaoPiloto.Entrar(0);
+                if (meu == 0) a.ComecarAPilotar();
+                AviaoPiloto.Entrar(meu);
                 AviaoPiloto.Dicas();
             }
-            else if (agora.Passageiro == eu && AviaoPiloto.Lugar != 1)
-            {
-                AviaoPiloto.Entrar(1);
-                AviaoPiloto.Dicas();
-            }
-            else if (estavaDentro && agora.Piloto != eu && agora.Passageiro != eu)
+            else if (estavaDentro && meu < 0)
             {
                 AviaoPiloto.Sair(a.PontoDeSaida(), true);
             }
@@ -212,16 +226,17 @@ namespace ArquipelagoPerdido.Content
         internal void SairLocal()
         {
             if (!PodeSair(out var porque)) { AviaoPiloto.Aviso(porque); return; }
-            byte lugar = (byte)(EuPiloto ? 0 : 1);
+            int lugar = MeuLugar;
+            if (lugar < 0) return;
             var (o, r) = PoseVisual();
             if (lugar == 0 && F != null)
             {
                 F.Desligar();
                 Sons(F.Eventos);
             }
-            AviaoRede.PedirAssento(lugar, false, o, r);
-            if (lugar == 0) { Piloto = AviaoRede.Ninguem; F = null; Estacionar(o, r); }
-            else Passageiro = AviaoRede.Ninguem;
+            AviaoRede.PedirAssento((byte)lugar, false, o, r);
+            Lugares[lugar] = AviaoRede.Ninguem;
+            if (lugar == 0) { F = null; Estacionar(o, r); }
             AviaoPiloto.Sair(PontoDeSaida(), true);
         }
 
@@ -246,16 +261,16 @@ namespace ArquipelagoPerdido.Content
                 if (EuPiloto && F != null && !(F.NaAgua || F.NoChao)) Bateu("parede");
                 else
                 {
-                    byte lugar = (byte)(EuPiloto ? 0 : 1);
+                    int lugar = Mathf.Max(0, MeuLugar);
                     var (po, pr) = PoseVisual();
-                    if (lugar == 0) { F?.Desligar(); F = null; Piloto = AviaoRede.Ninguem; Estacionar(po, pr); }
-                    else Passageiro = AviaoRede.Ninguem;
-                    AviaoRede.PedirAssento(lugar, false, po, pr);
+                    if (lugar == 0) { F?.Desligar(); F = null; Estacionar(po, pr); }
+                    Lugares[lugar] = AviaoRede.Ninguem;
+                    AviaoRede.PedirAssento((byte)lugar, false, po, pr);
                     AviaoPiloto.Sair(eu.Transform.position, false);
                 }
             }
             if (EuPiloto && F != null) LerComandos();
-            else if (EuPassageiro && AviaoPiloto.Lugar == 1 && Keyboard.current != null && Player.LocalPlayer && !Player.LocalPlayer.BlockInputs)
+            else if (MeuLugar > 0 && AviaoPiloto.Lugar > 0 && Keyboard.current != null && Player.LocalPlayer && !Player.LocalPlayer.BlockInputs)
             {
                 if (Keyboard.current.fKey.wasPressedThisFrame) SairLocal();
                 if (Keyboard.current.cKey.wasPressedThisFrame) AviaoPiloto.TrocarCamera();
@@ -273,12 +288,12 @@ namespace ArquipelagoPerdido.Content
         /// <summary>Os outros jogadores sentados: o corpo deles segue a pose do aviao DESTA maquina (sem tremer).</summary>
         private void LateUpdate()
         {
-            if (Piloto == AviaoRede.Ninguem && Passageiro == AviaoRede.Ninguem) return;
+            if (Ocupantes == 0) return;
             var (o, r) = PoseVisual();
             foreach (var p in PlayerManager.Players)
             {
                 if (!p || p.IsDeinitializing || p == Player.LocalPlayer || !p.Other) continue;
-                int lugar = p.ObjectId == Piloto ? 0 : p.ObjectId == Passageiro ? 1 : -1;
+                int lugar = System.Array.IndexOf(Lugares, p.ObjectId);
                 if (lugar < 0) continue;
                 var col = ColOutro(p.Other);
                 float pes = col ? col.height * 0.5f * Mathf.Abs(col.transform.lossyScale.y) : 0.9f;
@@ -327,12 +342,30 @@ namespace ArquipelagoPerdido.Content
             _rotAnt = _rotAtu = F.Rot;
         }
 
+        /// <summary>Teste: arrasta o aviao parado (sem piloto) a uma velocidade, como se taxiasse.</summary>
+        internal void QaArrastar(Vector3 vel, float dt)
+        {
+            _paradoPos += vel * dt;
+            Vel = vel.magnitude;
+            _visQuadro = -1;
+        }
+
         /// <summary>Teste: comandos (arfagem, rolagem, guinada) no lugar do teclado.</summary>
         internal static Vector3? QaComandos;
 
+        internal static int PassosNoQuadro;
+        private int _quadroPasso = -1;
+
         private void FixedUpdate()
         {
-            if (!EuPiloto || F == null) return;
+            if (_quadroPasso != Time.frameCount) { _quadroPasso = Time.frameCount; PassosNoQuadro = 0; }
+            PassosNoQuadro++;
+            // quem nao pilota: a colisao segue a pose do passo; o piloto move depois de integrar
+            if (!EuPiloto || F == null)
+            {
+                try { MoverColisao(); } catch (Exception e) { Plugin.L.LogWarning("[aviao] colisao: " + e.Message); }
+                return;
+            }
             if (!QaComandos.HasValue && (Keyboard.current == null)) _inArf = _inRol = _inGui = 0f;
             if (QaComandos.HasValue) { var c = QaComandos.Value; _inArf = c.x; _inRol = c.y; _inGui = c.z; }
             F.InArfagem = _inArf;
@@ -342,6 +375,7 @@ namespace ArquipelagoPerdido.Content
             _posAnt = _posAtu; _rotAnt = _rotAtu;
             F.Passo(Time.fixedDeltaTime);
             _posAtu = F.Origem; _rotAtu = F.Rot;
+            MoverColisao();
             CopiarDaFisica();
             Sons(F.Eventos);
             if (F.MotivoBatida != null) { Bateu(F.MotivoBatida); return; }
@@ -380,16 +414,18 @@ namespace ArquipelagoPerdido.Content
             };
         }
 
+        private float _forcaBatida;
+
         private void Bateu(string motivo)
         {
             var onde = F.Origem;
+            _forcaBatida = F.Vel.magnitude;
             Plugin.L.LogInfo($"[aviao] batida: {motivo} a {F.Vel.magnitude:0.0} m/s em {onde}");
             BatidaFx(onde);
             F.Desligar();
             F = null;
             Estacionar(onde, _rotAtu);
-            AviaoRede.MandarBatida((byte)(motivo == "pouso_duro" ? 1 : motivo == "capotou" ? 2 : motivo == "parede" ? 3 : 4), onde);
-            AviaoPiloto.Aviso(ModText.Pick(Explica(motivo, true), Explica(motivo, false)));
+            AviaoRede.MandarBatida((byte)(motivo == "pouso_duro" ? 1 : motivo == "capotou" ? 2 : motivo == "parede" ? 3 : 4), onde, _forcaBatida);
         }
 
         private static string Explica(string m, bool pt)
@@ -470,9 +506,16 @@ namespace ArquipelagoPerdido.Content
             return true;
         }
 
-        /// <summary>Pose do modelo neste quadro (calculada uma vez por quadro; a camera e o corpo usam a mesma).</summary>
+        /// <summary>
+        /// Pose do modelo neste quadro (calculada uma vez por quadro; a camera, o corpo e o desenho usam a mesma).
+        /// Dentro do passo fisico (FixedUpdate) vale a pose do passo e NADA e guardado: antes o corpo do piloto, posto
+        /// no assento no FixedUpdate, gravava aqui a pose do passo anterior (Time.time == fixedTime) e o quadro inteiro
+        /// desenhava o aviao e a camera atrasados um passo, alternando com quadros sem passo: tudo "vibrava", e mais
+        /// quanto mais rapido.
+        /// </summary>
         internal (Vector3, Quaternion) PoseVisual()
         {
+            if (Time.inFixedTimeStep) return PoseDoPasso();
             if (_visQuadro == Time.frameCount) return (VisPos, VisRot);
             _visQuadro = Time.frameCount;
             if (EuPiloto && F != null)
@@ -500,6 +543,16 @@ namespace ArquipelagoPerdido.Content
             return (VisPos, VisRot);
         }
 
+        /// <summary>Pose no passo fisico atual (sem interpolar entre passos).</summary>
+        internal (Vector3, Quaternion) PoseDoPasso()
+        {
+            if (EuPiloto && F != null) return (F.Origem, F.Rot);
+            if (!_parado && Piloto != AviaoRede.Ninguem && PoseRemota(out var p, out var r)) return (p, r);
+            var pos = _paradoPos;
+            if (_paradoAgua) pos.y = WaterManager.GetWaterHeight(_paradoPos);
+            return (pos, _paradoAgua ? Yaw(_paradoRot) : _paradoRot);
+        }
+
         private static Quaternion Yaw(Quaternion q)
         {
             var f = q * Vector3.forward;
@@ -510,8 +563,25 @@ namespace ArquipelagoPerdido.Content
         internal Vector3 Assento(int lugar)
         {
             var (o, r) = PoseVisual();
-            var local = lugar == 0 ? Modelo.Marca("piloto", new Vector3(0, 0.15f, 0.6f)) : Modelo.Marca("passageiro", new Vector3(0, 0.15f, -0.5f));
-            return o + r * local;
+            return o + r * AssentoLocal(lugar);
+        }
+
+        /// <summary>
+        /// Pes de quem vai no assento, no espaco do modelo: marcadores seat_0..seat_3 (contrato da fase 2). Sem eles
+        /// (variantes da fase 1): piloto, passageiro e dois lugares atras do passageiro, um de cada lado.
+        /// </summary>
+        internal Vector3 AssentoLocal(int lugar)
+        {
+            if (Modelo.Tem("seat_" + lugar)) return Modelo.Marca("seat_" + lugar, Vector3.zero);
+            var pil = Modelo.Marca("piloto", new Vector3(0, 0.15f, 0.6f));
+            var pas = Modelo.Marca("passageiro", pil + new Vector3(0, 0, -1.1f));
+            switch (lugar)
+            {
+                case 0: return pil;
+                case 1: return pas;
+                case 2: return pas + new Vector3(-0.42f, 0f, -0.8f);
+                default: return pas + new Vector3(0.42f, 0f, -0.8f);
+            }
         }
     }
 
@@ -519,6 +589,8 @@ namespace ArquipelagoPerdido.Content
     internal sealed class MundoJogo : IAviaoMundo
     {
         internal static readonly MundoJogo Eu = new MundoJogo();
+        internal Transform Proprio;   // colisores do proprio aviao (ignorados)
+        private readonly RaycastHit[] _hits = new RaycastHit[16];
         private static int _mascara = -1;
 
         private static int Mascara
@@ -551,12 +623,15 @@ namespace ArquipelagoPerdido.Content
             float dist = d.magnitude;
             normal = Vector3.zero;
             if (dist < 1e-3f) return false;
-            if (Physics.SphereCast(de, r, d / dist, out var hit, dist, Mascara, QueryTriggerInteraction.Ignore))
+            int n = Physics.SphereCastNonAlloc(de, r, d / dist, _hits, dist, Mascara, QueryTriggerInteraction.Ignore);
+            float melhor = float.MaxValue;
+            for (int i = 0; i < n; i++)
             {
-                normal = hit.normal;
-                return true;
+                var h = _hits[i];
+                if (!h.collider || (Proprio && h.collider.transform.IsChildOf(Proprio))) continue;
+                if (h.distance < melhor) { melhor = h.distance; normal = h.normal; }
             }
-            return false;
+            return melhor < float.MaxValue;
         }
 
         public Vector3 Vento(Vector3 p, float t)

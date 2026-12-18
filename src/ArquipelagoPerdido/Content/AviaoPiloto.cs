@@ -20,6 +20,7 @@ namespace ArquipelagoPerdido.Content
         private static Vector3 _entrouDe;
         private static Vector3 _camSuave;
         private static bool _camIniciada;
+        private static RigidbodyInterpolation _interpAntes;
 
         private static readonly AccessTools.FieldRef<PlayerMovement, Rigidbody> Rig = AccessTools.FieldRefAccess<PlayerMovement, Rigidbody>("_rig");
         private static readonly AccessTools.FieldRef<PlayerMovement, CapsuleCollider> Col = AccessTools.FieldRefAccess<PlayerMovement, CapsuleCollider>("_col");
@@ -46,6 +47,8 @@ namespace ArquipelagoPerdido.Content
         {
             Terceira = !Terceira;
             _camIniciada = false;
+            var p = Player.LocalPlayer;
+            MaosVisiveis(p ? p.Camera : null, !Terceira);
         }
 
         internal static void Entrar(int lugar)
@@ -62,6 +65,8 @@ namespace ArquipelagoPerdido.Content
             {
                 if (!rig.isKinematic) rig.linearVelocity = Vector3.zero;
                 rig.isKinematic = true;
+                _interpAntes = rig.interpolation;
+                rig.interpolation = RigidbodyInterpolation.None;
                 _entrouDe = rig.position;
             }
             _entrouT = Time.time;
@@ -76,7 +81,7 @@ namespace ArquipelagoPerdido.Content
             Lugar = lugar;
             Terceira = false;
             _camIniciada = false;
-            Plugin.L.LogInfo($"[aviao] {p.name} entrou ({(lugar == 0 ? "piloto" : "passageiro")}), pes {_pes:0.00}");
+            Plugin.L.LogInfo($"[aviao] {p.name} entrou (lugar {lugar}), pes {_pes:0.00}, fixedDt {Time.fixedDeltaTime:0.000}");
         }
 
         internal static void Sair(Vector3 onde, bool mover)
@@ -85,6 +90,7 @@ namespace ArquipelagoPerdido.Content
             int era = Lugar;
             Lugar = -1;
             Terceira = false;
+            MaosVisiveis(null, true);
             if (!p || era < 0) return;
             var mv = p.Movement;
             var rig = Rig(mv);
@@ -95,10 +101,28 @@ namespace ArquipelagoPerdido.Content
                 olhar.y = Aviao.Instancia.transform.eulerAngles.y + olhar.y;
             }
             else if (cam) Olhar(cam).y = cam.CamTransform.eulerAngles.y;
-            if (rig) rig.isKinematic = false;
+            if (rig) { rig.isKinematic = false; rig.interpolation = _interpAntes; }
             if (mover) mv.Teleport(onde + Vector3.up * _pes, true);
             mv.SetVel(Vector3.zero);
             Plugin.L.LogInfo($"[aviao] {p.name} saiu do aviao em {onde}");
+        }
+
+        /// <summary>
+        /// Batida: quem estava dentro e jogado para fora no lugar do acidente e leva o tranco (dano pela velocidade
+        /// do impacto: devagar so assusta, rapido pode matar). O aviao ja foi rebocado pelo Helio para a ilha mais perto.
+        /// </summary>
+        internal static void Ejetar(Vector3 onde, byte forca)
+        {
+            var p = Player.LocalPlayer;
+            if (!p) { Lugar = -1; return; }
+            float agua = WaterManager.GetWaterHeight(onde);
+            var pt = onde + Vector3.up * 1.2f;
+            if (pt.y < agua + 0.5f) pt.y = agua + 0.5f;
+            Sair(pt, true);
+            int dano = Mathf.Clamp(Mathf.RoundToInt((forca - 8f) * 4.5f), 0, 150);
+            if (dano > 0 && Server.Instance) Server.Instance.HitPlayer(p, dano, Vector3.up * 4f, onde, 0);
+            Tremer(1.2f);
+            Plugin.L.LogInfo($"[aviao] ejetado na batida ({forca} m/s): dano {dano}");
         }
 
         /// <summary>Onde o corpo fica (posicao do rigidbody) no assento.</summary>
@@ -148,7 +172,13 @@ namespace ArquipelagoPerdido.Content
             private static void Postfix(PlayerMovement __instance)
             {
                 if (!Dentro || !Local(__instance)) return;
-                try { Colocar(__instance); } catch { }
+                try
+                {
+                    Colocar(__instance);
+                    var cam = Player.LocalPlayer.Camera;
+                    if (cam) Posicionar(cam);
+                }
+                catch { }
             }
         }
 
@@ -163,6 +193,57 @@ namespace ArquipelagoPerdido.Content
         private static class SemPegar
         {
             private static bool Prefix() => !Dentro;
+        }
+
+        /// <summary>
+        /// Sentado no aviao nao se tira item do inventario nem se usa item (clique): a arma na mao aparecia "em
+        /// primeira pessoa" na camera de fora (o modelo da mao e filho da camera do jogador).
+        /// </summary>
+        [HarmonyPatch]
+        private static class SemItem
+        {
+            private static System.Collections.Generic.IEnumerable<System.Reflection.MethodBase> TargetMethods()
+            {
+                foreach (var n in new[] { "SelectSlotInput", "ScrollSlotInput", "DeselectSlotInput" })
+                {
+                    var m = AccessTools.Method(typeof(PlayerInventory), n);
+                    if (m != null) yield return m;
+                }
+                foreach (var n in new[] { "PrimaryInput", "SecondaryInput" })
+                {
+                    var m = AccessTools.Method(typeof(PlayerHolding), n);
+                    if (m != null) yield return m;
+                }
+                // o soco tem a propria tecla (o jogo so bloqueia para quem pilota o barco)
+                var soco = AccessTools.Method(typeof(PlayerPunching), "PunchInput");
+                if (soco != null) yield return soco;
+            }
+
+            private static bool Prefix() => !Dentro;
+        }
+
+        private static readonly System.Collections.Generic.List<Renderer> _escondidos = new System.Collections.Generic.List<Renderer>();
+
+        /// <summary>Na camera de fora, as maos/arma presas na camera ficam escondidas (voltam na de dentro).</summary>
+        private static void MaosVisiveis(PlayerCamera cam, bool visiveis)
+        {
+            if (visiveis)
+            {
+                foreach (var r in _escondidos) if (r) r.enabled = true;
+                _escondidos.Clear();
+                return;
+            }
+            if (!cam) return;
+            foreach (var r in cam.CamTransform.GetComponentsInChildren<Renderer>(false))
+                if (r.enabled) { r.enabled = false; _escondidos.Add(r); }
+            // as maos de primeira pessoa nao sao filhas da camera
+            var maos = Player.LocalPlayer ? Player.LocalPlayer.Hands : null;
+            if (maos)
+                foreach (var nome in new[] { "_handModelRight", "_handModelLeft" })
+                {
+                    var r = R.Get<Renderer>(typeof(PlayerHands), maos, nome);
+                    if (r && r.enabled) { r.enabled = false; _escondidos.Add(r); }
+                }
         }
 
         [HarmonyPatch(typeof(PlayerCamera), "SetCamPosRot")]
@@ -184,10 +265,10 @@ namespace ArquipelagoPerdido.Content
             if (!Terceira) olhar.y = Mathf.Clamp(Mathf.DeltaAngle(0f, olhar.y), -165f, 165f);
             var t = cam.CamTransform;
             // tremor: estol, batida, agua batendo no casco
-            float tr = Time.time < _tremerAte ? _tremer : 0f;
-            if (a.Estol) tr = Mathf.Max(tr, 0.6f);
-            if (a.NaAgua && a.Vel > 8f) tr = Mathf.Max(tr, Mathf.InverseLerp(8f, 25f, a.Vel) * 0.35f);
-            var sacode = tr > 0f ? Quaternion.Euler((Mathf.PerlinNoise(Time.time * 23f, 1f) - 0.5f) * 3f * tr, (Mathf.PerlinNoise(Time.time * 19f, 5f) - 0.5f) * 2f * tr, 0f) : Quaternion.identity;
+            // tremor so no estol e na batida: lento e pequeno (o resto do balanco ja vem da fisica do aviao)
+            float tr = Time.time < _tremerAte ? _tremer * Mathf.Clamp01((_tremerAte - Time.time) / 0.5f) : 0f;
+            if (a.Estol) tr = Mathf.Max(tr, 0.5f);
+            var sacode = tr > 0f ? Quaternion.Euler((Mathf.PerlinNoise(Time.time * 6f, 1f) - 0.5f) * 1.6f * tr, (Mathf.PerlinNoise(Time.time * 5f, 5f) - 0.5f) * 1f * tr, 0f) : Quaternion.identity;
             if (!Terceira)
             {
                 var corpo = PosicaoCorpo();
@@ -221,14 +302,14 @@ namespace ArquipelagoPerdido.Content
             var go = new GameObject("ArqAviaoEmbarque");
             go.SetActive(false);
             go.transform.SetParent(a.transform, false);
-            var pil = a.Modelo.Marca("piloto", new Vector3(0, 0.15f, 0.6f));
-            var pas = a.Modelo.Marca("passageiro", new Vector3(0, 0.15f, -0.5f));
-            go.transform.localPosition = (pil + pas) * 0.5f + Vector3.up * 0.9f;
+            var b = new Bounds(a.AssentoLocal(0), Vector3.zero);
+            for (int i = 1; i < AviaoRede.Lugares; i++) b.Encapsulate(a.AssentoLocal(i));
+            go.transform.localPosition = b.center + Vector3.up * 0.9f;
             go.layer = LayerMask.NameToLayer("Interactable");
             go.tag = "Interactable";
             var box = go.AddComponent<BoxCollider>();
             box.isTrigger = true;
-            box.size = new Vector3(1.9f, 1.6f, Mathf.Abs(pil.z - pas.z) + 1.8f);
+            box.size = new Vector3(Mathf.Max(1.9f, b.size.x + 1.2f), 1.6f, b.size.z + 1.8f);
             var e = go.AddComponent<AviaoEmbarque>();
             e._a = a;
             e._caixa = box;
@@ -245,13 +326,14 @@ namespace ArquipelagoPerdido.Content
         {
             bool pt = ModText.IsPortuguese;
             if (_a.Piloto == AviaoRede.Ninguem) return pt ? "Pilotar o avião" : "Fly the plane";
-            if (_a.Passageiro == AviaoRede.Ninguem) return pt ? "Ir de passageiro" : "Ride as passenger";
+            int livres = AviaoRede.Lugares - _a.Ocupantes;
+            if (livres > 0) return pt ? $"Embarcar ({livres} lugar{(livres > 1 ? "es" : "")})" : $"Board ({livres} seat{(livres > 1 ? "s" : "")} left)";
             return pt ? "Avião lotado" : "Plane is full";
         }
 
         internal void Atualizar()
         {
-            bool livre = AviaoPiloto.Lugar < 0 && (_a.Piloto == AviaoRede.Ninguem || _a.Passageiro == AviaoRede.Ninguem);
+            bool livre = AviaoPiloto.Lugar < 0 && _a.Ocupantes < AviaoRede.Lugares;
             if (_caixa && _caixa.enabled != livre) _caixa.enabled = livre;
         }
 
@@ -282,9 +364,8 @@ namespace ArquipelagoPerdido.Content
                 return;
             }
             if (BoatManager.Boat && BoatManager.Boat.Driver == player) return;
-            byte lugar = (byte)(_a.Piloto == AviaoRede.Ninguem ? 0 : 1);
-            if (lugar == 1 && _a.Passageiro != AviaoRede.Ninguem) return;
-            AviaoRede.PedirAssento(lugar, true);
+            if (_a.Ocupantes >= AviaoRede.Lugares) return;
+            AviaoRede.PedirAssento(AviaoRede.Qualquer, true);
         }
     }
 }

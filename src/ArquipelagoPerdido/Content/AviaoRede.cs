@@ -30,20 +30,49 @@ namespace ArquipelagoPerdido.Content
     internal static class AviaoRede
     {
         internal const int Ninguem = -1;
+        internal const int Lugares = 4;
+        internal const byte Qualquer = 255;
+
+        internal static int LugarDe(Estado e, int i) => i == 0 ? e.Piloto : i == 1 ? e.P1 : i == 2 ? e.P2 : i == 3 ? e.P3 : Ninguem;
+
+        internal static void PorLugar(ref Estado e, int i, int id)
+        {
+            if (i == 0) e.Piloto = id; else if (i == 1) e.P1 = id; else if (i == 2) e.P2 = id; else if (i == 3) e.P3 = id;
+        }
+
+        internal static int AssentoDe(Estado e, int id)
+        {
+            if (id < 0) return -1;
+            for (int i = 0; i < Lugares; i++) if (LugarDe(e, i) == id) return i;
+            return -1;
+        }
+
+        internal static int Ocupantes(Estado e)
+        {
+            int n = 0;
+            for (int i = 0; i < Lugares; i++) if (LugarDe(e, i) != Ninguem) n++;
+            return n;
+        }
+
+        private static void Esvaziar(ref Estado e)
+        {
+            for (int i = 0; i < Lugares; i++) PorLugar(ref e, i, Ninguem);
+        }
 
         internal struct Estado : IBroadcast
         {
             public bool Liberado;
-            public int Piloto, Passageiro, Versao;
+            public int Piloto, P1, P2, P3, Versao;   // assentos 0 (piloto) a 3; Ninguem = vazio
             public Vector3 Pos;
             public Quaternion Rot;
             public byte Motivo;   // 0 normal, 1 batida (volta para a oficina), 2 resgate do Helio, 3 entrou alguem
             public byte Penas;
+            public byte Forca;    // batida: velocidade do impacto (m/s), para o tranco em quem estava dentro
         }
 
         internal struct Assento : IBroadcast
         {
-            public byte Lugar;    // 0 piloto, 1 passageiro
+            public byte Lugar;    // 0 piloto, 1-3 passageiros, Qualquer = o primeiro livre
             public bool Entrar;
             public Vector3 Pos;
             public Quaternion Rot;
@@ -59,7 +88,7 @@ namespace ArquipelagoPerdido.Content
             public sbyte Prof, Ail, Leme;
         }
 
-        internal struct Batida : IBroadcast { public byte Motivo; public Vector3 Pos; }
+        internal struct Batida : IBroadcast { public byte Motivo, Forca; public Vector3 Pos; }
 
         internal struct Pedido : IBroadcast { public int Nada; }
 
@@ -81,13 +110,15 @@ namespace ArquipelagoPerdido.Content
         {
             GenericWriter<Estado>.SetWrite((w, m) =>
             {
-                w.WriteBoolean(m.Liberado); w.WriteInt32(m.Piloto); w.WriteInt32(m.Passageiro); w.WriteInt32(m.Versao);
+                w.WriteBoolean(m.Liberado); w.WriteInt32(m.Piloto); w.WriteInt32(m.P1); w.WriteInt32(m.P2); w.WriteInt32(m.P3); w.WriteInt32(m.Versao);
                 w.WriteVector3(m.Pos); w.WriteQuaternion32(m.Rot); w.WriteUInt8Unpacked(m.Motivo); w.WriteUInt8Unpacked(m.Penas);
+                w.WriteUInt8Unpacked(m.Forca);
             });
             GenericReader<Estado>.SetRead(r => new Estado
             {
-                Liberado = r.ReadBoolean(), Piloto = r.ReadInt32(), Passageiro = r.ReadInt32(), Versao = r.ReadInt32(),
+                Liberado = r.ReadBoolean(), Piloto = r.ReadInt32(), P1 = r.ReadInt32(), P2 = r.ReadInt32(), P3 = r.ReadInt32(), Versao = r.ReadInt32(),
                 Pos = r.ReadVector3(), Rot = r.ReadQuaternion32(), Motivo = r.ReadUInt8Unpacked(), Penas = r.ReadUInt8Unpacked(),
+                Forca = r.ReadUInt8Unpacked(),
             });
             GenericWriter<Assento>.SetWrite((w, m) => { w.WriteUInt8Unpacked(m.Lugar); w.WriteBoolean(m.Entrar); w.WriteVector3(m.Pos); w.WriteQuaternion32(m.Rot); });
             GenericReader<Assento>.SetRead(r => new Assento { Lugar = r.ReadUInt8Unpacked(), Entrar = r.ReadBoolean(), Pos = r.ReadVector3(), Rot = r.ReadQuaternion32() });
@@ -103,8 +134,8 @@ namespace ArquipelagoPerdido.Content
                 Rot = r.ReadQuaternion64(), Rotacao = r.ReadUInt8Unpacked(), Acel = r.ReadUInt8Unpacked(), Flap = r.ReadUInt8Unpacked(),
                 Flags = r.ReadUInt8Unpacked(), Prof = r.ReadInt8Unpacked(), Ail = r.ReadInt8Unpacked(), Leme = r.ReadInt8Unpacked(),
             });
-            GenericWriter<Batida>.SetWrite((w, m) => { w.WriteUInt8Unpacked(m.Motivo); w.WriteVector3(m.Pos); });
-            GenericReader<Batida>.SetRead(r => new Batida { Motivo = r.ReadUInt8Unpacked(), Pos = r.ReadVector3() });
+            GenericWriter<Batida>.SetWrite((w, m) => { w.WriteUInt8Unpacked(m.Motivo); w.WriteUInt8Unpacked(m.Forca); w.WriteVector3(m.Pos); });
+            GenericReader<Batida>.SetRead(r => new Batida { Motivo = r.ReadUInt8Unpacked(), Forca = r.ReadUInt8Unpacked(), Pos = r.ReadVector3() });
             GenericWriter<Pedido>.SetWrite((w, m) => w.WriteInt32(m.Nada));
             GenericReader<Pedido>.SetRead(r => new Pedido { Nada = r.ReadInt32() });
 
@@ -145,7 +176,8 @@ namespace ArquipelagoPerdido.Content
             if (_mundo != nome)
             {
                 _mundo = nome;
-                _srv = new Estado { Liberado = AviaoSave.Liberado, Penas = (byte)AviaoSave.Penas, Piloto = Ninguem, Passageiro = Ninguem, Versao = 1 };
+                _srv = new Estado { Liberado = AviaoSave.Liberado, Penas = (byte)AviaoSave.Penas, Versao = 1 };
+                Esvaziar(ref _srv);
                 AviaoSave.PoseInicial(out _srv.Pos, out _srv.Rot);
                 Plugin.L.LogInfo($"[aviao] save '{nome}': liberado={_srv.Liberado}, penas={_srv.Penas}");
                 Publicar(null);
@@ -157,10 +189,11 @@ namespace ArquipelagoPerdido.Content
             {
                 Plugin.L.LogInfo("[aviao] o piloto saiu da partida");
                 _srv.Piloto = Ninguem;
-                if (!_ultimaParada) { AviaoSave.PoseInicial(out _srv.Pos, out _srv.Rot); _srv.Motivo = 1; }
+                if (!_ultimaParada) { AviaoMissao.PoseIlhaMaisPerto(_poseViva, out _srv.Pos, out _srv.Rot); _srv.Motivo = 1; _srv.Forca = 0; }
                 mudou = true;
             }
-            if (_srv.Passageiro != Ninguem && !PorId(_srv.Passageiro)) { _srv.Passageiro = Ninguem; mudou = true; }
+            for (int i = 1; i < Lugares; i++)
+                if (LugarDe(_srv, i) != Ninguem && !PorId(LugarDe(_srv, i))) { PorLugar(ref _srv, i, Ninguem); mudou = true; }
             if (mudou) { _srv.Versao++; Publicar(null); _srv.Motivo = 0; }
         }
 
@@ -181,7 +214,7 @@ namespace ArquipelagoPerdido.Content
             AviaoSave.Gravar(sim, sim ? Math.Max(AviaoSave.Penas, AviaoMissao.PenasPedidas) : 0);
             _srv.Liberado = sim;
             _srv.Penas = (byte)AviaoSave.Penas;
-            _srv.Piloto = _srv.Passageiro = Ninguem;
+            Esvaziar(ref _srv);
             AviaoSave.PoseInicial(out _srv.Pos, out _srv.Rot);
             _srv.Versao++;
             Publicar(null);
@@ -195,20 +228,29 @@ namespace ArquipelagoPerdido.Content
             Publicar(null);
         }
 
-        /// <summary>Anfitriao: devolve o aviao para a rampa (batida, piloto sumiu, Helio foi buscar).</summary>
-        internal static void Resgatar(byte motivo)
+        /// <summary>Anfitriao: o Helio foi buscar (rampa) ou rebocou depois de uma batida (ilha mais perto).</summary>
+        internal static void Resgatar(byte motivo, Vector3 pos, Quaternion rot, byte forca = 0)
         {
             if (!Servidor) return;
-            AviaoSave.PoseInicial(out _srv.Pos, out _srv.Rot);
-            _srv.Piloto = _srv.Passageiro = Ninguem;
+            _srv.Pos = pos;
+            _srv.Rot = rot;
+            Esvaziar(ref _srv);
             _srv.Motivo = motivo;
+            _srv.Forca = forca;
             _srv.Versao++;
             Publicar(null);
             _srv.Motivo = 0;
+            _srv.Forca = 0;
             _ultimaParada = true;
         }
 
-        internal static bool Ocupado => _srv.Piloto != Ninguem || _srv.Passageiro != Ninguem;
+        internal static void ResgatarNaRampa()
+        {
+            AviaoSave.PoseInicial(out var p, out var r);
+            Resgatar(2, p, r);
+        }
+
+        internal static bool Ocupado => Ocupantes(_srv) > 0;
         internal static Vector3 PosServidor => _srv.Pos;
 
         private static void NoPedido(NetworkConnection c, Pedido m, Channel ch)
@@ -223,35 +265,45 @@ namespace ArquipelagoPerdido.Content
             if (!p) return;
             int id = p.ObjectId;
             string nao = null;
+            int lugar = m.Lugar;
             if (m.Entrar)
             {
+                if (lugar == Qualquer)
+                {
+                    lugar = -1;
+                    for (int i = 0; i < Lugares && lugar < 0; i++) if (LugarDe(_srv, i) == Ninguem) lugar = i;
+                }
                 if (!_srv.Liberado) nao = "trancado";
                 else if (p.Dying.IsDead) nao = "morto";
                 else if (BoatManager.Boat && BoatManager.Boat.Driver == p) nao = "barco";
                 else if (p.Holding && p.Holding.HeldItem) nao = "mao";
-                else if (_srv.Piloto == id || _srv.Passageiro == id) nao = "ja dentro";
-                else if (m.Lugar == 0 ? _srv.Piloto != Ninguem : _srv.Passageiro != Ninguem) nao = "ocupado";
-                else if (Vector3.Distance(p.Transform.position, PoseAtualServidor()) > 11f) nao = "longe";
+                else if (AssentoDe(_srv, id) >= 0) nao = "ja dentro";
+                else if (lugar < 0 || lugar >= Lugares || LugarDe(_srv, lugar) != Ninguem) nao = "lotado";
+                else if (Vector3.Distance(p.Transform.position, PoseAtualServidor()) > 12f) nao = "longe";
                 if (nao == null)
                 {
-                    if (m.Lugar == 0) { _srv.Piloto = id; _ultimaParada = true; }
-                    else _srv.Passageiro = id;
+                    PorLugar(ref _srv, lugar, id);
+                    if (lugar == 0) _ultimaParada = true;
                     _srv.Motivo = 3;
                 }
             }
             else
             {
-                if (_srv.Piloto == id)
+                int era = AssentoDe(_srv, id);
+                if (era < 0) nao = "fora";
+                else
                 {
-                    _srv.Piloto = Ninguem;
-                    _srv.Pos = m.Pos;
-                    _srv.Rot = m.Rot;
-                    _ultimaParada = true;
+                    PorLugar(ref _srv, era, Ninguem);
+                    if (era == 0)
+                    {
+                        _srv.Pos = m.Pos;
+                        _srv.Rot = m.Rot;
+                        _ultimaParada = true;
+                    }
                 }
-                else if (_srv.Passageiro == id) _srv.Passageiro = Ninguem;
-                else nao = "fora";
+                lugar = era;
             }
-            Plugin.L.LogInfo($"[aviao] {p.name} pede {(m.Entrar ? "entrar" : "sair")} ({(m.Lugar == 0 ? "piloto" : "passageiro")}): {nao ?? "ok"}");
+            Plugin.L.LogInfo($"[aviao] {p.name} pede {(m.Entrar ? "entrar" : "sair")} (lugar {lugar}): {nao ?? "ok"} ({Ocupantes(_srv)}/{Lugares} a bordo)");
             if (nao != null) { Publicar(c); return; }
             _srv.Versao++;
             Publicar(null);
@@ -282,8 +334,9 @@ namespace ArquipelagoPerdido.Content
             if (!Servidor) return;
             var p = Remetente(c);
             if (!p || p.ObjectId != _srv.Piloto) return;
-            Plugin.L.LogInfo($"[aviao] batida ({m.Motivo}) em {m.Pos}: de volta para a oficina");
-            Resgatar(1);
+            AviaoMissao.PoseIlhaMaisPerto(m.Pos, out var pos, out var rot);
+            Plugin.L.LogInfo($"[aviao] batida ({m.Motivo}, {m.Forca} m/s) em {m.Pos}: o Helio leva o aviao para {pos}");
+            Resgatar(1, pos, rot, m.Forca);
         }
 
         // ------------------------------------------------------------------ cliente
@@ -316,10 +369,10 @@ namespace ArquipelagoPerdido.Content
             if (p) p.NetworkManager.ClientManager.Broadcast(m, Channel.Unreliable);
         }
 
-        internal static void MandarBatida(byte motivo, Vector3 pos)
+        internal static void MandarBatida(byte motivo, Vector3 pos, float forca)
         {
             var p = Player.LocalPlayer;
-            if (p) p.NetworkManager.ClientManager.Broadcast(new Batida { Motivo = motivo, Pos = pos });
+            if (p) p.NetworkManager.ClientManager.Broadcast(new Batida { Motivo = motivo, Pos = pos, Forca = (byte)Mathf.Clamp(Mathf.RoundToInt(forca), 0, 255) });
         }
 
         // ------------------------------------------------------------------ ganchos

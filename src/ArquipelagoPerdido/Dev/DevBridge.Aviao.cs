@@ -45,19 +45,61 @@ namespace ArquipelagoPerdido.Dev
                 case "aviao_solta": Content.Aviao.QaComandos = null; Content.Aviao.QaFreio = false; return Nothing();
                 case "aviao_foto": return AviaoFoto(a.Length > 1 ? a[1] : "aviao", a.Length > 2 && a[2] == "fora");
                 case "qa_aviao": return QaAviao(a.Length > 1 ? a[1] : "tudo");
+                case "aviao_tremor": return AviaoTremor(a.Length > 1 ? F(a[1]) : 2f);
                 default: return null;
             }
         }
 
         private static IEnumerator Esperar(float s) { yield return new WaitForSecondsRealtime(s); }
 
+        /// <summary>
+        /// Mede o tremor da camera em relacao ao aviao e ao mundo, quadro a quadro: o olho tem de andar suave (sem ir e
+        /// voltar) e ficar parado em relacao ao cockpit.
+        /// </summary>
+        private static readonly System.Collections.Generic.List<string> Saltos = new System.Collections.Generic.List<string>();
+
+        private static IEnumerator AviaoTremor(float seg)
+        {
+            var p = Player.LocalPlayer;
+            var av = Content.Aviao.Instancia;
+            if (!p || !av) { Log("  sem aviao"); yield break; }
+            yield return new WaitForEndOfFrame();
+            var cam = p.Camera.CamTransform;
+            Vector3 antCam = cam.position, antAv = av.transform.position, antVel = Vector3.zero;
+            float jerkMax = 0f, relMax = 0f, rel0 = -1f, vMax = 0f;
+            int quadros = 0, voltas = 0;
+            float t0 = Time.realtimeSinceStartup;
+            while (Time.realtimeSinceStartup - t0 < seg)
+            {
+                yield return new WaitForEndOfFrame();
+                float dt = Mathf.Max(Time.deltaTime, 1e-4f);
+                var vel = (cam.position - antCam) / dt;
+                if (quadros > 1)
+                {
+                    // ida e volta: a velocidade da camera inverte de sentido de um quadro para o outro
+                    if (Vector3.Dot(vel, antVel) < 0f && vel.magnitude > 2f) voltas++;
+                    jerkMax = Mathf.Max(jerkMax, (vel - antVel).magnitude);
+                }
+                float rel = av.transform.InverseTransformPoint(cam.position).magnitude;
+                if (Saltos.Count < 8 && (cam.position - antCam).magnitude > 1f)
+                    Saltos.Add($"quadro {Time.frameCount}: camera {antCam} -> {cam.position}, aviao {av.transform.position}, assento {av.Assento(0)}, corpo {p.Transform.position}, fixos no quadro {Content.Aviao.PassosNoQuadro}, lugar {AviaoPiloto.Lugar}, 3p {AviaoPiloto.Terceira}");
+                if (rel0 < 0f) rel0 = rel;
+                relMax = Mathf.Max(relMax, Mathf.Abs(rel - rel0));
+                vMax = Mathf.Max(vMax, vel.magnitude);
+                antVel = vel; antCam = cam.position; quadros++;
+            }
+            Log($"  tremor: {quadros} quadros, vel max {vMax:0.0} m/s, idas-e-voltas {voltas}, salto de velocidade max {jerkMax:0.0} m/s, olho solto no cockpit {relMax:0.000} m");
+            foreach (var l in Saltos) Log("    " + l);
+            Saltos.Clear();
+        }
+
         private static void AviaoEstado()
         {
             var e = AviaoRede.Atual;
             var av = Content.Aviao.Instancia;
-            Log($"[aviao] estado={(AviaoRede.TemEstado ? "sim" : "nao")} liberado={e.Liberado} penas={e.Penas} piloto={e.Piloto} passageiro={e.Passageiro} save={AviaoSave.Penas}/{AviaoSave.Liberado}");
+            Log($"[aviao] estado={(AviaoRede.TemEstado ? "sim" : "nao")} liberado={e.Liberado} penas={e.Penas} lugares={e.Piloto},{e.P1},{e.P2},{e.P3} save={AviaoSave.Penas}/{AviaoSave.Liberado}");
             if (av)
-                Log($"  aviao em {av.transform.position} rumo {av.transform.eulerAngles.y:0} V {av.Vel:0.0} alt {av.Alt:0.0} agua {av.NaAgua} chao {av.NoChao} motor {av.Motor} lugar local {AviaoPiloto.Lugar}");
+                Log($"  aviao em {av.transform.position} rumo {av.transform.eulerAngles.y:0} V {av.Vel:0.0} alt {av.Alt:0.0} agua {av.NaAgua} chao {av.NoChao} motor {av.Motor} lugar local {AviaoPiloto.Lugar} massa {av.P.Massa:0} fixedDt {Time.fixedDeltaTime:0.000}");
         }
 
         private static NPC Helio() => Object.FindObjectsByType<NPC>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)
@@ -81,7 +123,7 @@ namespace ArquipelagoPerdido.Dev
             var p = Player.LocalPlayer;
             if (!av || !p) { Log("  sem aviao"); yield break; }
             var (o, r) = av.PoseVisual();
-            var perto = o + r * new Vector3(-2.2f, 0f, 0.3f);
+            var perto = o + r * (av.AssentoLocal(Mathf.Min(lugar, (byte)3)) + new Vector3(-2.4f, 0f, 0f));
             perto.y = Mathf.Max(perto.y, WaterManager.GetWaterHeight(perto)) + 0.4f;
             p.LocalTeleport(perto, r.eulerAngles.y + 90f, true);
             yield return new WaitForSecondsRealtime(0.6f);
@@ -236,6 +278,25 @@ namespace ArquipelagoPerdido.Dev
                 yield return new WaitForSecondsRealtime(1f);
                 Ok(Vector3.Distance(p.Transform.position, av.Assento(0)) < 1.6f, $"jogador no cockpit ({Vector3.Distance(p.Transform.position, av.Assento(0)):0.00} m do assento)");
                 yield return AviaoFoto("aviao_cockpit_jogo", false);
+
+                // camera de fora: sem maos/arma/soco de primeira pessoa
+                AviaoPiloto.TrocarCamera();
+                yield return new WaitForSecondsRealtime(0.4f);
+                var maoD = R.Get<Renderer>(typeof(PlayerHands), p.Hands, "_handModelRight");
+                Ok(AviaoPiloto.Terceira && (!maoD || !maoD.enabled), "camera de fora esconde as maos de primeira pessoa");
+                var soco = typeof(PlayerPunching).GetMethod("PunchInput", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+                var punch = p.GetComponentInChildren<PlayerPunching>(true);
+                if (soco != null && punch)
+                {
+                    soco.Invoke(punch, new object[] { default(UnityEngine.InputSystem.InputAction.CallbackContext) });
+                    yield return new WaitForSecondsRealtime(0.3f);
+                    var ataque = R.Get<bool[]>(typeof(PlayerPunching), punch, "_isAttacking");
+                    Ok(!R.Get<bool>(typeof(PlayerPunching), punch, "_holdingPunchInput") && (ataque == null || !ataque.Any(x => x)), "soco bloqueado dentro do aviao");
+                }
+                yield return AviaoFoto("aviao_3p_sem_maos", false);
+                AviaoPiloto.TrocarCamera();
+                yield return new WaitForSecondsRealtime(0.3f);
+                Ok(!AviaoPiloto.Terceira && (!maoD || maoD.enabled), "de volta para dentro: maos voltam");
                 float rumo0 = av.F.Rumo();
                 bool ok = false;
 
@@ -303,10 +364,14 @@ namespace ArquipelagoPerdido.Dev
                     var fimF = raiz + new Vector3(-32.65f, 1.00f, 30.59f);
                     var dir = (fimF - ini); dir.y = 0f; dir.Normalize();
                     float rumoPista = Mathf.Atan2(dir.x, dir.z) * Mathf.Rad2Deg;
+                    // a faixa tem so ~25 m: toque curto e lento (prova o contato dos esquis e o freio no chao do jogo);
+                    // a aproximacao longa fica para a pista de gelo da fase 2
                     var toque = ini + dir * 2f;
-                    var comeco = toque - dir * 260f;
-                    comeco.y = ModIslands.WaterY + 26f;
-                    av.QaTeleporte(comeco, rumoPista, 24f);
+                    float chaoIni = Physics.Raycast(ini + Vector3.up * 10f, Vector3.down, out var hIni, 30f, GameInfo.LevelLayer, QueryTriggerInteraction.Ignore) ? hIni.point.y : ini.y;
+                    var comeco = ini - dir * 3f;
+                    comeco.y = chaoIni + 1.0f;
+                    av.QaTeleporte(comeco, rumoPista, 15f);
+                    av.F.Acelerador = 0f;
                     yield return new WaitForSecondsRealtime(0.3f);
                     yield return Voar(60f, f =>
                     {
@@ -339,7 +404,84 @@ namespace ArquipelagoPerdido.Dev
                 yield return new WaitForSecondsRealtime(1.5f);
                 Ok(AviaoPiloto.Lugar < 0 && rig && !rig.isKinematic, "saiu do aviao (corpo solto)");
                 Ok(AviaoRede.Atual.Piloto == AviaoRede.Ninguem, "anfitriao soltou o assento");
+
+                // 4 lugares: entra em cada assento de passageiro e confere que o corpo fica preso nele
+                for (byte l = 1; l < AviaoRede.Lugares; l++)
+                {
+                    yield return AviaoEntrar(l);
+                    Ok(AviaoPiloto.Lugar == l && AviaoRede.AssentoDe(AviaoRede.Atual, p.ObjectId) == l, $"entrou no assento {l}");
+                    yield return new WaitForSecondsRealtime(0.8f);
+                    float d = Vector3.Distance(p.Transform.position - av.transform.up * 0.9f, av.Assento(l));
+                    Ok(d < 0.6f, $"corpo no assento {l} ({d:0.00} m)");
+                    yield return AviaoFoto("aviao_assento_" + l, false);
+                    av.SairLocal();
+                    yield return new WaitForSecondsRealtime(1f);
+                    Ok(AviaoPiloto.Lugar < 0, $"saiu do assento {l}");
+                }
+                // embarque "qualquer": o primeiro livre e o do piloto
+                AviaoRede.PedirAssento(AviaoRede.Qualquer, true);
+                yield return new WaitForSecondsRealtime(1f);
+                Ok(AviaoPiloto.Lugar == 0, "embarque pelo E vira piloto quando o cockpit esta livre");
+                if (AviaoPiloto.Lugar >= 0) { av.SairLocal(); yield return new WaitForSecondsRealtime(1f); }
                 Log($"  jogador em {p.Transform.position}, aviao em {av.transform.position}");
+            }
+
+            if (tudo || parte == "pisar")
+            {
+                Log("[qa] aviao: subir e andar no aviao (colisao pisavel)");
+                if (AviaoPiloto.Lugar >= 0) { av.SairLocal(); yield return new WaitForSecondsRealtime(1f); }
+                Ok(av.ColRaiz && av.ColRaiz.gameObject.activeInHierarchy && av.ColRaiz.childCount > 0, $"colisores do aviao ativos ({(av.ColRaiz ? av.ColRaiz.childCount : 0)})");
+                int camada = av.ColRaiz ? av.ColRaiz.GetChild(0).gameObject.layer : 0;
+                var cx = av.Modelo.Caixa;
+                var lugares = new (string nome, Vector3 local)[]
+                {
+                    ("asa esquerda", new Vector3(cx.min.x * 0.55f, cx.max.y + 2f, av.Modelo.Marca("piv_aileron_l", Vector3.zero).z + 0.6f)),
+                    ("boia esquerda", av.Modelo.Marca("apoio_boia_l", new Vector3(cx.min.x * 0.85f, 0f, 0f)) + Vector3.up * 3f),
+                    ("casco (proa)", new Vector3(0f, cx.max.y + 2f, cx.max.z - 1.2f)),
+                    ("cockpit (lugar 2)", av.AssentoLocal(2) + Vector3.up * 3f),
+                };
+                foreach (var (nome, local) in lugares)
+                {
+                    var de = av.transform.TransformPoint(local);
+                    if (!Physics.Raycast(de, Vector3.down, out var hit, 12f, 1 << camada, QueryTriggerInteraction.Ignore))
+                    {
+                        Ok(false, $"{nome}: nenhuma superficie pisavel embaixo de {local}");
+                        continue;
+                    }
+                    p.LocalTeleport(hit.point + Vector3.up * 1.2f, av.transform.eulerAngles.y, true);
+                    yield return new WaitForSecondsRealtime(1.2f);
+                    var chao = p.Movement.CurGroundTransform;
+                    bool noAviao = p.Movement.Grounded && chao && chao.IsChildOf(av.ColRaiz);
+                    Ok(noAviao, $"em pe na {nome} ({(chao ? chao.name : "nada")}, altura {p.Transform.position.y - hit.point.y:0.00} m acima)");
+                    yield return Overhead(hit.point, "aviao_pisar_" + nome.Split(' ')[0], 7f);
+                }
+                // carona: em pe na asa com o aviao taxiando devagar, e caindo quando ele corre
+                {
+                    var local = new Vector3(cx.min.x * 0.55f, cx.max.y + 2f, av.Modelo.Marca("piv_aileron_l", Vector3.zero).z + 0.6f);
+                    var de = av.transform.TransformPoint(local);
+                    if (Physics.Raycast(de, Vector3.down, out var hit, 12f, 1 << camada, QueryTriggerInteraction.Ignore))
+                    {
+                        p.LocalTeleport(hit.point + Vector3.up * 1.2f, av.transform.eulerAngles.y, true);
+                        yield return new WaitForSecondsRealtime(1.2f);
+                        var rel0 = av.transform.InverseTransformPoint(p.Transform.position);
+                        var vel = av.transform.forward * 3f;
+                        float t0 = Time.time;
+                        while (Time.time - t0 < 4f) { yield return new WaitForFixedUpdate(); av.QaArrastar(vel, Time.fixedDeltaTime); }
+                        yield return new WaitForSecondsRealtime(0.3f);
+                        var rel1 = av.transform.InverseTransformPoint(p.Transform.position);
+                        Ok((rel1 - rel0).magnitude < 0.8f && p.Movement.Grounded, $"carona a 3 m/s: andou junto (desvio {(rel1 - rel0).magnitude:0.00} m em 12 m)");
+                        vel = av.transform.forward * 20f;
+                        t0 = Time.time;
+                        while (Time.time - t0 < 1.5f) { yield return new WaitForFixedUpdate(); av.QaArrastar(vel, Time.fixedDeltaTime); }
+                        av.Vel = 0f;
+                        yield return new WaitForSecondsRealtime(1f);
+                        var rel2 = av.transform.InverseTransformPoint(p.Transform.position);
+                        Ok((rel2 - rel1).magnitude > 5f, $"a 20 m/s o aviao escorrega debaixo dos pes (ficou {(rel2 - rel1).magnitude:0.0} m para tras)");
+                        Log($"  depois: jogador em {p.Transform.position}, na agua {p.Transform.position.y < WaterManager.GetWaterHeight(p.Transform.position) + 0.2f}");
+                    }
+                }
+                AviaoRede.ResgatarNaRampa();
+                yield return new WaitForSecondsRealtime(1f);
             }
 
             if (tudo || parte == "barco")

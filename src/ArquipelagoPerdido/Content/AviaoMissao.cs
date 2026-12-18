@@ -67,7 +67,40 @@ namespace ArquipelagoPerdido.Content
             rot = Quaternion.Euler(0f, OficinaRotY + ry, 0f);
         }
 
-        /// <summary>Em terra, na frente do Helio (onde quem bateu e "rebocado").</summary>
+        /// <summary>
+        /// Depois de uma batida o Helio reboca o aviao para a ilha mais perto: na agua, ao lado do ponto do barco
+        /// (SpawnManager de cada ilha carregada) ou na rampa da oficina, o que estiver mais perto. Nao depende de qual
+        /// ilha e a "atual" (funciona com todas as ilhas carregadas ao mesmo tempo).
+        /// </summary>
+        internal static void PoseIlhaMaisPerto(Vector3 de, out Vector3 pos, out Quaternion rot)
+        {
+            PoseDaRampa(out pos, out rot);
+            float melhor = Plano(pos - de);
+            foreach (var sm in Object.FindObjectsByType<SpawnManager>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+            {
+                Transform barco = null;
+                try { barco = R.Get<Transform>(typeof(SpawnManager), sm, "_boatSpawnPoint"); } catch { }
+                if (!barco) continue;
+                var fr = barco.forward; fr.y = 0f;
+                if (fr.sqrMagnitude < 1e-4f) fr = Vector3.forward;
+                fr.Normalize();
+                var lado = Vector3.Cross(Vector3.up, fr);
+                foreach (var cand in new[] { barco.position + lado * 14f, barco.position - lado * 14f, barco.position + fr * 16f })
+                {
+                    var c = cand;
+                    float agua = WaterManager.GetWaterHeight(c);
+                    if (Physics.Raycast(c + Vector3.up * 30f, Vector3.down, out var hit, 60f, GameInfo.LevelLayer, QueryTriggerInteraction.Ignore) && hit.point.y > agua - 2.5f)
+                        continue;   // raso ou terra: tenta outro lado
+                    float d = Plano(c - de);
+                    if (d < melhor) { melhor = d; pos = new Vector3(c.x, ModIslands.WaterY, c.z); rot = Quaternion.LookRotation(fr, Vector3.up); }
+                    break;
+                }
+            }
+        }
+
+        private static float Plano(Vector3 v) => new Vector2(v.x, v.z).magnitude;
+
+        /// <summary>Em terra, na frente do Helio.</summary>
         internal static Vector3 PontoDoHelio()
         {
             var m = MarcaOficina("npc_mecanico");
@@ -93,15 +126,15 @@ namespace ArquipelagoPerdido.Content
             R.Set(typeof(Item), it, "_nameLocalized", ModText.Make("Pena de Coruja", "Owl Feather"));
             ModText.ItemNames[PenaId] = ("Pena de Coruja", "Owl Feather");
             R.SetProp(typeof(Item), it, nameof(Item.IsQuestItem), false);
-            SpiceItems.ApplyModel(it, ModeloPena, "PenaCoruja", "aviao");
+            SpiceItems.ApplyModel(it, ModeloPena, "PenaCoruja", "aviao", 1.6f);   // ~0,9 m: trofeu visivel de longe
             // a pena brilha no chao (luz fria) e tilinta de tempos em tempos: facil de achar depois da luta
             var luz = new GameObject("ArqPenaLuz");
             luz.transform.SetParent(it.transform, false);
             var l = luz.AddComponent<Light>();
             l.type = LightType.Point;
             l.color = new Color(0.5f, 0.9f, 1f);
-            l.range = 4.5f;
-            l.intensity = 1.6f;
+            l.range = 7f;
+            l.intensity = 2.2f;
             l.shadows = LightShadows.None;
             it.gameObject.AddComponent<PenaBrilho>();
             PenaPrefab = it;
@@ -128,7 +161,7 @@ namespace ArquipelagoPerdido.Content
                 var it = Object.Instantiate(PenaPrefab, at, Quaternion.Euler(0f, ang * Mathf.Rad2Deg, 0f));
                 Server.Instance.Spawn(it.gameObject);
                 it.RigidbodySync.StartSimulateLocal();
-                it.Rig.linearVelocity = dir * UnityEngine.Random.Range(3.5f, 6f) + Vector3.up * 4.5f;
+                it.Rig.linearVelocity = dir * UnityEngine.Random.Range(1.5f, 3f) + Vector3.up * 3.5f;
             }
             Plugin.L.LogInfo($"[aviao] a Coruja soltou {n} penas em {pos}");
         }
@@ -276,9 +309,6 @@ namespace ArquipelagoPerdido.Content
             bool lib = AviaoRede.TemEstado && AviaoRede.Atual.Liberado;
             if (_inacabado) _inacabado.SetActive(!lib);
             TrocarFalas();
-            if (AviaoRede.Atual.Motivo == 2)
-                ChatManager.ChatMessage(ModText.Pick("<b>Hélio</b>: \"Fui buscar ela de bote. Tá na rampa de novo.\"",
-                    "<b>Helio</b>: \"Went and fetched her by rowboat. She's back at the ramp.\""));
         }
 
         private static void TrocarFalas()
@@ -398,7 +428,7 @@ namespace ArquipelagoPerdido.Content
                     if (npcID != NpcId || !AviaoRede.Servidor || !AviaoSave.Liberado || AviaoRede.Ocupado) return;
                     PoseDaRampa(out var rampa, out _);
                     if (Vector3.Distance(AviaoRede.PosServidor, rampa) < 30f) return;
-                    AviaoRede.Resgatar(2);
+                    AviaoRede.ResgatarNaRampa();
                 }
                 catch (Exception e) { Plugin.L.LogWarning("[aviao] buscar: " + e.Message); }
             }

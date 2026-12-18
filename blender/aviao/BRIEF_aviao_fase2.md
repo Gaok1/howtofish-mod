@@ -4,6 +4,31 @@ Mesmo projeto e mesmas regras de `blender/aviao/BRIEF_aviao.md` (leia de novo as
 seção 1). A fase 1 entregou `aviao_A/B/C.htfm`; o usuário escolheu a **variante {{LETRA}}** {{AJUSTES}}.
 O C# já está pronto e lê o contrato: não mude nomes de partes, `piv_*`/`eixo_*` nem marcadores, só o desenho.
 
+## Requisitos novos do usuário (valem para o `aviao.htfm` final)
+
+- **4 jogadores com conforto** (o co-op é de até 4): o cockpit do piloto + **3 lugares de passageiro** bem visíveis e
+  com espaço (bancos, nichos, caixotes com peles), todos EM PÉ como o piloto (braçola a ~1,1 m do piso), sem um
+  atravessar o outro (≥ 0,75 m entre os pés de dois lugares vizinhos e espaço para os ombros de 0,45 m). Marcadores de
+  contrato: `seat_0` (= `piloto`) a `seat_3`, nos pés de cada lugar, rot 0; `olho_seat_N` = `seat_N` + 1,65 m em Z.
+  Pontos de embarque: `embarque_l`, `embarque_r` e mais `embarque_traseiro` (perto dos lugares de trás). Mantenha
+  `piloto` e `passageiro` (= `seat_1`) para compatibilidade.
+- **Dá para subir e andar no avião** (como no convés do barco do jogo): exporte **malhas de colisão simplificadas** como
+  partes separadas `aviao_col_<nome>` (o C# esconde o desenho delas e usa só para pisar), com `htf_col="mesh"` (ou
+  `"box"` quando for uma caixa): casco (piso do cockpit e bordas, por dentro e por fora), asas (uma placa fina por cima
+  de cada asa), flutuadores/boias, esquis, estabilizador, e um "degrau" para subir da água no flutuador ou no esqui.
+  Formas grossas e convexas por pedaço (caixas e prismas de 4–12 faces), sem frestas onde o pé prenda, nada dentro do
+  volume em pé dos 4 lugares. ≤ 1 500 triângulos somando todas as `aviao_col_*`. Faça uma prévia
+  `build/previews/aviao/final/colisao.png` com as `aviao_col_*` em cor chapada por cima do avião.
+
+- **Pista de gelo para pousar em terra**: a Geleira não tem trecho plano comprido livre (a faixa do noroeste tem ~25 m e
+  gelo no caminho). Faça `assets/models/prop_pista_gelo.htfm`: uma placa de gelo/neve batida flutuante (como as placas
+  de gelo da ilha), plana e lisa, **110 m x 16 m**, topo a +0,6 m acima da água, bordas chanfradas até a água para dar
+  para subir nadando, bandeirinhas de pano (`windy`) e lanternas de cristal (`glow`) nas bordas a cada ~15 m, um "X" de
+  neve na cabeceira. Colisão do topo `mesh` (é chão: `htf_mat="level"`). Marcadores `pista_ini` e `pista_fim` (no eixo
+  da pista, no topo) e `pista_estacionar`. Escolha o lugar na água em volta da Geleira (perto da oficina, sem iceberg
+  nem placa no caminho e com 150 m livres nas duas cabeceiras para aproximação) e diga a posição/rotY no espaço da ilha.
+  Prévia `build/previews/aviao/final/pista.png` com a ilha, a oficina e a pista.
+
 ## Entregas
 
 1. **`assets/models/aviao.htfm`** (script `blender/aviao/aviao.py` ou reaproveitando o da variante): a variante

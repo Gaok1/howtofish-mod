@@ -206,7 +206,8 @@ namespace ArquipelagoPerdido.Content
                 string d = EuPiloto
                     ? (pt ? "W/S nariz (W desce, S sobe) · A/D inclina · Q/E leme · Shift/Ctrl motor · X flaps · Espaço freio · C câmera · F sair"
                           : "W/S pitch (W down, S up) · A/D roll · Q/E rudder · Shift/Ctrl throttle · X flaps · Space brake · C camera · F exit")
-                    : (pt ? "Passageiro: segura firme! · C câmera · F sair (com o avião parado)" : "Passenger: hold on! · C camera · F exit (when stopped)");
+                    : (pt ? $"Passageiro ({Ocupantes}/{AviaoRede.Lugares} a bordo): segura firme! · C câmera · F sair (com o avião parado)"
+                          : $"Passenger ({Ocupantes}/{AviaoRede.Lugares} aboard): hold on! · C camera · F exit (when stopped)");
                 GUI.Box(new Rect((Screen.width - w * 1.4f) / 2f, Screen.height - h * 2.9f, w * 1.4f, h), d, _estilo);
             }
         }
