@@ -14,7 +14,7 @@ namespace ArquipelagoPerdido.Content
     /// </summary>
     internal sealed class AviaoModelo
     {
-        internal static readonly string[] Candidatos = { "aviao", "aviao_A", "aviao_B", "aviao_C" };
+        internal static readonly string[] Candidatos = { "aviao", "aviao_A", "aviao_B", "aviao_C", "aviao_D", "aviao_E", "aviao_F" };
         internal static string Forcado;   // dev: aviao_modelo X
 
         internal static string Escolher()

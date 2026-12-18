@@ -55,6 +55,13 @@ def pilot(m,k):
             bpy.data.objects.remove(o,do_unlink=True)
         else:
             o.location+=Vector((x,y,0))
+    # Afastar o pinguim da aba lateral do vidro mesmo com os dois giros a 35°.
+    delta=Vector((-.039,-.086,0))
+    m.part('amuleto').mv(*delta)
+    for key in ('piv_amuleto','eixo_amuleto','eixo_amuleto_rol'):
+        bpy.data.objects['M_'+key].location+=delta
+    hook=Vector((x+.45,y+.992,f+1.548))
+    m.part('pocos').add(rod(hook,hook+delta,.015,IRON))
     for i,pt in enumerate(SEATS[k]):
         eye=Vector(pt)+Vector(Z)*1.65
         H.marker('seat_'+str(i),pt)
@@ -327,7 +334,7 @@ def wing(m,k):
         'E':(6.55,.60,-1.16,2.69,1.11,.474),
         'F':(4.99,2.174,-.614,1.198,1.783,1.273),
     }[k]
-    length=.63 if k!='F' else .84
+    length={'D':.423,'E':.63,'F':.84}[k]
     for s,lr in sides:
         def section(u,back,lead):
             return [(s*u,b,z+h) for b,h in [(back,-.046),(lead-.19,-.113),(lead,-.042),

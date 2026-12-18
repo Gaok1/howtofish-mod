@@ -23,6 +23,7 @@ def verify(k):
     trees={n:tree(o) for n,o in parts.items()}
     ref=json.loads((MODELS/'aviao_A.htfm').read_text())['markers']
     assert set(m)==set(ref)|{'embarque_traseiro'}|{f'{prefix}seat_{i}' for i in range(4) for prefix in ('','olho_')}
+    assert len([n for n in m if n.startswith('piv_')])==18
     assert d['axis']=='world' and all(not mk['rotY'] for mk in d['markers'].values())
     assert len(parts)==len(d['parts']) and all(p['name'].startswith('aviao_') for p in d['parts'])
     visual=col=inside=0
@@ -47,6 +48,7 @@ def verify(k):
             assert p['collider']=='none'
             xyz.extend(v.co.copy() for v in parts[n].data.vertices)
     span,length,height=[max(a)-min(a) for a in zip(*xyz)]
+    assert abs(min(v.z for v in xyz)+.35)<1e-4
     assert 12<=span<=15 and 8<=length<=10 and inside<=7000 and visual<=18000 and col<=1500
     seats=[m[f'seat_{i}'] for i in range(4)]
     assert (seats[0],seats[1],m['olho_seat_0'])==(m['piloto'],m['passageiro'],m['olho_piloto'])
@@ -56,7 +58,9 @@ def verify(k):
     for i,pt in enumerate(seats):
         eye=m[f'olho_seat_{i}']
         assert (eye-pt-Vector(Z)*1.65).length<1e-5
-        assert any(b.find_nearest(pt)[3]<1e-5 for n,b in trees.items() if n.startswith('col_piso'))
+        for j in range(16):
+            foot=pt+Vector((.3*cos(tau*j/16),.3*sin(tau*j/16),0))
+            assert any(b.find_nearest(foot)[3]<1e-5 for n,b in trees.items() if n.startswith('col_piso'))
         body=bodies[i]
         for j,other in enumerate(seats):
             if i!=j and other.y>eye.y:
@@ -91,7 +95,7 @@ def verify(k):
             assert clearance>=.6
             for seat in seats:
                 assert abs(pt.y-seat.y)>.7 or clearance>seat.z+2.25
-        if name not in ext|{'manche'}: continue
+        if name not in ext|{'manche','amuleto','sino'}: continue
         angles=range(-25,26,5)
         if name.startswith('aileron'): angles=range(-22,23,2)
         if name.startswith('flap'): angles=range(0,36,5)
@@ -99,6 +103,8 @@ def verify(k):
         rolls=[0]
         if name=='manche':
             angles=rolls=range(-15,16,5)
+        elif name=='amuleto':
+            angles=rolls=range(-35,36,5)
         for a in angles:
             for r in rolls:
                 rot=Matrix.Rotation(radians(r),4,Y)@Matrix.Rotation(radians(a),4,axis)
