@@ -300,6 +300,10 @@ namespace ArquipelagoPerdido.Content
             clone.SetActive(true);
             var cui = clone.GetComponentInChildren<RadarUI>(true);
             if (!cui) { Destroy(tmp); return; }
+            // o que o mod pendurou no radar do barco (pontos das ilhas do mod, seta, barco/aviao) sai: o Awake do clone
+            // e os patches poem de novo, registrados neste RadarUI
+            foreach (var t in clone.GetComponentsInChildren<Transform>(true))
+                if (t && t != clone.transform && t.name.StartsWith("Arq")) DestroyImmediate(t.gameObject);
             foreach (var col in clone.GetComponentsInChildren<Collider>(true)) Destroy(col);
             foreach (var it in clone.GetComponentsInChildren<Interactable>(true)) Destroy(it);
             foreach (var au in clone.GetComponentsInChildren<AudioSource>(true)) au.enabled = false;
@@ -308,6 +312,9 @@ namespace ArquipelagoPerdido.Content
             var canvas = cui.GetComponentInParent<Canvas>(true) ?? clone.GetComponentInChildren<Canvas>(true);
             foreach (var r in clone.GetComponentsInChildren<Renderer>(true))
                 if (!canvas || !r.transform.IsChildOf(canvas.transform)) r.enabled = false;
+            // o fundo retangular da tela do barco passaria da abertura redonda da moldura
+            var fundo = clone.transform.Find("MapCanvas/ScreenBackground");
+            if (fundo && fundo.GetComponent<UnityEngine.UI.Graphic>()) fundo.GetComponent<UnityEngine.UI.Graphic>().enabled = false;
 
             // tamanho e lugar: o disco do mapa (pai do _mapRotation) do tamanho da abertura, virado para o piloto
             var mapa = ArquipelagoPerdido.Util.R.Get<RectTransform>(typeof(RadarUI), cui, "_mapRotation");

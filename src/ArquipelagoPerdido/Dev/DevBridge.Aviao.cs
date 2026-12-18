@@ -667,12 +667,21 @@ namespace ArquipelagoPerdido.Dev
                 Ok(tela, "radar no painel");
                 yield return RadarFoto(av, "aviao_radar_painel");
                 // destino da carta: no alcance (ponto) e longe (seta na borda); a oficina do Helio e o Cemiterio
-                AviaoRadar.QaDestino = av.transform.position + av.transform.right * 450f + av.transform.forward * 300f;
-                yield return new WaitForSecondsRealtime(0.4f);
+                Ok(AviaoRadar.UiAviao, "radar do barco (RadarUI do jogo) clonado no painel");
+                // destino marcado na carta (Radar Nautico): seta amarela no radar do painel, como no barco
+                var dPerto = av.transform.position + av.transform.right * 450f + av.transform.forward * 300f;
+                RadarCarta.QaAlvo(new Vector2(dPerto.x, dPerto.z));
+                AviaoRadar.QaDestino = dPerto;
+                yield return new WaitForSecondsRealtime(0.6f);
+                Ok(RadarVeiculos.QaSeta && RadarVeiculos.QaSeta.enabled && AviaoRadar.UiAviao && RadarVeiculos.QaSeta.transform.IsChildOf(AviaoRadar.UiAviao.transform),
+                    "seta do destino no radar do painel");
                 yield return RadarFoto(av, "aviao_radar_destino_perto");
-                AviaoRadar.QaDestino = new Vector3(ModIslands.ById[ModIslands.ById.Keys.Max()].WorldPos.x, 0f, ModIslands.ById[ModIslands.ById.Keys.Max()].WorldPos.z);
-                yield return new WaitForSecondsRealtime(0.4f);
+                var cem = ModIslands.ById[ModIslands.ById.Keys.Max()].WorldPos;
+                RadarCarta.QaAlvo(new Vector2(cem.x, cem.z));
+                AviaoRadar.QaDestino = new Vector3(cem.x, 0f, cem.z);
+                yield return new WaitForSecondsRealtime(0.6f);
                 yield return RadarFoto(av, "aviao_radar_destino_longe");
+                RadarCarta.QaAlvo(null);
                 AviaoRadar.QaDestino = null;
                 float rumo0 = av.F.Rumo();
                 bool ok = false;
