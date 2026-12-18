@@ -42,7 +42,7 @@ namespace ArquipelagoPerdido.Content
                     byte id = R.Get<byte>(typeof(NPC), __instance, "_id");
                     // 200-205: NPC principal e comprador de cada ilha; 206-211: croupier e cozinheiro (este tem pedido
                     // de 2 peixes, e tambem merece a contagem)
-                    if (id < 200 || id > 211 || questIndex >= __instance.Quests.Count) return;
+                    if ((id < 200 || id > 211) && id != AviaoMissao.NpcId || questIndex >= __instance.Quests.Count) return;
                     var q = __instance.Quests[questIndex];
                     if (!q || q.Type == QuestType.Money || q.TotalItems <= 1 || progression == 0 || progression >= q.TotalItems) return;
                     var lp = Player.LocalPlayer;

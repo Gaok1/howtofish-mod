@@ -83,6 +83,8 @@ namespace ArquipelagoPerdido.Content
             var meat = WhaleMeat(R.GetStatic<Dictionary<string, Item>>(typeof(GameInfo), "_nameToSpawnable"));
             try { if (meat) Extra(meat, pos, 3); }
             catch (Exception e) { Plugin.L.LogWarning("[chefe] premio da coruja: " + e.Message); }
+            try { AviaoMissao.SoltarPenas(pos); } // penas de geada para o aviao do Helio
+            catch (Exception e) { Plugin.L.LogWarning("[chefe] penas da coruja: " + e.Message); }
         }
     }
 }
