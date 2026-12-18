@@ -183,6 +183,42 @@ Na praia da Geleira, no lugar dos mariscos, andam dois bandos de pinguins (5 em 
 Os NPCs das ilhas novas também ganharam animação: respiram, olham para quem chega, piscam, gesticulam ao falar e dão
 um pulinho quando recebem peixe.
 
+## Lore da Geleira
+
+A Geleira do Norte é o último pedaço de terra antes de o mar congelar de vez. Ali sopra o **Cortante**, o vento do norte
+que congela em segundos tudo o que tenta voar: lona endurece, corda vira vidro, asa de pano racha. Só a
+**Coruja-das-Neves** voa dentro da nevasca. As penas dela são **penas de geada**: nas barbas crescem cristais de gelo
+finos, alinhados como escamas de peixe, que se fecham com o frio. A pena é leve como neve, não encharca, não congela
+(o gelo novo escorrega dos cristais) e não rasga.
+
+**Hélio Asa-Torta** era mecânico de barco. O barco dele ficou preso no gelo (o mastro congelado da ilha é o que sobrou).
+Em vez de esperar o degelo, ele serrou o casco, montou um cockpit, amarrou o motor de popa num cavalete e fez asas. A
+lona congelou no primeiro voo e ele caiu no lago, duas vezes. Agora ele sabe que só asa forrada com pena da Coruja
+aguenta o Cortante, mas não tem coragem de enfrentar a bicha.
+
+## Avião do Hélio
+
+Na praia leste da Geleira fica a oficina do Hélio, com o avião sem as asas forradas.
+
+- **Missão:** derrote a Coruja. Ela solta **6 penas de geada**, que brilham e tilintam no chão e boiam na água. Largue
+  as 6 aos pés do Hélio (como os peixes das outras missões). A contagem fica salva no save. Na sexta ele entrega as
+  **chaves** e o avião aparece na água, na ponta da rampa. Depois disso a Coruja solta só 1 pena, de troféu.
+- **Embarcar:** olhe para o cockpit e aperte **E** (mãos vazias). O primeiro vira piloto e o segundo vai de passageiro.
+  Os dois vão em pé no cockpit aberto. **F** sai, só com o avião parado na água ou no chão.
+- **Comandos (meio realistas, de propósito):** **W/S** nariz (W empurra para baixo, S puxa), **A/D** inclina,
+  **Q/E** leme, **Shift/Ctrl** acelerador (segure para mover a alavanca), **X** flaps (0, meio, todo), **Espaço** freio
+  (garras de gelo nos esquis, âncora de lona na água), **C** câmera de dentro/de fora. O mouse olha em volta no cockpit.
+- **Como voa:** o motor engasga um pouco antes de pegar. Na água ele sobe na "rampa" do casco e decola com meio flap
+  perto de **95 km/h**, puxando de leve. Chega a ~**190 km/h** (o barco do jogo anda bem menos). Com motor cortado e
+  nariz alto ele **estola** perto de 65 km/h: o sino do painel toca antes, o avião treme e uma asa cai. Saia com nariz
+  para baixo e motor.
+- **Pouso:** na água, com flap todo, devagar e o nariz um pouco para cima. Se descer rápido demais ou entrar de nariz,
+  capota. Em terra ele pousa nos **esquis** e escorrega bastante (use o freio). Pouso duro, ponta de asa no chão ou
+  bater de frente quebram o avião: o Hélio reboca vocês e o avião de volta para a oficina.
+- **Largou longe?** Fale com o Hélio que ele vai buscar (o avião volta para a rampa).
+- **Co-op:** quem pilota calcula o voo e manda a posição aos outros; o passageiro vai junto. Todos precisam do mod na
+  mesma versão.
+
 ## Ordem das ilhas e chefes
 
 1. **Recife Coral**: chefe **Jamanta-Trovão**, chamada com a **Isca Trovão**.

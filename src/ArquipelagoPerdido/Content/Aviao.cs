@@ -239,6 +239,21 @@ namespace ArquipelagoPerdido.Content
 
         private void Update()
         {
+            // morreu sentado (chefe, dano): no ar o aviao cai e quebra; parado, o corpo sai
+            var eu = Player.LocalPlayer;
+            if (AviaoPiloto.Lugar >= 0 && eu && eu.Dying.IsDead)
+            {
+                if (EuPiloto && F != null && !(F.NaAgua || F.NoChao)) Bateu("parede");
+                else
+                {
+                    byte lugar = (byte)(EuPiloto ? 0 : 1);
+                    var (po, pr) = PoseVisual();
+                    if (lugar == 0) { F?.Desligar(); F = null; Piloto = AviaoRede.Ninguem; Estacionar(po, pr); }
+                    else Passageiro = AviaoRede.Ninguem;
+                    AviaoRede.PedirAssento(lugar, false, po, pr);
+                    AviaoPiloto.Sair(eu.Transform.position, false);
+                }
+            }
             if (EuPiloto && F != null) LerComandos();
             else if (EuPassageiro && AviaoPiloto.Lugar == 1 && Keyboard.current != null && Player.LocalPlayer && !Player.LocalPlayer.BlockInputs)
             {
@@ -250,6 +265,27 @@ namespace ArquipelagoPerdido.Content
             Animar();
             AtualizarSons();
             if (_embarque) _embarque.Atualizar();
+        }
+
+        private static readonly HarmonyLib.AccessTools.FieldRef<OtherPlayer, CapsuleCollider> ColOutro =
+            HarmonyLib.AccessTools.FieldRefAccess<OtherPlayer, CapsuleCollider>("_col");
+
+        /// <summary>Os outros jogadores sentados: o corpo deles segue a pose do aviao DESTA maquina (sem tremer).</summary>
+        private void LateUpdate()
+        {
+            if (Piloto == AviaoRede.Ninguem && Passageiro == AviaoRede.Ninguem) return;
+            var (o, r) = PoseVisual();
+            foreach (var p in PlayerManager.Players)
+            {
+                if (!p || p.IsDeinitializing || p == Player.LocalPlayer || !p.Other) continue;
+                int lugar = p.ObjectId == Piloto ? 0 : p.ObjectId == Passageiro ? 1 : -1;
+                if (lugar < 0) continue;
+                var col = ColOutro(p.Other);
+                float pes = col ? col.height * 0.5f * Mathf.Abs(col.transform.lossyScale.y) : 0.9f;
+                var t = p.Other.Transform;
+                t.position = Assento(lugar) + r * Vector3.up * pes;
+                t.rotation = r;
+            }
         }
 
         private void LerComandos()

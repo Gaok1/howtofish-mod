@@ -164,8 +164,10 @@ namespace ArquipelagoPerdido.Content
             R.Set(q, "_totalItems", (byte)PenasPedidas);
             R.Set(q, "_baitToReceive", (BaitInfo)null);
             R.Set(q, "_type", tipo);
+            // na mao do Helio no fim: as chaves (modelo da fase 2) ou, sem ele, uma pena
             Mesh malha = null;
-            if (PenaPrefab) malha = R.Get<Mesh>(typeof(Item), PenaPrefab, "_mesh");
+            if (Htfm.Exists("item_chave_aviao")) malha = Htfm.Load("item_chave_aviao").Combined(1f, null, false);
+            else if (PenaPrefab) malha = R.Get<Mesh>(typeof(Item), PenaPrefab, "_mesh");
             R.Set(q, "_interactableMesh", malha);
             R.Set(q, "_linesLocalized", linhas.Falas);
             R.Set(q, "_onItemReceivedLinesLocalized", linhas.Recebeu);
