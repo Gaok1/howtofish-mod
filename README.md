@@ -43,6 +43,23 @@ O zip já traz o BepInEx e o **Radar Náutico** (tecla M; veja `LEIA-ME-Radar.md
 precisam do mod**, na mesma versão. Extraia direto na pasta do jogo, sem criar uma subpasta nova (o `LEIA-ME-INSTALAR.txt`
 do zip explica como conferir).
 
+## Carta náutica (tecla M)
+
+O zip traz o complemento **Radar Náutico** (`LEIA-ME-Radar.md`): **M** abre a carta das ilhas em tela cheia.
+
+- **Precisa de um radar.** A carta abre com o item **Radar** na mão ou na barra do inventário, guardado na **mochila**
+  que você carrega, a bordo do **barco** com o radar comprado (pilotando ou não) ou dentro do **avião** do Hélio. Sem
+  nenhum deles, M só avisa no chat (e não dá dinheiro, nem no modo de desenvolvedor). Com o radar só na mochila, quem
+  não é o anfitrião espera um instante na primeira vez: o jogo pergunta ao anfitrião o que tem dentro.
+- **Avião e barco:** aparecem na carta e no radar pequeno (o item Radar e o do leme) com ícone próprio, girando com o
+  rumo, onde estiverem. No radar pequeno ficam sempre acesos; longe demais, vão para a borda. Dentro do avião, a seta
+  "você" da carta vira o avião.
+- **Outros jogadores** aparecem com o nome (no mundo aberto cada um pode estar numa ilha).
+- **Relevo novo** das ilhas do mod, medido de novo pelos colisores: a Geleira com a oficina do Hélio e a pista de gelo
+  (ampliando, os dois ganham nome), o Recife e o Cemitério como estão hoje.
+- **Destino:** botão direito na carta marca o destino. Pilotando o barco ou o avião, a seta amarela na borda do radar
+  pequeno aponta para ele.
+
 ## Bolsos e transferências
 
 Cada jogador tem seu saldo de dólares e euros, salvo junto com a partida. Vendas entram no bolso de quem entregou o item e compras saem do bolso de quem comprou. Ao abrir um save antigo pela primeira vez, o saldo que era compartilhado vai para o anfitrião.

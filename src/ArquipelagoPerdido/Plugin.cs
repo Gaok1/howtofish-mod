@@ -70,7 +70,12 @@ namespace ArquipelagoPerdido
         }
 
         // depois do Awake de todos os plugins (o Radar Nautico carrega depois deste)
-        private void Start() => Islands.RadarNauticoFont.Fix();
+        private void Start()
+        {
+            Islands.RadarNauticoFont.Fix();
+            Islands.RadarCarta.Install();
+            Islands.RadarRelevo.Apply();
+        }
     }
 }
 
