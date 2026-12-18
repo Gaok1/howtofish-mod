@@ -66,10 +66,16 @@ namespace ArquipelagoPerdido.Islands
         public static readonly List<IslandDef> All = new List<IslandDef>();
         public static readonly Dictionary<byte, IslandDef> ById = new Dictionary<byte, IslandDef>();
 
-        /// <summary>Cena da ilha do mod carregada agora (ou default).</summary>
+        /// <summary>
+        /// Ilha do mod em foco (a ilha ativa do jogo, se for do mod; senao default). No mundo aberto (1.3.0) as tres
+        /// ficam montadas ao mesmo tempo: todas estao em <see cref="Built"/>.
+        /// </summary>
         public static Scene CurScene;
         public static IslandDef CurDef;
         public static IslandBuild CurBuild;
+
+        /// <summary>Ilhas do mod montadas agora, por ID.</summary>
+        public static readonly Dictionary<byte, IslandBuild> Built = new Dictionary<byte, IslandBuild>();
 
         public const byte FirstId = 40;
 
@@ -98,6 +104,28 @@ namespace ArquipelagoPerdido.Islands
         public static bool IsMod(byte id) => ById.ContainsKey(id);
 
         public static IslandDef ByKey(string key) => All.Find(d => d.Key == key);
+
+        /// <summary>A ilha do mod montada com essa chave (recife | geleira | cemiterio), ou null.</summary>
+        public static IslandBuild BuiltKey(string key)
+        {
+            foreach (var b in Built.Values)
+                if (b.Def.Key == key) return b;
+            return null;
+        }
+
+        /// <summary>Ilha do mod montada mais perto de <paramref name="pos"/> (ate <paramref name="range"/> metros), ou null.</summary>
+        public static IslandDef NearestDef(Vector3 pos, float range = 400f)
+        {
+            IslandDef best = null;
+            float bestD = range * range;
+            foreach (var b in Built.Values)
+            {
+                var d = b.Def.WorldPos - pos;
+                d.y = 0f;
+                if (d.sqrMagnitude < bestD) { bestD = d.sqrMagnitude; best = b.Def; }
+            }
+            return best;
+        }
 
         /// <summary>
         /// Progressao como no jogo base (a proxima ilha abre depois do chefe): Recife depois do jogo base (Vulcao liberado),
@@ -151,6 +179,7 @@ namespace ArquipelagoPerdido.Islands
             CurScene = scene;
             CurDef = def;
             CurBuild = b;
+            Built[id] = b;
             rootGo.SetActive(true);
             yield return null;
             Plugin.L.LogInfo($"[ilha {def.Key}] montada em {root.position}");

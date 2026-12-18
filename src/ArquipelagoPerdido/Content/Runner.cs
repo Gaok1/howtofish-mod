@@ -26,6 +26,7 @@ namespace ArquipelagoPerdido.Content
             try { Arena.ServerTick(); } catch (System.Exception e) { Plugin.L.LogError("[arena] servidor: " + e); }
             try { Handshake.ServerTick(); } catch (System.Exception e) { Plugin.L.LogError("[versão] " + e); }
             Arena.ClientTick();
+            try { Islands.OpenWorld.FrameTick(); } catch (System.Exception e) { Plugin.L.LogError("[mundo] roleta: " + e); }
             try { Blackjack.Tick(); } catch (System.Exception e) { Plugin.L.LogError("[21] " + e); }
             try { Jackpot.Tick(); } catch (System.Exception e) { Plugin.L.LogError("[jackpot] " + e); }
         }
@@ -52,6 +53,7 @@ namespace ArquipelagoPerdido.Content
             while (true)
             {
                 yield return new WaitForSeconds(1f);
+                try { Islands.OpenWorld.Tick(); } catch (System.Exception e) { Plugin.L.LogError("[mundo] " + e); }
                 try { IslandHints.Tick(); } catch (System.Exception e) { Plugin.L.LogWarning("[ilhas] aviso: " + e.Message); }
                 yield return SavePronto.Tick();
             }

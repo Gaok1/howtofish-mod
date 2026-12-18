@@ -48,19 +48,27 @@ namespace ArquipelagoPerdido.Content
         }
 
         /// <summary>
-        /// Centro da ilha onde a luta acontece. Numa ilha do mod vale a posicao da propria ilha: o Island.IslandPos do
-        /// jogo pode estar com a ilha anterior.
+        /// Centro da ilha onde a luta acontece: a ilha mais perto de <paramref name="near"/>. No mundo aberto (1.3.0)
+        /// todas as ilhas estao carregadas e a ilha ativa do jogo pode ser outra, a 1 km dali.
         /// </summary>
-        public static Vector3 IslandCenter(Vector3 near)
+        public static Vector3 IslandCenter(Vector3 near) => Island.GetClosestIslandPos(near);
+
+        /// <summary>Raio da luta: quem esta vivo ate aqui conta como lutador (as ilhas ficam a mais de 800 m uma da outra).</summary>
+        public const float FightRadius = 300f;
+
+        /// <summary>Jogadores vivos perto do chefe. Os de outras ilhas nao viram alvo nem seguram a luta aberta.</summary>
+        public static List<Player> NearbyAlive(Vector3 center, float radius = FightRadius)
         {
-            try
+            var list = new List<Player>();
+            float r2 = radius * radius;
+            foreach (var p in PlayerManager.AlivePlayers)
             {
-                var d = Islands.ModIslands.CurDef;
-                if (d != null && OnlineIslandManager.Instance && Islands.ModIslands.IsMod(OnlineIslandManager.CurIsland))
-                    return new Vector3(d.WorldPos.x, WaterManager.WaterHeight, d.WorldPos.z);
+                if (!p || !p.Transform) continue;
+                var d = p.Transform.position - center;
+                d.y = 0f;
+                if (d.sqrMagnitude <= r2) list.Add(p);
             }
-            catch { }
-            return Island.GetClosestIslandPos(near);
+            return list;
         }
 
         // ------------------------------------------------------------------ nariz e boca (Megalodon)
@@ -479,7 +487,7 @@ namespace ArquipelagoPerdido.Content
 
         private void WakeFossil()
         {
-            if (Islands.ModIslands.CurDef?.Key != "cemiterio") return;
+            if (Islands.ModIslands.NearestDef(_last)?.Key != "cemiterio") return;
             // Centro do arco fóssil em cemiterio.py, coordenadas locais da ilha.
             var gate = BossFx.IslandCenter(_last) + new Vector3(.1f, 2.9f, -20.6f);
             for (int j = 0; j <= 6; j++)

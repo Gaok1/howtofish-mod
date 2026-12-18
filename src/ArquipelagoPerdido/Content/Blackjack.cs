@@ -85,7 +85,7 @@ namespace ArquipelagoPerdido.Content
             Rounds.TryGetValue(id, out var round);
             var move = (Move)ask.Move;
             if (move == Move.Sync) { Send(p, round); return; }
-            if (!counter || Vector3.Distance(p.Transform.position, counter.position) > MaxDistance) { Send(p, round, Refusal.Far); return; }
+            if (!NearTable(p.Transform.position)) { Send(p, round, Refusal.Far); return; }
 
             if (move == Move.Deal)
             {
@@ -211,6 +211,15 @@ namespace ArquipelagoPerdido.Content
         // ------------------------------------------------------------------ cliente: o que está na mesa
 
         private static Transform counter;
+        /// <summary>As mesas de todas as ilhas: no mundo aberto (1.3.0) cada jogador pode estar numa mesa diferente.</summary>
+        private static readonly List<Transform> Tables = new List<Transform>();
+        internal static int TableCount => Tables.Count(t => t);
+
+        private static bool NearTable(Vector3 pos)
+        {
+            Tables.RemoveAll(t => !t);
+            return Tables.Any(t => Vector3.Distance(pos, t.position) <= MaxDistance);
+        }
         private static Table seen = new Table { Player = new int[0], Dealer = new int[0] };
         private static int shown;          // quantas cartas do pirata já foram viradas
         private static float nextReveal;
@@ -540,6 +549,7 @@ namespace ArquipelagoPerdido.Content
             var box = stall.GetComponent<BoxCollider>();
             if (box) box.size = new Vector3(2.1f, .6f, 1.1f); // baixo o bastante para dar para mirar no pirata e conversar
             counter = top;
+            Tables.Add(top);
 
             byte id = (byte)(218 + b.Def.Id - ModIslands.FirstId);
             IslandContent.Vendor(b, top, id, "Roulette NPC",

@@ -13,7 +13,7 @@ namespace ArquipelagoPerdido
     {
         public const string Guid = "gaok1.howtofish.arquipelagoperdido";
         public const string Name = "Arquipelago Perdido";
-        public const string Version = "1.2.90";
+        public const string Version = "1.3.0";
 
         internal static Plugin Instance;
         internal static ManualLogSource L;
@@ -25,6 +25,7 @@ namespace ArquipelagoPerdido
         internal static ConfigEntry<string> AutoStart;
         internal static ConfigEntry<bool> SavePronto;
         internal static ConfigEntry<string> GatlingKey;
+        internal static ConfigEntry<float> FogRange;
 
         private void Awake()
         {
@@ -41,6 +42,10 @@ namespace ArquipelagoPerdido
             GatlingKey = Config.Bind("Jogo", "TeclaGatling", "Y",
                 "Tecla que monta e tira a gatling do Arpao (nome da tecla do Input System: Y, K, L, F6...). Teclas do jogo, " +
                 "de cheat (G, H, M, N, O, U, T) e do mod (M, F7, F8, F9) sao recusadas e volta a Y.");
+            FogRange = Config.Bind("Jogo", "AlcanceDaNevoa", 200f,
+                "Mundo aberto: distancia (m) em que o mar e as ilhas somem na nevoa. 200 = como o jogo (as ilhas ficam a mais " +
+                "de 800 m uma da outra, entao nao se ve a vizinha). Mais alto mostra as ilhas de mais longe, como silhuetas " +
+                "(pesa mais); mais baixo fecha a nevoa. Entre 80 e 900.");
             AutoStart = Config.Bind("Dev", "AutoStart", "",
                 "Teste automatico: 'solo' abre uma partida offline; 'solo:recife', 'solo:geleira' ou 'solo:cemiterio' ainda leva a ilha.");
 

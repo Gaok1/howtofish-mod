@@ -43,11 +43,16 @@ namespace ArquipelagoPerdido.Content
                      "Rare bait, fresh off the boat. Check the counter. The deal changes every five minutes."));
         }
 
-        private void OnEnable() => current = this;
+        private void OnEnable()
+        {
+            current = this;
+            markets[island] = this;
+        }
 
         private void OnDestroy()
         {
             if (current == this) current = null;
+            if (markets.TryGetValue(island, out var m) && m == this) markets.Remove(island);
             if (StallMenu.IsOpen) StallMenu.Close();
             if (signCanvas) Destroy(signCanvas.gameObject);
             foreach (var mesh in jars) Destroy(mesh);

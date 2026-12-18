@@ -19,7 +19,10 @@ namespace ArquipelagoPerdido.Content
     {
         internal enum Stall { Spice, Fish, Dealer, Kitchen, Museum }
         private static VillageMarket current;
+        /// <summary>Mercado de cada ilha (0 recife, 1 geleira, 2 cemiterio): no mundo aberto (1.3.0) os tres ficam montados.</summary>
+        private static readonly Dictionary<int, VillageMarket> markets = new Dictionary<int, VillageMarket>();
         private int island;
+        internal static int MarketCount => markets.Values.Count(m => m);
         private static readonly string[] Spices = { "Sal de Coral", "Cristal Glacial", "Pimenta Amaldiçoada" };
         private static readonly string[] Meals = { "Moqueca de coral", "Caldo polar", "Ensopado do capitão" };
         private static readonly string[][] Offers =
@@ -30,7 +33,16 @@ namespace ArquipelagoPerdido.Content
         };
         private int Period => (int)(InstanceFinder.TimeManager.Tick / (300u * InstanceFinder.TimeManager.TickRate));
         private CreatureDef Catch(int index) => ModContent.Creatures.First(c => c.Id == 200 + island * 10 + index);
-        internal static VillageMarket Current => current;
+        /// <summary>O mercado mais perto do jogador local (ferramentas de teste).</summary>
+        internal static VillageMarket Current
+        {
+            get
+            {
+                var p = Player.LocalPlayer;
+                if (!p || !p.Transform) return current;
+                return markets.Values.Where(m => m).OrderBy(m => (m.transform.position - p.Transform.position).sqrMagnitude).FirstOrDefault() ?? current;
+            }
+        }
         internal IReadOnlyDictionary<Stall, Transform> Counters => counters;
         internal CreatureDef KitchenFish => Catch(0);
         private CreatureDef Order => Catch(Period % 3);
@@ -141,9 +153,7 @@ namespace ArquipelagoPerdido.Content
 
         private static void Handle(NetworkConnection sender, Request message, Channel channel)
         {
-            var market = current;
-            if (!market || IslandManager.IsLoading || market.island != message.Island ||
-                OnlineIslandManager.CurIsland != 40 + market.island) return;
+            if (!markets.TryGetValue(message.Island, out var market) || !market || IslandManager.IsLoading) return;
             var p = PlayerManager.Players.FirstOrDefault(x => x && x.Owner == sender);
             if (!p || !p.Transform || p.Dying.IsDead || p.IsDeinitializing) return;
             var service = (Stall)message.Service;
@@ -222,15 +232,17 @@ namespace ArquipelagoPerdido.Content
 
         internal static int OrderBonus(Item item, byte buyer)
         {
-            if (!current || buyer != 201 + current.island * 2 || item.ID != current.Order.Id) return 0;
-            if (current.orderPeriod != current.Period) { current.orderPeriod = current.Period; current.ordersDone = 0; }
-            if (current.ordersDone >= OrderLimit)
+            // comprador 201, 203, 205: um por ilha
+            int at = buyer - 201;
+            if (at < 0 || at % 2 != 0 || !markets.TryGetValue(at / 2, out var market) || !market || item.ID != market.Order.Id) return 0;
+            if (market.orderPeriod != market.Period) { market.orderPeriod = market.Period; market.ordersDone = 0; }
+            if (market.ordersDone >= OrderLimit)
             {
-                if (item.LastHolder) Tell(item.LastHolder, $"A encomenda de {current.Order.Pt} deste turno já foi atendida.");
+                if (item.LastHolder) Tell(item.LastHolder, $"A encomenda de {market.Order.Pt} deste turno já foi atendida.");
                 return 0;
             }
-            current.ordersDone++;
-            if (item.LastHolder) Tell(item.LastHolder, $"Encomenda entregue ({current.ordersDone} de {OrderLimit}) • {current.Order.Pt} vendido pelo dobro!");
+            market.ordersDone++;
+            if (item.LastHolder) Tell(item.LastHolder, $"Encomenda entregue ({market.ordersDone} de {OrderLimit}) • {market.Order.Pt} vendido pelo dobro!");
             return NaturalWorth(item);
         }
 

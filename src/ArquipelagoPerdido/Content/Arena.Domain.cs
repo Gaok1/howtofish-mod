@@ -42,7 +42,7 @@ namespace ArquipelagoPerdido.Content
                 Tell(p,"A prévia exige uma sala solo sem luta.", "Preview requires a solo room without a fight.",true);
                 return;
             }
-            solo = true; creator = p.SteamID; island = OnlineIslandManager.CurIsland;
+            solo = true; creator = p.SteamID;
             pot = fee = 0; radius = 24;
             fighters.Clear();
             fighters.Add(new Fighter { Steam = creator, Client = p.Owner.ClientId, Name = PersonalWallet.NameOf(p) });
@@ -95,7 +95,6 @@ namespace ArquipelagoPerdido.Content
                 var v=p.Vitals;
                 if (v.Health>0 && h.Hp>0) v._syncedHealth.Value=h.Hp;
                 v._syncedFire.Value=h.Fire; v._syncedPoison.Value=h.Poison; v._syncedFullness.Value=h.Hunger;
-                if (IslandManager.IsLoading || OnlineIslandManager.CurIsland!=island) continue;
                 var at=h.OnBoat && BoatManager.Boat ? BoatManager.Boat.VisualBoat.TransformPoint(h.BoatLocal) : h.Pos;
                 p.RPCTeleport(p.Owner,at+Vector3.up*.12f,h.Yaw);
                 h.Moved=false;

@@ -168,7 +168,8 @@ namespace ArquipelagoPerdido.Content
             _green = Mathf.MoveTowards(_green, GreenFog.Active ? 1f : 0f, Time.deltaTime / GreenFog.Fade);
             _mist = Color.Lerp(Mist, GreenFog.Tint, _green);
             var camera = GameInfo.CurCamera;
-            if (!camera || Blizzard.Underwater || Blizzard.Inst || Islands.ModIslands.CurBuild?.Root != transform)
+            // 1.3.0: o Cemiterio fica montado mesmo com o foco em outra ilha; vale so a distancia da camera (abaixo)
+            if (!camera || Blizzard.Underwater || Blizzard.Inst)
             {
                 Restore();
                 return;

@@ -3,6 +3,24 @@
 Três ilhas novas (Recife Coral, Geleira e Cemitério de Navios), com peixes, iscas e lojas. Também traz 5 armas
 novas com poderes e 3 chefes com lutas próprias.
 
+## Mundo aberto (1.3.0)
+
+Todas as ilhas liberadas ficam no mapa ao mesmo tempo: as 5 do jogo e as 3 do mod. Chegar numa ilha não faz mais as
+outras sumirem.
+
+- **Cada um vai para onde quiser**, de barco ou a nado, sem esperar o grupo. O aviso de que o grupo precisa estar junto saiu.
+- Uma ilha recém-liberada (missão do jogo ou chefe do mod) entra no mapa na hora, sem tela de carregamento.
+- **Morreu?** Você volta no cais da ilha mais perto de onde caiu.
+- A partida abre na última ilha em que alguém chegou.
+- Lojas, roleta, caça-níquel, Jackpot, mesa de 21, mercado e museu funcionam em todas as ilhas ao mesmo tempo.
+- **Chefes:** um por vez no mundo todo, como no jogo. A luta só conta quem está a até 300 m: quem está em outra ilha não
+  vira alvo, e se todo mundo que está perto morrer, o chefe vai embora.
+- **Névoa do mar:** a névoa do jogo apaga o mar a uns 200 m, e as ilhas ficam a mais de 800 m umas das outras, então de
+  uma ilha não se vê a outra. O ajuste fica em `AlcanceDaNevoa`, na seção `[Jogo]` da config. Mais alto mostra as ilhas
+  como silhuetas de mais longe, mas pesa mais.
+- A mini ilha aleatória continua aparecendo quando o grupo navega junto, longe das ilhas.
+- O barco continua um só, como no jogo.
+
 ## Novidades da 1.2.4
 
 - **Tempero novo, como desafio.** A Temperaria não vende mais tempero, e a Pimenta não sorteia mais o multiplicador. Cada

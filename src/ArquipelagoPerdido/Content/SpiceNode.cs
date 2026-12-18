@@ -369,7 +369,7 @@ namespace ArquipelagoPerdido.Content
         /// </summary>
         internal static SpiceNode CreateMound(int id, Vector3 pos, float yaw)
         {
-            var b = ModIslands.CurBuild;
+            var b = ModIslands.BuiltKey("geleira");
             if (!IsHost || b == null || !b.Root) return null;
             var node = MakeMound(b.Root, id, pos, yaw);
             try
@@ -780,8 +780,8 @@ namespace ArquipelagoPerdido.Content
                 if (s.Mask == MaskPecking) { PeckNear(s.Pos); SnowPuff(s.Pos, 6); }
                 return;
             }
-            var b = ModIslands.CurBuild;
-            if (b == null || !b.Root || ModIslands.CurDef?.Key != "geleira") return;
+            var b = ModIslands.BuiltKey("geleira");
+            if (b == null || !b.Root) return;
             var mound = MakeMound(b.Root, s.Node, s.Pos, ByteYaw(s.Mask));
             mound.ApplyState(s, true);
         }

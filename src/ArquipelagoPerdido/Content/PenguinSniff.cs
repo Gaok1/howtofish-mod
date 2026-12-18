@@ -97,7 +97,7 @@ namespace ArquipelagoPerdido.Content
         internal string TryBegin()
         {
             if (!IsHost || !_life || !_pet || !_pet.Tamed) return "pinguim sem dono";
-            if (ModIslands.CurDef?.Key != "geleira") return "fora da Geleira";
+            if (ModIslands.NearestDef(transform.position)?.Key != "geleira") return "fora da Geleira";
             var owner = _pet.Leader;
             if (!owner || !owner.Transform || owner.IsDeinitializing) return "dono fora do jogo";
             if (owner.Dying.IsDead) return "dono morto";

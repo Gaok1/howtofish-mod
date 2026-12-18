@@ -343,7 +343,8 @@ namespace ArquipelagoPerdido.Content
 
         // ------------------------------------------------------------------ ajuda
 
-        private static List<Player> Alive() => PlayerManager.AlivePlayers.Where(p => p && p.Transform).ToList();
+        // so quem esta perto: no mundo aberto ha jogador vivo em outra ilha
+        private List<Player> Alive() => BossFx.NearbyAlive(transform.position);
 
         private static Vector3 Flat(Vector3 v) { v.y = 0f; return v; }
 

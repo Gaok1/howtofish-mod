@@ -64,7 +64,6 @@ namespace ArquipelagoPerdido.Content
         private static readonly List<Fighter> fighters = new List<Fighter>();
         private static float endsAt, nextSync;
         private static int lastCount;
-        private static byte island;
         private static bool dirty;
         private static NetworkManager net;
 
@@ -271,7 +270,6 @@ namespace ArquipelagoPerdido.Content
                 return;
             }
             phase = Phase.Lobby;
-            island = OnlineIslandManager.CurIsland;
             origin = p.Transform.position;
             center = origin + Vector3.up * 320f;
             radius = 24f;
@@ -400,13 +398,7 @@ namespace ArquipelagoPerdido.Content
         {
             if (phase == Phase.None || !ServerReady) return;
             float now = Time.time;
-            if (IslandManager.IsLoading || OnlineIslandManager.CurIsland != island)
-            {
-                if (phase == Phase.Closing) { EndDomain(); return; }
-                Refund(T("A partida mudou de ilha. A arena foi desmontada e as entradas voltaram.",
-                    "The game moved to another island. The arena was taken down and fees refunded."));
-                return;
-            }
+            // 1.3.0: no mundo aberto nenhuma ilha some quando alguem chega em outra; a arena e so posicional (origin/center)
             if (Inside(phase) && DomainTick(now)) return;
             if (phase == Phase.Lobby)
             {

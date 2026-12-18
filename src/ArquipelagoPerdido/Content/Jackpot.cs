@@ -48,7 +48,10 @@ namespace ArquipelagoPerdido.Content
         private static long pot = Seed;
         private static int seenPot = (int)Seed;
         private static Jackpot current;
+        /// <summary>Maquina de cada ilha (ID 40..42): no mundo aberto (1.3.0) as tres ficam montadas.</summary>
+        private static readonly Dictionary<int, Jackpot> machines = new Dictionary<int, Jackpot>();
         private static NetworkManager net;
+        internal static int MachineCount => machines.Values.Count(m => m);
 
         private static bool ServerReady => Server.Instance && Server.Instance.IsServerInitialized;
         private static string T(string pt, string en) => ModText.Pick(pt, en);
@@ -98,7 +101,16 @@ namespace ArquipelagoPerdido.Content
 
         // para os testes (DevBridge): resultado forçado e leitura do estado
         internal static Kind? ForceNext;
-        internal static Jackpot Current => current;
+        /// <summary>A maquina mais perto do jogador local (ferramentas de teste).</summary>
+        internal static Jackpot Current
+        {
+            get
+            {
+                var p = Player.LocalPlayer;
+                if (!p || !p.Transform) return current;
+                return machines.Values.Where(m => m).OrderBy(m => (m.transform.position - p.Transform.position).sqrMagnitude).FirstOrDefault() ?? current;
+            }
+        }
         internal static long Pot => pot;
         internal static int SeenPot => seenPot;
         internal int SeenBet => seenBet;
@@ -111,12 +123,19 @@ namespace ArquipelagoPerdido.Content
         internal void DevPull() => AskPull();
         internal IReadOnlyList<Item> Bet => bet;
 
-        private void OnEnable() => current = this;
+        private void OnEnable()
+        {
+            current = this;
+            machines[island] = this;
+        }
 
         private void OnDisable()
         {
             if (current == this) current = null;
+            if (machines.TryGetValue(island, out var m) && m == this) machines.Remove(island);
         }
+
+        private static Jackpot Machine(int island) => machines.TryGetValue(island, out var m) && m ? m : null;
 
         /// <summary>Monta a máquina perto da roleta da ilha, num lugar livre e plano.</summary>
         internal static void Build(IslandBuild b)
@@ -506,8 +525,8 @@ namespace ArquipelagoPerdido.Content
         private static void Pulled(NetworkConnection connection, Pull message)
         {
             Plugin.L.LogInfo($"[jackpot] servidor recebeu a alavanca (ilha {message.Island}) de {connection.ClientId}");
-            var machine = current;
-            if (!ServerReady || !machine || machine.island != message.Island || IslandManager.IsLoading)
+            var machine = Machine(message.Island);
+            if (!ServerReady || !machine || IslandManager.IsLoading)
             {
                 Plugin.L.LogInfo($"[jackpot] pedido ignorado: máquina {(machine ? machine.island : -1)} ≠ {message.Island} ou ilha carregando");
                 return;
@@ -629,10 +648,13 @@ namespace ArquipelagoPerdido.Content
 
         internal static void Tick()
         {
-            var machine = current;
-            if (!machine) return;
-            if (ServerReady) machine.ServerUpdate();
-            machine.ClientUpdate();
+            if (machines.Count == 0) return;
+            foreach (var machine in machines.Values.ToList())
+            {
+                if (!machine) continue;
+                if (ServerReady) machine.ServerUpdate();
+                machine.ClientUpdate();
+            }
         }
 
         private void ServerUpdate()
@@ -653,19 +675,21 @@ namespace ArquipelagoPerdido.Content
         private static void ReceiveInfo(Info info, Channel channel)
         {
             seenPot = info.Pot;
-            var machine = current;
-            if (machine && info.Island == machine.island)
+            var machine = Machine(info.Island);
+            if (machine)
             {
                 machine.seenBet = info.Bet;
                 machine.seenEuro = info.BetEuro;
             }
-            if (machine) machine.Labels();
+            // o pote e um so para as tres maquinas
+            foreach (var m in machines.Values)
+                if (m) m.Labels();
         }
 
         private static void ReceiveSpin(Spin spin, Channel channel)
         {
-            var machine = current;
-            if (!machine || machine.island != spin.Island) return;
+            var machine = Machine(spin.Island);
+            if (!machine) return;
             machine.targets[0] = spin.S0;
             machine.targets[1] = spin.S1;
             machine.targets[2] = spin.S2;

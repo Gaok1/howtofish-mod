@@ -37,6 +37,7 @@ namespace ArquipelagoPerdido.Dev
             {
                 case "qa_reset": _pass = _fail = 0; Fails.Clear(); MuteMouse = false; return Nothing();
                 case "qa_resumo": return Resumo();
+                case "qa_mundo": return QaMundo();
                 case "qa_bait": return QaBait(a[1], a.Length > 2 ? int.Parse(a[2]) : 300);
                 case "qa_boss": return QaBoss(a[1]);
                 case "qa_luta": return QaLuta(a.Length > 1 ? a[1] : "jamanta");

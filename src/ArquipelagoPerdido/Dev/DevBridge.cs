@@ -396,6 +396,19 @@ namespace ArquipelagoPerdido.Dev
                     yield return new WaitForSecondsRealtime(0.3f);
                     break;
                 }
+                case "mundo":
+                {
+                    // mundo aberto: ilhas carregadas, ativa, nevoa e corte da camera do jogador
+                    Log($"  ativa={OnlineIslandManager.ActiveIsland} save={OnlineIslandManager.CurIsland} mini={OnlineIslandManager.CurMini} carregando={IslandManager.IsLoading}");
+                    foreach (var s in Islands.OpenWorld.All)
+                        Log($"  ilha {s.Id} em {s.Pos} tam {s.Size:0} spawn {(s.PlayerPoint ? s.PlayerPoint.position.ToString() : "-")} perto={(s == Islands.OpenWorld.Nearest(p.Transform.position))}");
+                    Log($"  nevoa {RenderSettings.fog} {RenderSettings.fogMode} dens {RenderSettings.fogDensity:0.0000} cor {RenderSettings.fogColor} ini {RenderSettings.fogStartDistance} fim {RenderSettings.fogEndDistance}");
+                    foreach (var dm in Object.FindObjectsByType<DecorationManager>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                        Log($"  grama {dm.gameObject.scene.name}/{dm.name} ativo={dm.isActiveAndEnabled} dividido={R.Get<bool>(typeof(DecorationManager), dm, "_batchesSplit")} junta={Islands.OpenWorld.HasDecor(dm)}");
+                    var cc = p.CurCam;
+                    Log($"  camera {(cc ? cc.name : "-")} far {(cc ? cc.farClipPlane : 0):0} near {(cc ? cc.nearClipPlane : 0):0.00} jogador {p.Transform.position}");
+                    break;
+                }
                 case "where":
                     Log($"  jogador {p.Transform.position} cam {p.Camera.CamTransform.position} {p.Camera.CamTransform.eulerAngles} ilha={(ModIslands.CurDef != null ? ModIslands.CurDef.Key : "-")}");
                     break;

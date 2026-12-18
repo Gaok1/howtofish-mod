@@ -683,6 +683,9 @@ namespace ArquipelagoPerdido.Content
         private bool Squawk(bool alarm)
         {
             float now = Time.time;
+            // 1.3.0: a Geleira fica sempre carregada; pinguim longe de quem ouve nao gasta a vez dos que estao perto
+            var me = Player.LocalPlayer;
+            if (!me || !me.Transform || (me.Transform.position - transform.position).sqrMagnitude > 60f * 60f) return false;
             if (alarm)
             {
                 if (now < _nextAlarm) return false;
