@@ -38,10 +38,10 @@ class Instruments(Geo):
             super().add(part)
         return self
 
-def pilot(m,k):
+def pilot(m,k,lamp=True):
     x,y,f=SEATS[k][0]
     m.parts['aviao_cockpit','default','none']=Instruments()
-    cockpit(m,f,SHAPE[k][2])
+    cockpit(m,f,SHAPE[k][2],lamp)
     for g in m.parts.values():
         g.mv(x,y)
     # Curvatura menor para a empunhadura passar sob os relógios em curso total.
@@ -119,8 +119,8 @@ def floor(m,key,l,r,back,front,z,base):
         g.add(block(((l+r)/2,(back+front)/2,(z+base-.10)/2),(r-l,front-back,z-base-.1),DARK))
     box_col(m,'piso_'+key,((l+r)/2,(back+front)/2,(z+base)/2),(r-l,front-back,z-base),'#79da77')
 
-def cabins(m,k):
-    pilot(m,k)
+def cabins(m,k,lamp=True):
+    pilot(m,k,lamp)
     for i in range(1,4):
         passenger(m,k,i)
     a,w,c,_,_=SHAPE[k]

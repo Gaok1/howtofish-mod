@@ -28,6 +28,15 @@ namespace ArquipelagoPerdido.Content
 
         internal static bool Dentro => Lugar >= 0 && Aviao.Instancia;
 
+        /// <summary>Olhar do mouse relativo ao aviao (o mesmo da camera de dentro).</summary>
+        internal static Quaternion OlharRelativo()
+        {
+            var p = Player.LocalPlayer;
+            if (!p || !p.Camera) return Quaternion.identity;
+            var o = Olhar(p.Camera);
+            return Quaternion.Euler(Mathf.Clamp(o.x, -80f, 80f), Mathf.Clamp(Mathf.DeltaAngle(0f, o.y), -165f, 165f), 0f);
+        }
+
         internal static void Dicas() => DicasAte = Time.time + 14f;
 
         internal static void Aviso(string texto)
@@ -48,7 +57,10 @@ namespace ArquipelagoPerdido.Content
             Terceira = !Terceira;
             _camIniciada = false;
             var p = Player.LocalPlayer;
-            MaosVisiveis(p ? p.Camera : null, !Terceira);
+            // de fora: as maos (as mesmas do corpo) ficam visiveis no manche quando o corpo aparece; o item preso na
+            // camera continua escondido
+            MaosVisiveis(p ? p.Camera : null, !Terceira, AviaoCorpo.CorpoPecas == 0);
+            AviaoCorpo.Atualizar();
         }
 
         internal static void Entrar(int lugar)
@@ -91,6 +103,7 @@ namespace ArquipelagoPerdido.Content
             Lugar = -1;
             Terceira = false;
             MaosVisiveis(null, true);
+            AviaoCorpo.Atualizar();
             if (!p || era < 0) return;
             var mv = p.Movement;
             var rig = Rig(mv);
@@ -111,6 +124,9 @@ namespace ArquipelagoPerdido.Content
         /// Batida: quem estava dentro e jogado para fora no lugar do acidente e leva o tranco (dano pela velocidade
         /// do impacto: devagar so assusta, rapido pode matar). O aviao ja foi rebocado pelo Helio para a ilha mais perto.
         /// </summary>
+        /// <summary>Teste: batida sem tirar vida do jogador.</summary>
+        internal static bool QaSemDano;
+
         internal static void Ejetar(Vector3 onde, byte forca)
         {
             var p = Player.LocalPlayer;
@@ -119,7 +135,7 @@ namespace ArquipelagoPerdido.Content
             var pt = onde + Vector3.up * 1.2f;
             if (pt.y < agua + 0.5f) pt.y = agua + 0.5f;
             Sair(pt, true);
-            int dano = Mathf.Clamp(Mathf.RoundToInt((forca - 8f) * 4.5f), 0, 150);
+            int dano = QaSemDano ? 0 : Mathf.Clamp(Mathf.RoundToInt((forca - 8f) * 4.5f), 0, 150);
             if (dano > 0 && Server.Instance) Server.Instance.HitPlayer(p, dano, Vector3.up * 4f, onde, 0);
             Tremer(1.2f);
             Plugin.L.LogInfo($"[aviao] ejetado na batida ({forca} m/s): dano {dano}");
@@ -225,7 +241,7 @@ namespace ArquipelagoPerdido.Content
         private static readonly System.Collections.Generic.List<Renderer> _escondidos = new System.Collections.Generic.List<Renderer>();
 
         /// <summary>Na camera de fora, as maos/arma presas na camera ficam escondidas (voltam na de dentro).</summary>
-        private static void MaosVisiveis(PlayerCamera cam, bool visiveis)
+        private static void MaosVisiveis(PlayerCamera cam, bool visiveis, bool tambemMaos = true)
         {
             if (visiveis)
             {
@@ -238,7 +254,7 @@ namespace ArquipelagoPerdido.Content
                 if (r.enabled) { r.enabled = false; _escondidos.Add(r); }
             // as maos de primeira pessoa nao sao filhas da camera
             var maos = Player.LocalPlayer ? Player.LocalPlayer.Hands : null;
-            if (maos)
+            if (maos && tambemMaos)
                 foreach (var nome in new[] { "_handModelRight", "_handModelLeft" })
                 {
                     var r = R.Get<Renderer>(typeof(PlayerHands), maos, nome);

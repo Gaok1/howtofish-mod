@@ -1,7 +1,7 @@
 """O painel, ferragens e comandos são comuns aos três protótipos."""
 from kit import *
 
-def cockpit(m,f,accent):
+def cockpit(m,f,accent,lamp=True):
     # y=0 é a estação do piloto. z local medido a partir do assoalho.
     p=m.part('cockpit')
     glass=m.part('vidro','glass')
@@ -130,10 +130,11 @@ def cockpit(m,f,accent):
             g.add(rod((x,.955,1.423),(x,.922,1.417),.013,BR,0,4))
             g.add(rod((x,.99,1.4),(x,.99,1.41),.056,RED,n=8))
     p.add(barred(.314,.089).rot('Y',-24).mv(-.5,1.13,1.18))
-    p.add(rod((0,1.227,1.279),(0,1.227,1.334),.058,IRON))
-    glow.add(chip((0,1.224,1.324),(.014,1.22,1.417),.039))
-    for z in (1.33,1.398):
-        p.add(rod((0,1.225,z),(0,1.225,z+.012),.052,BR))
+    if lamp:
+        p.add(rod((0,1.227,1.279),(0,1.227,1.334),.058,IRON))
+        glow.add(chip((0,1.224,1.324),(.014,1.22,1.417),.039))
+        for z in (1.33,1.398):
+            p.add(rod((0,1.225,z),(0,1.225,z+.012),.052,BR))
     # mapa de navegação, preso por uma faca à direita
     p.add(block((.531,1.122,.694),(.231,.254,.062),WOOD,rot=(20,0,0)))
     p.add(block((.506,1.119,.744),(.241,.179,.014),BONE,rot=(20,0,-8)))

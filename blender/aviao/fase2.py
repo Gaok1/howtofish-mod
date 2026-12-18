@@ -25,32 +25,112 @@ def limits(g):
     return [(min(a), max(a)) for a in zip(*g.v)]
 
 
-def mask(m):
-    # Escudo de proa com discos faciais inclinados e rémiges nas faces.
-    g = m.part('casco')
-    glow = m.part('gelo', 'glow')
-    g.add(lathe([(3.48,.26,TAN),(3.93,.49,FUR),(4.13,.41,DOWN),(4.22,.16)],8,sz=.83,cz=1.035))
-    for s,_ in sides:
-        g.add(sweep([(s*.26,3.45,.68),(s*.525,3.79,1.02),(s*.61,3.87,1.39),
-                     (s*.76,3.71,1.61)], [.155,.145,.097,0],6,[TAN,BONE,FUR]))
-        for j in range(3):
-            g.add(sweep([(s*(.37+j*.071),3.94,1.18),(s*(.44+j*.099),3.88-.087*j,.967),
-                         (s*(.38+j*.14),3.71-.22*j,.59+j*.098)],
-                        [.088,.131,0],4,[FUR,DOWN if j%2 else SNOW]))
-        pos = (s*.302,4.028,1.112)
-        def face(geo):
-            return geo.rot('X',10).rot('Z',-s*19).mv(*pos)
-        g.add(face(lathe([(-.26,.196,BONE),(-.05,.34,SNOW),(.073,.311,DOWN),
-                          (.125,.248,NAVY),(.143,.214,BR),(.162,.178)],10,sz=.96)))
-        glow.add(face(lathe([(.158,.16,SKY),(.182,.148,ICE),(.194,.117)],10)))
-        g.add(face(rod((0,.187,0),(0,.203,0),.079,INK,n=8)))
-        glow.add(face(oval((-.032,.205,.043),(.026,.012,.026),FUR)))
-        g.add(face(sweep([(-s*.266,.168,.035),(s*.105,.162,.217),(s*.442,.021,.361)],
-                         [.045,.088,0],5,[NAVY,IRON])))
-        g.add(face(sweep([(-s*.245,.154,.117),(s*.131,.114,.292),(s*.45,-.065,.432)],
-                         [.044,.095,0],5,[SNOW,FUR])))
-    g.add(sweep([(0,4.129,1.204),(0,4.303,1.063),(0,4.337,.855),(0,4.302,.739)],
-                [.08,.14,.063,0],5,[GOLD,BR,HIDE]))
+def bow(m):
+    hull=m.part('casco')
+    # Tábuas de boreste de D.hull, da quilha à amurada. Em cada estação
+    # os vértices 1 e 2 são os cantos externos inferior e superior.
+    planks=[[(g.v[i+1],g.v[i+2]) for i in (-12,-8,-4)]
+            for g in hull.items if len(g.v)==28 and g.v[0].x>0 and g.v[-1].y>4]
+    assert len(planks)==6
+    # A divisória col_proa_m já encosta no convés. Substituir só o prisma
+    # horizontal à frente dela pelo envelope convexo das três cavernas.
+    keel=next(g for g in hull.items if len(g.v)==21 and g.v[-1].y>4)
+    bm=bmesh.new()
+    for i in range(3):
+        bm.verts.new(keel.v[7*i])
+        for v in (planks[0][i][0],planks[-1][i][1]):
+            for s,_ in sides:
+                bm.verts.new((s*v.x,v.y,v.z))
+    bmesh.ops.convex_hull(bm,input=list(bm.verts))
+    bm.verts.index_update()
+    col=Geo([v.co.copy() for v in bm.verts],
+            [tuple(v.index for v in f.verts) for f in bm.faces],[GOLD]*len(bm.faces))
+    bm.free()
+    m.parts['aviao_col_bico_m','default','mesh']=col
+    hull.solid_faces=len(hull.f)
+    hull.add(beak(planks).both())
+
+
+def beak(planks):
+    """Estêncil em metros, medido da ponta para ré e da água para cima."""
+    paint=Geo()
+
+    def clip(poly,distance):
+        result=[]
+        for a,b in zip(poly[-1:]+poly[:-1],poly):
+            da,db=distance(*a),distance(*b)
+            if da*db<0:
+                result.append(tuple(x+(y-x)*da/(da-db) for x,y in zip(a,b)))
+            if db>=0:
+                result.append(b)
+        return result
+
+    def stroke(color,*points):
+        for _,(a,b),(c,d) in planks:
+            length=math.hypot(a.y-c.y,a.x-c.x)
+            # Respeitar as emendas sobrepostas e a diagonal da triangulação
+            # de cada tábua. A tinta acompanha os dois planos a 1,5 mm.
+            def height(u,p,q):
+                return p.z+(q.z-p.z)*u/length
+            band=clip(list(points),lambda u,z:z-height(u,c,a)-.006)
+            band=clip(band,lambda u,z:height(u,d,b)-z-.002)
+            for sign,corner in ((1,d),(-1,a)):
+                poly=clip(band,lambda u,z:sign*(z-height(u,c,b)))
+                if len(poly)<3:
+                    continue
+                n=(b-c).cross(corner-c).normalized()
+                if n.x<0:
+                    n.negate()
+                first=len(paint.v)
+                for u,z in poly:
+                    y=c.y+(a.y-c.y)*u/length
+                    x=c.x+(.0015-n.y*(y-c.y)-n.z*(z-c.z))/n.x
+                    paint.v.append(Vector((x,y,z)))
+                ids=tuple(range(first,len(paint.v)))
+                # Vista de boreste, +Y aponta para vante.
+                area=sum(z*v-u*h for (u,z),(v,h) in zip(poly[-1:]+poly[:-1],poly))
+                paint.f.append(ids if area>0 else ids[::-1])
+                paint.c.append(color)
+
+    # Gancho de rapina com debrum escuro, dorso iluminado e mandíbula de cobre.
+    outer=[(.862,1.115),(.638,1.253),(.411,1.275),(.215,1.210),(.098,1.078),
+           (.064,.919),(.119,.753),(.238,.614),(.226,.814),(.327,.911),
+           (.510,.915),(.638,.861),(.788,.958)]
+    inner=[(.796,1.106),(.620,1.211),(.411,1.231),(.241,1.173),(.139,1.059),
+           (.109,.922),(.143,.813),(.192,.737),(.189,.836),(.304,.955),
+           (.516,.957),(.635,.910),(.749,.982)]
+    def outline(outer,inner):
+        for i in range(len(outer)):
+            stroke(INK,outer[i-1],outer[i],inner[i],inner[i-1])
+    outline(outer,inner)
+    crest=(.265,1.110),(.439,1.166),(.612,1.166)
+    stroke(GOLD,*inner[:3],*crest[1:])
+    stroke(GOLD,*inner[2:5],*crest[:2])
+    amber='#ffb329'
+    # Narina em negativo no âmbar.
+    slit=[(.647,1.116),(.535,1.106),(.497,1.073),(.563,1.069)]
+    stroke(INK,*slit)
+    edge=(.157,.907),(.27,1.009),(.472,1.036)
+    stroke(amber,inner[0],*crest[::-1],*slit[2::-1])
+    stroke(amber,inner[0],slit[0],slit[3],slit[2],crest[0],*edge[1:],inner[12])
+    stroke(amber,crest[0],*inner[4:8],*edge[:2])
+    copper='#c66c1c'
+    stroke(copper,*inner[7:10],*edge[1::-1])
+    stroke(copper,inner[9],inner[10],edge[2],edge[1])
+    stroke(copper,*inner[10:],edge[2])
+    jaw=[(.602,.829),(.534,.802),(.432,.811),(.382,.879),(.487,.878)]
+    outline([(.659,.842),(.538,.777),(.414,.781),outer[9],outer[10]],jaw)
+    stroke(BR,*jaw)
+
+    # Penas em divisa com pequenas falhas de tinta ao longo do veio.
+    stroke(SNOW,(.899,1.109),(1.214,1.157),(1.211,1.022),(1.185,1.016),
+           (1.15,.999),(.984,.975),(.807,.99))
+    stroke(SNOW,(1.214,1.157),(1.803,1.109),(1.544,1.081),(1.416,1.087),
+           (1.489,1.074),(1.366,1.057),(1.44,1.036),(1.203,1.005),(1.211,1.022))
+    stroke(FUR,(.797,.949),(1.051,.917),(1.167,.89),(1.104,.864),(.978,.786),(.738,.884))
+    stroke(FUR,(1.104,.864),(1.213,.879),(1.542,.802),(1.268,.793),(1.352,.748),(.978,.786))
+    stroke(DOWN,(.718,.845),(.962,.732),(1.318,.542),(.951,.621),(.635,.788))
+    return paint
 
 
 def feather(a,b,w):
@@ -152,9 +232,101 @@ def span(m):
                     v.x=math.copysign(3.35+.782*(abs(v.x)-3.35),v.x)
 
 
+def controls():
+    # Coordenadas do cockpit em repouso, com a mesma correção do manche de D.pilot.
+    base=Vector(D.SEATS['D'][0])
+    h=.997-.05
+    H.marker('mao_manche',base+Vector((0,.846-.076*h,.997+.027*h)))
+    sole=Matrix.Rotation(radians(-28),3,'X')@Vector((0,-.065/2,0))
+    for s,lr in sides:
+        H.marker('mao_acelerador' if s<0 else 'mao_flap',base+Vector((s*.414,.576,1.297)))
+        H.marker('pe_pedal_'+lr,base+Vector((s*.226,.435,.145))+sole)
+
+
+def grips(m):
+    # Hastes e pivôs originais. Deixar espaço para quatro dedos de um lado
+    # da haste e para a oposição do polegar, inclusive com a mão em concha.
+    def replace(name):
+        g=Geo()
+        m.parts['aviao_'+name,'default','none']=g
+        return g
+
+    t=bpy.data.objects['M_mao_manche'].location
+    g=replace('manche')
+    g.add(sweep([(-.68,1.12,.17),(-.68,1.156,.488),(-.68,1.218,.899),t],
+                [.057,.038,.026,.022],6,[TAN,BONE,IRON]))
+    g.add(lathe([(-.166,.026,BR),(-.15,.023,DARK),(-.1,.021,HIDE),(-.05,.021,DARK),
+                 (0,.021,HIDE),(.05,.021,DARK),(.10,.021,HIDE),(.15,.023,BR),
+                 (.166,.026)],8).rot('Z',-90).mv(*t))
+    g.add(rod(t,t+Vector((0,0,.032)),.016,RED,n=5))
+    for name,tag,s,c in [('acelerador','acelerador',-1,BONE),('alavanca_flap','flap',1,TEAL)]:
+        p=bpy.data.objects['M_piv_'+name].location
+        grip=bpy.data.objects['M_mao_'+tag].location
+        g=replace(name)
+        g.add(rod(p,(p.x,grip.y,grip.z),.016,BR,n=5))
+        g.add(lathe([(-.09,.026,BR),(-.078,.021,c),(.058,.021,IRON),(.078,.024)],7)
+              .rot('Z',-90*s).mv(*grip))
+
+    # Puxador de partida na guia do painel. A haste comprida corre por
+    # dentro da bucha e continua presa no fim do curso de 23 cm.
+    p=Vector((-1.160,1.528,1.198))
+    m.part('cockpit').add(lathe([(-.006,.036,BR),(.022,.038,IRON),(.14,.029)],6).mv(*p))
+    g=m.joint('partida',p,Y)
+    g.add(rod(p+Vector((0,-.071,0)),p+Vector((0,.244,0)),.013,STEEL,n=5))
+    g.add(lathe([(-.018,.025,IRON),(.018,.021,BONE),(.142,.021,RED),(.16,.026)],7)
+          .rot('Z',-90).mv(p.x,p.y-.071,p.z))
+
+
+def radar(m):
+    # X local para a direita do piloto, -Y para o olho e Z para o alto da tela.
+    center=Vector((-.68,1.605,1.542))
+    eye=bpy.data.objects['M_olho_piloto'].location
+    back=(center-eye).normalized()
+    right=back.cross(Vector(Z)).normalized()
+    up=right.cross(back)
+    radius=.132
+    H.marker('radar_centro',center)
+    H.marker('radar_direita',center+right*radius)
+    H.marker('radar_cima',center+up*radius)
+
+    # Caixa de nogueira chanfrada presa à travessa no lugar da lamparina.
+    g=Geo()
+    contour=[(.174,.127),(.131,.164),(-.131,.164),(-.174,.127),
+             (-.174,-.135),(-.14,-.17),(.14,-.17),(.174,-.135)]
+    g.add(loft([[(x,y,z) for x,z in contour] for y in (.014,.072)],
+               lambda i,j: DARK if i!=0 else TAR if j%2 else IRON))
+
+    # Rebaixo fosco a 8 mm. O raio útil é o apótema, para o disco do jogo
+    # não atravessar o aro entre dois vértices. A última faixa entra na madeira.
+    r=(radius+.0001)/cos(pi/20)
+    rim=lathe([(.008,r,IRON),(-.008,r,GOLD),(-.008,.143,BR),(.016,.157)],20,cap=False)
+    rim.f.append(tuple(range(20)))
+    rim.c.append(INK)
+    g.add(rim)
+    # Pala de lata dobrada com debrum de couro, rebites e parafuso de regulagem.
+    g.add(loft([[(x,y,z+h) for y,h in [(.042,0),(-.057,0),(-.057,.012),(.042,.012)]]
+                for x,z in [(-.176,.125),(-.129,.162),(.129,.162),(.176,.125)]],
+               lambda i,j: HIDE if j==1 else IRON))
+    for x,z in [(-.128,.119),(.128,.119),(-.129,-.126)]:
+        g.add(lathe([(.015,.014,BR),(-.002,0)],4,cx=x,cz=z,cap=False))
+    screw=lathe([(.015,.023,BR),(-.021,.021,GOLD)],6,cx=.126,cz=-.123,cap=False)
+    screw.f.append(tuple(range(6,12)))
+    screw.c.append(GOLD)
+    g.add(screw)
+    g.add(block((.126,-.021,-.123),(.032,.003,.006),TAR,rot=(0,-35,0)))
+    for x,z,h in [(-.155,.143,.054),(.154,.143,.038)]:
+        g.add(lathe([(0,.016,ICE),(h,0)],4,cap=False).rot('X',-90).mv(x,-.042,z))
+    part=m.part('radar')
+    part.add(g.xf(Matrix((right,back,up)).transposed()).mv(*center))
+    part.add(block((-.68,1.677,1.405),(.152,.09,.064),IRON))
+
+
 def plane():
     m=Model('aviao_')
-    interior=D.cabins(m,'D')
+    interior=D.cabins(m,'D',lamp=False)
+    controls()
+    grips(m)
+    radar(m)
     trim_dials(m.part('cockpit'))
     trim_dials(m.part('pocos'),True)
     # Isola a figura antiga, a cobertura da asa e o cavalete do motor.
@@ -194,18 +366,19 @@ def plane():
             g.add(item)
     for g in m.parts.values():
         g.c=[TEAL if c==D.SHAPE['D'][2] else c for c in g.c]
-    mask(m)
+    bow(m)
     wing_tips(m)
     tail_fan(m)
     span(m)
     data=m.export('aviao')
     old=json.loads((MODELS/'aviao_D.htfm').read_text())
-    assert data['markers']==old['markers']
-    names={n for n,mat,col in interior if col=='none'}
+    assert old['markers'].items() <= data['markers'].items()
+    names={n for n,mat,col in interior if col=='none'} | {'aviao_radar','aviao_partida'}
     counts={p['name']:len(p['t'])//3 for p in data['parts']}
     inside=sum(counts[n] for n in names)
     col=sum(v for n,v in counts.items() if n.startswith('aviao_col_'))
-    print('Interior',inside,'visual',triangles(data)-col,'colisão',col,data['bounds'])
+    print('Radar',counts['aviao_radar'],'interior',inside,'visual',triangles(data)-col,'colisão',col,data['bounds'])
+    assert counts['aviao_radar']<=600
     assert inside<=6000 and triangles(data)<=16000 and col<=1500
     return m
 
@@ -217,10 +390,7 @@ def unfinished(plane):
     hangar=json.loads((MODELS/'prop_hangar_aviao.htfm').read_text())
     floor=F-hangar['markers']['aviao_inacabado']['pos'][1]
     m=Model('obra_')
-    m.part('casco','default','box').add(plane.part('casco'))
-    for piece in plane.part('gelo','glow').items:
-        if limits(piece)[2][1]<2:
-            m.part('olhos','glow').add(piece)
+    m.parts['obra_casco','default','box']=plane.part('casco')
     g=m.part('estrutura')
     for n in ['pocos','patins','carga','leme']:
         g.add(plane.part(n))

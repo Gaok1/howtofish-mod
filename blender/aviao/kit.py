@@ -41,7 +41,8 @@ def realize(g,name,mat='default',col='none'):
     mesh.from_pydata(g.v,[],g.f)
     bm=bmesh.new()
     bm.from_mesh(mesh)
-    bmesh.ops.recalc_face_normals(bm,faces=bm.faces[:])
+    # Nas pinturas planas, manter a orientação explícita das faces após o sólido.
+    bmesh.ops.recalc_face_normals(bm,faces=bm.faces[:getattr(g,'solid_faces',None)])
     bm.to_mesh(mesh)
     bm.free()
     obj=H.new_obj(name,mesh,mat,col)

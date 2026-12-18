@@ -61,7 +61,19 @@ namespace ArquipelagoPerdido.Content
 
         // batidas
         public List<Vector3> Quinas = new List<Vector3>();     // nariz, pontas de asa, helice, cauda (espaco do modelo)
-        public float BateChao = 5.5f, BateAgua = 4.5f, BateQuina = 7f, BateParede = 6f, NarizAgua = -12f;
+        // vida do casco (0..100): pancada pequena tira um pouco e volta devagar (o Helio amarrou tudo com folga);
+        // so uma sequencia de pancadas fortes ou uma muito forte quebra. Dano = fator * (impacto - limiar)^2.
+        public float VidaMax = 100f, VidaVolta = 0.6f;
+        public float AguaLimiar = 4.5f, AguaFator = 2.6f, AguaQuebra = 11f;   // descida (m/s) do CG ao tocar a agua
+        public float AguaRapida = 30f, AguaRapidaFator = 0.04f;               // tocar a agua muito rapido (m/s)
+        public float MergulhoArf = -25f, MergulhoVel = 22f;                   // nariz enfiado: arfagem (graus) e velocidade
+        public float RampaQuebra = -20f, RampaVel = 39f;                      // trajetoria descendo forte acima de ~140 km/h
+        public float NarizAguaArf = -12f, NarizAguaVel = 15f, NarizAguaFator = 0.06f;
+        public float ChaoLimiar = 3.5f, ChaoFator = 2.6f, ChaoQuebra = 9.5f;  // descida nos esquis (m/s)
+        public float QuinaLimiar = 12f, QuinaFator = 0.2f, QuinaAguaLimiar = 14f, QuinaAguaFator = 0.08f;
+        public float NarizChaoLimiar = 6f, NarizChaoFator = 0.12f, NarizChaoQuebra = 28f;
+        public float FrenteLimiar = 4f, FrenteFator = 0.22f, FrenteQuebra = 24f;  // objeto de frente (m/s contra a normal)
+        public float CapotaInc = 75f;                                         // de lado na agua: virou
         public float RaioNariz = 0.8f;
         public Vector3 Nariz = new Vector3(0, 0.6f, 3.5f);
 
@@ -74,7 +86,7 @@ namespace ArquipelagoPerdido.Content
         }
     }
 
-    internal enum AviaoEvento : byte { Nenhum, ToqueAgua, ToqueChao, Batida, MotorPega, MotorMorre, EstolComeca, EstolAcaba, Engasgo }
+    internal enum AviaoEvento : byte { Nenhum, ToqueAgua, ToqueChao, Batida, MotorPega, MotorMorre, EstolComeca, EstolAcaba, Engasgo, Pancada }
 
     /// <summary>
     /// Fisica do aviao anfibio (quem roda e o piloto; os outros so interpolam). Corpo rigido integrado a mao, com
@@ -107,8 +119,14 @@ namespace ArquipelagoPerdido.Content
         public float VelAr, Alfa, Beta, Altura, FracaoAgua, FracaoChao;
         public bool Estol, AvisoEstol, NaAgua, NoChao;
         public string MotivoBatida;
+        public float Vida = 100f;        // casco: chega a 0 e quebra
+        public string UltimaPancada;
+        public float UltimoDano;
         public readonly List<(AviaoEvento ev, float forca)> Eventos = new List<(AviaoEvento, float)>();
 
+        // janelas das pancadas: dentro de uma janela so cobra o que passar do maior dano ja cobrado nela
+        private enum Tipo { Agua, Chao, Frente, Nariz, Quina0, Quina1, Quina2, Quina3, Quina4, Total }
+        private readonly float[] _janela = new float[(int)Tipo.Total], _cobrado = new float[(int)Tipo.Total];
         private float _partida = -1f, _estolLado = 1f, _ruido;
         private bool _estavaAgua, _estavaChao, _estavaEstol;
         private readonly System.Random _rng = new System.Random(41);
@@ -140,6 +158,8 @@ namespace ArquipelagoPerdido.Content
         private void Sub(float h)
         {
             Tempo += h;
+            for (int i = 0; i < _janela.Length; i++) _janela[i] = Mathf.Max(0f, _janela[i] - h);
+            Vida = Mathf.Min(P.VidaMax, Vida + P.VidaVolta * h);
             Comandos(h);
             MotorPasso(h);
 
@@ -352,6 +372,7 @@ namespace ArquipelagoPerdido.Content
             int tocando = 0;
             float nTot = 0f;
             Vector3 frente = Rodar(Rot, Vector3.forward);
+            float impacto = 0f;
             foreach (var a in P.Apoios)
             {
                 var pt = origem + Rodar(Rot, a);
@@ -362,12 +383,7 @@ namespace ArquipelagoPerdido.Content
                 var r = pt - Pos;
                 var vPt = Vel + Rodar(Rot, Vector3.Cross(W, Desrodar(Rot, r)));
                 float vn = Vector3.Dot(vPt, n);
-                if (vn < -P.BateChao && MotivoBatida == null)
-                {
-                    MotivoBatida = "pouso_duro";
-                    Eventos.Add((AviaoEvento.Batida, -vn));
-                    return;
-                }
+                impacto = Mathf.Max(impacto, -vn);
                 if (!_estavaChao && vn < -0.3f) Eventos.Add((AviaoEvento.ToqueChao, Mathf.Max(-vn, 1f)));
                 float N = Mathf.Max(0f, P.Mola * Mathf.Min(pen, 0.5f) - P.Amort * vn);
                 tocando++;
@@ -380,6 +396,9 @@ namespace ArquipelagoPerdido.Content
                 F += f;
                 T += Desrodar(Rot, Vector3.Cross(r, f));
             }
+            // pouso duro: os esquis de tabua envergam e o trem de osso range; so racha numa descida muito forte
+            if (impacto > P.ChaoQuebra) { Bater("pouso_duro", impacto); return; }
+            if (impacto > P.ChaoLimiar) Dano(Tipo.Chao, "pouso_duro", P.ChaoFator * Sq(impacto - P.ChaoLimiar), impacto);
             FracaoChao = Mathf.Clamp01(nTot / (P.Massa * 9.81f));
             NoChao = tocando > 0;
             if (NoChao)
@@ -395,45 +414,90 @@ namespace ArquipelagoPerdido.Content
         {
             float v = Vel.magnitude;
             var origem = Origem;
-            // quinas (nariz, pontas de asa, helice, cauda) no chao ou na agua
-            foreach (var q in P.Quinas)
+            // quinas (0 nariz, 1-2 pontas de asa, 3 cauda, 4 helice) no chao ou na agua: raspar range e freia,
+            // so a frente batendo forte no chao quebra de uma vez
+            for (int i = 0; i < P.Quinas.Count && i < 5; i++)
             {
-                var pt = origem + Rodar(Rot, q);
-                if (_mundo.Chao(pt, out float hc, out _) && hc > pt.y && hc > _mundo.Agua(pt) - 0.05f && v > P.BateQuina)
-                { Bater("quina_chao", v); return; }
-                if (_mundo.Agua(pt) > pt.y + 0.15f && v > P.BateQuina * 1.6f) { Bater("quina_agua", v); return; }
+                var pt = origem + Rodar(Rot, P.Quinas[i]);
+                var r = pt - Pos;
+                var vPt = Vel + Rodar(Rot, Vector3.Cross(W, Desrodar(Rot, r)));
+                float vq = vPt.magnitude;
+                if (_mundo.Chao(pt, out float hc, out var nc) && hc > pt.y && hc > _mundo.Agua(pt) - 0.05f)
+                {
+                    if (i == 0)
+                    {
+                        if (vq > P.NarizChaoQuebra) { Bater("quina_chao", v); return; }
+                        if (vq > P.NarizChaoLimiar) Dano(Tipo.Nariz, "quina_chao", P.NarizChaoFator * Sq(vq - P.NarizChaoLimiar), v);
+                    }
+                    else if (vq > P.QuinaLimiar) Dano(Tipo.Quina0 + i, "quina_chao", P.QuinaFator * Sq(vq - P.QuinaLimiar), v);
+                    if (MotivoBatida != null) return;
+                    // a quina apoia no chao (mola dura) e arrasta com atrito alto: nao atravessa a neve
+                    float pen = Mathf.Min(hc - pt.y, 0.5f);
+                    float vn = Vector3.Dot(vPt, nc);
+                    float N = Mathf.Max(0f, P.Mola * pen - P.Amort * vn);
+                    var vt = vPt - nc * vn;
+                    float vtm = vt.magnitude;
+                    var f = nc * N - (vtm > 1e-3f ? vt / vtm : Vector3.zero) * (0.6f * N * (float)Math.Tanh(vtm / 0.5f));
+                    Vel += f / P.Massa * h;
+                    var dw = Vector3.Cross(Desrodar(Rot, r), Desrodar(Rot, f));
+                    W += new Vector3(dw.x / P.Inercia.x, dw.y / P.Inercia.y, dw.z / P.Inercia.z) * h;
+                    continue;
+                }
+                if (i != 0 && _mundo.Agua(pt) > pt.y + 0.15f && vq > P.QuinaAguaLimiar)
+                {
+                    Dano(Tipo.Quina0 + i, "quina_agua", P.QuinaAguaFator * Sq(vq - P.QuinaAguaLimiar), v);
+                    if (MotivoBatida != null) return;
+                }
             }
-            // parede na frente (penhasco, iceberg, casa)
+            // objeto na frente (penhasco, iceberg, casa, barco): devagar quica e range; so de frente e forte quebra
             if (v > 2f)
             {
                 var nariz = origem + Rodar(Rot, P.Nariz);
                 var passo = Vel * h * 1.5f + Vel.normalized * 0.4f;
                 if (_mundo.Obstaculo(nariz - Vel.normalized * 0.4f, nariz + passo, P.RaioNariz, out var n))
                 {
-                    if (v > P.BateParede) { Bater("parede", v); return; }
-                    float vn = Vector3.Dot(Vel, n);
-                    if (vn < 0f) Vel -= n * vn * 1.3f;   // encostou devagar: para e quica de leve
+                    float vn = -Vector3.Dot(Vel, n);
+                    if (vn > P.FrenteQuebra) { Bater("parede", v); return; }
+                    if (vn > 0f)
+                    {
+                        if (vn > P.FrenteLimiar) Dano(Tipo.Frente, "parede", P.FrenteFator * Sq(vn - P.FrenteLimiar), v);
+                        if (MotivoBatida != null) return;
+                        // quica para tras (pouco) e perde a velocidade de lado; a pancada torce o nariz
+                        var tang = Vel + n * vn;
+                        Vel = tang * 0.6f + n * (vn * 0.3f);
+                        W = W * 0.5f + new Vector3(0f, (_rng.NextDouble() < 0.5 ? -1f : 1f) * 0.04f * vn, 0f);
+                    }
                 }
             }
         }
 
+        /// <summary>Pancada que nao quebra na hora: tira vida do casco (dentro da janela so a diferenca).</summary>
+        private void Dano(Tipo tipo, string motivo, float dano, float forca)
+        {
+            int k = (int)tipo;
+            float cobrar = dano;
+            if (_janela[k] > 0f) cobrar = dano - _cobrado[k];
+            if (cobrar <= 0.5f) return;
+            _cobrado[k] = dano;
+            _janela[k] = 0.5f;
+            Vida -= cobrar;
+            UltimaPancada = motivo;
+            UltimoDano = cobrar;
+            Eventos.Add((AviaoEvento.Pancada, cobrar));
+            if (Vida <= 0f) { Vida = 0f; Bater(motivo, forca); }
+        }
+
         private void Bater(string motivo, float forca)
         {
+            if (MotivoBatida != null) return;
             MotivoBatida = motivo;
+            Vida = 0f;
             Eventos.Add((AviaoEvento.Batida, forca));
         }
 
         private void Transicoes()
         {
-            if (NaAgua && !_estavaAgua)
-            {
-                float vDesce = -Vel.y;
-                Eventos.Add((AviaoEvento.ToqueAgua, Vel.magnitude));
-                // nariz enfiado ou descida forte: capota
-                float arf = Arfagem();
-                if (MotivoBatida == null && (vDesce > P.BateAgua || (arf < P.NarizAgua && Vel.magnitude > 14f)))
-                    Bater("capotou", Vel.magnitude);
-            }
+            if (NaAgua) Agua_Pancadas(!_estavaAgua);
             if (Estol && !_estavaEstol)
             {
                 _estolLado = _rng.NextDouble() < 0.5 ? -1f : 1f;
@@ -443,6 +507,41 @@ namespace ArquipelagoPerdido.Content
             _estavaAgua = NaAgua;
             _estavaChao = NoChao;
             _estavaEstol = Estol;
+        }
+
+        /// <summary>
+        /// Agua: e uma baleeira, o casco e as boias aguentam pouso duro, quique e entrada torta (range, tranco, perde
+        /// velocidade). Quebra de uma vez so com descida muito forte, nariz enfiado rapido, mergulho acima de ~140 km/h
+        /// ou virando de lado.
+        /// </summary>
+        private void Agua_Pancadas(bool tocou)
+        {
+            if (MotivoBatida != null) return;
+            float V = Vel.magnitude, arf = Arfagem();
+            if (Mathf.Abs(Inclinacao()) > P.CapotaInc && FracaoAgua > 0.2f) { Bater("capotou", V); return; }
+            if (tocou)
+            {
+                float vDesce = -Vel.y;
+                float rampa = V > 0.5f ? Mathf.Asin(Mathf.Clamp(Vel.y / V, -1f, 1f)) * Mathf.Rad2Deg : 0f;
+                Eventos.Add((AviaoEvento.ToqueAgua, V));
+                if (vDesce > P.AguaQuebra || (arf < P.MergulhoArf && V > P.MergulhoVel) || (rampa < P.RampaQuebra && V > P.RampaVel))
+                { Bater("capotou", V); return; }
+                float dano = vDesce > P.AguaLimiar ? P.AguaFator * Sq(vDesce - P.AguaLimiar) : 0f;
+                if (V > P.AguaRapida) dano += P.AguaRapidaFator * Sq(V - P.AguaRapida) * (1f + Mathf.Max(0f, -rampa - 5f) / 5f);
+                if (dano > 0f) Dano(Tipo.Agua, "capotou", dano, V);
+                if (MotivoBatida != null) return;
+                // tranco: o casco bate e segura (perde um pouco da velocidade para a frente)
+                if (vDesce > 2.5f)
+                {
+                    float perde = Mathf.Clamp01(0.03f * vDesce);
+                    Vel = new Vector3(Vel.x * (1f - perde), Vel.y, Vel.z * (1f - perde));
+                }
+                return;
+            }
+            // ja na agua: nariz cavando rapido (porpoise forte) machuca; mergulho de nariz quebra
+            if (arf < P.MergulhoArf && V > P.MergulhoVel) { Bater("capotou", V); return; }
+            if (arf < P.NarizAguaArf && V > P.NarizAguaVel)
+                Dano(Tipo.Agua, "capotou", P.NarizAguaFator * (P.NarizAguaArf - arf) * (V - P.NarizAguaVel), V);
         }
 
         /// <summary>Arfagem do nariz em graus (+ = nariz para cima).</summary>

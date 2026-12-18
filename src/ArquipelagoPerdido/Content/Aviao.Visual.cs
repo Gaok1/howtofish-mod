@@ -166,13 +166,25 @@ namespace ArquipelagoPerdido.Content
                         ParticleManager.Play("WaterSplash", new Vector3(pos.x, WaterManager.GetWaterHeight(pos), pos.z));
                         break;
                     case AviaoEvento.ToqueChao: ModSounds.PlayAt("aviao_pouso_terra", pos, Mathf.Clamp(forca / 4f, 0.4f, 1f)); break;
-                    case AviaoEvento.EstolComeca: AviaoPiloto.Tremer(0.6f); break;
+                    case AviaoEvento.EstolComeca: AviaoPiloto.Tremer(0.6f); ApertoAte = Time.time + 1.2f; break;
+                    case AviaoEvento.Pancada:
+                        // casco rangendo e tranco (nao quebrou)
+                        ModSounds.PlayAt("aviao_range", pos + transform.up, Mathf.Clamp(0.45f + forca / 40f, 0.45f, 1f), AudioDistance.Medium);
+                        if (forca > 12f) ModSounds.PlayAt("aviao_tremor", pos, Mathf.Clamp(forca / 60f, 0.3f, 0.9f), AudioDistance.Medium);
+                        AviaoPiloto.Tremer(Mathf.Clamp(0.25f + forca / 35f, 0.25f, 1.2f));
+                        _pancadaAte = Time.time + 3f;
+                        ApertoAte = Time.time + Mathf.Clamp(0.5f + forca / 30f, 0.5f, 1.6f);
+                        break;
                 }
             }
         }
 
+        /// <summary>Ate quando as maos apertam os comandos (tranco, estol, batida): para a mistura das maos.</summary>
+        internal float ApertoAte;
+
         private void BatidaFx(Vector3 onde)
         {
+            ApertoAte = Time.time + 1.5f;
             ModSounds.PlayAt("aviao_batida", onde, 1f, AudioDistance.Long);
             ParticleManager.Play("Smoke", onde + Vector3.up);
             if (WaterManager.GetWaterHeight(onde) > onde.y - 1f) ParticleManager.Play("WaterSplash", onde);
@@ -182,6 +194,8 @@ namespace ArquipelagoPerdido.Content
         // ------------------------------------------------------------------ painel de texto
 
         private GUIStyle _estilo, _estiloAviso;
+
+        private float _pancadaAte;
 
         private void OnGUI()
         {
@@ -197,17 +211,24 @@ namespace ArquipelagoPerdido.Content
             string flaps = FlapV < 0.25f ? "0" : FlapV < 0.75f ? "1/2" : (pt ? "todo" : "full");
             string linha = (pt ? "VEL " : "SPD ") + Mathf.RoundToInt(VelAr * 3.6f) + " km/h   ALT " + Mathf.RoundToInt(Mathf.Max(0f, Alt)) + " m   "
                 + (pt ? "MOTOR " : "THROTTLE ") + Mathf.RoundToInt(Acel * 100f) + "%" + (Motor ? "" : (pt ? " (desligado)" : " (off)")) + "   FLAPS " + flaps;
-            float w = Screen.width * 0.5f, h = Screen.height / 22f;
+            // casco: so aparece depois de uma pancada (ou enquanto estiver machucado)
+            if (Casco < 99.5f || Time.time < _pancadaAte)
+            {
+                int c = Mathf.RoundToInt(Casco);
+                string cor = c > 60 ? "#e8f4ff" : c > 30 ? "#ffd166" : "#ff5a4f";
+                linha += $"   <color={cor}>" + (pt ? "CASCO " : "HULL ") + c + "%</color>";
+            }
+            float w = Screen.width * (Casco < 99.5f || Time.time < _pancadaAte ? 0.6f : 0.5f), h = Screen.height / 22f;
             GUI.Box(new Rect((Screen.width - w) / 2f, Screen.height - h * 1.6f, w, h), linha, _estilo);
             if (Aviso)
                 GUI.Label(new Rect(0, Screen.height * 0.18f, Screen.width, h * 1.5f), pt ? "ESTOL! nariz pra baixo e motor" : "STALL! nose down, full power", _estiloAviso);
             if (Time.time < AviaoPiloto.DicasAte)
             {
                 string d = EuPiloto
-                    ? (pt ? "W/S nariz (W desce, S sobe) · A/D inclina · Q/E leme · Shift/Ctrl motor · X flaps · Espaço freio · C câmera · F sair"
-                          : "W/S pitch (W down, S up) · A/D roll · Q/E rudder · Shift/Ctrl throttle · X flaps · Space brake · C camera · F exit")
-                    : (pt ? $"Passageiro ({Ocupantes}/{AviaoRede.Lugares} a bordo): segura firme! · C câmera · F sair (com o avião parado)"
-                          : $"Passenger ({Ocupantes}/{AviaoRede.Lugares} aboard): hold on! · C camera · F exit (when stopped)");
+                    ? (pt ? "W/S nariz (W desce, S sobe) · A/D inclina · Q/E leme · Shift/Ctrl motor · X flaps · Espaço freio · R radar · C câmera · F sair"
+                          : "W/S pitch (W down, S up) · A/D roll · Q/E rudder · Shift/Ctrl throttle · X flaps · Space brake · R radar · C camera · F exit")
+                    : (pt ? $"Passageiro ({Ocupantes}/{AviaoRede.Lugares} a bordo): segura firme! · R radar · C câmera · F sair (com o avião parado)"
+                          : $"Passenger ({Ocupantes}/{AviaoRede.Lugares} aboard): hold on! · R radar · C camera · F exit (when stopped)");
                 GUI.Box(new Rect((Screen.width - w * 1.4f) / 2f, Screen.height - h * 2.9f, w * 1.4f, h), d, _estilo);
             }
         }
