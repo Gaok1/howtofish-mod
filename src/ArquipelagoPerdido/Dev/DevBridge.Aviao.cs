@@ -362,16 +362,20 @@ namespace ArquipelagoPerdido.Dev
                     var raiz = new Vector3(ModIslands.ById[41].WorldPos.x, ModIslands.WaterY, ModIslands.ById[41].WorldPos.z);
                     var ini = raiz + new Vector3(-42.01f, 0.86f, 7.41f);
                     var fimF = raiz + new Vector3(-32.65f, 1.00f, 30.59f);
+                    bool temPista = AviaoMissao.Pista(out var pIni, out var pFim);
+                    Ok(temPista && GameObject.Find("ArqPistaGelo"), "pista de gelo na Geleira");
+                    if (temPista) { ini = pIni; fimF = pFim; }
                     var dir = (fimF - ini); dir.y = 0f; dir.Normalize();
                     float rumoPista = Mathf.Atan2(dir.x, dir.z) * Mathf.Rad2Deg;
                     // a faixa tem so ~25 m: toque curto e lento (prova o contato dos esquis e o freio no chao do jogo);
                     // a aproximacao longa fica para a pista de gelo da fase 2
-                    var toque = ini + dir * 2f;
+                    var toque = ini + dir * (temPista ? 12f : 2f);
                     float chaoIni = Physics.Raycast(ini + Vector3.up * 10f, Vector3.down, out var hIni, 30f, GameInfo.LevelLayer, QueryTriggerInteraction.Ignore) ? hIni.point.y : ini.y;
-                    var comeco = ini - dir * 3f;
-                    comeco.y = chaoIni + 1.0f;
-                    av.QaTeleporte(comeco, rumoPista, 15f);
-                    av.F.Acelerador = 0f;
+                    toque.y = chaoIni;
+                    var comeco = temPista ? toque - dir * 260f : ini - dir * 3f;
+                    comeco.y = chaoIni + (temPista ? 26f : 1.0f);
+                    av.QaTeleporte(comeco, rumoPista, temPista ? 24f : 15f);
+                    if (!temPista) av.F.Acelerador = 0f;
                     yield return new WaitForSecondsRealtime(0.3f);
                     yield return Voar(60f, f =>
                     {

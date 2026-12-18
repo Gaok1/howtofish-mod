@@ -34,6 +34,25 @@ namespace ArquipelagoPerdido.Content
         internal static Vector3 OficinaLocal = new Vector3(39.45f, 0f, -21.34f);
         internal static float OficinaRotY = 90f;
 
+        // Pista de gelo flutuante (110 x 16 m, topo a +0,6 m) no leste da ilha, eixo norte-sul (Astra, fase 2):
+        // a Geleira nao tem trecho plano comprido para pousar nos esquis.
+        internal const string ModeloPista = "prop_pista_gelo";
+        internal static Vector3 PistaLocal = new Vector3(70f, 0f, 51f);
+        internal static float PistaRotY = 0f;
+
+        /// <summary>Cabeceiras da pista no mundo (pela posicao da ilha, sem depender dela estar carregada).</summary>
+        internal static bool Pista(out Vector3 ini, out Vector3 fim)
+        {
+            ini = fim = Vector3.zero;
+            if (!Htfm.Exists(ModeloPista)) return false;
+            var m = Htfm.Load(ModeloPista);
+            if (!m.TryMarker("pista_ini", out var a) || !m.TryMarker("pista_fim", out var b)) return false;
+            var r = Quaternion.Euler(0f, PistaRotY, 0f);
+            ini = RaizGeleira() + PistaLocal + r * a.Pos;
+            fim = RaizGeleira() + PistaLocal + r * b.Pos;
+            return true;
+        }
+
         internal static Item PenaPrefab;
         private static NPCQuest _qPenas, _qDepois;
         private static NPC _helio;
@@ -271,6 +290,17 @@ namespace ArquipelagoPerdido.Content
                     }
                 }
                 else Plugin.L.LogWarning("[aviao] oficina (prop_hangar_aviao) ausente: so o Helio");
+
+                // pista de gelo (chao do jogo: Level, como as placas de gelo da ilha)
+                if (Htfm.Exists(ModeloPista))
+                {
+                    var pista = new GameObject("ArqPistaGelo").transform;
+                    pista.SetParent(b.Root, false);
+                    pista.localPosition = PistaLocal;
+                    pista.localRotation = Quaternion.Euler(0f, PistaRotY, 0f);
+                    var pm = Htfm.Spawn(Htfm.Load(ModeloPista), pista, level);
+                    foreach (var col in pm.GetComponentsInChildren<Collider>(true)) col.gameObject.tag = "Level";
+                }
 
                 // aviao inacabado (some quando o aviao e liberado)
                 string inac = Htfm.Exists("aviao_inacabado") ? "aviao_inacabado" : AviaoModelo.Escolher();
