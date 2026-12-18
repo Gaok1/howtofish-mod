@@ -203,8 +203,11 @@ Na praia leste da Geleira fica a oficina do Hélio, com o avião sem as asas for
 - **Missão:** derrote a Coruja. Ela solta **6 penas de geada**, que brilham e tilintam no chão e boiam na água. Largue
   as 6 aos pés do Hélio (como os peixes das outras missões). A contagem fica salva no save. Na sexta ele entrega as
   **chaves** e o avião aparece na água, na ponta da rampa. Depois disso a Coruja solta só 1 pena, de troféu.
-- **Embarcar:** olhe para o cockpit e aperte **E** (mãos vazias). O primeiro vira piloto e o segundo vai de passageiro.
-  Os dois vão em pé no cockpit aberto. **F** sai, só com o avião parado na água ou no chão.
+- **Embarcar (até 4):** olhe para o cockpit e aperte **E** (mãos vazias). O primeiro vira piloto e os outros três vão
+  de passageiro, todos em pé no cockpit aberto. Sentado não dá para tirar item do inventário nem dar soco. **F** sai, só
+  com o avião parado na água ou no chão. Cheio ele fica mais pesado: corre mais para decolar e estola mais cedo.
+- **Subir no avião:** dá para pisar no casco, nas asas, nas boias e nos esquis (e pular deles para subir da água). Quem
+  está em pé vai junto com o avião parado ou taxiando devagar; se ele acelerar (ou voar), escorrega debaixo dos pés.
 - **Comandos (meio realistas, de propósito):** **W/S** nariz (W empurra para baixo, S puxa), **A/D** inclina,
   **Q/E** leme, **Shift/Ctrl** acelerador (segure para mover a alavanca), **X** flaps (0, meio, todo), **Espaço** freio
   (garras de gelo nos esquis, âncora de lona na água), **C** câmera de dentro/de fora. O mouse olha em volta no cockpit.
@@ -214,7 +217,8 @@ Na praia leste da Geleira fica a oficina do Hélio, com o avião sem as asas for
   para baixo e motor.
 - **Pouso:** na água, com flap todo, devagar e o nariz um pouco para cima. Se descer rápido demais ou entrar de nariz,
   capota. Em terra ele pousa nos **esquis** e escorrega bastante (use o freio). Pouso duro, ponta de asa no chão ou
-  bater de frente quebram o avião: o Hélio reboca vocês e o avião de volta para a oficina.
+  bater de frente são batida: quem estava dentro é jogado para fora ali mesmo e leva o tranco (rápido demais, pode
+  morrer), e o Hélio leva o avião para a água perto da ilha mais próxima.
 - **Largou longe?** Fale com o Hélio que ele vai buscar (o avião volta para a rampa).
 - **Co-op:** quem pilota calcula o voo e manda a posição aos outros; o passageiro vai junto. Todos precisam do mod na
   mesma versão.
