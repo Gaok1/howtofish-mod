@@ -42,6 +42,7 @@ namespace ArquipelagoPerdido.Content
         private static readonly AccessTools.FieldRef<Weapon, bool> HoldFire = AccessTools.FieldRefAccess<Weapon, bool>("_holdingFireInput");
         private static readonly AccessTools.FieldRef<Weapon, bool> HoldAds = AccessTools.FieldRefAccess<Weapon, bool>("_holdingAdsInput");
         private static readonly AccessTools.FieldRef<Tool, Animation> Anim = AccessTools.FieldRefAccess<Tool, Animation>("_anim");
+        private static readonly AccessTools.FieldRef<Weapon, AudioSequence> FireSeq = AccessTools.FieldRefAccess<Weapon, AudioSequence>("_fireAudioSeq");
         private static readonly Action<Weapon, int> SetAmmo =
             AccessTools.MethodDelegate<Action<Weapon, int>>(AccessTools.PropertySetter(typeof(Weapon), nameof(Weapon.Ammo)));
         private static readonly Action<Weapon> CallReload = AccessTools.MethodDelegate<Action<Weapon>>(AccessTools.Method(typeof(Weapon), "LocalReload"));
@@ -356,7 +357,9 @@ namespace ArquipelagoPerdido.Content
         /// <summary>
         /// Sem a sequencia Fire (tiro + ferrolho + recarga do arpao) nem o clipe Fire: o tambor e a manivela giram pelo
         /// codigo. O som de tiro do arpao mora nessa sequencia (o da sniper base e calado em P_MuteBaseFireSound), entao
-        /// cada arpaozinho toca o arpao_tiro2 sozinho, mais baixo. Roda em todo cliente, como o efeito de tiro do jogo.
+        /// cada arpaozinho toca o arpao_tiro2 sozinho, a SoundMul do tiro do arpao (o volume da sequencia, 2 na sniper).
+        /// Roda em todo cliente, como o efeito de tiro do jogo. Pelo ModSounds: o clipe do mod esta no AudioManager como
+        /// "Arq_arpao_tiro2" (sem o prefixo o jogo nao acha e cala).
         /// </summary>
         [HarmonyPatch(typeof(Weapon), "AfterShootEffects")]
         private static class P_ShotFx
@@ -366,8 +369,11 @@ namespace ArquipelagoPerdido.Content
                 if (!(Arpao(__instance) && IsMounted(__instance))) return true;
                 var holder = __instance.Holder;
                 if (holder)
-                    AudioManager.PlayPlayerClip(ShotSound, holder, variation: true, AudioDistance.Long,
-                        SoundMul * (holder.Owner.IsLocalClient ? 1f : 0.9f), minDelay: 0.05f);
+                {
+                    var seq = FireSeq(__instance);
+                    float vol = (seq != null ? seq.Volume : 1f) * SoundMul * (holder.Owner.IsLocalClient ? 1f : 0.9f);
+                    ModSounds.PlayPlayer(ShotSound, holder, vol, AudioDistance.Long, variation: true);
+                }
                 return false;
             }
         }

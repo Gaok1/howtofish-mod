@@ -171,13 +171,15 @@ namespace ArquipelagoPerdido.Dev
             var pos0 = p.Transform.position;
             int a0 = w.Ammo;
             float t0 = Time.realtimeSinceStartup;
-            ShotSounds = 0; CountShotSounds = true;
+            ShotSounds = ShotSoundsLost = 0; CountShotSounds = true;
             Set(w, "_holdingFireInput", true);
             while (w.Ammo > a0 - 12 && Time.realtimeSinceStartup - t0 < 4f) yield return null;
             float took = Time.realtimeSinceStartup - t0;
             Set(w, "_holdingFireInput", false);
             CountShotSounds = false;
-            Ok(ShotSounds >= 12, $"cada arpaozinho toca o tiro do arpao ({ShotSounds} de 12)");
+            Ok(ShotSounds >= 12 && ShotSoundsLost == 0, $"cada arpaozinho toca o tiro do arpao ({ShotSounds} de 12, {ShotSoundsLost} calados)");
+            float fireVol = Get<AudioSequence>(w, "_fireAudioSeq").Volume * HarpoonGatling.SoundMul;
+            Ok(Mathf.Abs(ShotSoundVol - fireVol) < 0.01f, $"volume do arpaozinho {ShotSoundVol:0.00} = {HarpoonGatling.SoundMul:0.00} x o tiro do arpao ({fireVol:0.00})");
             g.TestSpin(false);
             float moved = (p.Transform.position - pos0).magnitude;
             Ok(w.Ammo == a0 - 12 && took <= 1.9f, $"12 tiros em {took:0.00} s (esteira {a0} -> {w.Ammo})");
@@ -470,14 +472,25 @@ namespace ArquipelagoPerdido.Dev
         /// <summary>Durante o QA da gatling, os botoes do mouse de verdade nao chegam a arma (so o teste atira e mira).</summary>
         internal static bool MuteMouse;
 
-        /// <summary>QA: conta os "arpao_tiro2" tocados (sequencia do Fire ou tiro proprio da gatling).</summary>
-        internal static int ShotSounds;
+        /// <summary>
+        /// QA: conta os tiros da gatling que o AudioManager toca de verdade (clipe no dicionario do jogo e fora da espera
+        /// entre repeticoes); ShotSoundsLost, os pedidos que o jogo cala (nome sem o "Arq_", ou repetido rapido demais).
+        /// </summary>
+        internal static int ShotSounds, ShotSoundsLost;
+        internal static float ShotSoundVol;
         internal static bool CountShotSounds;
 
-        [HarmonyPatch(typeof(AudioManager), nameof(AudioManager.PlayPlayerClip))]
+        [HarmonyPatch(typeof(AudioManager), "PlayClip")]
         private static class P_QaCountShot
         {
-            private static void Prefix(string clip) { if (CountShotSounds && clip == "arpao_tiro2") ShotSounds++; }
+            private static void Prefix(string clip, float volume, string cooldownKey)
+            {
+                if (!CountShotSounds || clip == null || !clip.EndsWith("arpao_tiro2")) return;
+                var real = R.GetStatic<Dictionary<string, AudioClip>>(typeof(AudioManager), "_realClips");
+                var recent = R.GetStatic<Dictionary<string, float>>(typeof(AudioManager), "_recentClips");
+                if (real.ContainsKey(clip) && !recent.ContainsKey(cooldownKey ?? clip)) { ShotSounds++; ShotSoundVol = volume; }
+                else ShotSoundsLost++;
+            }
         }
 
         [HarmonyPatch(typeof(PlayerHolding), "PrimaryInput")]
