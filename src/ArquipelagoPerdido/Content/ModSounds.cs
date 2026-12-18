@@ -134,6 +134,7 @@ namespace ArquipelagoPerdido.Content
             {
                 if (!EnsureRegistered()) return;
                 AudioManager.PlayClipAt(full, pos, variation, dist ?? DefaultDistance(full), vol, minDelay: 0.05f);
+                Note(full, pos, Mathf.Clamp01(vol), 15f, 500f, 1f, 1f); // queda aproximada (a do jogo e por AudioDistance)
             }
             catch (Exception e) { Plugin.L.LogWarning($"[sons] PlayAt {full}: {e.Message}"); }
         }
@@ -164,6 +165,65 @@ namespace ArquipelagoPerdido.Content
                 default: return;
             }
             PlayAt(clip, pos, 1.25f, AudioDistance.Long);
+        }
+
+        /// <summary>
+        /// Coruja-mae: som do mod com outro tom (grave = bicho enorme) e alcance proprio, numa fonte avulsa no mixer FX
+        /// (o AudioManager do jogo nao muda o tom). 'spatial' 0 = ouvido igual em todo lugar, 1 = 3D. So o cliente local
+        /// toca, como o PlayAt.
+        /// </summary>
+        public static void PlayPitched(string name, Vector3 pos, float vol, float pitch, float minDist = 25f, float maxDist = 320f, float spatial = 1f)
+        {
+            var clip = Get(name);
+            if (!clip) { PlayAt(name, pos, vol, AudioDistance.Long); return; }
+            try
+            {
+                var go = new GameObject("ArqSom_" + name);
+                go.transform.position = pos;
+                var src = go.AddComponent<AudioSource>();
+                src.clip = clip;
+                src.pitch = Mathf.Clamp(pitch, 0.2f, 3f);
+                float master = 1f;
+                var am = GameInstance();
+                try { if (am) master = R.Get<float>(typeof(AudioManager), am, "_volume"); } catch { }
+                src.volume = Mathf.Clamp01(vol * master);
+                src.spatialBlend = Mathf.Clamp01(spatial);
+                src.rolloffMode = AudioRolloffMode.Logarithmic;
+                src.minDistance = minDist;
+                src.maxDistance = maxDist;
+                src.dopplerLevel = 0f;
+                src.priority = 20;
+                src.outputAudioMixerGroup = FxGroup();
+                src.Play();
+                UnityEngine.Object.Destroy(go, clip.length / src.pitch + 0.2f);
+                Note(name, pos, Mathf.Clamp01(vol), minDist, maxDist, src.spatialBlend, src.pitch); // sem o volume geral do jogo
+            }
+            catch (Exception e) { Plugin.L.LogWarning($"[sons] PlayPitched {name}: {e.Message}"); }
+        }
+
+        /// <summary>Teste: ultimo toque de cada som do mod tocado por PlayPitched (hora e volume estimado no ouvinte).</summary>
+        public static readonly Dictionary<string, (float at, float heard, float dist)> Played = new Dictionary<string, (float, float, float)>();
+
+        /// <summary>
+        /// Volume que chega na camera (queda logaritmica do Unity: 1 ate min, depois min/d, parada no max; misturada pelo
+        /// espaco 3D), guardado para o teste e escrito no log com o "sndlog on" do DevBridge.
+        /// </summary>
+        private static void Note(string name, Vector3 pos, float vol, float minDist, float maxDist, float spatial, float pitch)
+        {
+            try
+            {
+                var cam = GameInfo.CurCamera ? GameInfo.CurCamera.transform.position : pos;
+                float d = (cam - pos).magnitude;
+                float att = d <= minDist ? 1f : minDist / Mathf.Min(d, maxDist);
+                float heard = vol * ((1f - spatial) + spatial * att);
+                string key = name.StartsWith(Prefix, StringComparison.Ordinal) ? name.Substring(Prefix.Length) : name;
+                // camadas do mesmo som no mesmo instante (o grito tem duas): fica a mais alta
+                if (Played.TryGetValue(key, out var last) && Time.time - last.at < 0.5f && last.heard > heard) heard = last.heard;
+                Played[key] = (Time.time, heard, d);
+                if (Dev.SoundTrace.On)
+                    Dev.DevBridge.Trace($"  [som] {Time.time:0.00} {name} vol={vol:0.00} tom={pitch:0.00} a {d:0} m (min {minDist:0}, max {maxDist:0}, 3D {spatial:0.00}) -> chega {heard:0.00} (mod)");
+            }
+            catch { }
         }
 
         // ------------------------------------------------------------------ ambiente das ilhas

@@ -399,9 +399,13 @@ namespace ArquipelagoPerdido.Content
         private void PlayCues(Creature boss, int code, Vector3 point, float warn)
         {
             if (!(Sheet["cues"]?[code.ToString()] is JArray cues)) return;
+            bool mae = CorujaPose.IsMae(boss);
             foreach (var c in cues.OfType<JObject>())
             {
                 if ((string)c["when"] == "atingido") continue; // desfecho: so o cerebro sabe; fica para depois
+                // so = "mae" | "filhote": o som e de uma das duas metades da luta da Coruja
+                string only = (string)c["so"];
+                if (only == "mae" && !mae || only == "filhote" && mae) continue;
                 float t;
                 var tv = c["t"];
                 if (tv != null && tv.Type == JTokenType.String) t = (string)tv == "aviso" ? warn : -1f;
@@ -412,18 +416,34 @@ namespace ArquipelagoPerdido.Content
                 string at = (string)c["at"] ?? "boss";
                 var dist = ParseDist((string)c["dist"]);
                 bool repeat = (string)c["repeat"] == "aviso" && warn > 0f;
-                StartCoroutine(CueRun(boss, name, vol, at, dist, point, t, repeat ? warn : 0f));
+                // Coruja-mae: os sons do filhote saem mais graves nela (bicho 8x maior), a nao ser que a folha diga o tom;
+                // os coruja_mae_* ja sao dela
+                bool own = name != null && (name.StartsWith("coruja_mae") || name.StartsWith("coruja_filhote"));
+                float pitch = c.Value<float?>("pitch") ?? (mae && !own && name != null && name.StartsWith("coruja_") ? 0.55f : 1f);
+                // alcance (m) = som de chefe gigante: ouvido ate la, quase sem queda (min = 1/4 do alcance), espaco = 0 (na
+                // cabeca) a 1 (todo no ponto); intervalo (s) = no maximo um toque nesse tempo (eventos em salva)
+                float range = c.Value<float?>("alcance") ?? 0f, spatial = c.Value<float?>("espaco") ?? 1f;
+                float gap = c.Value<float?>("intervalo") ?? 0f;
+                if (gap > 0f)
+                {
+                    string key = code + "|" + name;
+                    if (_cueLast.TryGetValue(key, out var last) && Time.time - last < gap) continue;
+                    _cueLast[key] = Time.time;
+                }
+                StartCoroutine(CueRun(boss, name, vol, at, dist, point, t, repeat ? warn : 0f, pitch, range, spatial));
             }
         }
 
-        private IEnumerator CueRun(Creature boss, string name, float vol, string at, AudioDistance dist, Vector3 point, float delay, float repeatFor)
+        private static readonly Dictionary<string, float> _cueLast = new Dictionary<string, float>();
+
+        private IEnumerator CueRun(Creature boss, string name, float vol, string at, AudioDistance dist, Vector3 point, float delay, float repeatFor, float pitch = 1f, float range = 0f, float spatial = 1f)
         {
             if (delay > 0f) yield return new WaitForSeconds(delay);
-            if (repeatFor <= 0f) { PlaySound(name, Where(boss, at, point), vol, dist); yield break; }
+            if (repeatFor <= 0f) { PlaySound(name, Where(boss, at, point), vol, dist, 0, pitch, range, spatial); yield break; }
             float t = 0f;
             while (t < repeatFor)
             {
-                PlaySound(name, Where(boss, at, point), vol, dist);
+                PlaySound(name, Where(boss, at, point), vol, dist, 0, pitch, range, spatial);
                 float gap = t > repeatFor * 0.66f ? 0.15f : 0.45f;
                 yield return new WaitForSeconds(gap);
                 t += gap;
@@ -447,13 +467,23 @@ namespace ArquipelagoPerdido.Content
         }
 
         /// <summary>Som do mod (Arq_), do jogo ("Nome" ou "Nome#n" = Nome1..n) ou o substituto de um som novo que ainda nao existe.</summary>
-        private static void PlaySound(string name, Vector3 pos, float vol, AudioDistance dist, int depth = 0)
+        private static void PlaySound(string name, Vector3 pos, float vol, AudioDistance dist, int depth = 0, float pitch = 1f, float range = 0f, float spatial = 1f)
         {
             if (string.IsNullOrEmpty(name) || depth > 3) return;
             try
             {
-                if (ModSounds.Get(name)) { ModSounds.PlayAt(name, pos, vol, dist); return; }
-                if (_subst != null && _subst.TryGetValue(name, out var sub)) { PlaySound(sub, pos, vol, dist, depth + 1); return; }
+                if (ModSounds.Get(name))
+                {
+                    if (range > 0f) ModSounds.PlayPitched(name, pos, Mathf.Min(1f, vol), pitch, range * 0.25f, range, spatial);
+                    else if (Mathf.Abs(pitch - 1f) > 0.01f)
+                    {
+                        bool far = dist == AudioDistance.Long;
+                        ModSounds.PlayPitched(name, pos, Mathf.Min(1f, vol), pitch, far ? 50f : 15f, far ? 500f : 150f);
+                    }
+                    else ModSounds.PlayAt(name, pos, vol, dist);
+                    return;
+                }
+                if (_subst != null && _subst.TryGetValue(name, out var sub)) { PlaySound(sub, pos, vol, dist, depth + 1, pitch, range, spatial); return; }
                 int hash = name.IndexOf('#');
                 if (hash > 0 && int.TryParse(name.Substring(hash + 1), out int n))
                     AudioManager.PlayRandomClipAt(name.Substring(0, hash), 1, n, pos, false, dist, vol, 0.05f);

@@ -1,5 +1,9 @@
 using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 using HarmonyLib;
+using Newtonsoft.Json.Linq;
 using UnityEngine;
 
 namespace ArquipelagoPerdido.Content
@@ -11,12 +15,22 @@ namespace ArquipelagoPerdido.Content
     /// parada, mergulho com asas encolhidas e garras para a frente, grito com peito estufado e bico aberto.
     /// A cabeca segue o jogador mais perto (trava no alvo nas Garras) e fica nivelada quando o corpo inclina.
     /// O modo vem de Albatross._animState (SyncVar escrita pelo CorujaBrain no servidor):
-    /// 1 voo, 2 mergulho, 3 pairar, 4 subir batendo asa, 5 grito, 6 garras, 7 giro da fase 2, 8 carregando corpo (1.1.6).
+    /// 1 voo, 2 mergulho, 3 pairar, 4 subir batendo asa, 5 grito, 6 garras, 7 o filhote chamando a mae, 8 carregando
+    /// corpo (1.1.6), 9 escondida (a mae esperando no horizonte; a malha nao desenha), 10 a mae chegando do horizonte
+    /// (plana com as asas erguidas). O bit 0x80 diz que ela e a Coruja-mae: quem entra no meio da luta ja ve a mae
+    /// grande pela SyncVar, sem depender de evento (CorujaMae).
+    /// A Coruja-mae (e o chamado do filhote) se mexe pelos clipes do Astra (assets/anims/boss_214_mae.anim.json, modo
+    /// "bones"): um clipe de base por modo (voo, pairar, rasante, garras, chegada, morte) e um clipe por ataque, disparado
+    /// pelo evento do cerebro (Cue) e esticado para caber no aviso. O voo (trajetoria) segue do cerebro; a cabeca ainda
+    /// procura o jogador por cima dos clipes de voo. Sem o arquivo, a mae usa a pose procedural do filhote.
     /// Descanso: pelos bindposes da malha (nao depende do que o Animator deixou). Cada osso gira em torno dos eixos da
     /// ave (direita, cima, frente) convertidos para o espaco do pai na pose de descanso.
     /// </summary>
     internal sealed class CorujaPose : MonoBehaviour
     {
+        /// <summary>Bit da Coruja-mae em _animState; o modo da pose fica nos 7 bits de baixo.</summary>
+        public const byte MaeBit = 0x80, Hidden = 9, Chegada = 10;
+
         public static int Frames, Hoots;
         public static float MaxWingStep; // maior giro da asa entre dois quadros (teste: os ossos mexem)
         public static float MinLockLook = 180f; // menor angulo cabeca x alvo com a cabeca travada (teste)
@@ -45,9 +59,17 @@ namespace ArquipelagoPerdido.Content
         private Transform _lock;
         private float _lockUntil, _puffAt = -99f, _nextHoot, _nextFlapSound, _nextPass;
         private Quaternion _lastWing;
+        private SkinnedMeshRenderer _smr;
+        private bool _hidden;
+        private float _size = 1f;
+        private float _cryAt = -99f;
 
         public Transform HeadBone => _b[Head];
+        /// <summary>A malha esta escondida (modo 9).</summary>
+        public bool IsHidden => _hidden;
         public Transform BeakBone => _b[Beak];
+        /// <summary>Malha com os ossos (a CorujaMae escala o pai dos ossos e acha os olhos por ela).</summary>
+        public SkinnedMeshRenderer Skin => _smr;
         /// <summary>Graus entre o bico e o alvo travado (teste).</summary>
         public float Look { get; private set; } = 180f;
         public bool Locked => _lock && Time.time < _lockUntil;
@@ -90,9 +112,10 @@ namespace ArquipelagoPerdido.Content
         public static Vector3 Talons(Creature c)
         {
             var p = Of(c);
+            float size = CorujaMae.SizeOf(c); // a mae: tudo 8x
             if (p && p._ok && p._b[FootR] && p._b[FootL])
-                return (p._b[FootR].position + p._b[FootL].position) * 0.5f - c.transform.up * TalonDrop;
-            return BossFx.Center(c) - c.transform.up * 1.5f;
+                return (p._b[FootR].position + p._b[FootL].position) * 0.5f - c.transform.up * (TalonDrop * size);
+            return BossFx.Center(c) - c.transform.up * (1.5f * size);
         }
 
         /// <summary>Grito: inspira (estufa, cabeca para tras) ate 0,9 s, depois bico aberto e cabeca para a frente ate 1,5 s.</summary>
@@ -125,6 +148,7 @@ namespace ArquipelagoPerdido.Content
                 if (r.gameObject.activeInHierarchy) break;
             }
             if (!smr) { Plugin.L.LogWarning("[coruja] pose: sem malha com ossos"); return; }
+            _smr = smr;
             var bones = smr.bones;
             var bp = smr.sharedMesh.bindposes;
             var bindW = new Quaternion[10];
@@ -157,14 +181,41 @@ namespace ArquipelagoPerdido.Content
             var anim = GetComponentInChildren<Animator>(true);
             if (anim) anim.enabled = false;
             _ok = true;
+            // os clipes do Astra partem do descanso dos bindposes do albatroz: confere (so ossos filhos; o corpo e relativo a malha)
+            if (Clips.Count > 0)
+            {
+                RestError = 0f;
+                for (int i = 1; i < 10; i++) RestError = Mathf.Max(RestError, Quaternion.Angle(_bind[i], _rest[i]));
+                Plugin.L.LogInfo($"[coruja] clipes: {ClipLoad}, descanso do arquivo x jogo ate {RestError:0.0} graus");
+            }
             Plugin.L.LogInfo($"[coruja] pose procedural ligada (bico x frente: {ang:0} graus, animator {(anim ? "desligado" : "ausente")})");
         }
 
         private static float Damp(float cur, float target, float rate, float dt) => Mathf.Lerp(cur, target, 1f - Mathf.Exp(-rate * dt));
 
-        private byte Mode()
+        private byte Raw()
         {
             try { return _alb ? _alb._animState.Value : (byte)1; } catch { return 1; }
+        }
+
+        /// <summary>A 214 e a Coruja-mae (bit 0x80 em _animState); vale em todo cliente.</summary>
+        public static bool IsMae(Creature c)
+        {
+            try { return c is Albatross a && c.ID == 214 && (a._animState.Value & MaeBit) != 0; } catch { return false; }
+        }
+
+        /// <summary>Modo da pose (7 bits de baixo de _animState); 0 sem coruja.</summary>
+        public static byte ModeOf(Creature c)
+        {
+            try { return c is Albatross a && c.ID == 214 ? (byte)(a._animState.Value & 0x7F) : (byte)0; } catch { return 0; }
+        }
+
+        /// <summary>Esconde a malha (modo 9: o filhote sumiu na neve) sem parar os ossos.</summary>
+        private void Hide(bool on)
+        {
+            if (on == _hidden) return;
+            _hidden = on;
+            foreach (var r in GetComponentsInChildren<SkinnedMeshRenderer>(true)) if (r) r.forceRenderingOff = on;
         }
 
         private void LateUpdate()
@@ -173,7 +224,16 @@ namespace ArquipelagoPerdido.Content
             float dt = Mathf.Max(Time.deltaTime, 1e-4f);
             float now = Time.time;
             bool dead = _c.IsDead;
-            byte mode = dead ? (byte)0 : Mode();
+            byte raw = Raw();
+            bool mae = (raw & MaeBit) != 0;
+            if (mae) CorujaMae.Ensure(_c, this, (raw & 0x7F) == Hidden);
+            byte mode = dead ? (byte)0 : (byte)(raw & 0x7F);
+            Hide(mode == Hidden);
+            if (mode == Hidden) mode = 1;
+            // a mae e ~8x maior: bate as asas mais devagar (a ave grande bate com frequencia menor, ~1/raiz do tamanho)
+            float size = CorujaMae.SizeOf(_c);
+            float slowWing = 1f / Mathf.Sqrt(size);
+            _size = size;
 
             // movimento da raiz (vale igual no servidor e no cliente)
             var pos = transform.position;
@@ -215,6 +275,9 @@ namespace ArquipelagoPerdido.Content
                 case 8: // 1.1.6 carregando o corpo: batida forte e funda, corpo inclinado de esforco, garras para baixo
                     hz = 2.4f; amp = 42f; bias = 8f; sweep = -8f; fold = 6f; twist = 14f; pitch = -24f; tail = -14f; foot = -40f;
                     break;
+                case Chegada: // a mae chegando (sem clipe): plana com as asas erguidas em V, batida lenta e curta
+                    hz = 0.35f; amp = 12f; bias = 36f; sweep = -4f; fold = 0f; twist = 6f; pitch = -8f; tail = -6f; foot = 30f;
+                    break;
                 default: // 1: voo. Plana; bate em rajadas, para subir ou quando esta devagar
                 {
                     if (now >= _nextBurst && now >= _burstUntil)
@@ -237,9 +300,12 @@ namespace ArquipelagoPerdido.Content
                 if (pt < 0.9f) { puff = Mathf.SmoothStep(0f, 1f, pt / 0.9f); bias += 14f * puff; sweep -= 10f * puff; }
                 else { puff = 1f - Mathf.Clamp01((pt - 0.9f) / 0.7f) * 0.6f; beak = 32f; bias += 4f; sweep += 6f; }
             }
+            // choro do filhote: abre o bico e ergue a cabeca (HeadAim) por 0,9 s
+            float ct = now - _cryAt;
+            if (ct >= 0f && ct < 0.9f && !dead) beak = Mathf.Max(beak, 34f * Mathf.Sin(ct / 0.9f * Mathf.PI));
 
             float r = mode == 6 || mode == 2 ? 9f : 5f; // entra no mergulho mais depressa
-            _hz = Damp(_hz, hz, 4f, dt);
+            _hz = Damp(_hz, hz * slowWing, 4f, dt);
             _amp = Damp(_amp, amp, r, dt);
             _bias = Damp(_bias, bias, r, dt);
             _sweep = Damp(_sweep, sweep, r, dt);
@@ -261,33 +327,40 @@ namespace ArquipelagoPerdido.Content
             float bank = _turn * 10f;                            // asa de dentro da curva um pouco mais baixa
 
             // ---------------------------------------------------------- ossos
-            Rot(Body, Q(_right[Body], _pitch + s * _amp * 0.05f));
-            _b[Body].localScale = _bodyScale * (1f + 0.12f * _puff);
-            Rot(Tail, Q(_right[Tail], _tailPitch) * Q(_up[Tail], _tailYaw));
-            for (int k = 0; k < 2; k++)
-            {
-                int w = k == 0 ? WingR : WingL, w2 = k == 0 ? Wing2R : Wing2L;
-                float side = k == 0 ? 1f : -1f;
-                float th = _bias + _amp * s + (k == 0 ? -bank : bank);
-                float sw = _sweep + _amp * 0.22f * up - _amp * 0.12f * Mathf.Max(0f, -c); // vai a frente na descida
-                Rot(w, Q(_fwd[w] * side, th) * Q(_up[w] * side, sw) * Q(-_right[w], _twist + _amp * 0.25f * -c));
-                float th2 = _amp * 0.45f * Mathf.Sin(_phase - 0.7f) - _fold * 0.15f;
-                float fold2 = _fold + _amp * 0.9f * up;
-                Rot(w2, Q(_fwd[w2] * side, th2) * Q(_up[w2] * side, fold2));
-            }
-            Rot(FootR, Q(_right[FootR], _foot) * Q(_fwd[FootR], -6f));
-            Rot(FootL, Q(_right[FootL], _foot) * Q(_fwd[FootL], 6f));
-
             Look = 180f;
-            HeadAim(now, dt, dead, mode);
-            Rot(Beak, Q(_right[Beak], _beak));
+            UpdateClip(mode, mae, dead);
+            if (_clip != null) ApplyClip(now, dt, dead, mode);
+            else
+            {
+                Rot(Body, Q(_right[Body], _pitch + s * _amp * 0.05f));
+                _b[Body].localScale = _bodyScale * (1f + 0.12f * _puff);
+                Rot(Tail, Q(_right[Tail], _tailPitch) * Q(_up[Tail], _tailYaw));
+                for (int k = 0; k < 2; k++)
+                {
+                    int w = k == 0 ? WingR : WingL, w2 = k == 0 ? Wing2R : Wing2L;
+                    float side = k == 0 ? 1f : -1f;
+                    float th = _bias + _amp * s + (k == 0 ? -bank : bank);
+                    float sw = _sweep + _amp * 0.22f * up - _amp * 0.12f * Mathf.Max(0f, -c); // vai a frente na descida
+                    Rot(w, Q(_fwd[w] * side, th) * Q(_up[w] * side, sw) * Q(-_right[w], _twist + _amp * 0.25f * -c));
+                    float th2 = _amp * 0.45f * Mathf.Sin(_phase - 0.7f) - _fold * 0.15f;
+                    float fold2 = _fold + _amp * 0.9f * up;
+                    Rot(w2, Q(_fwd[w2] * side, th2) * Q(_up[w2] * side, fold2));
+                }
+                Rot(FootR, Q(_right[FootR], _foot) * Q(_fwd[FootR], -6f));
+                Rot(FootL, Q(_right[FootL], _foot) * Q(_fwd[FootL], 6f));
+
+                HeadAim(now, dt, dead, mode);
+                Rot(Beak, Q(_right[Beak], _beak));
+            }
+            Fade(dt);
+            _lastMode = mode;
 
             float step = Quaternion.Angle(_lastWing, _b[WingR].localRotation);
             _lastWing = _b[WingR].localRotation;
             if (Frames > 2 && step < 45f) MaxWingStep = Mathf.Max(MaxWingStep, step);
             Frames++;
 
-            Sounds(now, mode, dead);
+            if (!_hidden) Sounds(now, mode, dead, size);
         }
 
         private static Quaternion Q(Vector3 axis, float deg) => Quaternion.AngleAxis(deg, axis);
@@ -313,7 +386,8 @@ namespace ArquipelagoPerdido.Content
             if (Locked) { tgt = _lock; rate = 24f; }
             else if (mode != 2 && mode != 6 && mode != 8)
             {
-                float bd = 70f * 70f;
+                float reach = 70f * Mathf.Min(_size, 3f); // a mae olha quem esta mais longe
+                float bd = reach * reach;
                 foreach (var pl in PlayerManager.AlivePlayers)
                 {
                     if (!pl || !pl.Transform) continue;
@@ -336,12 +410,15 @@ namespace ArquipelagoPerdido.Content
             if (mode == 2 || mode == 6) dir = Locked ? dir : transform.forward;
             if (mode == 8) dir = Vector3.Slerp(transform.forward, Vector3.down, 0.25f); // rota: olha adiante e um pouco abaixo
             if (mode == 5 && now - _puffAt < 0.9f) dir = Vector3.Slerp(dir.normalized, Vector3.up, 0.35f);
+            if (now >= _cryAt && now - _cryAt < 0.9f) { dir = Vector3.Slerp(dir.normalized, Vector3.up, 0.4f); rate = 14f; }
 
-            // limite: 75 graus de giro, 45 de inclinacao, medidos na raiz
+            // limite: 75 graus de giro, 45 de inclinacao, medidos na raiz; a mae gira a cabeca como coruja (170 e 70): os
+            // olhos te seguem mesmo quando ela voa de lado ou de costas
+            bool big = _size > 1.5f;
             var local = Quaternion.Inverse(root) * dir;
-            float yaw = Mathf.Clamp(Mathf.Atan2(local.x, local.z) * Mathf.Rad2Deg, -75f, 75f);
+            float yaw = Mathf.Clamp(Mathf.Atan2(local.x, local.z) * Mathf.Rad2Deg, big ? -170f : -75f, big ? 170f : 75f);
             float flat = new Vector2(local.x, local.z).magnitude;
-            float pitch = Mathf.Clamp(Mathf.Atan2(local.y, flat) * Mathf.Rad2Deg, -45f, 45f);
+            float pitch = Mathf.Clamp(Mathf.Atan2(local.y, flat) * Mathf.Rad2Deg, big ? -70f : -45f, big ? 70f : 45f);
             var clamped = root * (Quaternion.Euler(-pitch, yaw, 0f) * Vector3.forward);
             var upRef = Vector3.Slerp(transform.up, Vector3.up, 0.75f);
             var want = Quaternion.LookRotation(clamped, upRef) * _headRel;
@@ -352,29 +429,315 @@ namespace ArquipelagoPerdido.Content
             if (tgt && Locked) MinLockLook = Mathf.Min(MinLockLook, Look);
         }
 
-        /// <summary>Chamado parado (pio grave) por timer proprio e asas macias quando bate forte (laco da nevasca usa isto).</summary>
-        private void Sounds(float now, byte mode, bool dead)
+        /// <summary>
+        /// Chamado parado (pio grave) por timer proprio e asas macias quando bate forte (laco da nevasca usa isto).
+        /// A mae (size > 1) usa os sons dela (coruja_mae_pio, coruja_mae_asas), ouvidos de mais longe.
+        /// </summary>
+        private void Sounds(float now, byte mode, bool dead, float size)
         {
             if (dead) return;
             var at = _b[Head] ? _b[Head].position : transform.position;
+            bool big = size > 1.5f;
             if (now >= _nextHoot && (mode == 1 || mode == 3 || mode == 4))
             {
-                // na nevasca ela some na neblina: pia mais vezes (e o que diz onde ela esta)
+                // na nevoa ela some: pia mais vezes (e o que diz onde ela esta)
                 _nextHoot = now + (Blizzard.Active ? UnityEngine.Random.Range(4f, 7f) : UnityEngine.Random.Range(6f, 11f));
                 Hoots++;
-                ModSounds.PlayAt("coruja_pio", at, 1.1f, AudioDistance.Long);
+                if (big) MaePio(at);
+                else ModSounds.PlayAt("coruja_pio", at, 1.1f, AudioDistance.Long);
             }
             // passou perto do jogador local: o ar das asas
             var me = Player.LocalPlayer;
-            if (me && me.Transform && now >= _nextPass && _speed > 9f && (me.Transform.position - transform.position).sqrMagnitude < 18f * 18f)
+            float near = 18f * Mathf.Min(size, 3f);
+            if (me && me.Transform && now >= _nextPass && _speed > 9f && (me.Transform.position - transform.position).sqrMagnitude < near * near)
             {
                 _nextPass = now + 2.5f;
-                ModSounds.PlayAt("coruja_asas", transform.position, 0.8f, AudioDistance.Medium);
+                if (big) ModSounds.PlayPitched("coruja_asas", transform.position, 1f, 0.6f, 30f, 220f);
+                else ModSounds.PlayAt("coruja_asas", transform.position, 0.8f, AudioDistance.Medium);
             }
             if ((mode == 3 || mode == 4 || mode == 5 || mode == 8) && now >= _nextFlapSound && _amp > 25f)
             {
-                _nextFlapSound = now + (mode == 8 ? 0.8f : 1.1f);
-                ModSounds.PlayAt("coruja_asas", transform.position, 0.55f, AudioDistance.Medium);
+                _nextFlapSound = now + (mode == 8 ? 0.8f : 1.1f) * (big ? 1.8f : 1f);
+                // a mae: a batida grave de asa gigante (coruja_mae_asas, ja no tom dela)
+                if (big) ModSounds.PlayPitched("coruja_mae_asas", transform.position, 0.85f, UnityEngine.Random.Range(0.92f, 1.06f), 40f, 420f);
+                else ModSounds.PlayAt("coruja_asas", transform.position, 0.55f, AudioDistance.Medium);
+            }
+        }
+
+        // ------------------------------------------------------------------ clipes do Astra (boss_214_mae.anim.json)
+
+        private sealed class Clip
+        {
+            public string Name;
+            public float Length, Fps = 20f;
+            public bool Loop;
+            public int Frames;
+            public readonly Quaternion[][] Keys = new Quaternion[10][]; // por osso: inverse(descanso do arquivo) * lr
+            public readonly List<(float t, string name)> Events = new List<(float, string)>();
+        }
+
+        private static Dictionary<string, Clip> _clips;
+        public static int ClipsPlayed, ClipEvents;                       // teste
+        public static readonly HashSet<string> ClipsSeen = new HashSet<string>(); // teste: clipes que tocaram
+        public static string ClipLoad = "";                              // teste: resumo da carga
+        /// <summary>Teste: maior diferenca (graus) entre o descanso do arquivo e o dos bindposes do jogo (ossos filhos).</summary>
+        public static float RestError = -1f;
+        private static readonly Quaternion[] _rest = new Quaternion[10];
+
+        /// <summary>Clipes da mae, carregados uma vez. Vazio (pose procedural) se o arquivo falta ou nao tem os 10 ossos.</summary>
+        private static Dictionary<string, Clip> Clips
+        {
+            get
+            {
+                if (_clips != null) return _clips;
+                _clips = new Dictionary<string, Clip>();
+                try
+                {
+                    var f = Path.Combine(Plugin.Dir, "anims", "boss_214_mae.anim.json");
+                    if (!File.Exists(f)) { ClipLoad = "sem arquivo"; return _clips; }
+                    var j = JObject.Parse(File.ReadAllText(f));
+                    float fps = j.Value<float?>("fps") ?? 20f;
+                    var rest = new Quaternion[10];
+                    for (int i = 0; i < 10; i++)
+                    {
+                        var r = (JArray)j["rest"][Names[i]]["lr"];
+                        _rest[i] = Norm(new Quaternion((float)r[0], (float)r[1], (float)r[2], (float)r[3]));
+                        rest[i] = Quaternion.Inverse(_rest[i]);
+                    }
+                    foreach (var kv in (JObject)j["clips"])
+                    {
+                        var jc = (JObject)kv.Value;
+                        var c = new Clip { Name = kv.Key, Length = (float)jc["length"], Loop = jc.Value<bool?>("loop") ?? false, Fps = fps };
+                        int n = int.MaxValue;
+                        for (int i = 0; i < 10; i++)
+                        {
+                            var lr = (JArray)jc["bones"][Names[i]]["lr"];
+                            var keys = new Quaternion[lr.Count];
+                            for (int k = 0; k < lr.Count; k++)
+                            {
+                                var q = (JArray)lr[k];
+                                keys[k] = Norm(rest[i] * Norm(new Quaternion((float)q[1], (float)q[2], (float)q[3], (float)q[4])));
+                            }
+                            c.Keys[i] = keys;
+                            n = Mathf.Min(n, keys.Length);
+                        }
+                        if (n < 2) continue;
+                        c.Frames = n;
+                        if (jc["events"] is JArray ev)
+                            foreach (var e in ev.OfType<JObject>()) c.Events.Add(((float)e["t"], (string)e["name"]));
+                        _clips[c.Name] = c;
+                    }
+                    ClipLoad = $"{_clips.Count} clipes";
+                    Plugin.L.LogInfo($"[coruja] clipes da mae: {string.Join(", ", _clips.Keys)}");
+                }
+                catch (Exception e) { _clips.Clear(); ClipLoad = "erro: " + e.Message; Plugin.L.LogWarning("[coruja] boss_214_mae.anim.json: " + e.Message); }
+                return _clips;
+            }
+        }
+
+        private static Quaternion Norm(Quaternion q)
+        {
+            float m = Mathf.Sqrt(q.x * q.x + q.y * q.y + q.z * q.z + q.w * q.w);
+            return m > 1e-6f ? new Quaternion(q.x / m, q.y / m, q.z / m, q.w / m) : Quaternion.identity;
+        }
+
+        private Clip _clip;                 // tocando agora (null = pose procedural)
+        private float _clipT, _clipRate = 1f;
+        private bool _oneShot;              // clipe de evento: segura ate acabar, depois volta ao de base
+        private readonly Quaternion[] _from = new Quaternion[10];
+        private float _fadeT = 1f, _fadeDur = 0.25f;
+        private float _headW;               // quanto a cabeca segue o jogador por cima do clipe
+        private byte _lastMode;
+        private float _rainClipAt, _featherClipAt;
+
+        /// <summary>Clipe de base de cada modo da mae (o filhote fica na pose procedural).</summary>
+        private static string BaseClip(byte mode)
+        {
+            switch (mode)
+            {
+                case 0: return "MaeMorte";
+                case 2: return "MaeRasante";
+                case 3: case 5: return "MaePairar";
+                case 6: return "MaeGarrasMergulho";
+                case Chegada: return "MaeChegada";
+                default: return "MaeVoo"; // 1 voo, 4 subindo, 8 carregando
+            }
+        }
+
+        /// <summary>
+        /// Quanto a cabeca procura o jogador por cima do clipe: a mae esta sempre te encarando (na nevoa so os olhos
+        /// aparecem); nos mergulhos um pouco menos, e na morte nada.
+        /// </summary>
+        private static float HeadFollow(string clip)
+        {
+            switch (clip)
+            {
+                case "MaeMorte": return 0f;
+                case "MaeRasante": case "MaeGarrasMergulho": case "MaeGarrasImpacto": return 0.7f;
+                default: return 0.92f;
+            }
+        }
+
+        private bool PlayClip(string name, float duration = 0f, bool oneShot = true)
+        {
+            if (!_ok || !Clips.TryGetValue(name, out var c)) return false;
+            Snapshot(oneShot ? 0.12f : 0.3f);
+            _clip = c;
+            _clipT = 0f;
+            _clipRate = duration > 0.05f ? c.Length / duration : 1f;
+            _oneShot = oneShot;
+            ClipsPlayed++;
+            ClipsSeen.Add(name);
+            return true;
+        }
+
+        /// <summary>Guarda a pose atual: a proxima (clipe ou procedural) entra misturando a partir dela.</summary>
+        private void Snapshot(float secs)
+        {
+            for (int i = 0; i < 10; i++) if (_b[i]) _from[i] = _b[i].localRotation;
+            _fadeT = 0f;
+            _fadeDur = secs;
+        }
+
+        private void UpdateClip(byte mode, bool mae, bool dead)
+        {
+            bool done = _clip != null && !_clip.Loop && _clipT >= _clip.Length;
+            if (mae && dead)
+            {
+                if (_clip == null || _clip.Name != "MaeMorte") PlayClip("MaeMorte", 0f, false);
+                return;
+            }
+            // saiu da passada do rasante: o clipe da saida (sobe em arco)
+            if (mae && _lastMode == 2 && mode != 2 && mode != 0) { PlayClip("MaeRasanteSaida"); return; }
+            if (_oneShot && !done) return;
+            if (!mae)
+            {
+                if (_clip != null) { Snapshot(0.3f); _clip = null; _oneShot = false; }
+                return;
+            }
+            string want = BaseClip(mode);
+            if (_clip == null || _clip.Name != want || _oneShot) PlayClip(want, 0f, false);
+            if (_clip != null && !_oneShot) _clipRate = mode == 4 ? 1.6f : mode == 8 ? 1.3f : 1f; // subindo: bate mais depressa
+        }
+
+        private void ApplyClip(float now, float dt, bool dead, byte mode)
+        {
+            var c = _clip;
+            float prev = _clipT;
+            _clipT += dt * _clipRate;
+            float f = _clipT * c.Fps;
+            int last = c.Frames - 1;
+            if (c.Loop) { f %= last; if (f < 0f) f += last; }
+            else f = Mathf.Clamp(f, 0f, last);
+            int i0 = Mathf.Min((int)f, last), i1 = Mathf.Min(i0 + 1, last);
+            float u = f - i0;
+            for (int i = 0; i < 10; i++)
+                if (_b[i]) _b[i].localRotation = _bind[i] * Quaternion.Slerp(c.Keys[i][i0], c.Keys[i][i1], u);
+            _b[Body].localScale = _bodyScale;
+
+            // a cabeca procura o jogador por cima dos clipes de voo e dos avisos
+            _headW = Damp(_headW, dead ? 0f : HeadFollow(c.Name), 6f, dt);
+            var head = _b[Head];
+            if (head)
+            {
+                var fromClip = head.rotation;
+                if (_headW > 0.01f && !dead)
+                {
+                    var beak = _b[Beak] ? _b[Beak].localRotation : Quaternion.identity;
+                    HeadAim(now, dt, dead, mode);
+                    head.rotation = Quaternion.Slerp(fromClip, head.rotation, _headW);
+                    if (_b[Beak]) _b[Beak].localRotation = beak;
+                }
+                else { _headWorld = fromClip; _headInit = true; } // quando voltar a procurar, parte da cabeca do clipe
+            }
+
+            // eventos do clipe (na volta do laco tambem)
+            if (c.Events.Count == 0) return;
+            float L = c.Length;
+            float a = c.Loop ? prev % L : prev, b = c.Loop ? _clipT % L : _clipT;
+            foreach (var (t, name) in c.Events)
+            {
+                bool hit = c.Loop && b < a ? (t > a || t <= b) : (t > a && t <= b);
+                if (hit) ClipEvent(c.Name, name);
+            }
+        }
+
+        /// <summary>Mistura da pose guardada (Snapshot) para a atual em _fadeDur s.</summary>
+        private void Fade(float dt)
+        {
+            if (_fadeT >= 1f) return;
+            _fadeT = Mathf.Min(1f, _fadeT + dt / Mathf.Max(0.01f, _fadeDur));
+            float k = Mathf.SmoothStep(0f, 1f, _fadeT);
+            for (int i = 0; i < 10; i++)
+                if (_b[i]) _b[i].localRotation = Quaternion.Slerp(_from[i], _b[i].localRotation, k);
+        }
+
+        /// <summary>Sons presos ao clipe (o resto vem dos eventos do cerebro, na folha boss_sfx).</summary>
+        private void ClipEvent(string clip, string ev)
+        {
+            ClipEvents++;
+            var at = _b[Head] ? _b[Head].position : transform.position;
+            switch (ev)
+            {
+                case "batida": // a batida das asas gigantes na chegada: grave, ouvida de longe
+                    ModSounds.PlayPitched("coruja_mae_asas", transform.position, 1f, UnityEngine.Random.Range(0.85f, 0.95f), 140f, 900f, 0.7f);
+                    Blizzard.Pulse(0.25f);
+                    break;
+                case "pio":
+                    if (clip == "MaePio") MaePio(at);
+                    break;
+            }
+        }
+
+        /// <summary>O pio da mae (coruja_mae_pio; sem ele, o pio do filhote bem mais grave): diz onde ela esta na nevoa.</summary>
+        private static void MaePio(Vector3 at)
+        {
+            if (ModSounds.Get("coruja_mae_pio")) ModSounds.PlayPitched("coruja_mae_pio", at, 1f, 1f, 80f, 650f, 0.8f);
+            else ModSounds.PlayPitched("coruja_pio", at, 1f, 0.55f, 60f, 600f);
+        }
+
+        /// <summary>
+        /// Evento do cerebro (BossFx) -> clipe. Os avisos esticam o clipe para o golpe cair no fim do aviso; os golpes
+        /// em salva (estalactites, penas) tocam o clipe uma vez so por salva.
+        /// </summary>
+        public static void Cue(Creature boss, int code, Vector3 b, float warn)
+        {
+            var p = Of(boss);
+            if (!p || !p._ok) return;
+            float now = Time.time;
+            switch (code)
+            {
+                case BossFx.CorTroca: p.PlayClip("FilhoteChama"); return;
+                case BossFx.CorChoro: p._cryAt = now; return;
+                case BossFx.CorMae: p.PlayClip("MaeRugido"); return;
+            }
+            if (!IsMae(boss)) return;
+            switch (code)
+            {
+                case BossFx.CorRasante: p.PlayClip("MaeRasanteAviso", warn > 0f ? warn : 1.1f); break;
+                case BossFx.CorAlerta: p.PlayClip("MaeGarrasAviso", warn > 0f ? warn : 1f); break;
+                case BossFx.CorImpacto: p.PlayClip("MaeGarrasImpacto"); break;
+                case BossFx.CorRajada: p.PlayClip("MaeDecola"); break;
+                case BossFx.CorGritoMae:
+                {
+                    // o golpe do clipe (1,4 s de 1,9) cai junto com o fim do aviso
+                    float w = (warn > 0f ? warn : 1.3f) + 0.1f;
+                    p.PlayClip("MaeGrito", 1.9f * w / 1.4f);
+                    break;
+                }
+                case BossFx.CorChuva:
+                    if (now < p._rainClipAt) break;
+                    p._rainClipAt = now + 1f;
+                    // b.x = tamanho da estalactite: 2,5 na Nevasca (clipe da chuva), menor no granizo (um pio no voo)
+                    if (b.x >= 2.2f) p.PlayClip("MaeChuva", 1.4f * Mathf.Max(0.6f, warn > 0f ? warn : 1.2f) / 1.2f);
+                    else p.PlayClip("MaePio");
+                    break;
+                case BossFx.CorPenas: p.PlayClip("MaePenasAviso", warn > 0f ? warn : 0.8f); break;
+                case BossFx.CorPena:
+                    if (now < p._featherClipAt) break;
+                    p._featherClipAt = now + 0.4f;
+                    p.PlayClip("MaePenas");
+                    break;
             }
         }
     }
@@ -400,7 +763,24 @@ namespace ArquipelagoPerdido.Content
         {
             if (__instance.ID != 214) return;
             _dying = true;
-            try { ModSounds.PlayAt("coruja_dor", __instance.transform.position, 1.3f, AudioDistance.Long); } catch { }
+            try
+            {
+                var at = BossFx.Center(__instance);
+                if (CorujaPose.IsMae(__instance))
+                {
+                    CorujaBrain.MaeDiedAt = Time.time;
+                    // a mae cai: o grito de morte dela (coruja_mae_morte), ouvido na ilha toda; sem ele, a dor do filhote grave
+                    if (ModSounds.Get("coruja_mae_morte")) ModSounds.PlayPitched("coruja_mae_morte", at, 1f, 1f, 120f, 900f, 0.5f);
+                    else
+                    {
+                        ModSounds.PlayPitched("coruja_dor", at, 1f, 0.45f, 60f, 600f, 0.5f);
+                        ModSounds.PlayPitched("coruja_grito", at, 0.9f, 0.5f, 60f, 600f, 0.5f);
+                    }
+                    Blizzard.Duck(4f);
+                }
+                else ModSounds.PlayAt("coruja_dor", at, 1.3f, AudioDistance.Long);
+            }
+            catch { }
         }
 
         [HarmonyPatch(typeof(Albatross), "OnDeath"), HarmonyFinalizer]

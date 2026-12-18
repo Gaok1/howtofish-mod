@@ -281,6 +281,53 @@ Depois: recarga global 3,5 s, Tempestade com 7 pontos, mergulho duplo, raio solt
 
 ## 4. Coruja-das-Neves (214)
 
+> **Filhote e Coruja-mãe (18/12/2026).** Pedido do usuário: os ovos do ninho são gigantes e a coruja é pequena. A
+> coruja de antes vira o **filhote** (primeira metade da vida, com os 4 ataques da antiga fase 1, sem nevasca). Na
+> metade surge a **Coruja-mãe**: a mesma criatura 214, 8x maior (~39 m de asa). Derrotar a mãe é a morte da 214 (carne,
+> museu, Cemitério). Estrela-guia do usuário: "você nem consegue ver ela, aí dá medo; você ouve ela GRITAR e só vê os
+> OLHOS quando ela está bem pertinho, e aí ela está GIGANTE".
+> - **Troca (~35 s, imortal, relógio parado):** o filhote para e chama a mãe (clipe `FilhoteChama`, som
+>   `coruja_filhote_chama`), foge chorando 6,5 s (2074, `coruja_filhote_chora`); escondida (modo 9) a 300 m, o grito
+>   gigante (2072, `coruja_mae_piado`, alcance 1.500 m, quase sem direção); ela aparece (2075, `coruja_mae_chegada`) e vem
+>   planando com as asas erguidas (modo 10, clipe `MaeChegada`) a 13 m/s; a 34 m grita de novo (2073, clipe `MaeRugido`,
+>   `coruja_mae_rugido`) e a luta começa. O `_bossSpawnTick` (SyncVar do BossManager) anda junto com o tempo na troca,
+>   então o tempo que falta para todo cliente fica parado.
+> - **Névoa (Blizzard, direção do Astra em `blender/bosses/DIRECAO_tempestade_mae.md`, referência aprovada
+>   `build/previews/coruja_mae_chegada_nevoa.mp4`):** do ambiente inteiro, clara, por linhas: chamado (vista do jogo),
+>   grito 102 m, chegada 90 → 45 m pela distância dela, luta 3 m (fecha em 1,25 s no grito da chegada). O corpo dela pega
+>   o fog inteiro (camuflagem; sem silhueta), e do grito em diante uma esfera na cor do fog troca o céu (senão o corpo
+>   aparecia contra o degradê do céu). Na câmera: neve soprada sem fog (até 1.450 traços), planos da folha
+>   `nevoa_volume.png` na tela (metade da opacidade do Astra, pedido do usuário) e véu. Vento `nevasca` com volume por
+>   linha e abafado no grito da chegada.
+> - **Olhos:** anéis presos ao osso da cabeça nos marcadores `olho_r`/`olho_l` (sem fog, misturados por alfa: somar azul
+>   no fog claro dava branco), só de perto (inteiros até 45 m, somem aos 75 m), e um halo na tela por olho
+>   (`olho_halo.png` do Astra) que espalha a luz na névoa, mais forte quanto mais densa. A cabeça gira como coruja (170
+>   graus) e te encara o tempo todo.
+> - **Ritmo (pedido: "rápida como a baleia mutante do Vulcão"):** voa a ~40 m/s em volta do alvo (38 m) com guinadas a 56
+>   m/s a cada 1 a 2 s (troca de lado, mergulho no alvo, abre), um ataque a cada 1,3 s, avisos curtos; a chuva e as penas
+>   são feitas em movimento.
+> - **Animação:** clipes do Astra (`assets/anims/boss_214_mae.anim.json`, 18 clipes) tocados pela `CorujaPose`: um de base
+>   por modo e um por ataque, esticado para caber no aviso; o voo (trajetória) é do cérebro.
+> - **Sons:** escolhidos pelo Astra entre ~110 candidatos do Explorar (`assets/sounds_src/escolha_coruja_mae.md`),
+>   tocados pela folha `boss_sfx.json` (campos novos `alcance`, `espaco`, `intervalo` e `so: mae|filhote`).
+> - **Rede:** só o servidor decide (fase, posição, alvo, ataques, aleatoriedade: `CorujaBrain`, servidor). Os clientes
+>   desenham pela posição sincronizada do jogo, pelo `_animState` (bit 0x80 = mãe, modo 9 escondida, 10 chegando) e
+>   pelos eventos; névoa, pose, olhos e sons são só visuais.
+> - **Ataques da mãe (servidor):** Rasante Colossal (2–3 passadas em X a 60 m/s, tronco 7 m de meia-largura com 85,
+>   asas até 17 m com 25), Mergulho das Garras (crava: 80 até 5 m, 35 até 11 m; presa 0,8 s; desiste com 3.500 de dano ou
+>   alvo sob teto), Grito Colossal (48 m com linha de visão, 38 e lentidão de 4,5 s), Nevasca de Estalactites (duas salvas,
+>   raio 3,2 m, 46) e Vendaval de Penas (3 leques de 5 penas a 40 m/s, 26). Sem ocupar o corpo: Granizo (7,5 s, 40; sob
+>   teto não pega) e Penas soltas (5 s, leque de 3 em quem está a mais de 38 m).
+> - **Kar 98 na mãe:** voo a ~81% (ela sente 55% da lentidão), avisos 15–20% mais longos, penas 15% mais lentas e
+>   granizo e penas soltas 25% mais espaçados.
+> - **Mundo aberto:** só contam jogadores a até 150 m dela ou do ninho; sem ninguém vivo por perto por 3 s, ela vai embora.
+> - **Eventos:** 2031 Grito Colossal, 2070 o filhote chama, 2072 grito gigante, 2073 a mãe entra na luta, 2074 o filhote
+>   chora, 2075 ela aparece no horizonte, 2080 aviso das penas, 2081 uma pena (`a` origem, `b` velocidade), 2082 impacto
+>   das garras, 2083 rajada da decolagem. O 2020 (estalactite) leva o tamanho em `b.x`.
+> - **Teste:** `qa_luta coruja` (filhote, troca com fotos da tela do jogador no ninho, relógio parado, sons que tocaram e
+>   o volume que chega, névoa por linha, olhos de frente/3/4/lado, os 5 ataques, ritmo e tomada de vídeo, Kar 98, morte
+>   com carne e Cemitério liberado).
+
 > **1.1.5 (12/12/2026): redesign.** Spec: `docs/superpowers/specs/2026-12-12-coruja-redesign-design.md`.
 > - **Voo:** depois da chegada ao ninho, o `CorujaBrain` voa o corpo o tempo todo. Ela orbita o alvo planando
 >   (22 m de raio a 17 m do chão; na fase 2, 26 m a 20 m). A altura segue o chão à frente, e os ataques entram e saem

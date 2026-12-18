@@ -1,5 +1,5 @@
 {
- "notes": "cues[codigo] = sons que cada cliente toca ao receber o evento do chefe. t em segundos desde o evento; t simbolico: 'aviso' = fim do aviso do proprio evento, 'impacto' = quando o projetil cai, 'pega'/'cancelado' = desfecho das Garras. repeat='aviso' = repetir durante o aviso, intervalo 0.45 s caindo para 0.15 s no ultimo terco. at: boss | point | local. when='atingido' = so se o jogador local foi pego. Nomes do mod tocam com ModSounds.PlayAt (prefixo Arq_ automatico); nomes do jogo com AudioManager.PlayClipAt / PlayRandomClipAt(base, 1, n) quando terminam em #n.",
+ "notes": "cues[codigo] = sons que cada cliente toca ao receber o evento do chefe. t em segundos desde o evento; t simbolico: 'aviso' = fim do aviso do proprio evento, 'impacto' = quando o projetil cai, 'pega'/'cancelado' = desfecho das Garras. repeat='aviso' = repetir durante o aviso, intervalo 0.45 s caindo para 0.15 s no ultimo terco. at: boss | point | local. when='atingido' = so se o jogador local foi pego. Nomes do mod tocam com ModSounds.PlayAt (prefixo Arq_ automatico); nomes do jogo com AudioManager.PlayClipAt / PlayRandomClipAt(base, 1, n) quando terminam em #n. so: mae | filhote = so numa das metades da luta da Coruja (coruja_* sem tom proprio tocam a 0,55 na mae; coruja_mae_* e coruja_filhote_* tocam no tom do arquivo). alcance (m) = som de chefe gigante pelo ModSounds.PlayPitched (ouvido ate o alcance, queda a partir de 1/4 dele); espaco = 0 na cabeca a 1 todo no ponto; intervalo (s) = no maximo um toque nesse tempo (eventos em salva).",
  "cues": {
   "1010": [
    {
@@ -184,35 +184,64 @@
     "name": "coruja_asas",
     "vol": 0.7,
     "at": "boss",
-    "dist": "Long"
+    "dist": "Long",
+    "so": "filhote"
    },
    {
     "t": 0.35,
     "name": "coruja_grito",
     "vol": 1.0,
     "at": "boss",
-    "dist": "Long"
+    "dist": "Long",
+    "so": "filhote"
    },
    {
     "t": 0.0,
     "name": "coruja_rasante_vento",
     "vol": 0.45,
     "at": "point",
-    "dist": "Medium"
+    "dist": "Medium",
+    "so": "filhote"
    },
    {
     "t": "aviso",
     "name": "coruja_rasante_vento",
     "vol": 1.1,
     "at": "boss",
-    "dist": "Long"
+    "dist": "Long",
+    "so": "filhote"
    },
    {
     "t": 2.4,
     "name": "coruja_asas",
     "vol": 0.8,
     "at": "boss",
-    "dist": "Long"
+    "dist": "Long",
+    "so": "filhote"
+   },
+   {
+    "t": 0.0,
+    "name": "coruja_mae_asas",
+    "vol": 1.0,
+    "at": "boss",
+    "dist": "Long",
+    "so": "mae"
+   },
+   {
+    "t": 0.35,
+    "name": "coruja_grito",
+    "vol": 1.0,
+    "at": "boss",
+    "dist": "Long",
+    "so": "mae"
+   },
+   {
+    "t": "aviso",
+    "name": "coruja_mae_rasante",
+    "vol": 1.0,
+    "at": "boss",
+    "dist": "Long",
+    "so": "mae"
    }
   ],
   "2020": [
@@ -236,6 +265,17 @@
     "vol": 1.0,
     "at": "point",
     "dist": "Medium"
+   },
+   {
+    "t": 0.0,
+    "name": "coruja_mae_chuva",
+    "vol": 0.9,
+    "at": "boss",
+    "dist": "Long",
+    "alcance": 500,
+    "espaco": 0.7,
+    "so": "mae",
+    "intervalo": 1.0
    }
   ],
   "2030": [
@@ -257,6 +297,31 @@
     "t": 0.9,
     "name": "gelo_onda",
     "vol": 1.1,
+    "at": "boss",
+    "dist": "Long"
+   }
+  ],
+  "2031": [
+   {
+    "t": 0.0,
+    "name": "coruja_inspira",
+    "vol": 1.0,
+    "at": "boss",
+    "dist": "Long"
+   },
+   {
+    "t": "aviso",
+    "name": "coruja_mae_grito_ataque",
+    "vol": 1.0,
+    "at": "boss",
+    "dist": "Long",
+    "alcance": 600,
+    "espaco": 0.6
+   },
+   {
+    "t": "aviso",
+    "name": "gelo_onda",
+    "vol": 1.0,
     "at": "boss",
     "dist": "Long"
    }
@@ -332,6 +397,151 @@
     "vol": 1.3,
     "at": "boss",
     "dist": "Long"
+   }
+  ],
+  "2070": [
+   {
+    "t": 0.0,
+    "name": "coruja_filhote_chama",
+    "vol": 1.0,
+    "at": "boss",
+    "dist": "Long"
+   }
+  ],
+  "2072": [
+   {
+    "t": 0.0,
+    "name": "coruja_mae_piado",
+    "vol": 1.0,
+    "at": "point",
+    "dist": "Long",
+    "alcance": 1500,
+    "espaco": 0.2
+   },
+   {
+    "t": 0.03,
+    "name": "coruja_mae_piado",
+    "vol": 0.7,
+    "at": "point",
+    "dist": "Long",
+    "pitch": 0.78,
+    "alcance": 1500,
+    "espaco": 0.15
+   }
+  ],
+  "2073": [
+   {
+    "t": 0.0,
+    "name": "coruja_mae_asas",
+    "vol": 1.0,
+    "at": "boss",
+    "dist": "Long",
+    "alcance": 500,
+    "espaco": 0.8
+   },
+   {
+    "t": 0.3,
+    "name": "coruja_inspira",
+    "vol": 1.0,
+    "at": "boss",
+    "dist": "Long"
+   },
+   {
+    "t": 1.15,
+    "name": "coruja_mae_rugido",
+    "vol": 1.0,
+    "at": "boss",
+    "dist": "Long",
+    "alcance": 1000,
+    "espaco": 0.45
+   },
+   {
+    "t": 1.17,
+    "name": "coruja_mae_rugido",
+    "vol": 0.6,
+    "at": "boss",
+    "dist": "Long",
+    "pitch": 0.8,
+    "alcance": 1000,
+    "espaco": 0.35
+   },
+   {
+    "t": 1.2,
+    "name": "gelo_onda",
+    "vol": 1.0,
+    "at": "boss",
+    "dist": "Long"
+   }
+  ],
+  "2074": [
+   {
+    "t": 0.0,
+    "name": "coruja_filhote_chora",
+    "vol": 1.0,
+    "at": "boss",
+    "dist": "Long"
+   }
+  ],
+  "2075": [
+   {
+    "t": 0.0,
+    "name": "coruja_mae_chegada",
+    "vol": 1.0,
+    "at": "point",
+    "dist": "Long",
+    "alcance": 1100,
+    "espaco": 0.6
+   }
+  ],
+  "2080": [
+   {
+    "t": 0.0,
+    "name": "gelo_forma_cristais",
+    "vol": 1.0,
+    "at": "boss",
+    "dist": "Long",
+    "pitch": 0.75
+   },
+   {
+    "t": "aviso",
+    "name": "coruja_mae_penas",
+    "vol": 1.0,
+    "at": "boss",
+    "dist": "Long"
+   }
+  ],
+  "2082": [
+   {
+    "t": 0.0,
+    "name": "coruja_mae_impacto",
+    "vol": 1.0,
+    "at": "point",
+    "dist": "Long"
+   },
+   {
+    "t": 0.0,
+    "name": "gelo_quebra",
+    "vol": 1.0,
+    "at": "point",
+    "dist": "Long"
+   },
+   {
+    "t": 0.05,
+    "name": "gelo_onda",
+    "vol": 1.0,
+    "at": "point",
+    "dist": "Long"
+   }
+  ],
+  "2083": [
+   {
+    "t": 0.0,
+    "name": "coruja_mae_decola",
+    "vol": 1.0,
+    "at": "point",
+    "dist": "Long",
+    "alcance": 400,
+    "espaco": 0.85
    }
   ],
   "3010": [
@@ -798,6 +1008,90 @@
    "busca": "ice crystals forming crackle magic freezing growing",
    "desc": "cristais crescendo, junto com gelo_forma (a estalactite se formando)",
    "existe": true
+  },
+  {
+   "name": "coruja_mae_piado",
+   "substituto": "coruja_grito",
+   "desc": "o grito gigante da mae, invisivel no horizonte: alto, grave, de arrepiar",
+   "origem": "assets/sounds_src/escolha_coruja_mae.md"
+  },
+  {
+   "name": "coruja_mae_rugido",
+   "substituto": "coruja_mae_piado",
+   "desc": "o grito da mae quando entra na luta",
+   "origem": "assets/sounds_src/escolha_coruja_mae.md"
+  },
+  {
+   "name": "coruja_mae_chegada",
+   "substituto": "coruja_mae_asas",
+   "desc": "batidas pesadas das asas dela chegando do horizonte",
+   "origem": "assets/sounds_src/escolha_coruja_mae.md"
+  },
+  {
+   "name": "coruja_mae_asas",
+   "substituto": "coruja_asas",
+   "desc": "uma batida grave das asas gigantes",
+   "origem": "assets/sounds_src/escolha_coruja_mae.md"
+  },
+  {
+   "name": "coruja_mae_rasante",
+   "substituto": "coruja_rasante_vento",
+   "desc": "a passada rasante do corpo gigante",
+   "origem": "assets/sounds_src/escolha_coruja_mae.md"
+  },
+  {
+   "name": "coruja_mae_impacto",
+   "substituto": "megalodon_impacto",
+   "desc": "as garras cravando no gelo",
+   "origem": "assets/sounds_src/escolha_coruja_mae.md"
+  },
+  {
+   "name": "coruja_mae_decola",
+   "substituto": "coruja_mae_asas",
+   "desc": "rajada da decolagem depois das garras",
+   "origem": "assets/sounds_src/escolha_coruja_mae.md"
+  },
+  {
+   "name": "coruja_mae_grito_ataque",
+   "substituto": "coruja_grito",
+   "desc": "o golpe do Grito Colossal",
+   "origem": "assets/sounds_src/escolha_coruja_mae.md"
+  },
+  {
+   "name": "coruja_mae_penas",
+   "substituto": "gelo_forma_cristais",
+   "desc": "Vendaval de Penas",
+   "origem": "assets/sounds_src/escolha_coruja_mae.md"
+  },
+  {
+   "name": "coruja_mae_chuva",
+   "substituto": "gelo_forma_cristais",
+   "desc": "estalactites se formando (mae)",
+   "origem": "assets/sounds_src/escolha_coruja_mae.md"
+  },
+  {
+   "name": "coruja_mae_pio",
+   "substituto": "coruja_pio",
+   "desc": "o pio dela no voo",
+   "origem": "assets/sounds_src/escolha_coruja_mae.md"
+  },
+  {
+   "name": "coruja_mae_morte",
+   "substituto": "coruja_dor",
+   "desc": "grito de morte da mae",
+   "origem": "assets/sounds_src/escolha_coruja_mae.md"
+  },
+  {
+   "name": "coruja_filhote_chama",
+   "substituto": "coruja_pio",
+   "desc": "o filhote chamando a mae",
+   "origem": "assets/sounds_src/escolha_coruja_mae.md"
+  },
+  {
+   "name": "coruja_filhote_chora",
+   "substituto": "coruja_pio",
+   "desc": "o filhote fugindo, chorando",
+   "origem": "assets/sounds_src/escolha_coruja_mae.md"
   }
  ]
 }

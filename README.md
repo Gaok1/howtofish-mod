@@ -212,24 +212,50 @@ chão** onde vai atacar. Fique de olho nos detalhes:
 
 ### Coruja-das-Neves: como lutar
 
-Na **1.1.6**, a luta dura até **7 minutos**. O rasante causa 80 de dano, cada estalactite 44, o grito da fase 2 causa 50 e as garras 60 (antes dos multiplicadores de dificuldade).
+A luta dura até **7 minutos** e tem duas metades. A coruja que chega ao ninho é o **filhote**. Quando ele perde metade da
+vida, para no ar e chama a mãe, depois foge chorando para o horizonte. A névoa começa a engrossar. Um grito gigante ecoa
+pela ilha, mas ninguém vê de onde vem. A **Coruja-mãe**, 8 vezes maior (uns 39 m de asa), vem do horizonte dentro da
+névoa. Você ouve as batidas das asas e só vê o vulto delas quando ela já está perto. Ela grita de novo ao chegar, e a
+tempestade fecha: a vista cai para uns 3 m até ela morrer. Na troca ninguém toma dano e o relógio da luta fica parado.
+Vencer a mãe é o que conta: é ela que solta a carne, entra no museu e libera o Cemitério.
 
-Se o rasante matar alguém, ela leva o corpo até o ninho e o solta lá. Os amigos podem ir ao ninho para reviver o jogador. Se todos morrerem, ela entrega o corpo e vai embora antes de a luta acabar.
+Se um rasante matar alguém, a coruja (filhote ou mãe) leva o corpo até o ninho e o solta lá. Os amigos podem ir ao ninho
+reviver o jogador. Se todos morrerem, ela entrega o corpo e vai embora antes de a luta acabar.
 
-Desde a 1.1.5 ela é uma caçadora silenciosa. Ela plana em círculos em cima de você, com a cabeça sempre virada para
-quem vai pegar, e **não marca no chão** onde vai atacar. As pistas são estas:
+**Filhote.** É uma caçadora silenciosa: plana em círculos em cima de você, com a cabeça virada para quem vai pegar, e
+**não marca no chão** onde vai atacar. Um ataque a cada ~4 s. O rasante causa 80 de dano, cada estalactite 44 e as garras
+60 (antes dos multiplicadores de dificuldade).
 
 - **Ela paira de frente, grita, e o vento levanta neve rente ao chão numa direção**: o rasante vem por essa linha. Saia
   para o lado.
-- **Estalactites se formando no céu, brilhando e soltando farelo de neve** (com um som de cristal lá em cima): olhe para
-  cima, porque elas caem exatamente embaixo de onde estão.
+- **Estalactites se formando no céu, brilhando e soltando farelo de neve**: olhe para cima, porque elas caem exatamente
+  embaixo de onde estão.
 - **Ela estufa o peito e puxa vapor gelado pelo bico**: vem o Grito. Uma onda de geada corre até ~16 m e deixa lento quem
   estiver à vista. Fique atrás de pedra ou parede, ou saia de perto enquanto ela inspira.
-- **Grito curto e seco, cabeça virada para alguém**: ela vai mergulhar com as garras em ~1 s. Corra ou desvie para o lado
-  na última hora.
-- **Na metade da vida ela gira e solta uma nevasca com neblina fechada** (uns 15 m de visão, com vento forte). Você não vê
-  mais onde ela está, só ouve os pios, as asas e o grito de alerta. A nevasca acaba quando ela morre.
-- Ela ataca sem parar: um ataque a cada ~4 s (na nevasca, ~3 s), às vezes emendando dois ou três rasantes.
+- **Grito curto e seco, cabeça virada para alguém**: ela vai mergulhar com as garras em ~1 s. Desvie para o lado na última
+  hora.
+
+**Coruja-mãe.** Na tempestade você não vê o corpo dela, só ouve. Quando ela chega perto, dois olhos azuis aparecem na
+névoa, sempre te encarando, e aí dá para ver o tamanho dela. Ela não para: voa rápido em volta de você, muda de direção
+de repente e ataca a cada ~1,3 s, inclusive quem atira de longe. Os ataques se anunciam pelo som: grito, batida de asa e o
+vento do mergulho.
+
+- **Granizo**: a cada ~7 s, uma estalactite se forma em cima de cada jogador e cai onde ele vai estar (40 de dano). Não
+  fique parado. Debaixo de um teto ela não pega.
+- **Penas soltas**: quem fica a mais de ~40 m dela leva leques de penas de gelo (26 cada). Elas voam retas e assobiam:
+  mude de direção.
+- **Rasante Colossal**: o vento varre o chão numa linha e ela vem rente, duas ou três vezes em X. O tronco pega uma faixa de
+  ~14 m (85 de dano) e as asas varrem até ~17 m de cada lado (25 e um empurrão).
+- **Mergulho das Garras**: grito curto e cabeça travada em alguém. Ela vem de onde estiver, crava as garras no chão (80
+  no centro, 35 até ~11 m) e fica presa menos de 1 s. É a hora de bater de perto. Ao decolar, as asas empurram quem
+  estiver perto.
+- **Grito Colossal**: ela inspira mais tempo, e a onda de geada vai até ~48 m. Fere (38) e deixa lento quem estiver à
+  vista. Às vezes emenda um rasante.
+- **Nevasca de Estalactites**: duas salvas de estalactites grandes em todo mundo, em qualquer distância.
+- **Vendaval de Penas**: o sopro das asas e o assobio das penas: três batidas com leques de 5 penas, mirando onde você
+  vai estar, com ela indo de um lado para o outro.
+- **Kar 98**: o tiro deixa a mãe mais lenta (ela sente só parte, porque é enorme). Lenta, ela demora mais para avisar e
+  soltar as penas, e o granizo e as penas soltas vêm mais espaçados.
 
 ### Espectro do Megalodon (1.1.8)
 

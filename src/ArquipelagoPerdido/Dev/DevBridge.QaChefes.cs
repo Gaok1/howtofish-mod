@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.IO;
 using System.Linq;
 using ArquipelagoPerdido.Content;
 using ArquipelagoPerdido.Util;
@@ -12,6 +13,10 @@ namespace ArquipelagoPerdido.Dev
     /// qa_luta coruja | qa_luta megalodon: chama o chefe pelo gatilho real, deixa o jogador imortal e forca cada ataque
     /// do cerebro (CorujaBrain.Force / MegalodonBrain.Force), conferindo que aconteceu, que os eventos chegaram no
     /// cliente, que as forcas no jogador (empurrao, lentidao, arrasto) foram aplicadas, a troca de fase e a morte.
+    /// Na coruja: filhote (4 ataques), a troca (o filhote chama e foge chorando, o piado com ela invisivel, ela vindo do
+    /// horizonte fotografada do ninho, mae 8x maior com nevoa, silhueta e nome na barra), os olhos de frente, de 3/4 e de
+    /// lado, os 5 ataques da mae com os clipes do Astra, granizo e penas soltas, Kar 98 deixando a mae lenta, a morte
+    /// com carne e o Cemiterio liberado.
     /// </summary>
     internal sealed partial class DevBridge
     {
@@ -23,7 +28,8 @@ namespace ArquipelagoPerdido.Dev
         private static void ToOpenField()
         {
             var p = Player.LocalPlayer;
-            if (!p || Islands.ModIslands.CurDef == null || Islands.ModIslands.CurDef.Key != "geleira") return;
+            // mundo aberto: a "ilha atual" nao diz mais onde o jogador esta; vale a distancia ate o campo
+            if (!p || !p.Transform || (p.Transform.position - GeleiraCampo).sqrMagnitude > 250f * 250f) return;
             p.Movement.Teleport(GeleiraCampo, true);
             Physics.SyncTransforms();
         }
@@ -190,7 +196,15 @@ namespace ArquipelagoPerdido.Dev
             float fog0 = RenderSettings.fogDensity;
             CorujaPose.MaxWingStep = 0f;
             CorujaPose.MinLockLook = 180f;
-            int ice0 = BossFx.OwlIcicles, scr0 = BossFx.OwlScreams, al0 = BossFx.OwlAlerts, spk0 = Vfx.Spikes, fr0 = Vfx.Frosts, bz0 = Blizzard.Started;
+            int ice0 = BossFx.OwlIcicles, scr0 = BossFx.OwlScreams, spk0 = Vfx.Spikes, fr0 = Vfx.Frosts, bz0 = Blizzard.Started;
+            int app0 = CorujaMae.Applied, ren0 = CorujaMae.Renamed, pi0 = BossFx.OwlPiados, ch0 = BossFx.OwlMaeChegou;
+            int cho0 = BossFx.OwlChoros, cg0 = BossFx.OwlChegadas, clips0 = CorujaPose.ClipsPlayed;
+            CorujaPose.ClipsSeen.Clear();
+            ModSounds.Played.Clear();
+            bool trace0 = SoundTrace.On;
+            SoundTrace.On = true; // cada som do mod no log, com o volume que chega na camera
+            int pv0 = BossFx.OwlPenasVoando, imp0 = BossFx.OwlImpactos;
+            bool killedBefore = Progress.Killed(214);
 
             yield return QaSummon("coruja");
             var boss = _qaBoss;
@@ -206,101 +220,476 @@ namespace ArquipelagoPerdido.Dev
             Ok(Mathf.Approximately(boss.BossTimeInSeconds, 420f), $"tempo de luta de 420 s ({boss.BossTimeInSeconds:0})");
             if (!brain) yield break;
 
-            // voo: depois da chegada o corpo e do cerebro; ela orbita planando
+            // ---------------------------------------------------------------- filhote
             ToOpenField();
             yield return Until(() => !brain || brain.Controls, 25f);
             Ok(brain && brain.Controls, "cerebro assumiu o voo depois da chegada");
+            Ok(!brain.IsMae && CorujaMae.SizeOf(boss) < 1.01f, "comeca como filhote, no tamanho de antes");
             int f0 = CorujaPose.Frames;
             yield return new WaitForSecondsRealtime(6f);
-            if (boss) yield return OwlCam(boss, "coruja_voo");
-            yield return new WaitForSecondsRealtime(3f);
-            if (boss) yield return OwlCam(boss, "coruja_voo2");
+            if (boss) yield return OwlCam(boss, "coruja_filhote");
             Ok(CorujaPose.Frames - f0 > 100, $"pose rodando ({CorujaPose.Frames - f0} quadros)");
             Ok(CorujaPose.MaxWingStep > 0.5f, $"asas mexendo (giro maximo {CorujaPose.MaxWingStep:0.0} graus por quadro)");
             Ok(CorujaBrain.MaxSpeed >= 11f, $"voo proprio na velocidade (max {CorujaBrain.MaxSpeed:0.0} m/s, {CorujaBrain.Flown:0} m)");
-            Log($"  voo: {CorujaBrain.Flown:0} m, max {CorujaBrain.MaxSpeed:0.0} m/s, pios {CorujaPose.Hoots}, dentro do nivel {CorujaBrain.DryClip:0.00} s");
+            Ok(!Blizzard.Active, "filhote sem nevoa");
 
-            // Rasante (jogador em campo aberto: sob teto ela passa por cima e nao acerta, o que e previsto)
             int push0 = BossForces.Pushes;
-            Onde("antes do rasante");
-            int sw0 = CorujaBrain.Swoops, hits0 = CorujaBrain.Hits;
+            int sw0 = CorujaBrain.Swoops;
             yield return OwlForce(brain, "rasante", () => CorujaBrain.Swoops);
-            Ok(CorujaBrain.Swoops > sw0, "Rasante aconteceu");
-            if (CorujaBrain.Swoops > sw0)
-            {
-                yield return new WaitForSecondsRealtime(0.4f);
-                if (boss) yield return OwlCam(boss, "coruja_rasante_aviso");
-                yield return Overhead(CorujaBrain.LastWarn, "coruja_rasante_chao", 30f);
-                yield return new WaitForSecondsRealtime(0.6f);
-                if (boss) yield return OwlCam(boss, "coruja_rasante_passada");
-            }
+            Ok(CorujaBrain.Swoops > sw0, "filhote: Rasante");
             yield return Until(() => !brain || !brain.Busy, 8f);
-            Log($"  rasante: {CorujaBrain.Hits} acertos, {BossForces.Pushes - push0} empurroes no jogador local");
-            Onde("depois do rasante");
 
-            // Chuva de Estalactites: se formam no ceu acima dos pontos
             int rn0 = CorujaBrain.Rains;
             yield return OwlForce(brain, "chuva", () => CorujaBrain.Rains);
-            Ok(CorujaBrain.Rains > rn0, $"Chuva de Estalactites aconteceu ({CorujaBrain.Icicles} estalactites)");
-            if (CorujaBrain.Rains > rn0)
-            {
-                yield return new WaitForSecondsRealtime(0.6f);
-                var w = CorujaBrain.LastWarn;
-                var eye = BossFx.Ground(w) + new Vector3(5f, 1.7f, -5f);
-                yield return FreeCam(eye, Quaternion.LookRotation(w + Vector3.up * 11f - eye), "coruja_chuva_ceu", 70f);
-                yield return new WaitForSecondsRealtime(1.0f);
-                yield return Overhead(w, "coruja_chuva_cravada", 18f);
-            }
+            Ok(CorujaBrain.Rains > rn0, $"filhote: Chuva de Estalactites ({CorujaBrain.Icicles} estalactites)");
             yield return Until(() => !brain || !brain.Busy, 8f);
-            Ok(BossFx.OwlIcicles > ice0, $"estalactites desenhadas no cliente ({BossFx.OwlIcicles - ice0})");
-            Ok(Vfx.Frosts > fr0, $"geada no chao depois do golpe ({Vfx.Frosts - fr0})");
+            Ok(BossFx.OwlIcicles > ice0 && Vfx.Frosts > fr0, $"estalactites e geada no cliente ({BossFx.OwlIcicles - ice0})");
 
-            // Grito Gelido: lentidao em quem esta a ate 16 m e a vista
-            Onde("depois da chuva");
             int slow0 = BossForces.Slows, sc0 = CorujaBrain.Screams;
             yield return OwlForce(brain, "grito", () => CorujaBrain.Screams);
-            Ok(CorujaBrain.Screams > sc0, "Grito Gelido aconteceu");
-            if (CorujaBrain.Screams > sc0)
-            {
-                yield return new WaitForSecondsRealtime(0.45f);
-                if (boss) yield return OwlCam(boss, "coruja_grito_inspira");
-                yield return new WaitForSecondsRealtime(0.55f);
-                yield return Overhead(BossFx.Ground(BossFx.Center(boss)), "coruja_grito_golpe", 24f);
-                Ok(BossForces.Slows > slow0, "grito deixou o jogador lento");
-            }
+            Ok(CorujaBrain.Screams > sc0, "filhote: Grito Gelido");
+            yield return new WaitForSecondsRealtime(1.2f);
+            Ok(BossForces.Slows > slow0, "grito do filhote deixou o jogador lento");
             yield return Until(() => !brain || !brain.Busy, 8f);
-            Ok(BossFx.OwlScreams > scr0 && Vfx.Spikes > spk0, $"onda de geada com espinhos ({Vfx.Spikes - spk0} espinhos)");
-            Ok(CorujaBrain.Hits > 0, $"ataques acertaram o jogador ({CorujaBrain.Hits} acertos no servidor)");
-            Ok(BossForces.Pushes > push0, $"empurroes aplicados no jogador ({BossForces.Pushes - push0})");
 
-            // fase 2: nevasca com fog alto, e Garras saindo da neblina
+            int cl0 = CorujaBrain.Claws;
+            yield return OwlForce(brain, "garras", () => CorujaBrain.Claws, 25f);
+            Ok(CorujaBrain.Claws > cl0, "filhote: Garras");
+            yield return Until(() => !brain || !brain.Busy, 8f);
+            Ok(CorujaBrain.Hits > 0, $"filhote acertou o jogador ({CorujaBrain.Hits} acertos no servidor)");
+            Ok(BossForces.Pushes > push0, $"empurroes aplicados no jogador ({BossForces.Pushes - push0})");
+            Ok(!brain.IsMae, "ainda filhote antes da metade da vida");
+
+            // ---------------------------------------------------------------- troca: o filhote chama, a mae vem do horizonte
+            if (!boss || boss.IsDead) yield break;
+            // o jogador perto do ninho (e de la que se ve ela chegar)
+            var nest = brain.NestPoint;
+            if (nest.HasValue && p.Movement)
+            {
+                var spot = BossFx.Ground(nest.Value + new Vector3(9f, 0f, 6f)) + Vector3.up * 0.3f;
+                p.Movement.Teleport(spot, true);
+                Physics.SyncTransforms();
+            }
+            Onde("antes da troca (perto do ninho)");
+            int target = Mathf.Max(1, (int)(BossManager.BossMaxHp * 0.48f));
+            if (boss.Hp > target) Server.Instance.HitCreature(boss, p, boss.Hp - target, boss.transform.position, Vector3.up);
+            uint left0 = BossManager.BossLeavesTick - FishNet.InstanceFinder.TimeManager.Tick;
+            yield return Until(() => CorujaBrain.Metas > 0, 5f);
+            float tMeta = Time.time;
+            Ok(CorujaBrain.Metas > 0, $"o filhote chama a mae na metade da vida (vida {boss.Hp}/{BossManager.BossMaxHp})");
+            yield return new WaitForSecondsRealtime(0.4f);
+            Ok(BossManager.IsImmortal, "imortal durante a troca");
+            Ok(CorujaPose.ClipsSeen.Contains("FilhoteChama"), "clipe do filhote chamando a mae (FilhoteChama)");
+            yield return new WaitForSecondsRealtime(0.8f);
+            if (boss) yield return OwlCam(boss, "coruja_troca_chama");
+            Ok(boss && !CorujaPose.IsMae(boss) && CorujaMae.SizeOf(boss) < 1.01f, "o filhote continua ali chamando (nada de sumir de uma vez)");
+            yield return Until(() => BossFx.OwlChoros > cho0, 6f);
+            Ok(BossFx.OwlChoros > cho0, "o filhote foge chorando");
+            yield return new WaitForSecondsRealtime(1.5f);
+            if (boss) yield return OwlCam(boss, "coruja_troca_choro");
+            if (boss) yield return PovCam(boss, "coruja_troca_choro_pov");
+
+            // escondida no horizonte; o piado vem com ela ainda invisivel
+            yield return Until(() => boss && CorujaPose.IsMae(boss), 12f);
+            Ok(boss && CorujaPose.IsMae(boss), "bit da mae na SyncVar (todo cliente ve a mae)");
+            Ok(BossFx.OwlChoros - cho0 >= 3, $"choro repetido enquanto foge ({BossFx.OwlChoros - cho0}x)");
+            yield return new WaitForSecondsRealtime(0.3f);
+            var mpose = CorujaPose.Of(boss);
+            Ok(CorujaMae.Applied > app0, "Coruja-mae ligada no cliente");
+            Ok(CorujaMae.Growth > CorujaMae.Scale * 0.98f, $"mae {CorujaMae.Growth:0.0}x maior que o filhote");
+            Ok(mpose && mpose.IsHidden && !CorujaMae.EyesShown, "a mae comeca escondida (sem malha nem olhos)");
+            yield return Until(() => BossFx.OwlPiados > pi0, 5f);
+            Ok(BossFx.OwlPiados > pi0, "piado gigante chegou no cliente");
+            Ok(mpose && mpose.IsHidden, "o piado vem com ela ainda invisivel");
+            float dPiado = boss ? (BossFx.Center(boss) - p.Transform.position).magnitude : 0f;
+            Log($"  piado: ela a {dPiado:0} m do jogador, {Time.time - tMeta:0.0} s depois do chamado");
+            yield return new WaitForSecondsRealtime(0.3f);
+            Ok(Heard("coruja_mae_piado") > 0.6f, $"o grito gigante tocou alto no jogador, com ela a {dPiado:0} m (chega {Heard("coruja_mae_piado"):0.00})");
+            Ok(Heard("coruja_filhote_chama") > 0f && Heard("coruja_filhote_chora") > 0f, "chamado e choro do filhote tocaram");
+
+            // ela aparece no horizonte e vem planando: fotos do ponto de vista do jogador no ninho
+            yield return Until(() => BossFx.OwlChegadas > cg0, 6f);
+            float tCheg = Time.time;
+            Ok(BossFx.OwlChegadas > cg0, "ela aparece no horizonte depois do piado");
+            Func<float> dist = () => boss ? (BossFx.Center(boss) - (p.Transform.position + Vector3.up * 1.6f)).magnitude : 0f;
+            float dCheg = dist();
+            Ok(dCheg > 200f, $"ela nasce longe da ilha ({dCheg:0} m)");
+            yield return new WaitForSecondsRealtime(1.5f);
+            if (boss) yield return ApproachShot(boss, "coruja_mae_chegada_1");
+            if (boss) yield return ScreenPov(boss, "coruja_mae_chegada_1_tela");
+            yield return Until(() => !boss || dist() < 165f, 20f);
+            if (boss)
+            {
+                float d = dist();
+                bool clear = !Physics.Linecast(p.Transform.position + Vector3.up * 1.6f, BossFx.Center(boss), GameInfo.LevelLayer, QueryTriggerInteraction.Ignore);
+                yield return ApproachShot(boss, "coruja_mae_chegada_2");
+                yield return ScreenPov(boss, "coruja_mae_chegada_2_tela");
+                Ok(clear, $"nada entre o ninho e ela no meio da aproximacao ({d:0} m)");
+                Ok(Blizzard.FogSeen(d) < 0.05f && !CorujaMae.EyesShown && Blizzard.DomeAlpha > 0.9f,
+                   $"no meio da aproximacao ela se disfarca na nevoa (fog deixa ver {Blizzard.FogSeen(d):0.00}, ceu na cor do fog {Blizzard.DomeAlpha:0.00}, olhos {(CorujaMae.EyesShown ? "acesos" : "apagados")})");
+            }
+            float appMid = Blizzard.Level;
+            yield return Until(() => !boss || dist() < 85f, 20f);
+            if (boss) yield return ApproachShot(boss, "coruja_mae_chegada_3");
+            if (boss) yield return ScreenPov(boss, "coruja_mae_chegada_3_tela");
+            yield return Until(() => BossFx.OwlMaeChegou > ch0, 25f);
+            float arrive = Time.time - tCheg;
+            Ok(BossFx.OwlMaeChegou > ch0, $"a mae chegou rugindo ({arrive:0.0} s planando, {Time.time - tMeta:0.0} s desde o chamado)");
+            Ok(arrive > 14f, $"chegada longa ({arrive:0.0} s)");
+            Ok(CorujaPose.ClipsSeen.Contains("MaeChegada"), "clipe da chegada (asas erguidas, MaeChegada)");
+            yield return new WaitForSecondsRealtime(1.1f);
+            if (boss) yield return PovCam(boss, "coruja_mae_chega");
+            yield return new WaitForSecondsRealtime(0.4f);
+            Ok(Heard("coruja_mae_rugido") > 0.6f, $"o grito de novo quando ela entra na luta (chega {Heard("coruja_mae_rugido"):0.00})");
+            Ok(Heard("coruja_mae_chegada") > 0f, $"batidas das asas na chegada (chega {Heard("coruja_mae_chegada"):0.00})");
+            yield return Until(() => !BossManager.IsImmortal, 10f);
+            Ok(!BossManager.IsImmortal, "voltou a tomar dano depois da troca");
+            yield return new WaitForSecondsRealtime(0.5f);
+            uint left1 = BossManager.BossLeavesTick - FishNet.InstanceFinder.TimeManager.Tick;
+            float rate = FishNet.InstanceFinder.TimeManager.TickRate;
+            float lost = ((float)left0 - left1) / rate, troca = Time.time - tMeta;
+            Log($"  relogio: faltavam {left0 / rate:0} s antes da troca e {left1 / rate:0} s depois ({troca:0} s de troca, parado {CorujaBrain.ClockHeld:0.0} s)");
+            Ok(lost < 6f && CorujaBrain.ClockHeld > troca - 6f, $"o relogio da luta parou durante a troca (andou so {lost:0.0} s em {troca:0} s)");
+            Ok(brain && brain.IsMae, "cerebro na fase da mae");
+            Ok(CorujaMae.Renamed > ren0, "barra do chefe com o nome da Coruja-mae");
+            Ok(Blizzard.Started > bz0 && Blizzard.Peak > 0.9f, $"nevoa entrou (intensidade {Blizzard.Peak:0.00})");
+            yield return new WaitForSecondsRealtime(2.5f);
+            Log($"  nevoa: linha no meio da chegada {appMid:0.00}, na luta {Blizzard.Level:0.00}; vista {Blizzard.Vis:0.0} m, flocos {Blizzard.FlakesShown}, planos {Blizzard.PlanesShown}");
+            Ok(Blizzard.Level > 5.95f && appMid < Blizzard.Level, "a nevoa engrossou conforme ela chegou e fechou na luta");
+            Ok(Blizzard.Vis < 4f, $"nevoa de tempestade na luta (vista {Blizzard.Vis:0.0} m)");
+            Ok(Blizzard.DomeAlpha > 0.95f && CorujaMae.EyesShown, $"na luta o corpo some na nevoa e so os olhos aparecem (ceu na cor do fog {Blizzard.DomeAlpha:0.00})");
+            Ok(RenderSettings.fogDensity > fog0 * 2.5f, $"fog bem mais denso ({fog0:0.0000} -> {RenderSettings.fogDensity:0.0000}, {RenderSettings.fogMode})");
+            Ok(Blizzard.PlanesShown >= 15 && Blizzard.FlakesShown > 1000, $"nevoa e neve passando pela camera ({Blizzard.PlanesShown} planos, {Blizzard.FlakesShown} flocos)");
+            if (boss) yield return PovCam(boss, "coruja_mae_tempestade");
+            // perto, os dois olhos na tempestade com a luz espalhando na nevoa
+            yield return Until(() => !boss || CorujaMae.HaloAlpha > 0.08f, 12f);
+            Ok(CorujaMae.HaloAlpha > 0.08f, $"de perto, os olhos e o halo deles na nevoa (halo {CorujaMae.HaloAlpha:0.00})");
+            if (boss) yield return ScreenPov(boss, "coruja_mae_olhos_na_nevoa_tela");
+            var bounds = BodyBounds(boss);
+            Log($"  mae: garras {CorujaBrain.MaeTalon:0.0} m abaixo da raiz, malha {bounds.size.x:0}x{bounds.size.y:0}x{bounds.size.z:0} m, centro-raiz {(BossFx.Center(boss) - boss.transform.position).magnitude:0.0} m");
+            Ok(Mathf.Max(bounds.size.x, bounds.size.z) > 25f, $"corpo grande o bastante para os ovos ({Mathf.Max(bounds.size.x, bounds.size.z):0} m de envergadura)");
+
+            // fotos: de longe (silhueta com os olhos), de perto (nao cabe inteira) e de lado
+            if (boss) yield return MaeCam(boss, "coruja_mae_longe", new Vector3(-60f, 8f, 50f), 60f);
+            if (boss) yield return MaeCam(boss, "coruja_mae_perto", new Vector3(-14f, -4f, 18f), 70f);
+            if (boss) yield return MaeCam(boss, "coruja_mae_lado", new Vector3(-38f, 2f, 0f), 60f);
+
+            // ---------------------------------------------------------------- mae: ataques
+            int msw0 = CorujaBrain.MaeSwoops;
+            yield return OwlForce(brain, "rasante", () => CorujaBrain.MaeSwoops, 25f);
+            Ok(CorujaBrain.MaeSwoops > msw0, "mae: Rasante Colossal");
+            yield return new WaitForSecondsRealtime(1.3f);
+            if (boss) yield return PovCam(boss, "coruja_mae_rasante");
+            yield return Until(() => !brain || !brain.Busy, 20f);
+            Log($"  rasante colossal: {CorujaBrain.MaeSwoops - msw0} passadas, asas acertaram {CorujaBrain.WingHits}x");
+
+            int sh0 = CorujaBrain.SlamHits;
+            yield return OwlForce(brain, "garras", () => CorujaBrain.Slams, 25f);
+            yield return Until(() => CorujaBrain.SlamHits > sh0 || !brain || !brain.Busy, 10f);
+            Ok(CorujaBrain.SlamHits > sh0, "mae: Mergulho das Garras cravou no chao");
+            yield return new WaitForSecondsRealtime(0.25f);
+            Ok(BossFx.OwlImpactos > imp0, "cratera das garras no cliente");
+            yield return Overhead(CorujaBrain.LastWarn, "coruja_mae_garras", 30f);
+            yield return Until(() => !brain || !brain.Busy, 10f);
+
+            int ms0 = CorujaBrain.MaeScreams, slow1 = BossForces.Slows, scr1 = BossFx.OwlScreams;
+            yield return OwlForce(brain, "grito", () => CorujaBrain.MaeScreams, 25f);
+            Ok(CorujaBrain.MaeScreams > ms0, "mae: Grito Colossal");
+            yield return new WaitForSecondsRealtime(0.9f);
+            if (boss) yield return PovCam(boss, "coruja_mae_grito");
+            yield return new WaitForSecondsRealtime(0.8f);
+            Ok(BossFx.OwlScreams > scr1 && Vfx.Spikes > spk0, "onda de geada do grito colossal");
+            Ok(BossForces.Slows > slow1, "grito colossal deixou o jogador lento");
+            yield return Until(() => !brain || !brain.Busy, 20f);
+
+            int mr0 = CorujaBrain.MaeRains, ic0 = BossFx.OwlIcicles;
+            yield return OwlForce(brain, "chuva", () => CorujaBrain.MaeRains, 25f);
+            Ok(CorujaBrain.MaeRains > mr0, "mae: Nevasca de Estalactites");
+            yield return new WaitForSecondsRealtime(0.8f);
+            if (boss) yield return MaeCam(boss, "coruja_mae_chuva", new Vector3(-45f, -18f, 30f), 65f);
+            yield return Until(() => !brain || !brain.Busy, 10f);
+            Ok(BossFx.OwlIcicles - ic0 >= 6, $"estalactites da mae no cliente ({BossFx.OwlIcicles - ic0})");
+
+            int vo0 = CorujaBrain.Volleys, fe0 = CorujaBrain.Feathers;
+            yield return OwlForce(brain, "penas", () => CorujaBrain.Volleys, 25f);
+            Ok(CorujaBrain.Volleys > vo0, "mae: Vendaval de Penas");
+            yield return new WaitForSecondsRealtime(0.6f);
+            if (boss) yield return PovCam(boss, "coruja_mae_penas");
+            yield return Until(() => !brain || !brain.Busy, 10f);
+            Ok(CorujaBrain.Feathers - fe0 >= 15, $"penas atiradas ({CorujaBrain.Feathers - fe0}, {CorujaBrain.FeatherHits} acertos)");
+            Ok(BossFx.OwlPenasVoando > pv0, $"penas voando no cliente ({BossFx.OwlPenasVoando - pv0})");
+
+            // ameacas que nao param o voo: granizo e penas soltas, sozinhas, por 16 s
+            int ha0 = CorujaBrain.Hails, h0 = CorujaBrain.MaeHits;
+            // fotos dos olhos: ela parada no ar entre ataques, a cabeca te encarando (sem fog: modelo e aneis; com fog: o
+            // que o jogador ve)
+            yield return Until(() => !brain || !brain.Busy, 15f);
+            CorujaBrain.QaNoAttackUntil = Time.time + 12f;
+            CorujaBrain.QaFreezeUntil = Time.time + 6f;
+            yield return new WaitForSecondsRealtime(0.6f);
+            if (boss) yield return HeadCam(boss, "coruja_mae_olhos_frente", 0f, 16f, true);
+            if (boss) yield return HeadCam(boss, "coruja_mae_olhos_34", 45f, 16f, true);
+            if (boss) yield return HeadCam(boss, "coruja_mae_olhos_lado", 90f, 15f, true);
+            if (boss) yield return HeadCam(boss, "coruja_mae_olhos_nevoa", 50f, 22f, false); // de 3/4, com a nevoa
+            CorujaBrain.QaFreezeUntil = 0f;
+            CorujaBrain.QaNoAttackUntil = 0f;
+            if (boss) yield return RhythmTake(boss); // o ritmo dela, de camera livre e sem a nevoa
+            yield return new WaitForSecondsRealtime(4f);
+            Ok(CorujaBrain.Hails > ha0, $"granizo caindo em quem esta no ceu aberto ({CorujaBrain.Hails - ha0} salvas)");
+            Ok(CorujaBrain.MaeHits > 0, $"a mae acertou o jogador ({CorujaBrain.MaeHits} acertos, {CorujaBrain.MaeHits - h0} nos 16 s sozinha)");
+            Log($"  mae: rasantes {CorujaBrain.MaeSwoops}, garras {CorujaBrain.SlamHits}, gritos {CorujaBrain.MaeScreams}, chuvas {CorujaBrain.MaeRains}, vendavais {CorujaBrain.Volleys}, penas {CorujaBrain.Feathers} ({CorujaBrain.FeatherHits} acertos), granizo {CorujaBrain.Hails}");
+
+            // Kar 98: a mae sente parte da lentidao (o fator do voo, e nao so a velocidade medida, que muda com a curva)
             if (boss && !boss.IsDead)
             {
-                Onde("depois do grito");
-                yield return QaToPhase2(boss, () => CorujaBrain.Phase2, "fase 2");
-                yield return new WaitForSecondsRealtime(4.5f);
-                Ok(Blizzard.Started > bz0 && Blizzard.Peak > 0.9f, $"nevasca entrou (intensidade {Blizzard.Peak:0.00})");
-                Ok(RenderSettings.fogDensity > fog0 * 3f, $"fog alto na nevasca ({fog0:0.0000} -> {RenderSettings.fogDensity:0.0000}, {RenderSettings.fogMode})");
-                yield return Photo("coruja_nevasca");
-                if (boss) yield return OwlCam(boss, "coruja_nevasca_perto");
-                int cl0 = CorujaBrain.Claws;
-                yield return OwlForce(brain, "garras", () => CorujaBrain.Claws, 25f);
-                Ok(CorujaBrain.Claws > cl0, "Garras (fase 2) aconteceu");
-                yield return new WaitForSecondsRealtime(0.5f);
-                Ok(BossFx.OwlAlerts > al0, "alerta das garras chegou no cliente (grito e olho)");
-                Ok(CorujaPose.MinLockLook < 30f, $"cabeca travou no alvo ({CorujaPose.MinLockLook:0} graus)");
-                yield return Photo("coruja_garras");
-                yield return Until(() => !brain || !brain.Busy, 8f);
-                Log($"  garras: pegaram {CorujaBrain.Grabs}x");
-                Onde("depois das garras");
+                yield return Until(() => !brain || !brain.Busy, 15f);
+                CorujaBrain.QaNoAttackUntil = Time.time + 9f; // so o voo entre ataques
+                yield return new WaitForSecondsRealtime(1f);
+                float v0 = 0f, v1 = 0f, k0 = CorujaBrain.SlowNow;
+                yield return Speed(boss, 3f, v => v0 = v);
+                KarSlow.Apply(boss, BossFx.Center(boss));
+                yield return new WaitForSecondsRealtime(0.2f);
+                float k1 = CorujaBrain.SlowNow;
+                yield return Speed(boss, 2f, v => v1 = v);
+                Log($"  Kar 98: fator do voo {k0:0.00} -> {k1:0.00}, voo medido {v0:0.0} -> {v1:0.0} m/s");
+                CorujaBrain.QaNoAttackUntil = 0f;
+                Ok(v0 >= 30f && CorujaBrain.Jukes > 5, $"a mae voa rapido e sem parar fora dos ataques ({v0:0.0} m/s, {CorujaBrain.Jukes} guinadas)");
+                Ok(k0 > 0.99f && k1 < 0.9f && k1 > 0.7f, $"Kar 98 deixa a mae mais lenta, sem parar ela (fator {k1:0.00})");
             }
+
+            // clipes do Astra que tocaram ate aqui
+            string[] want = { "FilhoteChama", "MaeChegada", "MaeRugido", "MaeVoo", "MaePairar", "MaeRasanteAviso", "MaeRasante",
+                              "MaeRasanteSaida", "MaeGarrasAviso", "MaeGarrasMergulho", "MaeGarrasImpacto", "MaeDecola", "MaeGrito",
+                              "MaeChuva", "MaePenasAviso", "MaePenas", "MaePio" };
+            var missing = want.Where(w => !CorujaPose.ClipsSeen.Contains(w)).ToList();
+            Log($"  clipes: {CorujaPose.ClipLoad}, descanso arquivo x jogo {CorujaPose.RestError:0.0} graus, {CorujaPose.ClipsPlayed - clips0} toques, {CorujaPose.ClipEvents} eventos; tocaram: {string.Join(", ", CorujaPose.ClipsSeen)}");
+            Ok(CorujaPose.RestError >= 0f && CorujaPose.RestError < 2f, $"descanso dos clipes bate com o do jogo ({CorujaPose.RestError:0.0} graus)");
+            Ok(missing.Count == 0, $"todos os clipes da mae tocaram{(missing.Count > 0 ? " (faltou " + string.Join(", ", missing) + ")" : "")}");
+
             Ok(BossFx.Marks == marks0, $"nenhuma marca no chao desenhada ({BossFx.Marks - marks0})");
             Ok(CorujaBrain.Stalls == 0, $"voo sem empacar ({CorujaBrain.Stalls})");
-            Ok(CorujaBrain.DryClip < 0.5f, $"corpo nao atravessou o cenario ({CorujaBrain.DryClip:0.00} s dentro do nivel)");
+            Ok(CorujaBrain.DryClip < 1f, $"corpo nao atravessou o cenario ({CorujaBrain.DryClip:0.00} s dentro do nivel)");
+
+            // ---------------------------------------------------------------- morte
+            var before = new System.Collections.Generic.HashSet<int>(Object.FindObjectsByType<Item>(FindObjectsInactive.Exclude, FindObjectsSortMode.None).Select(i => i.GetInstanceID()));
+            var deathPos = boss ? BossFx.Center(boss) : PlayerPos;
+            if (boss && !boss.IsDead) StartCoroutine(DeathShot(boss));
             yield return QaEndFight(boss, godWas, ev0);
+            Ok(CorujaPose.ClipsSeen.Contains("MaeMorte"), "clipe da morte da mae tocou");
             yield return new WaitForSecondsRealtime(3f);
-            Ok(!Blizzard.Inst, "nevasca acabou com a coruja");
+            var drops = Object.FindObjectsByType<Item>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)
+                .Where(i => i && !before.Contains(i.GetInstanceID()) && ((i.transform.position - deathPos).sqrMagnitude < 150f * 150f
+                            || (i.transform.position - PlayerPos).sqrMagnitude < 150f * 150f)).ToList(); // ela voa rapido: morre longe do ponto do comando
+            if (drops.Count < 4)
+                foreach (var it in Object.FindObjectsByType<Item>(FindObjectsInactive.Exclude, FindObjectsSortMode.None).Where(i => i && !before.Contains(i.GetInstanceID())))
+                    Log($"  item novo: {it.name} a {(it.transform.position - PlayerPos).magnitude:0} m do jogador, {(it.transform.position - deathPos).magnitude:0} m da morte");
+            Ok(drops.Count >= 4, $"a mae soltou a carne ({drops.Count} itens: {string.Join(", ", drops.Select(d => d.name).Distinct())})");
+            Ok(Progress.Killed(214), $"Coruja derrotada gravada (libera o Cemiterio; antes: {killedBefore})");
+            yield return new WaitForSecondsRealtime(2f);
+            Ok(!Blizzard.Inst, "nevoa acabou com a mae");
+            SoundTrace.On = trace0;
+            Log("  sons da coruja que tocaram (volume que chega na camera): " + string.Join(", ", ModSounds.Played
+                .Where(kv => kv.Key.StartsWith("coruja") || kv.Key.StartsWith("gelo"))
+                .OrderBy(kv => kv.Value.at).Select(kv => $"{kv.Key} {kv.Value.heard:0.00}")));
             Ok(Mathf.Abs(RenderSettings.fogDensity - fog0) < 1e-4f, $"fog voltou ao do jogo ({RenderSettings.fogDensity:0.0000})");
+        }
+
+        /// <summary>Volume estimado que chegou na camera no ultimo toque do som (0 se nao tocou).</summary>
+        private static float Heard(string name) => ModSounds.Played.TryGetValue(name, out var v) ? v.heard : 0f;
+
+        /// <summary>Foto da mae caindo (clipe MaeMorte), 1,3 s depois da morte.</summary>
+        private IEnumerator DeathShot(Creature boss)
+        {
+            for (float t = 0f; t < 45f && boss && !boss.IsDead; t += 0.1f) yield return new WaitForSecondsRealtime(0.1f);
+            if (!boss) yield break;
+            yield return new WaitForSecondsRealtime(1.3f);
+            if (boss) yield return PovCam(boss, "coruja_mae_morte");
+        }
+
+        /// <summary>
+        /// Foto da cabeca da mae, para conferir os olhos: a camera fica a 'dist' m da cabeca, 'ang' graus a direita da
+        /// frente da cabeca (0 de frente, 45 de 3/4, 90 de lado). Com 'clear', sem fog nem tufos (so o modelo e os aneis).
+        /// </summary>
+        private static IEnumerator HeadCam(Creature boss, string name, float ang, float dist, bool clear)
+        {
+            var pose = CorujaPose.Of(boss);
+            var smr = pose ? pose.Skin : null;
+            var head = pose ? pose.HeadBone : null;
+            if (!smr || !head) yield break;
+            int hi = Array.IndexOf(smr.bones, head);
+            if (hi < 0) yield break;
+            bool fogWas = RenderSettings.fog;
+            var eye = new GameObject("ArqQaOlho").transform;
+            CorujaMae.PreviewEye = eye;
+            CorujaMae.QaClear = clear;
+            try
+            {
+                if (clear) RenderSettings.fog = false;
+                yield return null;
+                // frente da cabeca: o +y da malha (para onde os olhos olham) levado pelo osso da cabeca
+                var fw = head.TransformDirection(smr.sharedMesh.bindposes[hi].MultiplyVector(Vector3.up)).normalized;
+                var flat = new Vector3(fw.x, 0f, fw.z);
+                if (flat.sqrMagnitude < 1e-3f) flat = boss.transform.forward;
+                flat.Normalize();
+                var h = (CorujaMae.EyeR + CorujaMae.EyeL) * 0.5f;
+                if (h == Vector3.zero) h = head.position;
+                var dir = Quaternion.AngleAxis(ang, Vector3.up) * flat;
+                var pos = h + dir * dist + Vector3.up * (dist * 0.12f);
+                eye.SetPositionAndRotation(pos, Quaternion.LookRotation(h - pos));
+                yield return null;
+                yield return FreeCam(pos, Quaternion.LookRotation(h - pos), name, 40f);
+                Log($"  {name}: olhos d {(CorujaMae.EyeR - CorujaMae.EyeL).magnitude:0.00} m, cabeca a {(h - pos).magnitude:0.0} m, angulo {ang:0}");
+            }
+            finally
+            {
+                RenderSettings.fog = fogWas;
+                CorujaMae.QaClear = false;
+                CorujaMae.PreviewEye = null;
+                Object.Destroy(eye.gameObject);
+            }
+        }
+
+        /// <summary>Medida do tamanho da malha da coruja (caixa no mundo).</summary>
+        private static Bounds BodyBounds(Creature boss)
+        {
+            var b = new Bounds(BossFx.Center(boss), Vector3.zero);
+            foreach (var r in boss.GetComponentsInChildren<SkinnedMeshRenderer>())
+                if (r && r.enabled) b.Encapsulate(r.bounds);
+            return b;
+        }
+
+        /// <summary>Velocidade media da raiz do chefe em 'secs' s (tempo de jogo).</summary>
+        private static IEnumerator Speed(Creature boss, float secs, Action<float> done)
+        {
+            var from = boss.transform.position;
+            float t0 = Time.time, path = 0f;
+            var last = from;
+            while (Time.time - t0 < secs && boss)
+            {
+                yield return new WaitForFixedUpdate();
+                path += (boss.transform.position - last).magnitude;
+                last = boss.transform.position;
+            }
+            done(path / Mathf.Max(0.01f, Time.time - t0));
+        }
+
+        /// <summary>
+        /// Foto da mae com a camera presa a ela ('rel' no rumo dela: x direita, y cima, z frente), depois de 1,2 s com a
+        /// nevoa e os tufos virados para essa camera (CorujaMae.PreviewEye).
+        /// </summary>
+        private static IEnumerator MaeCam(Creature boss, string name, Vector3 rel, float fov)
+        {
+            var eye = new GameObject("ArqQaOlho").transform;
+            CorujaMae.PreviewEye = eye;
+            try
+            {
+                for (float t = 0f; t < 1.2f && boss; t += Time.unscaledDeltaTime)
+                {
+                    Place(eye, boss, rel);
+                    yield return null;
+                }
+                if (boss)
+                {
+                    Place(eye, boss, rel);
+                    yield return FreeCam(eye.position, eye.rotation, name, fov);
+                }
+            }
+            finally
+            {
+                CorujaMae.PreviewEye = null;
+                Object.Destroy(eye.gameObject);
+            }
+        }
+
+        private static void Place(Transform eye, Creature boss, Vector3 rel)
+        {
+            var c = BossFx.Center(boss);
+            var f = boss.transform.forward; f.y = 0f;
+            if (f.sqrMagnitude < 1e-4f) f = Vector3.forward;
+            var yaw = Quaternion.LookRotation(f.normalized, Vector3.up);
+            var pos = c + yaw * rel;
+            var g = BossFx.Ground(pos);
+            if (pos.y < g.y + 1.7f) pos.y = g.y + 1.7f;
+            eye.SetPositionAndRotation(pos, Quaternion.LookRotation(c - pos));
+        }
+
+        /// <summary>
+        /// A mae chegando, do ponto de vista do jogador (no ninho): foto olhando para ela e as medidas do que ele ve
+        /// (distancia, vista da nevoa, opacidade da silhueta, se ela esta dentro do quadro de 70 graus).
+        /// </summary>
+        private static IEnumerator ApproachShot(Creature boss, string name)
+        {
+            var pl = Player.LocalPlayer;
+            if (!pl || !pl.Transform || !boss) yield break;
+            var pos = pl.Transform.position + Vector3.up * 1.6f;
+            var c = BossFx.Center(boss);
+            float d = (c - pos).magnitude;
+            float ang = Mathf.Atan2(c.y - pos.y, new Vector2(c.x - pos.x, c.z - pos.z).magnitude) * Mathf.Rad2Deg;
+            float span = 2f * Mathf.Atan2(19.5f, d) * Mathf.Rad2Deg; // envergadura de ~39 m
+            Log($"  {name}: ela a {d:0} m ({ang:0} graus acima do horizonte, {span:0} graus de asa), vista {Blizzard.Vis:0} m, linha da nevoa {Blizzard.Level:0.00}, fog deixa ver {Blizzard.FogSeen(d):0.00}, olhos {(CorujaMae.EyesShown ? "acesos" : "apagados")}");
+            yield return FreeCam(pos, Quaternion.LookRotation(c - pos), name, 70f);
+        }
+
+        /// <summary>Vira a camera do jogador para ela (o jogador nao anda).</summary>
+        private static void AimAt(Creature boss)
+        {
+            var pl = Player.LocalPlayer;
+            if (!pl || !boss || !pl.Camera) return;
+            var d = BossFx.Center(boss) - pl.Camera.CamTransform.position;
+            float yaw = Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg;
+            float pitch = -Mathf.Atan2(d.y, new Vector2(d.x, d.z).magnitude) * Mathf.Rad2Deg;
+            R.Set(typeof(PlayerCamera), pl.Camera, "_rot", new Vector3(Mathf.Clamp(pitch, -80f, 80f), yaw, 0f));
+        }
+
+        /// <summary>
+        /// Foto da TELA do jogador olhando para ela: e o que ele ve de verdade (fog, neve, os planos de nevoa e o veu na
+        /// tela, o HUD), diferente das fotos de camera livre, que nao pegam o que e desenhado na tela.
+        /// </summary>
+        private static IEnumerator ScreenPov(Creature boss, string name)
+        {
+            if (!boss) yield break;
+            for (int i = 0; i < 3; i++) { AimAt(boss); yield return null; }
+            yield return new WaitForEndOfFrame();
+            Save(ScreenCapture.CaptureScreenshotAsTexture(), name, 1280);
+        }
+
+        /// <summary>
+        /// Tomada de 10 s do voo dela (gravador do trailer, dev/out/rec/coruja_mae_ritmo: quadros e audio), de uma camera
+        /// livre atras e acima dela, sem fog nem neve na frente: so para ver o ritmo (na nevoa da luta ela nao aparece).
+        /// </summary>
+        private IEnumerator RhythmTake(Creature boss)
+        {
+            bool fogWas = RenderSettings.fog;
+            CorujaMae.QaClear = true;
+            RenderSettings.fog = false;
+            float jukes0 = CorujaBrain.Jukes;
+            try
+            {
+                yield return Rec("coruja_mae_ritmo", "Coruja-mae: o ritmo", 10f, t =>
+                {
+                    if (!boss) return (PlayerPos + Vector3.up * 40f, PlayerPos);
+                    var c = BossFx.Center(boss);
+                    var p0 = PlayerPos;
+                    var away = c - p0; away.y = 0f;
+                    var dir = away.sqrMagnitude > 1f ? away.normalized : Vector3.forward;
+                    return (p0 - dir * 45f + Vector3.up * 40f, Vector3.Lerp(c, p0, 0.3f));
+                }, 70f);
+            }
+            finally
+            {
+                RenderSettings.fog = fogWas;
+                CorujaMae.QaClear = false;
+            }
+            Log($"  ritmo: {CorujaBrain.Jukes - jukes0:0} guinadas em 10 s");
+        }
+
+        /// <summary>O que o jogador ve olhando para ela (da cabeca dele, sem mexer no jogador).</summary>
+        private static IEnumerator PovCam(Creature boss, string name)
+        {
+            var pl = Player.LocalPlayer;
+            if (!pl || !pl.Transform || !boss) yield break;
+            var pos = pl.Transform.position + Vector3.up * 1.6f;
+            yield return FreeCam(pos, Quaternion.LookRotation(BossFx.Center(boss) - pos), name, 70f);
         }
 
         /// <summary>

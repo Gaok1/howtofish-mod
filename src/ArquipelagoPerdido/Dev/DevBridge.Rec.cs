@@ -342,27 +342,27 @@ namespace ArquipelagoPerdido.Dev
             yield return Rec("coruja_4_grito", "Grito Gélido", 4f, Two(B, P, 13f, 3f, -1f, 0.45f), 62f);
             yield return Until(free, 8f);
 
-            // fase 2
+            // o filhote some e vem a Coruja-mae
             int target = Mathf.Max(1, (int)(BossManager.BossMaxHp * 0.48f));
             if (boss.Hp > target) Server.Instance.HitCreature(boss, Player.LocalPlayer, boss.Hp - target, boss.transform.position, Vector3.up);
             yield return Until(() => CorujaBrain.Phase2 > 0, 5f);
-            yield return Rec("coruja_5_fase2", "Fase 2: nevasca", 7f, Orbit(B, 16f, 2f, 60f, 24f, 0f), 60f);
-            yield return Rec("coruja_5b_nevasca", "Nevasca (visao do jogador)", 7f, Pov(P, B), 70f);
+            yield return Rec("coruja_5_mae", "A Coruja-mãe chega", 9f, Orbit(B, 75f, 6f, 60f, 12f, 0f), 60f);
+            yield return Rec("coruja_5b_nevoa", "Coruja-mãe na névoa (visao do jogador)", 7f, Pov(P, B), 70f);
             yield return Until(free, 8f);
 
             ToOpenField();
             CorujaBrain.Force = "garras";
-            n = CorujaBrain.Claws;
-            yield return Until(() => CorujaBrain.Claws > n, 30f);
-            yield return Rec("coruja_6_garras", "Garras", 4.5f, Two(B, P, 10f, 3f, 1f, 0.7f), 62f);
+            n = CorujaBrain.Slams;
+            yield return Until(() => CorujaBrain.Slams > n, 30f);
+            yield return Rec("coruja_6_garras", "Mergulho das Garras", 5f, Two(B, P, 45f, 6f, 1f, 0.7f), 62f);
             yield return Until(free, 8f);
 
-            // garras de novo, vistas pelo jogador: so o grito e ela saindo da neblina
+            // garras de novo, vistas pelo jogador: o grito e ela saindo da nevoa
             ToOpenField();
             CorujaBrain.Force = "garras";
-            n = CorujaBrain.Claws;
-            yield return Until(() => CorujaBrain.Claws > n, 30f);
-            yield return Rec("coruja_7_garras_jogador", "Garras (visao do jogador)", 4f, Pov(P, B), 70f);
+            n = CorujaBrain.Slams;
+            yield return Until(() => CorujaBrain.Slams > n, 30f);
+            yield return Rec("coruja_7_garras_jogador", "Mergulho das Garras (visao do jogador)", 4f, Pov(P, B), 70f);
         }
 
         // qa_trailer veu: acompanha o nado entre os dois ataques em vez de
