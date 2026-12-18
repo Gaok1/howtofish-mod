@@ -94,6 +94,10 @@ namespace ArquipelagoPerdido.Islands
                 bool icones = drawMap != null && fMap != null && fCenter != null && fZoom != null;
                 if (icones) h.Patch(drawMap, postfix: new HarmonyMethod(typeof(RadarCarta), nameof(DepoisDoMapa)));
                 if (frame != null) h.Patch(frame, transpiler: new HarmonyMethod(typeof(RadarCarta), nameof(Rotulo)));
+                mBox = AccessTools.Method(t, "Box", new[] { typeof(Rect), typeof(Color) });
+                mLabel = AccessTools.Method(t, "Label");
+                if (RadarNauticoFont.Trocada && mBadge != null && mBox != null && mLabel != null && mLabel.GetParameters().Length == 6)
+                    h.Patch(mBadge, prefix: new HarmonyMethod(typeof(RadarCarta), nameof(EtiquetaLarga)));
                 Plugin.L.LogInfo($"[radar] carta presa ao radar (icones {(icones ? "sim" : "nao")}, aviao {(AviaoTex ? "sim" : "nao")}, barco {(BarcoTex ? "sim" : "nao")})");
             }
             catch (Exception e)
@@ -305,6 +309,25 @@ namespace ArquipelagoPerdido.Islands
 
         private static string Quem() => AviaoPiloto.Dentro ? "AVIÃO" : "VOCÊ";
 
+        private static MethodInfo mBox, mLabel;
+
+        /// <summary>
+        /// Chart.Badge mede a etiqueta em 0,57 da letra (Consolas). Com a fonte trocada no Linux (Courier New, 0,6) os
+        /// nomes saiam cortados nas pontas ("Ilha do Vulcãc"): a mesma etiqueta, um pouco mais larga.
+        /// </summary>
+        private static bool EtiquetaLarga(object __instance, Vector2 pos, string value, int size, Color color)
+        {
+            try
+            {
+                float w = value.Length * size * 0.63f + 16f, hgt = size + 6;
+                var r = new Rect(pos.x - w / 2f, pos.y - hgt / 2f, w, hgt);
+                mBox.Invoke(null, new object[] { r, new Color(0.01f, 0.09f, 0.07f, 0.88f) });
+                mLabel.Invoke(__instance, new object[] { r, value, size, color, TextAnchor.MiddleCenter, true });
+                return false;
+            }
+            catch { return true; }
+        }
+
         private static Rect map;
         private static Vector2 centro;
         private static float escala;
@@ -367,7 +390,7 @@ namespace ArquipelagoPerdido.Islands
                         var at = Projetar(outro.Transform.position);
                         if (!map.Contains(at)) continue;
                         string nome = string.IsNullOrEmpty(outro.SteamName) ? outro.name : outro.SteamName;
-                        if (nome.Length > 16) nome = nome.Substring(0, 15) + "…";
+                        if (nome.Length > 16) nome = nome.Substring(0, 14) + "..";
                         mBadge.Invoke(chart, new object[] { at + new Vector2(0f, -20f), nome, 13, (Color)texto });
                         Nomes++;
                     }

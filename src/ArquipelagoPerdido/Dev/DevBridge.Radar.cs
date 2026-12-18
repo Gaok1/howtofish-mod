@@ -96,7 +96,7 @@ namespace ArquipelagoPerdido.Dev
                 File.WriteAllText(Path.Combine(dir, id + ".json"),
                     $"{{\"id\": {id}, \"nome\": \"{nome}\", \"cx\": {centro.x.ToString(Inv)}, \"cz\": {centro.z.ToString(Inv)}, " +
                     $"\"meia\": {m.ToString(Inv)}, \"passo\": {passo.ToString(Inv)}, \"n\": {n}, \"agua\": {agua.ToString(Inv)}, " +
-                    $"\"ilha\": [{spot.Pos.x.ToString(Inv)}, {spot.Pos.z.ToString(Inv)}]}}", Encoding.UTF8);
+                    $"\"ilha\": [{spot.Pos.x.ToString(Inv)}, {spot.Pos.z.ToString(Inv)}]}}", new UTF8Encoding(false));
                 Log($"  ilha {id} ({nome}): centro {centro.x:0.0},{centro.z:0.0} (Island em {spot.Pos.x:0.0},{spot.Pos.z:0.0}), {n}x{n} a {passo} m, {terra * passo * passo:0} m2 acima da agua, topo {max:0.0} m");
             }
         }
@@ -365,8 +365,16 @@ namespace ArquipelagoPerdido.Dev
             // 5b) pilotando o aviao com destino: a seta amarela na borda do radar pequeno, que acompanha a curva
             if (Content.Aviao.Instancia)
             {
+                // embarcar pede a mao vazia: o radar vai para a barra e volta para a mao ja sentado (so o teste
+                // passa por cima do "sentado nao tira item"), para ter um radar pequeno na tela dentro do aviao
+                p.Inventory.LocalTrySelectSlot(-1);
+                yield return new WaitForSecondsRealtime(0.8f);
                 yield return AviaoEntrar(0);
-                Ok(AviaoPiloto.Dentro && AviaoPiloto.Lugar == 0, "pilotando o aviao com o radar na mao");
+                Ok(AviaoPiloto.Dentro && AviaoPiloto.Lugar == 0, "pilotando o aviao");
+                var slot = p.Inventory._items.FirstOrDefault(kv => kv.Value is Map).Key;
+                p.Inventory.LocalTrySelectSlot(slot);
+                for (float t = 0; t < 2f && !(p.Holding.HeldItem is Map); t += 0.1f) yield return new WaitForSecondsRealtime(0.1f);
+                Ok(p.Holding.HeldItem is Map, "radar na mao dentro do aviao (so no teste)");
                 var radarM = p.Holding.HeldItem ? p.Holding.HeldItem.GetComponentInChildren<RadarUI>(true) : null;
                 var av = Content.Aviao.Instancia;
                 var ap = av.transform.position;

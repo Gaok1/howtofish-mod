@@ -7,6 +7,8 @@
     nix-shell -p "python3.withPackages (ps: [ ps.numpy ps.scipy ps.pillow ])" \
         --run "python3 tools/radar_relevo.py <pasta da medicao> [ids]"
 
+A medicao de 18/12/2026 (1.3.0, com a oficina e a pista do Helio) fica em blender/radar/medicao.
+
 Grava assets/art/radar/land<id>.png (carta, 768 px), blip<id>.png (radar pequeno, 192 px) e relevo.json (largura em
 metros que a textura cobre e as cotas de cada ilha), que o mod poe no lugar das do Radar Nautico (Islands/RadarRelevo.cs),
 e prévias lado a lado (antiga x nova) em build/previews/radar/relevo_<id>.png.
@@ -26,11 +28,8 @@ from scipy import ndimage
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAIDA = os.environ.get("RADAR_SAIDA") or os.path.join(RAIZ, "assets", "art", "radar")
 PREVIAS = os.environ.get("RADAR_PREVIAS") or os.path.join(RAIZ, "build", "previews", "radar")
-ANTIGAS = os.path.join(os.path.dirname(RAIZ), "decomp", "radar")  # worktree: ../../../decomp; repo: decomp
-for cand in (os.path.join(RAIZ, "decomp", "radar"), "/home/gaok1/Pessoal/howtofish-mod/decomp/radar"):
-    if os.path.isdir(cand):
-        ANTIGAS = cand
-        break
+# texturas antigas do radar (o descompilado, que nao e versionado), so para a previa lado a lado
+ANTIGAS = os.environ.get("RADAR_ANTIGAS") or os.path.join(RAIZ, "decomp", "radar")
 
 # do Atlas do radar: largura (m) e cotas originais de cada ilha
 ORIGINAL = {
@@ -49,7 +48,7 @@ FAIXA_N = np.array((40, 138, 82), float)
 
 
 def ler(pasta, ilha):
-    meta = json.load(open(os.path.join(pasta, f"{ilha}.json"), encoding="utf-8"))
+    meta = json.load(open(os.path.join(pasta, f"{ilha}.json"), encoding="utf-8-sig"))
     n = meta["n"]
     alt = np.fromfile(os.path.join(pasta, f"{ilha}.bin"), dtype="<f4").reshape(n, n)
     return meta, alt
@@ -67,12 +66,10 @@ def amostrar(meta, alt, largura, px):
     return ndimage.map_coordinates(a, [row, col], order=1, mode="nearest")
 
 
-def faixa_aa(campo, nivel, meia_larg):
-    """Alfa de uma linha de 2*meia_larg px de largura onde 'campo' cruza 'nivel' (distancia pelo gradiente)."""
-    gy, gx = np.gradient(campo)
-    g = np.maximum(np.hypot(gx, gy), 1e-4)
-    d = np.abs(campo - nivel) / g
-    return np.clip(meia_larg + 0.5 - d, 0, 1)
+def linha_na_beira(regiao, meia):
+    """Alfa de uma linha de 2*meia px centrada na beira da regiao (distancia com sinal, suavizada)."""
+    sd = ndimage.distance_transform_edt(regiao) - ndimage.distance_transform_edt(~regiao)
+    return ndimage.gaussian_filter(np.clip(meia + 0.5 - np.abs(sd - 0.5), 0, 1), sigma=0.6)
 
 
 def misturar(base, cor, alfa):
@@ -80,7 +77,7 @@ def misturar(base, cor, alfa):
     return base * (1 - a) + np.array(cor, float) * a
 
 
-def desenhar(h, cotas, px):
+def desenhar(h, cotas, px, extras=()):
     k = px / 768.0  # tudo foi medido na textura de 768
     suave = ndimage.gaussian_filter(h, sigma=max(0.8, 1.4 * k))
     terra = (h > 0).astype(float)
@@ -90,26 +87,30 @@ def desenhar(h, cotas, px):
     a_terra = np.clip((m - 0.5) / gm + 0.5, 0, 1)
     dentro = a_terra > 0.5
 
-    # faixas de altura
+    # faixas de altura (um chao plano bem na cota conta como acima dela, senao a curva serpenteia por ele todo)
+    niveis = list(cotas) + list(extras)  # as extras sao curvas sem rotulo, acima da ultima cota
+    acima = [(suave >= c - 0.08) & dentro for c in niveis]
     banda = np.zeros_like(h)
-    for c in cotas:
-        banda += suave >= c
-    t = banda / max(1, len(cotas))
+    for a in acima:
+        banda += a
+    t = banda / max(1, len(niveis))
     cor = FAIXA_0[None, None, :] * (1 - t[..., None]) + FAIXA_N[None, None, :] * t[..., None]
     # perto da costa, por dentro, um pouco mais claro (como o radar)
     dist = ndimage.distance_transform_edt(dentro)
     borda = np.clip(1 - dist / (26 * k), 0, 1) ** 1.5 * 0.8
     cor = misturar(cor, BORDA_DENTRO, borda)
-    # curvas de nivel
-    for i, c in enumerate(cotas):
-        a = faixa_aa(suave, c, max(0.7, 1.4 * k)) * a_terra
-        cor = misturar(cor, LINHA_ALTA if i >= len(cotas) / 2 else LINHA_BAIXA, a)
-    # costa
-    a_costa = faixa_aa(m, 0.5, 5.5 * k if px >= 384 else 2.2)
+    # curvas de nivel: na beira de cada faixa, pela distancia com sinal (como a costa)
+    for i, a in enumerate(acima):
+        if not a.any():
+            continue
+        linha = linha_na_beira(a, 1.9 * k if px >= 384 else 0.8) * a_terra
+        cor = misturar(cor, LINHA_ALTA if i >= len(niveis) / 2 else LINHA_BAIXA, linha)
+    # costa: linha grossa centrada na beira, pela distancia com sinal (a do gradiente so vale perto da beira)
+    a_costa = linha_na_beira(dentro, 5.0 * k if px >= 384 else 2.2)
     cor = misturar(cor, COSTA, a_costa)
 
     # halo por fora
-    halo = np.clip(ndimage.gaussian_filter(a_costa, sigma=10 * k if px >= 384 else 3.0) * 2.4, 0, 1) * 0.72
+    halo = np.clip(ndimage.gaussian_filter(a_costa, sigma=12 * k if px >= 384 else 3.0) * 2.6, 0, 1) * 0.72
     alfa = np.maximum(np.maximum(a_terra, a_costa), halo)
     fundo = np.zeros_like(cor) + np.array(TRANSP, float)
     fundo = misturar(fundo, HALO, np.clip(halo / 0.72, 0, 1))
@@ -133,18 +134,19 @@ def cotas_da(ilha, topo):
 
 
 def lugares(suave, dentro, cotas, px):
-    """Onde escrever cada cota: o ponto mais longe das bordas da faixa [c, proxima)."""
+    """Onde escrever cada cota: o ponto mais longe das bordas da faixa [c, proxima), longe dos rotulos ja postos."""
     saida = []
+    yy, xx = np.mgrid[0:px, 0:px]
+    livre = np.ones((px, px), bool)
     for i, c in enumerate(cotas):
         alto = cotas[i + 1] if i + 1 < len(cotas) else 1e9
-        faixa = dentro & (suave >= c) & (suave < alto)
-        if faixa.sum() < 30:
+        faixa = dentro & (suave >= c - 0.08) & (suave < alto - 0.08)
+        d = ndimage.distance_transform_edt(faixa) * livre
+        if d.max() < 4 * px / 768:
             continue
-        lab, n = ndimage.label(faixa)
-        maior = 1 + int(np.argmax(ndimage.sum(faixa, lab, range(1, n + 1))))
-        d = ndimage.distance_transform_edt(lab == maior)
         y, x = np.unravel_index(int(np.argmax(d)), d.shape)
         saida.append([round(x / px - 0.5, 4), round(y / px - 0.5, 4), rotulo(c)])
+        livre &= (xx - x) ** 2 + (yy - y) ** 2 > (0.09 * px) ** 2  # ~30 px entre rotulos com a ilha a 340 px
     return saida
 
 
@@ -185,18 +187,22 @@ def main():
         precisa = 2 * (max(dx, dz) + 1.0) / 0.9  # 5 % de folga de cada lado para o halo
         largura = float(max(ORIGINAL.get(ilha, (0,))[0], np.ceil(precisa)))
         topo = float(alt.max())
-        cotas = cotas_da(ilha, topo)
+        alto = float(np.percentile(alt[terra], 99.5))  # sem os troncos finos de coqueiro e os mastros
+        cotas = cotas_da(ilha, alto)
+        passo_c = cotas[-1] - cotas[-2] if len(cotas) > 1 else cotas[-1]
+        extras = [round(cotas[-1] + passo_c * i, 2) for i in range(1, 6) if cotas[-1] + passo_c * i < alto - 0.3]
         h = amostrar(meta, alt, largura, 768)
-        img, suave, dentro = desenhar(h, cotas, 768)
+        img, suave, dentro = desenhar(h, cotas, 768, extras)
         img.save(os.path.join(SAIDA, f"land{ilha}.png"), optimize=True)
         hb = amostrar(meta, alt, largura, 192)
-        blip, _, _ = desenhar(hb, cotas[::2] if len(cotas) > 3 else cotas, 192)
+        todas = cotas + extras
+        blip, _, _ = desenhar(hb, todas[::2] if len(todas) > 3 else todas, 192)
         blip.save(os.path.join(SAIDA, f"blip{ilha}.png"), optimize=True)
         tabela[str(ilha)] = {"largura": largura, "cotas": lugares(suave, dentro, cotas, 768)}
         previa(ilha, img, largura)
         print(f"ilha {ilha} ({meta.get('nome')}): {terra.sum() * passo * passo:.0f} m2 de terra, topo {topo:.1f} m, "
               f"extensao {2 * dx:.0f} x {2 * dz:.0f} m -> largura {largura:.0f} m (antes {ORIGINAL.get(ilha, ('?',))[0]}), "
-              f"cotas {cotas}")
+              f"cotas {cotas} + curvas {extras}")
     with open(jpath, "w", encoding="utf-8") as f:
         json.dump(tabela, f, ensure_ascii=False, indent=1, sort_keys=True)
         f.write("\n")
