@@ -86,15 +86,30 @@ Os números ficam em `src/ArquipelagoPerdido/Content/SkillRules.cs`.
 ## Mesa de 21 (1.2.90)
 
 Ao lado da roleta, no cassino das três ilhas do mod. Um pirata crupiê dá as cartas, e você aposta o dinheiro do seu bolso.
-Olhe para a mesa e aperte **E**.
+Olhe para a mesa e aperte **E** para sentar: a câmera vai para cima da mesa e o jogo é feito nas cartas e fichas.
+
+| O que fazer | Mouse | Teclado | Controle |
+|---|---|---|---|
+| Apostar | clicar nas pilhas de fichas na sua frente | 1 a 5 ($100 a $10.000) | direcional + A |
+| Tirar a última ficha | clicar na aposta ou botão direito | Backspace | B |
+| Dar as cartas / de novo | clicar no sapato (caixa do baralho) | Espaço | A no sapato |
+| Pedir carta | clicar no sapato | H | X |
+| Parar | clicar nas suas cartas | S | Y |
+| Dobrar | clicar no anel x2 | D | RB |
+| Levantar | — | Esc ou E | Select |
+
+Passar o mouse numa peça contorna ela e mostra o que ela faz. Os totais das mãos aparecem ao lado das cartas.
 
 - **Aposta:** de $100 a $50.000 por mão.
-- **Suas jogadas:** pedir, parar ou dobrar (dobra a aposta, recebe uma carta só e para). Não tem dividir par nem seguro.
-- **O pirata** compra até 17 e para em qualquer 17. A segunda carta dele fica virada até você parar.
+- **Suas jogadas:** pedir, parar ou dobrar (dobra a aposta, recebe uma carta só, que cai deitada de lado, e para). Não tem
+  dividir par nem seguro.
+- **O pirata** embaralha, tira as cartas do sapato e desliza até você, compra até 17 e para em qualquer 17. A segunda carta
+  dele fica virada até você parar. No fim ele paga ou puxa as fichas e recolhe as cartas.
 - **Pagamento:** vitória paga o valor apostado, vinte-e-um nas duas primeiras cartas paga 3 para 2, e empate devolve a aposta.
-- **Com amigos:** cada um joga a própria mão contra o pirata, ao mesmo tempo. Ganhos de $10.000 ou mais aparecem no chat.
-- **Saiu no meio:** a mão espera você voltar à mesa. Se a sua conexão cair por mais de 30 s, ela é encerrada como "parar".
-  Se o mundo for fechado, a aposta em aberto volta para o seu bolso.
+- **Com amigos:** a mesa tem 3 lugares, e cada um joga a própria mão contra o pirata, que dá as cartas na fileira de cada
+  lugar. Quem está perto vê as cartas e as fichas de todo mundo na mesa. Ganhos de $10.000 ou mais aparecem no chat.
+- **Saiu no meio:** a mão (e o lugar) espera você voltar à mesa. Se a sua conexão cair por mais de 30 s, ela é encerrada
+  como "parar". Se o mundo for fechado, a aposta em aberto volta para o seu bolso.
 
 ## Kar 98 da Coruja (1.2.80)
 
