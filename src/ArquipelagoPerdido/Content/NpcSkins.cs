@@ -40,6 +40,7 @@ namespace ArquipelagoPerdido.Content
             { 203, "npc_pinguim" },
             { 204, "npc_capitao_caveira" },
             { 205, "npc_papagaio" },
+            { 221, "npc_mecanico" }, // Helio Asa-Torta, oficina do aviao na Geleira
             { 218, "npc_pirata_21" }, { 219, "npc_pirata_21" }, { 220, "npc_pirata_21" }, // crupiê do 21, um por ilha
         };
 

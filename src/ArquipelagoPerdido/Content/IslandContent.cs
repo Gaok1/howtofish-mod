@@ -69,6 +69,7 @@ namespace ArquipelagoPerdido.Content
                 SharpExtra = 2, BulletExtra = 2, Roulette = true,
             });
             OwlNest(b);
+            AviaoMissao.Montar(b); // oficina do Helio e o aviao (missao das penas da Coruja)
         }
 
         private static void Cemiterio(IslandBuild b)
@@ -98,7 +99,7 @@ namespace ArquipelagoPerdido.Content
 
         private static LocalizedString[] L(params (string, string)[] lines) => ModText.Lines(lines);
 
-        private static NPC TemplateNpc(string preferred)
+        internal static NPC TemplateNpc(string preferred)
         {
             var all = new List<NPC>();
             for (int bi = 1; bi <= 5; bi++)
