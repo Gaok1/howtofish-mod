@@ -86,6 +86,7 @@ namespace ArquipelagoPerdido.Content
             public Quaternion Rot;
             public byte Rotacao, Acel, Flap, Flags;
             public sbyte Prof, Ail, Leme;
+            public byte Casco;   // vida do casco 0..100
         }
 
         internal struct Batida : IBroadcast { public byte Motivo, Forca; public Vector3 Pos; }
@@ -127,12 +128,14 @@ namespace ArquipelagoPerdido.Content
                 w.WriteInt32(m.Piloto); w.WriteSingle(m.T); w.WriteVector3(m.Pos); w.WriteVector3(m.Vel); w.WriteVector3(m.W);
                 w.WriteQuaternion64(m.Rot); w.WriteUInt8Unpacked(m.Rotacao); w.WriteUInt8Unpacked(m.Acel); w.WriteUInt8Unpacked(m.Flap);
                 w.WriteUInt8Unpacked(m.Flags); w.WriteInt8Unpacked(m.Prof); w.WriteInt8Unpacked(m.Ail); w.WriteInt8Unpacked(m.Leme);
+                w.WriteUInt8Unpacked(m.Casco);
             });
             GenericReader<Pose>.SetRead(r => new Pose
             {
                 Piloto = r.ReadInt32(), T = r.ReadSingle(), Pos = r.ReadVector3(), Vel = r.ReadVector3(), W = r.ReadVector3(),
                 Rot = r.ReadQuaternion64(), Rotacao = r.ReadUInt8Unpacked(), Acel = r.ReadUInt8Unpacked(), Flap = r.ReadUInt8Unpacked(),
                 Flags = r.ReadUInt8Unpacked(), Prof = r.ReadInt8Unpacked(), Ail = r.ReadInt8Unpacked(), Leme = r.ReadInt8Unpacked(),
+                Casco = r.ReadUInt8Unpacked(),
             });
             GenericWriter<Batida>.SetWrite((w, m) => { w.WriteUInt8Unpacked(m.Motivo); w.WriteUInt8Unpacked(m.Forca); w.WriteVector3(m.Pos); });
             GenericReader<Batida>.SetRead(r => new Batida { Motivo = r.ReadUInt8Unpacked(), Forca = r.ReadUInt8Unpacked(), Pos = r.ReadVector3() });

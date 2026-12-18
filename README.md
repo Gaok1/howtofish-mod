@@ -228,15 +228,27 @@ Na praia leste da Geleira fica a oficina do Hélio, com o avião sem as asas for
   está em pé vai junto com o avião parado ou taxiando devagar; se ele acelerar (ou voar), escorrega debaixo dos pés.
 - **Comandos (meio realistas, de propósito):** **W/S** nariz (W empurra para baixo, S puxa), **A/D** inclina,
   **Q/E** leme, **Shift/Ctrl** acelerador (segure para mover a alavanca), **X** flaps (0, meio, todo), **Espaço** freio
-  (garras de gelo nos esquis, âncora de lona na água), **C** câmera de dentro/de fora. O mouse olha em volta no cockpit.
+  (garras de gelo nos esquis, âncora de lona na água), **R** alcance do radar, **C** câmera de dentro/de fora. O mouse
+  olha em volta no cockpit. As mãos do piloto ficam no manche e no acelerador e andam com eles (a direita vai na
+  alavanca quando mexe nos flaps), os pés nos pedais. Na câmera de fora dá para ver o próprio corpo no cockpit.
+- **Radar no painel:** a telinha redonda no meio do painel funciona como o radar do barco: o avião no centro com o
+  nariz para cima, o norte marcado na borda, as ilhas do jogo e as do mod (cada uma com a cor dela), a pista de gelo da
+  Geleira, o barco e os outros jogadores. Ilha fora do alcance fica na borda, apontando a direção. **R** troca o
+  alcance (600 m, 1,5 km, 4 km).
 - **Como voa:** o motor engasga um pouco antes de pegar. Na água ele sobe na "rampa" do casco e decola com meio flap
   perto de **95 km/h**, puxando de leve. Chega a ~**190 km/h** (o barco do jogo anda bem menos). Com motor cortado e
   nariz alto ele **estola** perto de 65 km/h: o sino do painel toca antes, o avião treme e uma asa cai. Saia com nariz
   para baixo e motor.
-- **Pouso:** na água, com flap todo, devagar e o nariz um pouco para cima. Se descer rápido demais ou entrar de nariz,
-  capota. Em terra ele pousa nos **esquis** e escorrega bastante (use o freio). Pouso duro, ponta de asa no chão ou
-  bater de frente são batida: quem estava dentro é jogado para fora ali mesmo e leva o tranco (rápido demais, pode
-  morrer), e o Hélio leva o avião para a água perto da ilha mais próxima.
+- **Pouso:** na água, com flap todo, devagar e o nariz um pouco para cima. Em terra ele pousa nos **esquis** e
+  escorrega bastante (use o freio).
+- **Casco resistente:** é uma baleeira, feita para a água. Pouso duro, quique, entrar torto ou rápido na água, raspar a
+  ponta da asa na neve e encostar devagar numa pedra ou iceberg não quebram: o casco range, dá um tranco e perde
+  velocidade, e o painel mostra **CASCO %**. Pancadas fortes tiram mais, e o casco se recupera devagar (uns 36% por
+  minuto); só uma sequência de pancadas fortes ou uma muito forte quebra. Quebra de uma vez: cair na água descendo a mais
+  de ~40 km/h na vertical, mergulhar de nariz (mais de 25 graus para baixo acima de ~80 km/h), bater na água acima de
+  ~140 km/h descendo forte, virar de lado na água, nariz enfiado na neve acima de ~100 km/h ou bater de frente acima de
+  ~85 km/h. Na batida quem estava dentro é jogado para fora ali mesmo e leva o tranco (rápido demais, pode morrer), e o
+  Hélio leva o avião para a água perto da ilha mais próxima.
 - **Largou longe?** Fale com o Hélio que ele vai buscar (o avião volta para a rampa).
 - **Co-op:** quem pilota calcula o voo e manda a posição aos outros; o passageiro vai junto. Todos precisam do mod na
   mesma versão.

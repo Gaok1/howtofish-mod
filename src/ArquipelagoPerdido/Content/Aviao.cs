@@ -24,6 +24,7 @@ namespace ArquipelagoPerdido.Content
         internal AviaoParams P;
         internal AviaoFisica F;   // so de quem pilota
         private AviaoEmbarque _embarque;
+        private AviaoRadar _radar;
 
         // pose visual (origem do modelo = linha d'agua) e o que anima as pecas
         internal Vector3 VisPos;
@@ -99,6 +100,8 @@ namespace ArquipelagoPerdido.Content
                 a._embarque = AviaoEmbarque.Criar(a);
                 a.CriarColisao();
                 a.CriarSons();
+                try { a._radar = AviaoRadar.Criar(a); }
+                catch (Exception ex) { Plugin.L.LogWarning("[aviao] radar do painel: " + ex.Message); }
             }
             catch (Exception ex)
             {
@@ -125,6 +128,7 @@ namespace ArquipelagoPerdido.Content
         {
             if (Instancia == this) Instancia = null;
             if (_colRaiz) Destroy(_colRaiz.gameObject);
+            try { AviaoCorpo.Atualizar(); } catch { }
         }
 
         /// <summary>Estado novo do anfitriao (assentos, pose parada, batida).</summary>
@@ -274,9 +278,11 @@ namespace ArquipelagoPerdido.Content
             {
                 if (Keyboard.current.fKey.wasPressedThisFrame) SairLocal();
                 if (Keyboard.current.cKey.wasPressedThisFrame) AviaoPiloto.TrocarCamera();
+                if (Keyboard.current.rKey.wasPressedThisFrame) TrocarAlcance();
             }
             var (o, r) = PoseVisual();
             transform.SetPositionAndRotation(o, r);
+            AviaoCorpo.Atualizar();
             Animar();
             AtualizarSons();
             if (_embarque) _embarque.Atualizar();
@@ -288,6 +294,7 @@ namespace ArquipelagoPerdido.Content
         /// <summary>Os outros jogadores sentados: o corpo deles segue a pose do aviao DESTA maquina (sem tremer).</summary>
         private void LateUpdate()
         {
+            AviaoCorpo.Atualizar();
             if (Ocupantes == 0) return;
             var (o, r) = PoseVisual();
             foreach (var p in PlayerManager.Players)
@@ -320,12 +327,20 @@ namespace ArquipelagoPerdido.Content
                 ModSounds.PlayAt("aviao_flap", transform.position + transform.up * 1f, 0.8f, AudioDistance.Short);
             }
             if (kb.cKey.wasPressedThisFrame) AviaoPiloto.TrocarCamera();
+            if (kb.rKey.wasPressedThisFrame) TrocarAlcance();
             if (kb.fKey.wasPressedThisFrame) SairLocal();
             if (QaComandos.HasValue)
             {
                 var c = QaComandos.Value;
                 _inArf = c.x; _inRol = c.y; _inGui = c.z;
             }
+        }
+
+        /// <summary>R: alcance do radar do painel (600 m, 1,5 km, 4 km).</summary>
+        private void TrocarAlcance()
+        {
+            AviaoRadar.Zoom = (AviaoRadar.Zoom + 1) % 3;
+            if (_radar) ModSounds.PlayAt("aviao_flap", _radar.transform.position, 0.35f, AudioDistance.VeryShort);
         }
 
         /// <summary>Teste: poe o aviao (com o piloto local) em voo num ponto, rumo e velocidade.</summary>
@@ -341,6 +356,24 @@ namespace ArquipelagoPerdido.Content
             _posAnt = _posAtu = F.Origem;
             _rotAnt = _rotAtu = F.Rot;
         }
+
+        /// <summary>Teste: poe o aviao num estado qualquer (atitude e velocidade), motor em marcha lenta, flap todo.</summary>
+        internal void QaPor(Vector3 origem, Quaternion rot, Vector3 vel)
+        {
+            if (F == null) return;
+            F.PorNaOrigem(origem, rot);
+            F.Vel = vel;
+            F.Motor = true;
+            F.Rotacao = 0.15f;
+            F.Acelerador = 0f;
+            F.Flap = F.FlapAlvo = 1f;
+            F.Vida = F.P.VidaMax;
+            _posAnt = _posAtu = F.Origem;
+            _rotAnt = _rotAtu = F.Rot;
+        }
+
+        /// <summary>Teste: motivo da ultima batida (quebrou) desta sessao.</summary>
+        internal static string QaUltimaBatida;
 
         /// <summary>Teste: arrasta o aviao parado (sem piloto) a uma velocidade, como se taxiasse.</summary>
         internal void QaArrastar(Vector3 vel, float dt)
@@ -392,10 +425,12 @@ namespace ArquipelagoPerdido.Content
             Prof = F.Profundor; Ail = F.Aileron; LemeV = F.Leme;
             Motor = F.Motor; NaAgua = F.NaAgua; NoChao = F.NoChao; Estol = F.Estol; Aviso = F.AvisoEstol;
             Vel = F.Vel.magnitude; Alt = F.Altura;
+            Casco = F.Vida;
             VelAr = F.VelAr;
         }
 
         internal float VelAr;
+        internal float Casco = 100f;   // vida do casco (0..100), da fisica do piloto
 
         private AviaoRede.Pose MontarPose()
         {
@@ -411,6 +446,7 @@ namespace ArquipelagoPerdido.Content
                 Rotacao = (byte)Mathf.RoundToInt(F.Rotacao * 255f), Acel = (byte)Mathf.RoundToInt(F.Acelerador * 255f),
                 Flap = (byte)Mathf.RoundToInt(F.Flap * 255f), Flags = flags,
                 Prof = (sbyte)Mathf.RoundToInt(F.Profundor * 127f), Ail = (sbyte)Mathf.RoundToInt(F.Aileron * 127f), Leme = (sbyte)Mathf.RoundToInt(F.Leme * 127f),
+                Casco = (byte)Mathf.Clamp(Mathf.RoundToInt(F.Vida), 0, 100),
             };
         }
 
@@ -420,12 +456,14 @@ namespace ArquipelagoPerdido.Content
         {
             var onde = F.Origem;
             _forcaBatida = F.Vel.magnitude;
-            Plugin.L.LogInfo($"[aviao] batida: {motivo} a {F.Vel.magnitude:0.0} m/s em {onde}");
+            Plugin.L.LogInfo($"[aviao] batida: {motivo} a {F.Vel.magnitude:0.0} m/s em {onde} (ultima pancada {F.UltimaPancada ?? "-"} {F.UltimoDano:0})");
+            QaUltimaBatida = motivo;
             BatidaFx(onde);
             F.Desligar();
             F = null;
             Estacionar(onde, _rotAtu);
             AviaoRede.MandarBatida((byte)(motivo == "pouso_duro" ? 1 : motivo == "capotou" ? 2 : motivo == "parede" ? 3 : 4), onde, _forcaBatida);
+            Casco = 100f;
         }
 
         private static string Explica(string m, bool pt)
@@ -456,6 +494,16 @@ namespace ArquipelagoPerdido.Content
             _buf.Add(new Amostra { T = m.T, P = m });
             if (_buf.Count > 40) _buf.RemoveAt(0);
             _parado = false;
+            // pancada sentida por quem vai junto: o casco caiu de uma pose para a outra
+            if (m.Casco + 2 < Casco && AviaoPiloto.Lugar > 0)
+            {
+                float dano = Casco - m.Casco;
+                ModSounds.PlayAt("aviao_range", transform.position + transform.up, Mathf.Clamp(0.45f + dano / 40f, 0.45f, 1f), AudioDistance.Medium);
+                AviaoPiloto.Tremer(Mathf.Clamp(0.25f + dano / 35f, 0.25f, 1.2f));
+                _pancadaAte = Time.time + 3f;
+                ApertoAte = Time.time + Mathf.Clamp(0.5f + dano / 30f, 0.5f, 1.6f);
+            }
+            Casco = m.Casco;
         }
 
         private bool PoseRemota(out Vector3 pos, out Quaternion rot)

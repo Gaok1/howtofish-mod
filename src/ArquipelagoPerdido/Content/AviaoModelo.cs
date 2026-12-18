@@ -44,6 +44,7 @@ namespace ArquipelagoPerdido.Content
             "aviao_helice", "aviao_aileron_l", "aviao_aileron_r", "aviao_flap_l", "aviao_flap_r", "aviao_profundor",
             "aviao_leme", "aviao_manche", "aviao_acelerador", "aviao_alavanca_flap", "aviao_pedal_l", "aviao_pedal_r",
             "aviao_ponteiro_vel", "aviao_ponteiro_alt", "aviao_bussola", "aviao_bolinha", "aviao_sino", "aviao_amuleto",
+            "aviao_partida",
         };
 
         public Vector3 Marca(string nome, Vector3 padrao) => Marcas.TryGetValue(nome, out var v) ? v : padrao;
